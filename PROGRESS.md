@@ -1,6 +1,6 @@
 # PROGRESS
 
-Cập nhật lần cuối: 21/12/2026, cuối giai đoạn 3.
+Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 
 ## Giai đoạn
 
@@ -8,8 +8,8 @@ Cập nhật lần cuối: 21/12/2026, cuối giai đoạn 3.
 | --- | --- | --- |
 | 1 | Chuẩn bị, khảo sát skill thiết kế (SKILLS.md) | xong |
 | 2 | content/index.json và module K1 đầy đủ | xong |
-| 3 | BUILD_BRIEF.md, website với dữ liệu K1, chạy thử | xong, đang chờ người dùng xem |
-| 4 | K2–K8 rồi R1–R7 | chưa làm |
+| 3 | BUILD_BRIEF.md, website với dữ liệu K1, chạy thử | xong; người dùng đã xem và yêu cầu làm tiếp (17:28) |
+| 4 | K2–K8 rồi R1–R7 | đang làm, xem bảng Module |
 | 5 | Kiểm tra toàn bộ, build site, REPORT.md | chưa làm |
 
 ## Quyết định của người dùng (21/12/2026)
@@ -17,26 +17,28 @@ Cập nhật lần cuối: 21/12/2026, cuối giai đoạn 3.
 - 16:09: không cần chờ duyệt SKILLS.md; skill thiết kế chọn theo số sao; làm tiếp tự động.
 - 16:55: website phải cho đăng nhập bằng Google và lưu lộ trình học. Thay cho ràng buộc "không đăng nhập" trong BRIEF.md.
 - 16:59: bài kiểm tra cuối module giữ dạng trắc nghiệm chấm tự động; bài tập từng bài là tự luận và lập trình tự chấm theo rubric. Tiếp tục theo cách đang làm.
+- 17:28: làm nốt phần chưa xong; thêm mục Hướng dẫn học trên thanh trên.
+- 17:33: tách nhánh cuộc thi thành một mục riêng trên thanh trên, thi cuộc nào thì vào đó học sâu; lộ trình chung phải phủ đủ kiến thức cần cho mọi cuộc thi. Dữ liệu cuộc thi lấy từ bản khảo sát của người dùng (cuộc trò chuyện "Tìm hackathon AI cho sinh viên", 21/12/2026).
 
 ## Module
 
 | Mã | Tên | Giờ chốt | Trạng thái |
 | --- | --- | --- | --- |
-| K1 | Python nền tảng | 110 | xong: 27 bài, 110 giờ, 81 bài tập, 81 lời giải đã chạy đúng, quiz 10 câu |
-| K2 | Dòng lệnh, Git, GitHub | 25 | chưa làm (đã có dàn bài 9 bài trong index.json) |
-| K3 | Dữ liệu và tư duy tính toán | 60 | chưa làm (dàn bài 15 bài) |
-| K4 | Dựng ứng dụng và triển khai | 70 | chưa làm (dàn bài 20 bài) |
-| K5 | Học máy cơ bản | 110 | chưa làm (dàn bài 27 bài) |
-| K6 | Học sâu cơ bản | 60 | chưa làm (dàn bài 14 bài) |
-| K7 | Ứng dụng LLM và AI agent | 70 | chưa làm (dàn bài 16 bài) |
-| K8 | Demo, thuyết trình, an toàn cho ứng dụng AI | 40 | chưa làm (dàn bài 11 bài) |
-| R1 | Dữ liệu Trái đất và khí hậu | 15 | chưa làm (dàn bài 5 bài) |
-| R2 | Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất | 25 | chưa làm (dàn bài 7 bài) |
-| R3 | Fintech và trải nghiệm khách hàng ngân hàng | 20 | chưa làm (dàn bài 8 bài) |
-| R4 | Công cụ AI và viết prompt | 10 | chưa làm (dàn bài 3 bài) |
-| R5 | An ninh mạng, tấn công và phòng thủ hệ thống AI | 40 | chưa làm (dàn bài 10 bài) |
-| R6 | Đóng gói bằng container | 12 | chưa làm (dàn bài 5 bài) |
-| R7 | Tối ưu độ chính xác và tốc độ suy luận | 20 | chưa làm (dàn bài 6 bài) |
+| K1 | Python nền tảng | 110 | xong: 27 bài, 110 giờ, 81 bài tập, 81/81 lời giải có file đã chạy đúng, quiz 10 câu, 3 link chưa xác minh |
+| K2 | Dòng lệnh, Git, GitHub | 25 | xong: 9 bài, 25 giờ, 27 bài tập, 26/26 lời giải có file đã chạy đúng, quiz 10 câu |
+| K3 | Dữ liệu và tư duy tính toán | 60 | chưa làm (dàn bài 15 bài trong index.json) |
+| K4 | Dựng ứng dụng và triển khai | 70 | chưa làm (dàn bài 20 bài trong index.json) |
+| K5 | Học máy cơ bản | 110 | chưa làm (dàn bài 27 bài trong index.json) |
+| K6 | Học sâu cơ bản | 60 | chưa làm (dàn bài 14 bài trong index.json) |
+| K7 | Ứng dụng LLM và AI agent | 70 | chưa làm (dàn bài 16 bài trong index.json) |
+| K8 | Demo, thuyết trình, an toàn cho ứng dụng AI | 40 | chưa làm (dàn bài 11 bài trong index.json) |
+| R1 | Dữ liệu Trái đất và khí hậu | 15 | chưa làm (dàn bài 5 bài trong index.json) |
+| R2 | Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất | 25 | chưa làm (dàn bài 7 bài trong index.json) |
+| R3 | Fintech và trải nghiệm khách hàng ngân hàng | 20 | chưa làm (dàn bài 8 bài trong index.json) |
+| R4 | Công cụ AI và viết prompt | 10 | chưa làm (dàn bài 3 bài trong index.json) |
+| R5 | An ninh mạng, tấn công và phòng thủ hệ thống AI | 40 | chưa làm (dàn bài 10 bài trong index.json) |
+| R6 | Đóng gói bằng container | 12 | chưa làm (dàn bài 5 bài trong index.json) |
+| R7 | Tối ưu độ chính xác và tốc độ suy luận | 20 | chưa làm (dàn bài 6 bài trong index.json) |
 
 ## Skill thiết kế
 
@@ -46,7 +48,8 @@ Cập nhật lần cuối: 21/12/2026, cuối giai đoạn 3.
 ## Website
 
 - Mã ở `site/`. Chạy: `python -m http.server 8765` ở gốc dự án, mở http://localhost:8765/site/.
-- Nghiệm thu ngày 21/12/2026: `tools/test_site.py` 48/48, `tools/check_design.py` 0 lỗi, `tools/test_store.mjs` đạt, `tools/test_cloud_mock.py` đạt.
+- Có thêm trang Cuộc thi (`content/contests.json`) và Hướng dẫn học (`content/guide.json`); trang Lộ trình chỉ còn 8 khối lõi và bảng đúc kết theo cuộc thi.
+- Nghiệm thu ngày 21/12/2026: `tools/test_site.py` 71/71, `tools/check_design.py` 0 lỗi, `tools/test_store.mjs` đạt, `tools/test_cloud_mock.py` đạt.
 - Chưa làm: đăng nhập Google với Firebase thật (cần người dùng tạo project theo `docs/DANG_NHAP_GOOGLE.md`); thử trên máy tính bảng thật; triển khai lên mạng (chưa được yêu cầu).
 
 ## Giả định và giới hạn đã biết
@@ -57,11 +60,15 @@ Cập nhật lần cuối: 21/12/2026, cuối giai đoạn 3.
 - Kaggle Learn Python (nguồn phụ của K1) xuất hiện ở ba bài với `verified: false`, vì trang Kaggle dựng bằng JavaScript nên chưa đọc được danh sách bài.
 - Mục Readings của 6.100L là sách trả phí nên không dùng.
 - `content/index.json` cho K2 đến R7 là dàn bài dự kiến dựng từ mục lục nguồn; mục `outline_note` của từng module ghi phần chưa xác minh.
-- `for_contests` của các nhánh R2 đến R7 là mô tả loại cuộc thi do người soạn đặt, đề gốc không nêu.
+- `for_contests` của mọi module do `tools/build_index.py` suy ra từ `content/contests.json`. Trong file đó, 6 link kênh theo dõi để `verified: false` vì không mở được bằng công cụ đọc web; ba cuộc thi (Vietnam AI Innovation Challenge, ActInSpace Việt Nam, FPT Automotive Hackathon) chưa có kênh theo dõi và thiếu dữ kiện về mùa thi.
+- K2: lời giải shell và git chạy bằng bash trên Linux (git 2.43); trên Windows 11 phải chạy trong WSL. Bài K2-B03 cần Vim và pyflakes. Trang Learn Git Branching mở được nhưng không đọc được danh sách bài nên không đưa vào.
 - BUILD_BRIEF.md được ghi ra file sau khi mã site đã viết; nội dung là các quyết định đã chốt trước khi viết mã.
 - File `tools/authoring/K1/*.py` chỉ dùng để tạo K1 lần đầu. Từ nay `content/modules/K1.json` và `content/solutions/` là nguồn chính.
 
 ## Việc kế tiếp
 
-1. Chờ người dùng xem website (điểm dừng cuối giai đoạn 3).
-2. Giai đoạn 4: soạn K2, bắt đầu bằng việc mở từng trang của The Missing Semester 2026 (bài 1 đến 5) và Pro Git chương 1 đến 3. Sau mỗi module: `tools/validate.py`, `tools/run_solutions.py --update`, `tools/build_index.py`, commit, cập nhật file này.
+1. Giai đoạn 4, theo thứ tự: K3, K4, K5, K6, K7, K8, rồi R1 đến R7. Module nào xong thì bảng Module ở trên ghi "xong".
+2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
+3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
+4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.
+5. Việc cần người dùng: tạo project Firebase (hoặc cho phép tạo hộ qua công cụ Firebase trên máy) để bật đăng nhập Google thật; thêm một thư mục trên máy để chép dự án về.

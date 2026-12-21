@@ -1,0 +1,910 @@
+{
+  "id": "K2",
+  "type": "core",
+  "title": "Dòng lệnh, Git, GitHub",
+  "order": 2,
+  "months": "04/2027",
+  "hours": 25,
+  "prerequisites": [
+    "K1"
+  ],
+  "for_contests": [
+    "NASA Space Apps Challenge",
+    "GDGoC Hackathon Vietnam",
+    "Swin Hackathon",
+    "Hack CX in Banking Together",
+    "RMIT Hackathon",
+    "Vietnamese Student HackAIthon, bảng B",
+    "Asian Hackathon for Green Future",
+    "LotusHacks",
+    "Vietnam AI Innovation Challenge"
+  ],
+  "goal": "Làm việc được trong terminal Linux, gỡ lỗi có phương pháp, và dùng Git với GitHub để cộng tác trong một đội: commit nhỏ, nhánh riêng, pull request.",
+  "final_project": "Một repo công khai trên GitHub chứa chương trình dòng lệnh đã làm ở K1. Repo có README (mục đích, cách cài, cách chạy, một ví dụ), file .gitignore, ít nhất 10 commit có message rõ, và ít nhất 1 pull request mở từ một nhánh riêng rồi merge vào main bằng lựa chọn Create a merge commit.",
+  "project_rubric": [
+    "README (2 điểm): nêu mục đích, cách cài, cách chạy và một ví dụ; người lạ làm theo chạy được chương trình.",
+    "Lịch sử commit (2,5 điểm): từ 10 commit, mỗi commit một việc, message nói rõ thay đổi gì; không có message kiểu update hay fix.",
+    "Pull request (2,5 điểm): ít nhất 1 pull request từ nhánh riêng, có mô tả, đã merge; main có merge commit tương ứng.",
+    ".gitignore (1 điểm): bỏ qua __pycache__, file dữ liệu sinh ra khi chạy và file cấu hình riêng của máy; repo không chứa các file đó.",
+    "Trạng thái repo (1 điểm): kho trên máy sạch, main trên máy trùng main trên GitHub, nhánh đã merge được xoá.",
+    "Tự kiểm (1 điểm): chạy script kiem-tra-repo.sh của bài 9 và dán kết quả ĐẠT vào mô tả pull request cuối."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 9 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Pull request phải được ít nhất 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Đang ở /home/an/du-an/src, lệnh cd ../data đưa bạn tới thư mục nào?",
+      "choices": [
+        "/home/an/du-an/data",
+        "/home/an/data",
+        "/home/an/du-an/src/data",
+        "/data"
+      ],
+      "answer": "/home/an/du-an/data",
+      "explanation": "Hai dấu chấm là thư mục cha của src, tức /home/an/du-an; từ đó vào data."
+    },
+    {
+      "question": "Lệnh chay > ket-qua.txt 2>&1 làm gì?",
+      "choices": [
+        "Ghi cả stdout và stderr của chay vào ket-qua.txt",
+        "Chỉ ghi stderr vào ket-qua.txt",
+        "Ghi stdout vào ket-qua.txt, stderr vẫn hiện trên màn hình",
+        "Chạy lệnh hai lần rồi ghi kết quả lần sau"
+      ],
+      "answer": "Ghi cả stdout và stderr của chay vào ket-qua.txt",
+      "explanation": "Dấu > chuyển stdout vào file; 2>&1 cho stderr đi chung đường với stdout, nên cả hai vào file."
+    },
+    {
+      "question": "Trong a && b || c, nếu a thất bại thì lệnh nào chạy tiếp?",
+      "choices": [
+        "Chỉ c",
+        "Chỉ b",
+        "Cả b và c",
+        "Không lệnh nào"
+      ],
+      "answer": "Chỉ c",
+      "explanation": "&& chỉ chạy b khi a thành công, nên b bị bỏ qua; vế trái của || đã thất bại nên c chạy."
+    },
+    {
+      "question": "Một chương trình dòng lệnh kết thúc với mã thoát 0. Điều đó có nghĩa gì?",
+      "choices": [
+        "Chương trình chạy thành công",
+        "Chương trình gặp lỗi",
+        "Chương trình bị dừng bằng tín hiệu",
+        "Chương trình không in gì ra"
+      ],
+      "answer": "Chương trình chạy thành công",
+      "explanation": "Quy ước của shell: mã 0 là thành công, mọi mã khác 0 là thất bại."
+    },
+    {
+      "question": "Trong Vim ở Normal mode, lệnh ci( làm gì?",
+      "choices": [
+        "Xoá nội dung bên trong cặp ngoặc tròn rồi vào Insert mode",
+        "Sao chép nội dung bên trong cặp ngoặc tròn",
+        "Xoá cả cặp ngoặc tròn lẫn nội dung, vẫn ở Normal mode",
+        "Nhảy con trỏ tới dấu ngoặc tròn kế tiếp"
+      ],
+      "answer": "Xoá nội dung bên trong cặp ngoặc tròn rồi vào Insert mode",
+      "explanation": "c là change, i( là phần bên trong cặp ngoặc: xoá phần đó và chờ bạn gõ nội dung mới."
+    },
+    {
+      "question": "Chương trình chạy chậm. Việc nào nên làm trước tiên?",
+      "choices": [
+        "Chạy profiler để biết hàm nào chiếm nhiều thời gian nhất",
+        "Viết lại toàn bộ bằng ngôn ngữ khác",
+        "Thay mọi vòng for bằng list comprehension",
+        "Mua máy nhanh hơn"
+      ],
+      "answer": "Chạy profiler để biết hàm nào chiếm nhiều thời gian nhất",
+      "explanation": "Chỉ nên tối ưu chỗ đã đo được là chậm; profiler cho biết chỗ đó ở đâu."
+    },
+    {
+      "question": "Trong mô hình dữ liệu của Git, nội dung của một file được lưu thành object loại nào?",
+      "choices": [
+        "blob",
+        "tree",
+        "commit",
+        "branch"
+      ],
+      "answer": "blob",
+      "explanation": "Blob chứa nội dung file. Tree lưu tên file và trỏ tới blob; commit trỏ tới tree gốc."
+    },
+    {
+      "question": "Bạn sửa file a.txt, chạy git add a.txt, rồi sửa a.txt thêm lần nữa và chạy git commit. Commit chứa bản nào của a.txt?",
+      "choices": [
+        "Bản tại lúc chạy git add",
+        "Bản mới nhất trong thư mục làm việc",
+        "Cả hai bản",
+        "Không bản nào, Git báo lỗi"
+      ],
+      "answer": "Bản tại lúc chạy git add",
+      "explanation": "Commit được tạo từ staging area, nơi giữ bản chụp của file lúc git add. Phần sửa sau đó vẫn là modified."
+    },
+    {
+      "question": "Khi nào git merge thực hiện fast-forward?",
+      "choices": [
+        "Khi nhánh hiện tại không có commit mới kể từ lúc nhánh kia tách ra",
+        "Khi hai nhánh sửa hai file khác nhau",
+        "Khi hai nhánh sửa cùng một dòng",
+        "Khi nhánh kia chỉ có đúng một commit"
+      ],
+      "answer": "Khi nhánh hiện tại không có commit mới kể từ lúc nhánh kia tách ra",
+      "explanation": "Lúc đó nhánh hiện tại là tổ tiên của nhánh kia, Git chỉ cần dời con trỏ lên, không tạo merge commit."
+    },
+    {
+      "question": "Vì sao không nên rebase những commit đã push lên nhánh cả đội đang dùng?",
+      "choices": [
+        "Rebase tạo commit mới với mã khác, làm lịch sử của người đã kéo bản cũ bị lệch",
+        "Rebase xoá nội dung của các file",
+        "GitHub không cho phép rebase",
+        "Rebase chỉ chạy được khi không có mạng"
+      ],
+      "answer": "Rebase tạo commit mới với mã khác, làm lịch sử của người đã kéo bản cũ bị lệch",
+      "explanation": "Mã commit phụ thuộc commit cha; phát lại commit lên gốc mới cho ra commit khác, trong khi người khác vẫn giữ commit cũ."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "K2-B01",
+      "order": 1,
+      "title": "Shell: lệnh, đường dẫn, pipe và script đầu tiên",
+      "hours": 3,
+      "objective": "Dùng được terminal Linux trên Windows 11 để di chuyển, xem file, nối lệnh và viết một script bash ngắn.",
+      "key_points": [
+        "Mở terminal Linux trên Windows 11 bằng WSL",
+        "Di chuyển bằng cd, pwd, ls với đường dẫn tuyệt đối và tương đối",
+        "Tra cách dùng một lệnh bằng man và --help",
+        "Nối lệnh bằng pipe, ghi kết quả ra file bằng > và >>",
+        "Viết script .sh có biến, if và vòng for",
+        "Giải thích shell tìm chương trình qua biến PATH"
+      ],
+      "primary_source": {
+        "title": "Course Overview + Introduction to the Shell",
+        "provider": "MIT CSAIL, The Missing Semester of Your CS Education (bản 2026)",
+        "url": "https://missing.csail.mit.edu/2026/course-shell/",
+        "part": "Video bài giảng và phần Topic 1: The Shell, từ What is the shell? đến The shell language (bash). Hai mục Who are we? và Class structure chỉ cần đọc lướt.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026 (bản lưu cùng ngày): trang có video YouTube nhúng và mục Exercises 18 bài, nguồn không công bố lời giải. Trang khuyên người dùng Windows dùng WSL hoặc máy ảo Linux, không dùng cmd.exe hay PowerShell cho khoá này."
+      },
+      "further_reading": [
+        {
+          "title": "How to install Linux on Windows with WSL (Microsoft Learn)",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/install",
+          "part": "Các mục Prerequisites, Install WSL command, Set up your Linux user info",
+          "why": "Cài môi trường Linux trên Windows 11 mà bài giảng yêu cầu, bằng lệnh wsl --install.",
+          "verified": true
+        },
+        {
+          "title": "The Missing Semester 2020: Shell Tools and Scripting",
+          "url": "https://missing.csail.mit.edu/2020/shell-tools/",
+          "part": "Mục Shell Scripting",
+          "why": "Thêm về biến, hàm, tham số $1 và mã thoát khi viết script dài hơn.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Exercises của bài Introduction to the Shell",
+          "url": "https://missing.csail.mit.edu/2026/course-shell/",
+          "part": "Mục Exercises cuối trang, 18 bài; nguồn không công bố lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K2-B01-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Trong một thư mục tạm, tạo cấu trúc du-an/data và du-an/src, rồi tạo file rỗng du-an/src/main.py. Đang đứng trong du-an/data, hãy viết (a) đường dẫn tương đối tới main.py, (b) đường dẫn tuyệt đối tới thư mục du-an. Dùng ls và pwd để chứng minh cả hai đường dẫn đúng.",
+          "hint": "Hai dấu chấm .. nghĩa là thư mục cha. Đường dẫn tuyệt đối luôn bắt đầu bằng dấu /; lệnh pwd in ra đường dẫn tuyệt đối của nơi đang đứng.",
+          "solution": "Bước 1: mkdir -p du-an/data du-an/src tạo cả hai thư mục trong một lệnh. Bước 2: touch du-an/src/main.py tạo file rỗng. Bước 3: cd du-an/data. Bước 4: từ data, lùi một cấp rồi vào src, nên đường dẫn tương đối là ../src/main.py; ls ../src/main.py in lại đúng tên đó. Bước 5: đường dẫn tuyệt đối của du-an là kết quả của pwd khi đứng ở du-an; cd .. rồi pwd sẽ in ra nó. Bước 6: ls với đường dẫn tuyệt đối nối thêm /src/main.py cũng tìm thấy file, chứng tỏ hai cách viết chỉ cùng một nơi.",
+          "solution_file": "content/solutions/K2-B01/e1.sh",
+          "rubric": "Tạo đúng cấu trúc (2 điểm). Đường dẫn tương đối đúng và không chứa tên thư mục tạm (4 điểm). Đường dẫn tuyệt đối bắt đầu bằng / và ls tìm thấy file (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "File diem.txt có 5 dòng, mỗi dòng gồm tên và điểm cách nhau một dấu cách: An 7.5, Binh 9.0, Chi 6.0, Dung 8.5, Giang 9.5. Chỉ dùng pipe và chuyển hướng, không mở trình soạn thảo: (a) in ra 3 người điểm cao nhất theo thứ tự giảm dần, (b) ghi số dòng của file vào so-dong.txt.",
+          "hint": "sort có tuỳ chọn -k để chọn cột, -n để so theo số, -r để đảo thứ tự. Đặt LC_ALL=C trước sort để dấu chấm luôn được hiểu là dấu thập phân. wc -l đọc từ stdin sẽ chỉ in con số.",
+          "solution": "Bước 1: sắp theo cột 2, kiểu số, giảm dần: LC_ALL=C sort -k2 -n -r diem.txt. Bước 2: nối sang head -n 3 để lấy 3 dòng đầu; kết quả là Giang 9.5, Binh 9.0, Dung 8.5. Bước 3: wc -l < diem.txt đọc file qua stdin nên chỉ in số 5, không kèm tên file. Bước 4: thêm > so-dong.txt để ghi con số đó vào file. Kiểm lại bằng cat so-dong.txt.",
+          "solution_file": "content/solutions/K2-B01/e2.sh",
+          "rubric": "Ba dòng đúng và đúng thứ tự (5 điểm). so-dong.txt chỉ chứa số 5 (3 điểm). Không dùng trình soạn thảo hay ngôn ngữ khác (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết script dem.sh nhận một tham số là tên thư mục. Script đếm số file .py và số file .csv nằm trực tiếp trong thư mục đó (không tính thư mục con) rồi in hai dòng dạng py: 2 và csv: 1. Nếu thư mục không tồn tại, script in thông báo ra stderr và thoát với mã 1.",
+          "hint": "Tham số đầu tiên là $1. Kiểm tra thư mục bằng [ -d ... ]. Vòng for f in \"$1\"/* đi qua từng mục trong thư mục; [[ $f == *.py ]] so tên với mẫu. Ghi ra stderr bằng >&2.",
+          "solution": "Bước 1: đầu script, nếu [ ! -d \"$1\" ] thì echo thông báo >&2 rồi exit 1. Bước 2: đặt hai biến đếm py=0 và csv=0. Bước 3: lặp for f in \"$1\"/*; với mỗi f, nếu tên khớp *.py thì tăng py, nếu khớp *.csv thì tăng csv, bằng phép tính $((py + 1)). Bước 4: in hai dòng kết quả. Bước 5: chmod +x dem.sh rồi thử với một thư mục có 2 file .py, 1 file .csv, 1 file .txt và một thư mục con chứa file .py: kết quả phải là py: 2, csv: 1 vì vòng lặp không đi vào thư mục con. Bước 6: thử với tên thư mục không có thật, kiểm tra mã thoát bằng echo $? phải là 1.",
+          "solution_file": "content/solutions/K2-B01/e3.sh",
+          "rubric": "Đếm đúng trên thư mục thử (4 điểm). Không đếm file trong thư mục con (2 điểm). Thư mục không tồn tại: có thông báo ở stderr và mã thoát 1 (3 điểm). Biến được đặt trong dấu nháy kép (1 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Lệnh cd ../.. đưa bạn tới đâu nếu đang ở /home/an/du-an/src?",
+        "Khác nhau giữa > và >> khi ghi vào một file đã có nội dung?",
+        "Vì sao gõ python chạy được dù file python không nằm trong thư mục hiện tại?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "K2-B02",
+      "order": 2,
+      "title": "Môi trường dòng lệnh: tham số, luồng, mã thoát, tín hiệu, SSH",
+      "hours": 3,
+      "objective": "Điều khiển được chương trình dòng lệnh qua tham số, ba luồng dữ liệu, biến môi trường, mã thoát và tín hiệu; biết tạo SSH key.",
+      "key_points": [
+        "Truyền argument, flag và glob cho một chương trình",
+        "Chuyển hướng riêng stdout và stderr",
+        "Đặt biến môi trường bằng export, xem bằng printenv",
+        "Nối lệnh theo mã thoát bằng && và ||",
+        "Dừng và chạy nền tiến trình bằng Ctrl-C, kill, jobs, fg, bg",
+        "Tạo SSH key và đặt bí danh máy trong ~/.ssh/config"
+      ],
+      "primary_source": {
+        "title": "Command-line Environment",
+        "provider": "MIT CSAIL, The Missing Semester of Your CS Education (bản 2026)",
+        "url": "https://missing.csail.mit.edu/2026/command-line-environment/",
+        "part": "Video bài giảng và các mục từ The Command Line Interface đến Remote Machines. Terminal Multiplexers và Customizing the Shell: đọc và làm thử 15 phút. AI in the Shell và Terminal Emulators: đọc để biết.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026 (bản lưu 20/12/2026): trang có video YouTube nhúng và mục Exercises 24 bài chia 8 nhóm, nguồn không công bố lời giải."
+      },
+      "further_reading": [
+        {
+          "title": "GNU Bash Reference Manual",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "part": "Mục 3.6 Redirections và mục 3.7.5 Exit Status",
+          "why": "Định nghĩa chính xác từng dạng chuyển hướng và quy ước mã thoát mà bài giảng chỉ nêu qua ví dụ.",
+          "verified": true
+        },
+        {
+          "title": "GitHub Docs: Connecting to GitHub with SSH",
+          "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh",
+          "part": "Ba bài Generating a new SSH key and adding it to the ssh-agent, Adding a new SSH key to your GitHub account, Testing your SSH connection (bước thêm key cần tài khoản GitHub miễn phí)",
+          "why": "Dùng chính SSH key vừa học để đẩy mã lên GitHub ở bài sản phẩm của module.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Exercises của bài Command-line Environment",
+          "url": "https://missing.csail.mit.edu/2026/command-line-environment/",
+          "part": "Mục Exercises, 24 bài trong 8 nhóm; ưu tiên các nhóm Arguments and Globs, Return Codes, Signals and Job Control; nguồn không công bố lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K2-B02-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Hàm hai_luong in dòng ket qua ra stdout và dòng canh bao ra stderr. Chưa chạy, hãy đoán: (a) sau hai_luong > out.txt 2> err.txt, mỗi file chứa gì; (b) hai_luong 2>/dev/null | wc -l in số mấy; (c) hai_luong 2>&1 | wc -l in số mấy. Sau đó chạy để đối chiếu.",
+          "hint": "Pipe chỉ nối stdout của lệnh bên trái sang lệnh bên phải. 2>&1 bảo shell cho stderr đi chung đường với stdout.",
+          "solution": "Bước 1: > chỉ chuyển stdout, 2> chỉ chuyển stderr, nên out.txt chứa ket qua và err.txt chứa canh bao. Bước 2: ở câu b, stderr bị đổ vào /dev/null, chỉ một dòng stdout đi qua pipe, wc -l in 1. Bước 3: ở câu c, 2>&1 gộp stderr vào stdout trước khi vào pipe, nên wc -l đếm được 2 dòng. Bước 4: chạy script để kiểm cả ba dự đoán.",
+          "solution_file": "content/solutions/K2-B02/e1.sh",
+          "rubric": "Đúng nội dung hai file (4 điểm). Đúng hai con số 1 và 2 (4 điểm). Giải thích được vì sao pipe không mang stderr (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm bash thu_lai nhận số lần tối đa N và một lệnh kèm tham số của nó. Hàm chạy lệnh nhiều nhất N lần, dừng ngay khi lệnh thành công. Hàm trả mã thoát 0 nếu có một lần thành công và 1 nếu cả N lần đều thất bại. Ví dụ dùng: thu_lai 5 curl -fsS https://example.com.",
+          "hint": "shift bỏ tham số đầu tiên, sau đó \"$@\" chính là lệnh cần chạy. if \"$@\"; then ... kiểm tra mã thoát của lệnh mà không cần đọc $?.",
+          "solution": "Bước 1: lưu N vào biến local rồi shift để phần còn lại của \"$@\" là lệnh. Bước 2: dùng biến đếm lan bắt đầu từ 1 và vòng while [ \"$lan\" -le \"$toi_da\" ]. Bước 3: trong vòng lặp, if \"$@\"; then return 0; fi, nếu không thì tăng lan. Bước 4: ra khỏi vòng lặp nghĩa là hết lượt, return 1. Bước 5: thử với một lệnh giả thất bại 2 lần đầu rồi thành công ở lần 3 (đếm số lần gọi bằng một file): thu_lai 5 phải thành công sau đúng 3 lần, thu_lai 2 phải thất bại sau đúng 2 lần.",
+          "solution_file": "content/solutions/K2-B02/e2.sh",
+          "rubric": "Dừng ngay khi thành công, không chạy thừa (3 điểm). Trả đúng mã 0 và 1 (3 điểm). Lệnh có tham số chứa dấu cách vẫn chạy đúng nhờ \"$@\" (2 điểm). Có ca thử chứng minh số lần gọi (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết script lam-viec.sh: tạo một file tạm, ghi tên file đó vào ten-file-tam.txt, rồi chạy vòng lặp vô hạn. Khi script bị dừng bằng SIGTERM hoặc Ctrl-C, nó phải tự xoá file tạm trước khi thoát. Chứng minh: chạy script ở nền, gửi SIGTERM, kiểm tra file tạm đã mất và mã thoát là 143.",
+          "hint": "trap 'lệnh' EXIT chạy lệnh mỗi khi script thoát. Thêm trap cho INT và TERM để biến tín hiệu thành một lần exit bình thường. $! là PID của tiến trình nền vừa chạy; wait PID trả về mã thoát của nó.",
+          "solution": "Bước 1: trong lam-viec.sh, tạo file bằng mktemp và viết hàm don_dep xoá file đó. Bước 2: trap don_dep EXIT để hàm chạy ở mọi lần thoát; trap 'exit 130' INT và trap 'exit 143' TERM để khi nhận tín hiệu thì script thoát, kéo theo trap EXIT. Bước 3: vòng lặp while true; do sleep 0.1; done giữ script sống. Bước 4: ở terminal, chạy ./lam-viec.sh & rồi lấy pid=$!. Bước 5: chờ tới khi ten-file-tam.txt có nội dung, đọc tên file tạm, kiểm tra nó tồn tại. Bước 6: kill -TERM \"$pid\" rồi wait \"$pid\"; mã thoát 143 bằng 128 cộng 15, số của SIGTERM. Bước 7: kiểm tra file tạm không còn.",
+          "solution_file": "content/solutions/K2-B02/e3.sh",
+          "rubric": "File tạm bị xoá sau SIGTERM (4 điểm). Mã thoát là 143 (2 điểm). Dùng trap EXIT thay vì lặp lại lệnh xoá ở nhiều nơi (2 điểm). Có bước chờ script khởi động xong trước khi gửi tín hiệu (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Lệnh make && ./chay || echo loi in chữ loi trong những trường hợp nào?",
+        "Khác nhau giữa SIGTERM và SIGKILL đối với một script có trap?",
+        "Biến đặt bằng x=1 và export x=1 khác nhau thế nào với chương trình con?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B01"
+      ]
+    },
+    {
+      "id": "K2-B03",
+      "order": 3,
+      "title": "Môi trường phát triển: Vim, language server, công cụ AI trong editor",
+      "hours": 2.5,
+      "objective": "Sửa được file bằng Vim ở mức cơ bản và thiết lập editor có gợi ý, báo lỗi cho dự án Python trong WSL.",
+      "key_points": [
+        "Chuyển giữa Normal, Insert và Visual mode trong Vim",
+        "Ghép lệnh Vim từ thao tác, số đếm và chuyển động",
+        "Dùng modifier i và a để sửa trong ngoặc, trong nháy",
+        "Bật language server để có go-to-definition và báo lỗi khi gõ",
+        "Mở thư mục dự án nằm trong WSL bằng VS Code"
+      ],
+      "primary_source": {
+        "title": "Development Environment and Tools",
+        "provider": "MIT CSAIL, The Missing Semester of Your CS Education (bản 2026)",
+        "url": "https://missing.csail.mit.edu/2026/development-environment/",
+        "part": "Video bài giảng; mục Text editing and Vim từ Modal editing đến Putting it all together; mục Code intelligence and language servers. Hai mục AI-powered development và Extensions and other IDE functionality: đọc để biết.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026 (bản lưu 13/12/2026): trang có video YouTube nhúng và mục Exercises 4 bài, nguồn không công bố lời giải."
+      },
+      "further_reading": [
+        {
+          "title": "The Missing Semester 2020: Editors (Vim)",
+          "url": "https://missing.csail.mit.edu/2020/editors/",
+          "part": "Các mục Customizing Vim và Vim-mode in other programs",
+          "why": "Cấu hình Vim tối thiểu và bật phím Vim trong shell, trong editor khác.",
+          "verified": true
+        },
+        {
+          "title": "Visual Studio Code Docs: Developing in WSL",
+          "url": "https://code.visualstudio.com/docs/remote/wsl",
+          "part": "Mục Getting started",
+          "why": "Cách mở thư mục dự án nằm trong WSL bằng VS Code chạy trên Windows 11.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Exercises của bài Development Environment and Tools",
+          "url": "https://missing.csail.mit.edu/2026/development-environment/",
+          "part": "Mục Exercises, 4 bài; bài 3 về cấu hình language server là bài nên làm trước; nguồn không công bố lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K2-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "File có đúng một dòng: total = price * (1 + tax) # tam. Con trỏ ở ký tự đầu dòng, Vim đang ở Normal mode. Với mỗi lệnh sau, áp lên dòng gốc, hãy viết nội dung file sau khi gõ: (a) dw, (b) 2dw, (c) f(di(, (d) fpD, (e) yyp.",
+          "hint": "Đọc lệnh theo dạng thao tác cộng chuyển động: d là xoá, w là tới đầu từ kế tiếp, f( là nhảy tới dấu ( gần nhất trên dòng, i( là phần bên trong cặp ngoặc, D xoá tới cuối dòng.",
+          "solution": "Bước 1: dw xoá từ con trỏ tới đầu từ kế tiếp, còn lại = price * (1 + tax) # tam. Bước 2: 2dw làm việc đó hai lần, xoá cả total và dấu =, còn lại price * (1 + tax) # tam. Bước 3: f( đưa con trỏ tới dấu (, di( xoá phần trong ngoặc, còn lại total = price * () # tam. Bước 4: fp nhảy tới chữ p của price, D xoá từ đó tới cuối dòng, còn lại total = và một dấu cách ở cuối. Bước 5: yy sao chép cả dòng, p dán xuống dưới, file có hai dòng giống hệt dòng gốc. Kiểm tra: file lời giải chạy Vim thật với từng chuỗi phím và so kết quả.",
+          "solution_file": "content/solutions/K2-B03/e1.py",
+          "rubric": "Mỗi câu đúng từng ký tự: 2 điểm, tối đa 10. Đạt khi được từ 8 điểm và đọc được mỗi lệnh thành lời.",
+          "tested": true
+        },
+        {
+          "id": "K2-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "File tinh.py có 3 dòng và 4 lỗi: dòng 1 là def area(w, h) thiếu dấu hai chấm; dòng 2 là retun w * w (sai chính tả và nhân nhầm w với w); dòng 3 là print(area(3 4)) thiếu dấu phẩy. Chỉ dùng phím của Vim, không dùng chuột hay phím mũi tên, hãy viết chuỗi phím sửa cả 4 lỗi theo thứ tự từ trên xuống, bắt đầu từ đầu file ở Normal mode. Chạy file sau khi sửa phải in 12.",
+          "hint": "A vào Insert mode ở cuối dòng. f theo sau là một ký tự sẽ nhảy tới ký tự đó về phía sau con trỏ, F nhảy ngược về phía trước. Khi xuống dòng bằng j, con trỏ giữ nguyên cột, nên sau khi sửa ở cuối dòng trên thì con trỏ đang ở gần cuối dòng dưới. r thay đúng một ký tự mà không rời Normal mode.",
+          "solution": "Bước 1: dòng 1, gõ A rồi : rồi Esc để thêm dấu hai chấm cuối dòng. Bước 2: j xuống dòng 2; con trỏ đang ở cuối dòng nên dùng Fn để nhảy ngược tới chữ n của retun (fn sẽ thất bại vì phía sau con trỏ không còn chữ n); i rồi r rồi Esc chèn chữ r vào trước n, thành return. Bước 3: $ tới ký tự cuối dòng là chữ w thứ hai; rh thay nó bằng h. Bước 4: j xuống dòng 3, con trỏ lại ở cuối dòng; F3 nhảy ngược tới số 3; a rồi , rồi Esc thêm dấu phẩy sau số 3. Bước 5: :wq để lưu và thoát. Chuỗi phím đầy đủ: A:<Esc> j Fn ir<Esc> $ rh j F3 a,<Esc>. Chạy python3 tinh.py in ra 12.",
+          "solution_file": "content/solutions/K2-B03/e2.py",
+          "rubric": "File sau khi sửa chạy được và in 12 (4 điểm). Mỗi lỗi sửa bằng không quá 5 phím (4 điểm). Không dùng phím mũi tên hay chuột (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Language server báo lỗi ngay khi bạn gõ, không cần chạy chương trình. Đọc file sau và đoán ba cảnh báo mà một công cụ phân tích tĩnh sẽ nêu, kèm số dòng: dòng 1 import os; dòng 2 import math; dòng 3 trống; dòng 4 def chu_vi(r):; dòng 5 return 2 * math.pi * R; dòng 6 trống; dòng 7 ket_qua = chu_vi(2); dòng 8 print(ketqua). Sau đó cài pyflakes (pip install pyflakes) và chạy python -m pyflakes trên file để đối chiếu. Cuối cùng sửa file cho hết cảnh báo.",
+          "hint": "Phân tích tĩnh chỉ đọc mã: nó thấy tên nào được import mà không dùng và tên nào được dùng mà chưa từng được gán. Python phân biệt chữ hoa với chữ thường.",
+          "solution": "Bước 1: dòng 1 import os nhưng cả file không dùng os: cảnh báo import không dùng. Bước 2: dòng 5 dùng R trong khi tham số tên r: tên chưa định nghĩa. Bước 3: dòng 8 in ketqua trong khi biến tên ket_qua: tên chưa định nghĩa. Bước 4: chạy pyflakes, công cụ in đúng ba dòng cảnh báo ở các dòng 1, 5, 8. Bước 5: sửa bằng cách xoá import os, đổi R thành r, đổi ketqua thành ket_qua; chạy lại pyflakes không còn in gì, và chương trình in 12.566370614359172. Hai lỗi tên chưa định nghĩa chỉ lộ ra lúc chạy tới dòng đó; language server giúp thấy chúng trước.",
+          "solution_file": "content/solutions/K2-B03/e3.py",
+          "rubric": "Đoán đúng ba cảnh báo kèm số dòng (6 điểm). Bản sửa không còn cảnh báo và chạy đúng (3 điểm). Nêu được vì sao lỗi dòng 8 không được phát hiện nếu dòng 5 làm chương trình dừng trước (1 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Trong Vim, vì sao phải Esc trước khi gõ lệnh dd?",
+        "Lệnh ci\" làm gì và khác di\" ở điểm nào?",
+        "Language server lấy thông tin gì từ dự án để nhảy tới định nghĩa của một hàm?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B02"
+      ]
+    },
+    {
+      "id": "K2-B04",
+      "order": 4,
+      "title": "Gỡ lỗi và đo hiệu năng",
+      "hours": 2,
+      "objective": "Tìm được nguyên nhân lỗi bằng logging và debugger, và đo được đoạn mã nào chậm trước khi tối ưu.",
+      "key_points": [
+        "Thay print bằng logging có mức DEBUG, INFO, WARNING",
+        "Đặt breakpoint, chạy từng bước và xem biến bằng debugger",
+        "Đo thời gian bằng lệnh time, phân biệt real, user, sys",
+        "Dùng profiler tìm hàm chiếm nhiều thời gian nhất",
+        "So sánh hai cách cài đặt bằng phép đo lặp lại nhiều lần"
+      ],
+      "primary_source": {
+        "title": "Debugging and Profiling",
+        "provider": "MIT CSAIL, The Missing Semester of Your CS Education (bản 2026)",
+        "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
+        "part": "Video bài giảng; các mục Printf Debugging and Logging, Debuggers, AI for Debugging, Timing, CPU Profilers, Benchmarking. Các mục về system call, eBPF, mạng, bộ nhớ, perf và Valgrind dành cho chương trình C: đọc lướt để biết tên công cụ.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026 (bản lưu 19/12/2026): trang có video YouTube nhúng và mục Exercises 10 bài (5 bài Debugging, 5 bài Profiling), nguồn không công bố lời giải."
+      },
+      "further_reading": [
+        {
+          "title": "Python Docs: pdb, The Python Debugger",
+          "url": "https://docs.python.org/3/library/pdb.html",
+          "part": "Mục Debugger commands",
+          "why": "Bảng lệnh đầy đủ của pdb để áp phần Debuggers của bài giảng vào Python; trang khuyên chèn điểm dừng bằng breakpoint().",
+          "verified": true
+        },
+        {
+          "title": "Python Docs: profile, Pure Python profiler",
+          "url": "https://docs.python.org/3/library/profile.html",
+          "part": "Mục What is deterministic profiling?",
+          "why": "Giải thích profiler kiểu đếm từng lời gọi hàm hoạt động thế nào; trang cũng ghi module profile đang được thay bằng profiling.tracing.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Exercises của bài Debugging and Profiling",
+          "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
+          "part": "Mục Exercises: 5 bài Debugging và 5 bài Profiling; nhiều bài dùng công cụ cho C, chọn các bài làm được với Python; nguồn không công bố lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K2-B04-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Hàm doc_diem(dong) nhận một dòng dạng tên,điểm và trả về (tên, điểm kiểu float). Viết hàm sao cho: dòng hợp lệ thì ghi một log mức DEBUG; điểm ngoài khoảng 0 đến 10 thì ghi log mức WARNING và vẫn trả kết quả; dòng không tách được thì ghi log mức ERROR và trả None. Sau đó cho biết: khi đặt mức log là WARNING, ba dòng An,8.5 và Binh,11 và hong thì có mấy dòng log hiện ra?",
+          "hint": "Tạo logger bằng logging.getLogger(__name__). Mức log đặt ở WARNING sẽ ẩn mọi thông báo DEBUG và INFO.",
+          "solution": "Bước 1: log = logging.getLogger(\"diem\"). Bước 2: trong hàm, thử tách dong.split(\",\") và đổi float trong khối try; nếu ValueError thì log.error rồi return None. Bước 3: nếu điểm nằm ngoài [0, 10] thì log.warning. Bước 4: log.debug cho mọi dòng đọc được, rồi return. Bước 5: với mức WARNING, dòng An,8.5 chỉ sinh DEBUG nên không hiện; Binh,11 sinh một WARNING; hong sinh một ERROR. Có 2 dòng log hiện ra. Bước 6: hạ mức xuống DEBUG thì có 4 dòng, vì hai dòng hợp lệ mỗi dòng thêm một DEBUG.",
+          "solution_file": "content/solutions/K2-B04/e1.py",
+          "rubric": "Ba mức log dùng đúng chỗ (4 điểm). Trả đúng giá trị cho cả ba loại dòng (3 điểm). Đếm đúng 2 dòng ở mức WARNING và 4 dòng ở mức DEBUG (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Hàm trung_binh_truot(xs, k) phải trả về list các trung bình của mọi cửa sổ k phần tử liên tiếp; với xs = [1, 2, 3, 4, 5] và k = 2 kết quả đúng là [1.5, 2.5, 3.5, 4.5]. Bản đang có là: return [sum(xs[i:i + k]) / k for i in range(len(xs) - k)] và nó trả thiếu một phần tử. Dùng pdb (đặt breakpoint() trước dòng return) để xem len(xs) - k và các cửa sổ, tìm lỗi rồi sửa. Hàm sửa xong phải trả list rỗng khi k lớn hơn len(xs).",
+          "hint": "Trong pdb: p biểu_thức để in giá trị, n để chạy dòng kế, c để chạy tiếp. Đếm xem với 5 phần tử và k = 2 thì có mấy vị trí bắt đầu hợp lệ cho cửa sổ.",
+          "solution": "Bước 1: thêm breakpoint() vào đầu hàm, chạy file; chương trình dừng ở dấu nhắc (Pdb). Bước 2: gõ p len(xs) - k được 3, tức range(3) cho i = 0, 1, 2: chỉ ba cửa sổ. Bước 3: gõ p [xs[i:i + k] for i in range(len(xs) - k + 1)] thấy bốn cửa sổ [1, 2], [2, 3], [3, 4], [4, 5]: cận đúng phải là len(xs) - k + 1. Bước 4: gõ q để thoát, xoá breakpoint(), sửa range. Bước 5: khi k > len(xs) thì len(xs) - k + 1 nhỏ hơn hoặc bằng 0, range rỗng, hàm tự trả []. Bước 6: chạy các assert để chắc bản sửa đúng với k = 1, k = len(xs) và k lớn hơn len(xs).",
+          "solution_file": "content/solutions/K2-B04/e2.py",
+          "rubric": "Chỉ ra đúng lỗi lệch một ở cận của range (4 điểm). Bản sửa qua cả bốn ca thử (4 điểm). Mô tả được ít nhất hai lệnh pdb đã dùng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Hai hàm cùng đếm số phần tử của list a có mặt trong list b: dem_cham dùng phép in trên list, dem_nhanh đổi b thành set trước. Với a và b cùng dài 3000 phần tử: (a) dùng cProfile chạy một hàm gọi cả hai, tìm hàm chiếm nhiều thời gian nhất; (b) dùng timeit đo riêng từng hàm, lấy giá trị nhỏ nhất của 3 lần lặp; (c) giải thích tỉ số thời gian bằng độ phức tạp đã học ở K1.",
+          "hint": "cProfile.Profile() có enable() và disable(); pstats.Stats sắp theo tottime cho biết hàm nào tự nó tốn thời gian nhất. Với timeit.repeat, lấy min vì các lần chậm hơn là do nhiễu của máy.",
+          "solution": "Bước 1: viết dem_cham bằng sum(1 for x in a if x in b) và dem_nhanh giống vậy nhưng với tap = set(b). Bước 2: kiểm hai hàm cho cùng kết quả. Bước 3: bọc lời gọi cả hai trong Profile, lấy bảng thống kê sắp theo tottime: dòng đầu là dem_cham hoặc biểu thức sinh bên trong nó. Bước 4: timeit.repeat mỗi hàm 3 lần, mỗi lần gọi 1 lượt, lấy min. Bước 5: tỉ số thường từ vài chục tới vài trăm lần tuỳ máy. Lý do: x in list phải dò lần lượt, tốn O(n) mỗi lần, cả hàm là O(n²); với dữ liệu thử trong file lời giải là khoảng 5,6 triệu phép so (1500 phần tử không có trong b, mỗi phần tử dò hết 3000 vị trí; 1500 phần tử còn lại dò trung bình khoảng 750 vị trí). x in set trung bình O(1), cả hàm là O(n). Bước 6: kết luận chỉ tối ưu sau khi profiler chỉ ra đúng chỗ chậm.",
+          "solution_file": "content/solutions/K2-B04/e3.py",
+          "rubric": "Hai hàm cho cùng kết quả (2 điểm). Profiler chỉ ra đúng dem_cham (3 điểm). Phép đo lặp lại và lấy min (2 điểm). Giải thích bằng O(n²) so với O(n) (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao nên để lại log mức DEBUG trong mã thay vì xoá các lệnh print sau khi sửa xong lỗi?",
+        "Lệnh time in real 2.0s, user 0.1s, sys 0.1s. Chương trình chủ yếu đang làm gì trong 1,8 giây còn lại?",
+        "Vì sao lấy giá trị nhỏ nhất, không phải trung bình, khi đo thời gian chạy lặp lại?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B03"
+      ]
+    },
+    {
+      "id": "K2-B05",
+      "order": 5,
+      "title": "Git từ mô hình dữ liệu: blob, tree, commit, reference",
+      "hours": 3,
+      "objective": "Giải thích được Git lưu lịch sử thế nào và dùng các lệnh cơ bản mà không phải học thuộc.",
+      "key_points": [
+        "Mô tả blob, tree, commit và quan hệ giữa chúng",
+        "Giải thích lịch sử commit là đồ thị, mỗi commit trỏ tới commit cha",
+        "Phân biệt object bất biến với reference thay đổi được",
+        "Dùng staging area để chọn thay đổi đưa vào commit",
+        "Tạo commit, xem log dạng đồ thị, xem diff"
+      ],
+      "primary_source": {
+        "title": "Version Control and Git",
+        "provider": "MIT CSAIL, The Missing Semester of Your CS Education (bản 2026)",
+        "url": "https://missing.csail.mit.edu/2026/version-control/",
+        "part": "Video bài giảng; mục Git's data model (từ Snapshots đến Repositories), Staging area, và Git command-line interface gồm Basics, Branching and merging, Remotes, Undo. Advanced Git và Miscellaneous: đọc lướt.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026 (bản lưu 20/12/2026): trang có video YouTube nhúng và mục Exercises 8 bài, nguồn không công bố lời giải."
+      },
+      "further_reading": [
+        {
+          "title": "Git Docs: gittutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "part": "Các mục Importing a new project, Making changes, Viewing project history",
+          "why": "Cùng những thao tác đầu tiên, viết theo tài liệu chính thức của Git, để đối chiếu với cách giảng theo mô hình dữ liệu.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Exercises của bài Version Control and Git",
+          "url": "https://missing.csail.mit.edu/2026/version-control/",
+          "part": "Mục Exercises, 8 bài; nguồn không công bố lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K2-B05-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Tạo một kho mới, thêm file src/main.py có một dòng print(\"xin chao\"), commit. Chưa chạy lệnh, hãy đoán loại object (blob, tree hay commit) của: (a) HEAD, (b) HEAD^{tree}, (c) HEAD:src, (d) HEAD:src/main.py. Sau đó kiểm bằng git cat-file -t, và dùng git cat-file -p để in nội dung object ở câu d.",
+          "hint": "Commit trỏ tới một tree gốc. Tree giống thư mục: nó liệt kê tree con và blob. Blob chỉ chứa nội dung file, không chứa tên file.",
+          "solution": "Bước 1: HEAD trỏ tới commit mới nhất, loại commit. Bước 2: HEAD^{tree} là ảnh chụp thư mục gốc của commit đó, loại tree. Bước 3: HEAD:src là mục src trong tree gốc; src là thư mục nên nó là tree. Bước 4: HEAD:src/main.py là nội dung file, loại blob. Bước 5: git cat-file -t với từng tên xác nhận bốn đáp án. Bước 6: git cat-file -p HEAD:src/main.py in đúng dòng print(\"xin chao\"); tên main.py không nằm trong blob mà nằm trong tree src.",
+          "solution_file": "content/solutions/K2-B05/e1.sh",
+          "rubric": "Đúng loại của bốn object: 2 điểm mỗi câu. Chỉ ra được tên file được lưu ở tree, không ở blob: 2 điểm.",
+          "tested": true
+        },
+        {
+          "id": "K2-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Kho có hai file a.txt và b.txt đã commit. Bạn sửa cả hai file nhưng chỉ muốn commit thay đổi của a.txt, còn b.txt để sửa tiếp. Thực hiện bằng staging area, rồi chứng minh: commit mới chỉ chứa a.txt, và b.txt vẫn ở trạng thái đã sửa nhưng chưa commit.",
+          "hint": "git add nhận tên file cụ thể. git show --name-only liệt kê file của một commit. git diff --name-only liệt kê file đang khác với staging area.",
+          "solution": "Bước 1: sửa cả a.txt và b.txt. Bước 2: git add a.txt chỉ đưa a.txt vào staging area. Bước 3: git commit -m \"Sửa a.txt\" tạo commit từ đúng những gì đang ở staging area. Bước 4: git show --name-only --format= HEAD in ra một dòng a.txt. Bước 5: git diff --name-only in b.txt, tức thay đổi của b.txt vẫn nằm ở thư mục làm việc. Bước 6: git status xác nhận b.txt là modified, chưa staged.",
+          "solution_file": "content/solutions/K2-B05/e2.sh",
+          "rubric": "Commit chỉ chứa a.txt (4 điểm). b.txt còn nguyên thay đổi (3 điểm). Có lệnh chứng minh cho cả hai điều (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Git đặt tên mỗi object bằng mã băm của nội dung. Kiểm chứng hai hệ quả: (a) hai file khác tên nhưng cùng nội dung chỉ tốn một blob; (b) mã của blob tính lại được bằng tay: băm SHA-1 chuỗi gồm chữ blob, một dấu cách, số byte của nội dung, một byte 0, rồi tới nội dung. Dùng git hash-object và sha1sum.",
+          "hint": "printf 'blob %s\\0' in được phần đầu có byte 0. Ghép hai luồng bằng cặp ngoặc nhọn { lệnh1; lệnh2; } rồi pipe sang sha1sum. wc -c đếm số byte.",
+          "solution": "Bước 1: tạo a.txt chứa dòng xin chao rồi cp thành b.txt. Bước 2: git hash-object a.txt và git hash-object b.txt cho cùng một mã, vì mã chỉ phụ thuộc nội dung. Bước 3: đếm số byte bằng wc -c < a.txt, được 9 (8 ký tự và dấu xuống dòng). Bước 4: { printf 'blob 9\\0'; cat a.txt; } | sha1sum cho đúng mã ở bước 2. Bước 5: commit cả hai file; git ls-tree HEAD liệt kê hai dòng, hai tên khác nhau nhưng cùng một mã blob. Hệ quả: sao chép file trong kho không làm kho phình ra, và nội dung bị đổi một byte thì mã đổi, nên không thể sửa lịch sử mà không lộ.",
+          "solution_file": "content/solutions/K2-B05/e3.sh",
+          "rubric": "Hai mã hash-object bằng nhau (2 điểm). Tính tay ra đúng mã (4 điểm). ls-tree cho thấy một blob dùng cho hai tên (2 điểm). Nêu được một hệ quả của việc đặt tên theo nội dung (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Một commit lưu toàn bộ ảnh chụp dự án hay chỉ lưu phần thay đổi so với commit trước?",
+        "Nhánh main là object hay reference? Điều gì thay đổi khi bạn tạo commit mới trên main?",
+        "Vì sao hai người commit cùng nội dung file ở hai máy khác nhau lại có cùng mã blob?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B04"
+      ]
+    },
+    {
+      "id": "K2-B06",
+      "order": 6,
+      "title": "Pro Git chương 1: cài đặt và cấu hình Git",
+      "hours": 2,
+      "objective": "Cài và cấu hình Git đúng cách trên máy của mình, và giải thích được vì sao Git là hệ quản lý phiên bản phân tán.",
+      "key_points": [
+        "So sánh quản lý phiên bản cục bộ, tập trung và phân tán",
+        "Nêu ba trạng thái modified, staged, committed của một file",
+        "Cài Git và kiểm tra phiên bản bằng git --version",
+        "Đặt user.name, user.email ở mức global và mức từng kho",
+        "Tra trợ giúp bằng git help và git <lệnh> -h"
+      ],
+      "primary_source": {
+        "title": "Pro Git, Chapter 1: Getting Started",
+        "provider": "Pro Git, 2nd Edition (git-scm.com), Scott Chacon và Ben Straub",
+        "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+        "part": "Chương 1, mục 1.1 đến 1.7 (link mở mục 1.1, chuyển mục bằng nút next cuối trang). Ở mục 1.5 Installing Git, làm theo phần cài trên Linux, thực hiện trong WSL.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: sách đọc miễn phí toàn bộ trên git-scm.com, giấy phép CC BY-NC-SA 3.0. Sách không có bài tập, nên bài này chỉ có bài tập tự soạn."
+      },
+      "further_reading": [
+        {
+          "title": "GitHub Docs: Set up Git",
+          "url": "https://docs.github.com/en/get-started/git-basics/set-up-git",
+          "part": "Các mục Setting up Git và Authenticating with GitHub from Git",
+          "why": "Nối Git trên máy với tài khoản GitHub và chọn kết nối HTTPS hay SSH, việc sách không đề cập ở chương 1.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K2-B06-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Trong một kho mới, bạn lần lượt làm sáu việc với file ghi-chu.txt: (1) tạo file; (2) git add; (3) git commit; (4) sửa file; (5) git add; (6) sửa file thêm lần nữa. Sau mỗi việc, file đang ở trạng thái nào trong các trạng thái: untracked, staged, committed (không có gì thay đổi), modified? Có bước nào file ở hai trạng thái cùng lúc không? Kiểm bằng git status sau từng bước.",
+          "hint": "Staging area giữ một bản chụp của file tại lúc git add. Sửa file sau khi add không làm bản đã stage thay đổi theo.",
+          "solution": "Bước 1: sau khi tạo, Git chưa theo dõi file: untracked. Bước 2: sau git add, file là staged (file mới chờ commit). Bước 3: sau commit, thư mục làm việc sạch: committed. Bước 4: sửa file, trạng thái là modified. Bước 5: git add, phần sửa chuyển sang staged. Bước 6: sửa tiếp, file vừa staged (bản lúc add) vừa modified (phần sửa sau đó); git status liệt kê file ở cả hai nhóm. Nếu commit lúc này, chỉ bản đã stage vào commit. File lời giải kiểm từng bước bằng mã hai ký tự của git status --porcelain: ??, A, rỗng, M ở cột 2, M ở cột 1, rồi MM.",
+          "solution_file": "content/solutions/K2-B06/e1.sh",
+          "rubric": "Đúng trạng thái sau mỗi bước: 1,5 điểm mỗi bước, tối đa 9. Nêu đúng bước 6 có hai trạng thái và hậu quả khi commit: 1 điểm.",
+          "tested": true
+        },
+        {
+          "id": "K2-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Bạn dùng email cá nhân cho mọi kho, riêng kho bài tập ở trường phải dùng email trường. Hãy cấu hình: user.name và user.email ở mức global, rồi ghi đè user.email ở mức local cho một kho. Chứng minh bằng git config --show-origin và bằng tác giả của một commit trong kho đó. Để thử mà không đụng cấu hình thật của máy, đặt biến môi trường GIT_CONFIG_GLOBAL trỏ tới một file tạm.",
+          "hint": "Git đọc cấu hình theo thứ tự system, global, local; giá trị đọc sau thắng. git log -1 --format='%an <%ae>' in tác giả của commit cuối.",
+          "solution": "Bước 1: export GIT_CONFIG_GLOBAL=đường dẫn tới một file tạm, để lệnh git config --global ghi vào file đó. Bước 2: git config --global user.name và user.email với thông tin cá nhân. Bước 3: tạo kho mới; git config user.email trong kho trả về email global vì chưa có giá trị local. Bước 4: git config --local user.email với email trường. Bước 5: git config --show-origin user.email cho thấy giá trị đang dùng đến từ file .git/config của kho. Bước 6: tạo một commit; git log -1 cho tên lấy từ global và email lấy từ local. Trên máy thật, bỏ bước 1 và chạy bước 2 một lần duy nhất.",
+          "solution_file": "content/solutions/K2-B06/e2.sh",
+          "rubric": "Global và local đặt đúng mức (4 điểm). Commit mang email local, tên global (4 điểm). Không ghi vào cấu hình thật của máy khi thử (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B06-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mô phỏng tình huống máy chủ chung bị hỏng để thấy khác biệt của hệ phân tán. Dùng một kho bare làm máy chủ và một kho làm việc đã push một commit. Đổi tên thư mục kho bare để giả lập máy chủ hỏng, rồi cho thấy: (a) vẫn commit được và xem được toàn bộ lịch sử; (b) push thất bại; (c) khi máy chủ trở lại, push thành công và máy chủ có đủ commit. Cuối cùng trả lời: với hệ tập trung, trong lúc máy chủ hỏng bạn mất những khả năng nào?",
+          "hint": "git init --bare tạo kho không có thư mục làm việc, dùng làm nơi nhận push. Kho làm việc chứa toàn bộ lịch sử trong thư mục .git của nó.",
+          "solution": "Bước 1: git init --bare may-chu.git; tạo kho an, thêm remote origin trỏ tới may-chu.git, commit và push. Bước 2: mv may-chu.git may-chu-hong.git để giả lập mất máy chủ. Bước 3: trong kho an, sửa file và commit: thành công, git log vẫn in đủ 2 commit vì lịch sử nằm ngay trong kho. Bước 4: git push báo lỗi vì không tìm thấy remote. Bước 5: đổi tên thư mục lại như cũ, git push thành công, đếm commit trên máy chủ được 2. Bước 6: với hệ tập trung, lịch sử chỉ nằm ở máy chủ, nên khi máy chủ hỏng thì không commit được, không xem được lịch sử, không tạo được nhánh; nếu ổ đĩa máy chủ mất mà không có bản sao lưu thì mất luôn lịch sử. Với Git, mỗi bản clone là một bản sao đầy đủ.",
+          "solution_file": "content/solutions/K2-B06/e3.sh",
+          "rubric": "Commit và xem log được khi mất máy chủ (3 điểm). Push thất bại rồi thành công sau khi máy chủ trở lại (3 điểm). Nêu đúng ít nhất hai việc hệ tập trung không làm được lúc mất máy chủ (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Lệnh git config --global user.name ghi vào file nào trên máy bạn?",
+        "Một file đã add rồi bị sửa tiếp: lần commit kế tiếp sẽ chứa bản nào?",
+        "Kể một việc Git làm được khi không có mạng mà hệ quản lý phiên bản tập trung không làm được."
+      ],
+      "prerequisite_lessons": [
+        "K2-B05"
+      ]
+    },
+    {
+      "id": "K2-B07",
+      "order": 7,
+      "title": "Pro Git chương 2: làm việc hằng ngày với Git",
+      "hours": 3.5,
+      "objective": "Thực hiện trọn một vòng làm việc: tạo kho, commit, bỏ qua file rác, xem lịch sử, hoàn tác, đồng bộ với remote, gắn tag.",
+      "key_points": [
+        "Tạo kho bằng git init và git clone",
+        "Theo dõi, stage, commit, xoá và đổi tên file",
+        "Viết .gitignore cho file sinh ra khi chạy",
+        "Lọc và định dạng lịch sử bằng tuỳ chọn của git log",
+        "Hoàn tác bằng commit --amend, restore --staged, restore",
+        "Thêm remote, fetch, pull, push và gắn tag"
+      ],
+      "primary_source": {
+        "title": "Pro Git, Chapter 2: Git Basics",
+        "provider": "Pro Git, 2nd Edition (git-scm.com), Scott Chacon và Ben Straub",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+        "part": "Chương 2, mục 2.1 đến 2.7 (link mở mục 2.1, chuyển mục bằng nút next cuối trang). Gõ lại mọi lệnh ví dụ trên một kho thử.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: sách đọc miễn phí toàn bộ trên git-scm.com, giấy phép CC BY-NC-SA 3.0. Sách không có bài tập, nên bài này chỉ có bài tập tự soạn."
+      },
+      "further_reading": [
+        {
+          "title": "Git Docs: gitignore",
+          "url": "https://git-scm.com/docs/gitignore",
+          "part": "Các mục PATTERN FORMAT và EXAMPLES",
+          "why": "Quy tắc đầy đủ của mẫu trong .gitignore: dấu / ở đầu và cuối, dấu ! để loại trừ, dấu ** cho nhiều cấp thư mục.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K2-B07-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "File .gitignore có 5 dòng: *.csv, !mau.csv, __pycache__/, /data/, *.log. Với mỗi đường dẫn sau, cho biết Git có bỏ qua không: ket-qua.csv; mau.csv; src/__pycache__/a.pyc; data/tho.txt; src/data/x.txt; nhat-ky/app.log; ghi-chu.md. Kiểm bằng git check-ignore.",
+          "hint": "Dấu ! ở đầu dòng lấy lại file đã bị một mẫu phía trên bỏ qua. Dấu / ở đầu mẫu neo mẫu vào thư mục chứa file .gitignore. Mẫu không có dấu / ở đầu hay giữa thì khớp ở mọi cấp thư mục.",
+          "solution": "Bước 1: ket-qua.csv khớp *.csv: bị bỏ qua. Bước 2: mau.csv khớp *.csv nhưng dòng !mau.csv phía sau lấy lại: không bị bỏ qua. Bước 3: src/__pycache__/a.pyc nằm trong thư mục __pycache__ ở cấp bất kỳ: bị bỏ qua. Bước 4: data/tho.txt nằm trong thư mục data ở gốc kho, khớp /data/: bị bỏ qua. Bước 5: src/data/x.txt không khớp /data/ vì mẫu bị neo ở gốc: không bị bỏ qua. Bước 6: nhat-ky/app.log khớp *.log ở mọi cấp: bị bỏ qua. Bước 7: ghi-chu.md không khớp mẫu nào: không bị bỏ qua. git check-ignore trả mã 0 cho đường dẫn bị bỏ qua và mã 1 cho đường dẫn còn lại.",
+          "solution_file": "content/solutions/K2-B07/e1.sh",
+          "rubric": "Mỗi đường dẫn đúng: 1 điểm, tối đa 7. Giải thích đúng vai trò của dấu ! và dấu / ở đầu mẫu: 3 điểm.",
+          "tested": true
+        },
+        {
+          "id": "K2-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Sửa ba sai sót thường gặp mà không tạo thêm commit thừa: (a) vừa commit bao-cao.md thì nhận ra quên file so-lieu.txt và message còn sơ sài: gộp file vào chính commit đó và đổi message; (b) lỡ git add file nhap.txt: bỏ nó khỏi staging area nhưng giữ file; (c) lỡ ghi đè hỏng bao-cao.md: lấy lại bản đã commit.",
+          "hint": "git commit --amend thay commit cuối bằng một commit mới. git restore --staged tác động lên staging area; git restore không kèm tuỳ chọn tác động lên file trong thư mục làm việc.",
+          "solution": "Bước 1: git add so-lieu.txt rồi git commit --amend -m \"Thêm báo cáo và số liệu\"; số commit vẫn là 1 và commit chứa cả hai file. Bước 2: git restore --staged nhap.txt; git status cho thấy nhap.txt trở lại untracked, nội dung còn nguyên. Bước 3: git restore bao-cao.md chép bản đã commit đè lên file hỏng. Lưu ý: --amend đổi mã của commit, nên chỉ dùng khi commit đó chưa được push; git restore trên file làm mất phần sửa chưa commit và không lấy lại được.",
+          "solution_file": "content/solutions/K2-B07/e2.sh",
+          "rubric": "Sau câu a vẫn chỉ có 1 commit chứa đủ 2 file (4 điểm). Câu b giữ được file nhap.txt (2 điểm). Câu c khôi phục đúng nội dung (2 điểm). Nêu được khi nào không dùng --amend (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B07-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mô phỏng hai người làm chung qua một remote, không cần mạng: dùng kho bare chung.git làm remote. An tạo kho, thêm README, thêm remote origin và push. Bình clone về, sửa README, push. An dùng fetch để xem có bao nhiêu commit mới trước khi gộp, rồi pull. Cuối cùng An gắn tag có chú thích v0.1 và đẩy tag lên remote. Chứng minh hai kho làm việc trùng nhau và remote có tag.",
+          "hint": "Sau git fetch, nhánh origin/main cập nhật còn main của bạn thì chưa. git rev-list --count main..origin/main đếm commit có ở remote mà main chưa có. Tag không tự đi theo git push thường.",
+          "solution": "Bước 1: git init --bare chung.git. Bước 2: An commit README, git remote add origin ../chung.git, git push -u origin main. Bước 3: git clone chung.git binh; Bình sửa README, commit, git push origin main. Bước 4: ở kho An, git fetch origin rồi git rev-list --count main..origin/main in 1: có một commit mới chờ gộp. Bước 5: git pull --ff-only origin main đưa main của An tới commit đó; git rev-parse main ở hai kho cho cùng mã. Bước 6: git tag -a v0.1 -m \"Bản đầu\" rồi git push origin v0.1; git tag trong chung.git liệt kê v0.1.",
+          "solution_file": "content/solutions/K2-B07/e3.sh",
+          "rubric": "Hai kho làm việc có cùng mã commit ở main (3 điểm). Dùng fetch và đếm được 1 commit mới trước khi pull (3 điểm). Tag có mặt trên remote (2 điểm). Giải thích được khác nhau giữa fetch và pull (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao nên thêm __pycache__/ và file dữ liệu lớn vào .gitignore ngay từ commit đầu?",
+        "git fetch khác git pull ở chỗ nào?",
+        "Sau git commit --amend, mã của commit cuối có giữ nguyên không? Vì sao điều đó quan trọng khi đã push?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B06"
+      ]
+    },
+    {
+      "id": "K2-B08",
+      "order": 8,
+      "title": "Pro Git chương 3: nhánh, merge, xung đột, rebase",
+      "hours": 3.5,
+      "objective": "Dùng nhánh cho từng việc, gộp nhánh, tự giải quyết xung đột và biết khi nào dùng rebase.",
+      "key_points": [
+        "Giải thích branch là con trỏ tới commit, HEAD trỏ tới branch hiện tại",
+        "Tạo, chuyển, xoá branch bằng git switch và git branch",
+        "Phân biệt fast-forward merge và three-way merge",
+        "Giải quyết merge conflict bằng tay rồi hoàn tất merge",
+        "Đẩy branch mới lên remote và theo dõi remote branch",
+        "Rebase một branch và nêu khi nào không được rebase"
+      ],
+      "primary_source": {
+        "title": "Pro Git, Chapter 3: Git Branching",
+        "provider": "Pro Git, 2nd Edition (git-scm.com), Scott Chacon và Ben Straub",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+        "part": "Chương 3, mục 3.1 đến 3.6 (link mở mục 3.1, chuyển mục bằng nút next cuối trang). Vẽ lại sơ đồ commit của từng ví dụ ra giấy trước khi gõ lệnh.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: sách đọc miễn phí toàn bộ trên git-scm.com, giấy phép CC BY-NC-SA 3.0. Sách không có bài tập, nên bài này chỉ có bài tập tự soạn."
+      },
+      "further_reading": [
+        {
+          "title": "GitHub Docs: About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+          "part": "Các mục Working with pull requests và Collaborative development models",
+          "why": "Nối khái niệm nhánh của chương 3 với pull request, cách đề nghị gộp nhánh trên GitHub dùng ở bài sản phẩm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K2-B08-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Hai tình huống merge vào main. Tình huống 1: từ main tách nhánh them-readme, commit một lần trên nhánh đó, main không có commit mới. Tình huống 2: tiếp theo, tách nhánh them-test và commit một lần; trong lúc đó main cũng có thêm một commit ở file khác. Với mỗi tình huống, đoán: merge là fast-forward hay three-way, và commit ở đầu main sau merge có mấy commit cha? Kiểm bằng git log --graph và git rev-list --parents.",
+          "hint": "Fast-forward chỉ dời con trỏ nhánh, không tạo commit mới. Khi hai nhánh đều có commit riêng, Git tạo một merge commit có hai cha.",
+          "solution": "Bước 1: tình huống 1, main là tổ tiên trực tiếp của them-readme, nên Git chỉ dời main lên: fast-forward, commit ở đầu main là commit của nhánh, có 1 cha. Bước 2: tình huống 2, main và them-test đã rẽ thành hai hướng, Git gộp ba bản (tổ tiên chung và hai đầu nhánh) thành một merge commit: three-way, 2 cha. Bước 3: git rev-list --parents -n 1 HEAD in mã commit kèm mã các cha; đếm số từ được 2 ở tình huống 1 và 3 ở tình huống 2. Bước 4: git log --oneline --graph vẽ một đường thẳng rồi một hình thoi.",
+          "solution_file": "content/solutions/K2-B08/e1.sh",
+          "rubric": "Đúng loại merge của hai tình huống (4 điểm). Đúng số commit cha, 1 và 2 (4 điểm). Đọc được đồ thị của git log --graph (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "File cau-hinh.txt có một dòng mau = xanh. Nhánh nhanh-a đổi thành mau = do, còn main đổi thành mau = vang. Merge nhanh-a vào main sẽ xung đột. Hãy: (a) cho thấy Git dừng merge và đánh dấu file; (b) giải quyết bằng cách giữ giá trị do; (c) hoàn tất merge. Chứng minh file không còn dấu xung đột và commit merge có hai cha.",
+          "hint": "Khi xung đột, Git chèn vào file ba dòng đánh dấu bắt đầu bằng <<<<<<<, ======= và >>>>>>>. Bạn sửa file thành nội dung cuối cùng mình muốn, git add để báo đã giải quyết, rồi git commit.",
+          "solution": "Bước 1: git merge nhanh-a báo CONFLICT và trả mã thoát khác 0; git status ghi cau-hinh.txt là both modified. Bước 2: mở file, thấy phần của main nằm giữa <<<<<<< và =======, phần của nhanh-a nằm giữa ======= và >>>>>>>. Bước 3: xoá cả ba dòng đánh dấu và dòng không dùng, để lại đúng một dòng mau = do. Bước 4: git add cau-hinh.txt. Bước 5: git commit --no-edit dùng message merge mà Git soạn sẵn. Bước 6: kiểm tra file không còn dòng đánh dấu và commit mới có hai cha.",
+          "solution_file": "content/solutions/K2-B08/e2.sh",
+          "rubric": "Nhận ra và chỉ đúng hai phần trong file xung đột (3 điểm). File sau khi sửa không còn dấu đánh dấu và có đúng giá trị đã chọn (4 điểm). Merge hoàn tất với hai cha (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B08-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Nhánh tinh-nang có 2 commit F1, F2, tách từ main lúc main mới có commit A. Sau đó main có thêm commit M1. Hãy đưa tinh-nang lên trên M1 bằng rebase rồi gộp vào main bằng fast-forward. Chứng minh: (a) lịch sử cuối cùng là một đường thẳng, không có merge commit; (b) mã của đầu nhánh tinh-nang đã đổi sau rebase. Giải thích vì sao điều ở câu b khiến ta không nên rebase những commit đã push lên nhánh dùng chung.",
+          "hint": "Rebase phát lại từng commit của nhánh lên một gốc mới. Commit phát lại có cha khác, nên mã băm khác, dù nội dung thay đổi giống hệt.",
+          "solution": "Bước 1: ghi lại mã đầu nhánh bằng git rev-parse tinh-nang. Bước 2: git switch tinh-nang rồi git rebase main: Git gỡ F1, F2, đặt nhánh lên M1 và áp lại F1, F2. Bước 3: git rev-parse tinh-nang cho mã khác mã cũ. Bước 4: git merge-base main tinh-nang bằng đúng đầu main, tức main là tổ tiên của tinh-nang. Bước 5: git switch main rồi git merge --ff-only tinh-nang: fast-forward. Bước 6: git rev-list --merges --count HEAD in 0, lịch sử là A, M1, F1, F2. Giải thích: mã commit phụ thuộc cả commit cha, nên F1, F2 sau rebase là commit mới. Nếu bản cũ đã được người khác kéo về, kho của họ còn commit cũ; khi họ gộp lại sẽ xuất hiện hai bản của cùng một thay đổi và lịch sử rối. Vì vậy chỉ rebase commit còn nằm riêng trên máy mình.",
+          "solution_file": "content/solutions/K2-B08/e3.sh",
+          "rubric": "Lịch sử thẳng, đúng thứ tự A, M1, F1, F2 (4 điểm). Chứng minh mã đầu nhánh đổi (2 điểm). Lời giải thích nêu được mã phụ thuộc commit cha và hậu quả với người đã kéo bản cũ (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Tạo một nhánh mới trong Git tốn bao nhiêu dung lượng? Vì sao?",
+        "Trong file đang xung đột, phần nằm giữa ======= và >>>>>>> là của nhánh nào?",
+        "Nhánh nào được phép rebase: nhánh chỉ có trên máy bạn hay nhánh cả đội đã kéo về?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B07"
+      ]
+    },
+    {
+      "id": "K2-B09",
+      "order": 9,
+      "title": "Sản phẩm K2: repo trên GitHub có README, 10 commit, 1 pull request",
+      "hours": 2.5,
+      "objective": "Đưa chương trình của K1 lên GitHub theo đúng quy trình làm việc nhóm: commit nhỏ, nhánh riêng, pull request, merge.",
+      "key_points": [
+        "Tạo repo trên GitHub và nối với kho trên máy",
+        "Viết README nêu mục đích, cách cài và cách chạy",
+        "Chia công việc thành commit nhỏ có message rõ",
+        "Mở pull request từ một nhánh, tự review rồi merge"
+      ],
+      "primary_source": {
+        "title": "Pro Git, Chapter 2, mục 2.5 Working with Remotes",
+        "provider": "Pro Git, 2nd Edition (git-scm.com), Scott Chacon và Ben Straub",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+        "part": "Ôn mục 2.5, nhất là Adding Remote Repositories và Pushing to Your Remotes, rồi làm sản phẩm theo đề ở trang module. Phần lớn thời gian của bài là làm sản phẩm.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: sách đọc miễn phí toàn bộ. Làm sản phẩm cần tài khoản GitHub miễn phí; sách không có bài tập."
+      },
+      "further_reading": [
+        {
+          "title": "GitHub Docs: Hello World",
+          "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world",
+          "part": "Step 1 đến Step 5: tạo repository, tạo branch, commit thay đổi, mở pull request, merge pull request (cần tài khoản GitHub miễn phí)",
+          "why": "Quy trình pull request trên giao diện web của GitHub, phần sách Pro Git chương 1 đến 3 không có.",
+          "verified": true
+        },
+        {
+          "title": "GitHub Docs: About the repository README file",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+          "part": "Mục About READMEs",
+          "why": "README thường gồm những gì và GitHub hiển thị nó ở đâu trong repo.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K2-B09-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sáu message commit sau, message nào đạt, message nào không, vì sao? (1) update; (2) Sửa lỗi chia cho 0 khi danh sách điểm rỗng; (3) fix bug; (4) Thêm lệnh xuat-csv và 3 ca thử; (5) asdf; (6) Sửa README, thêm lọc theo tháng, đổi tên biến, xoá file thừa. Tiêu chí của khoá: message nói rõ thay đổi gì, đủ để người đọc log hiểu mà không cần mở diff, và mỗi commit chỉ làm một việc.",
+          "hint": "Thử đọc từng message như một dòng trong git log --oneline sau ba tháng: bạn có biết commit đó làm gì không?",
+          "solution": "Bước 1: message 2 và 4 đạt: nêu cụ thể việc đã làm và phạm vi. Bước 2: message 1, 3, 5 không đạt: không cho biết sửa gì, ở đâu; ba tháng sau phải mở diff mới hiểu. Bước 3: message 6 mô tả rõ nhưng commit gộp bốn việc không liên quan, vi phạm tiêu chí mỗi commit một việc; nên tách thành bốn commit để khi cần hoàn tác một việc không kéo theo ba việc kia. Bước 4: viết lại message 3 theo mẫu của message 2, ví dụ: Sửa lỗi đọc sai cột điểm khi dòng CSV có dấu cách thừa.",
+          "solution_file": "",
+          "rubric": "Phân loại đúng cả sáu message (6 điểm). Chỉ ra message 6 sai ở chỗ gộp nhiều việc chứ không phải ở lời văn (2 điểm). Viết lại được một message không đạt (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K2-B09-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết script kiem-tra-repo.sh nhận đường dẫn một kho Git và kiểm bốn yêu cầu của sản phẩm K2 kiểm được trên máy: có README.md không rỗng; có từ 10 commit; có ít nhất một merge commit (dấu vết của pull request được merge bằng lựa chọn Create a merge commit); không còn thay đổi chưa commit. Script in từng mục chưa đạt, trả mã thoát 0 nếu đạt hết và 1 nếu còn mục chưa đạt.",
+          "hint": "git -C thư_mục chạy lệnh git trong thư mục khác. git rev-list --count HEAD đếm commit; thêm --merges để chỉ đếm merge commit. [ -s file ] đúng khi file tồn tại và không rỗng.",
+          "solution": "Bước 1: nhận tham số repo, đặt biến loi=0 và hàm bao in dòng CHƯA ĐẠT rồi gán loi=1. Bước 2: [ -s \"$repo/README.md\" ] || bao ... Bước 3: so_commit=$(git -C \"$repo\" rev-list --count HEAD), so với 10. Bước 4: so_merge với --merges, cần từ 1. Bước 5: git -C \"$repo\" status --porcelain phải rỗng. Bước 6: exit \"$loi\". Bước 7: thử trên hai kho dựng sẵn: một kho có README, 9 commit thường, một nhánh gộp bằng --no-ff (tổng 11 commit, 1 merge) phải đạt; một kho 3 commit không có README phải báo ba mục chưa đạt. Script chỉ kiểm phần trên máy; pull request thật phải xem trên GitHub.",
+          "solution_file": "content/solutions/K2-B09/e2.sh",
+          "rubric": "Kiểm đủ bốn yêu cầu (4 điểm). Mã thoát đúng cho kho đạt và kho chưa đạt (3 điểm). In rõ mục nào chưa đạt (2 điểm). Có thử trên ít nhất hai kho mẫu (1 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K2-B09-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Diễn tập trọn quy trình pull request trên máy trước khi làm thật trên GitHub. Dùng kho bare làm remote. An tạo nhánh them-huong-dan, commit, đẩy nhánh lên remote. Một bản clone thứ hai đóng vai người review: gộp nhánh đó vào main bằng merge commit (việc nút Merge pull request làm), đẩy main, rồi xoá nhánh trên remote. An cập nhật main, xoá nhánh cũ trên máy và dọn tham chiếu remote đã mất. Chứng minh trạng thái cuối: main của An có merge commit và nội dung mới, không còn nhánh them-huong-dan ở máy lẫn remote.",
+          "hint": "git push -u origin tên_nhánh đẩy nhánh mới và ghi nhớ nhánh remote tương ứng. git push origin --delete tên_nhánh xoá nhánh trên remote. git fetch --prune bỏ các tham chiếu origin/... mà remote không còn.",
+          "solution": "Bước 1: An: git switch -c them-huong-dan, sửa README, commit, git push -u origin them-huong-dan. Bước 2: người review clone remote, chạy git merge --no-ff origin/them-huong-dan trên main để tạo merge commit, rồi git push origin main. Bước 3: người review xoá nhánh đã gộp: git push origin --delete them-huong-dan. Bước 4: An: git switch main, git pull --ff-only origin main. Bước 5: An: git branch -d them-huong-dan (Git cho xoá vì nhánh đã được gộp), rồi git fetch --prune origin. Bước 6: kiểm tra: git rev-list --merges --count main in 1; README có dòng mới; git branch và git branch -r không còn them-huong-dan. Trên GitHub, bước 2 và 3 là hai nút bấm trên trang pull request.",
+          "solution_file": "content/solutions/K2-B09/e3.sh",
+          "rubric": "Nhánh được đẩy lên và gộp bằng merge commit (4 điểm). main của An khớp remote sau khi pull (2 điểm). Dọn sạch nhánh ở cả hai nơi (2 điểm). Nối được từng bước với thao tác tương ứng trên GitHub (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "README của bạn có đủ để một người lạ cài và chạy được chương trình trong 5 phút không?",
+        "Vì sao làm việc trên nhánh riêng rồi mở pull request, thay vì commit thẳng vào main?",
+        "Sau khi pull request được merge, bạn cần làm gì với nhánh cũ ở máy và ở GitHub?"
+      ],
+      "prerequisite_lessons": [
+        "K2-B08"
+      ]
+    }
+  ]
+}

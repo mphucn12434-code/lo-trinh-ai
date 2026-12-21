@@ -91,8 +91,10 @@ def validate_module(path, errors, warnings):
                 errors.append(f"{eid}: level hoặc type không hợp lệ")
             if e.get("solution_file") and not (ROOT / e["solution_file"]).exists():
                 errors.append(f"{eid}: không thấy file {e['solution_file']}")
-            if not e.get("tested"):
-                warnings.append(f"{eid}: chưa chạy thử")
+            if e.get("type") == "code" and not e.get("solution_file"):
+                errors.append(f"{eid}: bài lập trình phải có solution_file")
+            if e.get("solution_file") and not e.get("tested"):
+                warnings.append(f"{eid}: lời giải chưa chạy đúng")
         for p in les.get("prerequisite_lessons", []):
             if p not in seen:
                 errors.append(f"{lid}: bài tiên quyết {p} không đứng trước")

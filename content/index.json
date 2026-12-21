@@ -249,60 +249,60 @@
         "LotusHacks",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Theo 5 bài đầu của The Missing Semester bản 2026 và mục lục Pro Git chương 1 đến 3.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K2-B01",
-          "title": "Shell: Course Overview + Introduction to the Shell",
+          "title": "Shell: lệnh, đường dẫn, pipe và script đầu tiên",
           "hours": 3,
           "order": 1
         },
         {
           "id": "K2-B02",
-          "title": "Command-line Environment",
+          "title": "Môi trường dòng lệnh: tham số, luồng, mã thoát, tín hiệu, SSH",
           "hours": 3,
           "order": 2
         },
         {
           "id": "K2-B03",
-          "title": "Development Environment and Tools",
+          "title": "Môi trường phát triển: Vim, language server, công cụ AI trong editor",
           "hours": 2.5,
           "order": 3
         },
         {
           "id": "K2-B04",
-          "title": "Debugging and Profiling",
+          "title": "Gỡ lỗi và đo hiệu năng",
           "hours": 2,
           "order": 4
         },
         {
           "id": "K2-B05",
-          "title": "Version Control and Git",
+          "title": "Git từ mô hình dữ liệu: blob, tree, commit, reference",
           "hours": 3,
           "order": 5
         },
         {
           "id": "K2-B06",
-          "title": "Pro Git chương 1: Getting Started",
+          "title": "Pro Git chương 1: cài đặt và cấu hình Git",
           "hours": 2,
           "order": 6
         },
         {
           "id": "K2-B07",
-          "title": "Pro Git chương 2: Git Basics",
+          "title": "Pro Git chương 2: làm việc hằng ngày với Git",
           "hours": 3.5,
           "order": 7
         },
         {
           "id": "K2-B08",
-          "title": "Pro Git chương 3: Git Branching",
+          "title": "Pro Git chương 3: nhánh, merge, xung đột, rebase",
           "hours": 3.5,
           "order": 8
         },
         {
           "id": "K2-B09",
-          "title": "Sản phẩm K2: repo có README, 10 commit, 1 pull request",
+          "title": "Sản phẩm K2: repo trên GitHub có README, 10 commit, 1 pull request",
           "hours": 2.5,
           "order": 9
         }
