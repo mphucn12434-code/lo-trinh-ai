@@ -39,6 +39,7 @@ node tools/test_store.mjs           # logic gộp tiến độ
 python tools/test_site.py           # nghiệm thu trên trình duyệt headless (cần playwright và máy chủ ở cổng 8765)
 python tools/test_cloud_mock.py     # đăng nhập và đồng bộ với Firebase giả lập
 python tools/build_site.py          # gom site và content vào dist/ để chép lên máy chủ tĩnh
+python tools/build_single.py        # gom tất cả vào một file HTML mở được bằng bấm đúp (không có đăng nhập Google)
 ```
 
 Bài 25 của K1 cần `pip install matplotlib` để chạy lời giải.
