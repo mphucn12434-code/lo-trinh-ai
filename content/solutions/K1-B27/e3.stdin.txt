@@ -1,0 +1,8 @@
+add an_trua 35000
+add sach 120000
+add sach muoi
+add an_trua 40000
+xoa het
+total
+report
+quit

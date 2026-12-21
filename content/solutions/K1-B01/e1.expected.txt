@@ -1,0 +1,7 @@
+3 <class 'int'>
+3.5 <class 'float'>
+1 <class 'int'>
+512 <class 'int'>
+3 <class 'int'>
+True <class 'bool'>
+2.6 <class 'float'>

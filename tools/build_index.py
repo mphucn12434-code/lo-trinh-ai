@@ -1,0 +1,244 @@
+"""Ghi content/index.json: mục lục toàn khoá và các mốc thi.
+
+Module đã có file content/modules/<id>.json thì danh sách bài lấy từ file đó
+(status "soan_xong"). Module chưa soạn dùng dàn bài dự kiến khai báo ở PLAN
+(status "du_kien"); dàn bài dự kiến dựa trên mục lục của nguồn chính đã mở ngày 21/12/2026
+và sẽ được chốt lại khi soạn module.
+
+Dùng: python3 tools/build_index.py
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+MILESTONES = [
+    {"id": "thi-thu-1", "title": "Thi thử 1", "when": "cuối 06/2027", "sort": "2027-06-30", "tentative": False},
+    {"id": "nasa-space-apps", "title": "NASA Space Apps", "when": "dự kiến 10–11/2027", "sort": "2027-10-15", "tentative": True},
+    {"id": "thi-thu-2", "title": "Thi thử 2", "when": "cuối 02/2028", "sort": "2028-02-28", "tentative": False},
+    {"id": "gdgoc", "title": "GDGoC Hackathon Vietnam", "when": "dự kiến 02–05/2028", "sort": "2028-03-15", "tentative": True},
+]
+
+
+def L(title, hours):
+    return (title, hours)
+
+
+PLAN = [
+ {"id": "K1", "type": "core", "title": "Python nền tảng", "months": "01–03/2027", "hours": 110,
+  "prerequisites": [], "final_project": "Chương trình dòng lệnh từ 200 dòng, đọc ghi CSV",
+  "sources": ["MIT OCW 6.100L Fall 2022", "Kaggle Learn Python"], "outline_note": "", "lessons": []},
+ {"id": "K2", "type": "core", "title": "Dòng lệnh, Git, GitHub", "months": "04/2027", "hours": 25,
+  "prerequisites": ["K1"], "final_project": "Repo có README, 10 commit, 1 pull request",
+  "sources": ["The Missing Semester", "Pro Git chương 1–3"],
+  "outline_note": "Theo 5 bài đầu của The Missing Semester bản 2026 và mục lục Pro Git chương 1 đến 3.",
+  "lessons": [
+    L("Shell: Course Overview + Introduction to the Shell", 3), L("Command-line Environment", 3),
+    L("Development Environment and Tools", 2.5), L("Debugging and Profiling", 2),
+    L("Version Control and Git", 3), L("Pro Git chương 1: Getting Started", 2),
+    L("Pro Git chương 2: Git Basics", 3.5), L("Pro Git chương 3: Git Branching", 3.5),
+    L("Sản phẩm K2: repo có README, 10 commit, 1 pull request", 2.5)]},
+ {"id": "K3", "type": "core", "title": "Dữ liệu và tư duy tính toán", "months": "05–06/2027", "hours": 60,
+  "prerequisites": ["K2"], "final_project": "Notebook phân tích một bộ dữ liệu mở của NASA",
+  "sources": ["MIT OCW 6.0002 Fall 2016, bài 1–10", "Kaggle Learn Pandas", "Kaggle Learn Data Visualization"],
+  "outline_note": "Tên 10 lecture lấy từ trang Lecture Videos của 6.0002. Tên bài của Kaggle Learn Data Visualization chưa đọc được từ trang Kaggle, sẽ chốt khi soạn.",
+  "lessons": [
+    L("Lecture 1: Introduction and Optimization Problems", 4), L("Lecture 2: Optimization Problems", 4),
+    L("Lecture 3: Graph-theoretic Models", 4), L("Lecture 4: Stochastic Thinking", 4),
+    L("Lecture 5: Random Walks", 4), L("Lecture 6: Monte Carlo Simulation", 4),
+    L("Lecture 7: Confidence Intervals", 4), L("Lecture 8: Sampling and Standard Error", 4),
+    L("Lecture 9: Understanding Experimental Data", 4), L("Lecture 10: Understanding Experimental Data (cont.)", 4),
+    L("Kaggle Learn Pandas, phần 1: tạo, đọc, ghi, chọn và tóm tắt dữ liệu", 3.5),
+    L("Kaggle Learn Pandas, phần 2: gom nhóm, kiểu dữ liệu, giá trị thiếu, ghép bảng", 3.5),
+    L("Kaggle Learn Data Visualization, phần 1", 3), L("Kaggle Learn Data Visualization, phần 2", 3),
+    L("Sản phẩm K3: notebook phân tích một bộ dữ liệu mở của NASA", 5)]},
+ {"id": "K4", "type": "core", "title": "Dựng ứng dụng và triển khai", "months": "07–08/2027", "hours": 70,
+  "prerequisites": ["K3"], "final_project": "Web app có link công khai",
+  "sources": ["FastAPI Tutorial", "Streamlit docs"],
+  "outline_note": "Gom các trang của FastAPI Tutorial - User Guide theo thứ tự trên trang mục lục; phần Streamlit theo mục Get started và Deploy.",
+  "lessons": [
+    L("FastAPI: First Steps", 3), L("Path Parameters và Query Parameters", 3.5), L("Request Body", 3.5),
+    L("Validation cho query parameter và path parameter", 4),
+    L("Body: Multiple Parameters, Fields, Nested Models", 3.5),
+    L("Example data, Extra Data Types, Cookie và Header Parameters", 3),
+    L("Response Model, Extra Models, Response Status Code", 4), L("Form Data và Request Files", 3),
+    L("Handling Errors, Path Operation Configuration, JSON Compatible Encoder, Body - Updates", 3.5),
+    L("Dependencies", 4.5), L("Security: OAuth2 với Password, Bearer và JWT", 4.5),
+    L("Middleware và CORS", 2.5), L("SQL (Relational) Databases", 4.5),
+    L("Bigger Applications - Multiple Files", 3.5),
+    L("Background Tasks, Metadata and Docs URLs, Static Files", 3), L("Testing và Debugging", 3.5),
+    L("Streamlit: Installation và Fundamentals", 3.5), L("Streamlit: First steps", 4),
+    L("Streamlit: triển khai lên Streamlit Community Cloud", 3),
+    L("Sản phẩm K4: web app có link công khai", 5)]},
+ {"id": "K5", "type": "core", "title": "Học máy cơ bản", "months": "09–10/2027", "hours": 110,
+  "prerequisites": ["K4"], "final_project": "Mô hình có tập validation, gắn vào app K4",
+  "sources": ["Google ML Crash Course", "MIT 6.036 Fall 2020, tuần 1–7", "MIT OCW 18.05 Spring 2022, Unit 1"],
+  "outline_note": "Tên module của ML Crash Course và tên tuần của 6.036 lấy từ trang nguồn. Hai module AutoML và Intro to Large Language Models không nằm trong K5 (phần LLM học ở R4 và K7). Nội dung 6.036 nằm trên MIT Open Learning Library, xem được không cần đăng nhập; làm bài chấm điểm thì cần tài khoản miễn phí.",
+  "lessons": [
+    L("ML Crash Course: Linear Regression", 4), L("ML Crash Course: Logistic Regression", 3.5),
+    L("ML Crash Course: Classification", 4), L("ML Crash Course: Working with Numerical Data", 4),
+    L("ML Crash Course: Working with Categorical Data", 3.5),
+    L("ML Crash Course: Datasets, Generalization, and Overfitting", 4),
+    L("ML Crash Course: Neural Networks", 4.5), L("ML Crash Course: Embeddings", 3.5),
+    L("ML Crash Course: Production ML Systems", 3), L("ML Crash Course: ML Fairness", 2.5),
+    L("18.05 Unit 1, Class 1–3: đếm, xác suất có điều kiện, Bayes", 3),
+    L("18.05 Unit 1, Class 4–6: biến ngẫu nhiên, kỳ vọng, phương sai", 3),
+    L("6.036 Week 1: Basics (bài đọc và exercises)", 4.5), L("6.036 Week 1: Homework 1", 4.5),
+    L("6.036 Week 2: Perceptrons (bài đọc và exercises)", 4.5), L("6.036 Week 2: lab và homework", 4.5),
+    L("6.036 Week 3: Features (bài đọc và exercises)", 4.5), L("6.036 Week 3: lab và homework", 4.5),
+    L("6.036 Week 4: Margin Maximization (bài đọc và exercises)", 4.5), L("6.036 Week 4: lab và homework", 4.5),
+    L("6.036 Week 5: Regression (bài đọc và exercises)", 4.5), L("6.036 Week 5: lab và homework", 4.5),
+    L("6.036 Week 6: Neural Networks I (bài đọc và exercises)", 4.5), L("6.036 Week 6: lab và homework", 4.5),
+    L("6.036 Week 7: Neural Networks II (bài đọc và exercises)", 4.5), L("6.036 Week 7: homework", 4),
+    L("Sản phẩm K5: mô hình có tập validation, gắn vào app K4", 5)]},
+ {"id": "K6", "type": "core", "title": "Học sâu cơ bản", "months": "11–12/2027", "hours": 60,
+  "prerequisites": ["K5"], "final_project": "Tinh chỉnh một mô hình nhỏ trên RTX 5070",
+  "sources": ["MIT 6.S191", "MIT 6.036 Fall 2020, tuần 8–13"],
+  "outline_note": "Ngày 21/12/2026 trang 6.S191 hiển thị lịch bản 2027 (04–08/01/2027), slide và video ghi coming soon; tên lecture và lab lấy từ lịch đó. Tên tuần của 6.036 lấy từ Open Learning Library.",
+  "lessons": [
+    L("6.S191 Lecture 1: Intro to Deep Learning", 4), L("6.S191 Lecture 2: Deep Sequence Modeling", 4),
+    L("6.S191 Software Lab 1: Deep Learning in Python; Music Generation", 5),
+    L("6.S191 Lecture 3: Deep Computer Vision", 4), L("6.S191 Lecture 4: Deep Generative Modeling", 4),
+    L("6.S191 Software Lab 2: Facial Detection Systems", 5),
+    L("6.S191 Lecture 5: Deep Reinforcement Learning", 3.5), L("6.S191 Lecture 6: New Frontiers", 3),
+    L("6.S191 Software Lab 3: Fine-Tune an LLM, You Must!", 5),
+    L("6.036 Week 8: Convolutional Neural Networks", 4.5),
+    L("6.036 Week 9: State Machines and Markov Decision Processes", 3.5),
+    L("6.036 Week 10: Reinforcement Learning", 3.5), L("6.036 Week 11: Recurrent Neural Networks", 4.5),
+    L("Sản phẩm K6: tinh chỉnh một mô hình nhỏ trên RTX 5070", 5)]},
+ {"id": "K7", "type": "core", "title": "Ứng dụng LLM và AI agent", "months": "01–02/2028", "hours": 70,
+  "prerequisites": ["K6"], "final_project": "Agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử",
+  "sources": ["Hugging Face LLM Course chương 1–4", "Hugging Face Agents Course", "Gemini API quickstart"],
+  "outline_note": "Mục của chương 1 và 2 LLM Course đã thấy trên trang; mục của chương 3 và 4 chưa thấy, sẽ chốt khi soạn. Agents Course cần tài khoản Hugging Face miễn phí. Gemini API cần API key.",
+  "lessons": [
+    L("LLM Course chương 1: Transformer models, phần 1", 3.5), L("LLM Course chương 1: Transformer models, phần 2", 3.5),
+    L("LLM Course chương 2: Using 🤗 Transformers, phần 1", 4), L("LLM Course chương 2: Using 🤗 Transformers, phần 2", 4),
+    L("LLM Course chương 3: Fine-tuning a pretrained model, phần 1", 4.5),
+    L("LLM Course chương 3: Fine-tuning a pretrained model, phần 2", 4.5),
+    L("LLM Course chương 4: Sharing models and tokenizers", 3.5),
+    L("Agents Course Unit 1: Introduction to Agents, phần 1", 4), L("Agents Course Unit 1: Introduction to Agents, phần 2", 4),
+    L("Agents Course Unit 2.1: The smolagents framework", 4.5), L("Agents Course Unit 2.2: The LlamaIndex framework", 4),
+    L("Agents Course Unit 2.3: The LangGraph framework", 4.5), L("Agents Course Unit 3: Use Case for Agentic RAG", 4.5),
+    L("Agents Course Unit 4: Final Project - Create, Test, and Certify Your Agent", 5),
+    L("Gemini API quickstart", 3), L("Sản phẩm K7: agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử", 5)]},
+ {"id": "K8", "type": "core", "title": "Demo, thuyết trình, an toàn cho ứng dụng AI", "months": "03/2028", "hours": 40,
+  "prerequisites": ["K7"], "final_project": "Video demo 3 phút, 10 ca thử prompt injection",
+  "sources": ["MIT OCW RES.16-9960 Spring 2026", "OWASP Top 10 for LLM Applications", "PortSwigger Web LLM attacks"],
+  "outline_note": "Chọn 3 trong 13 trang của RES.16-9960 liên quan tới demo và thuyết trình. Mười rủi ro OWASP theo bản 2025 đang hiển thị trên trang.",
+  "lessons": [
+    L("RES.16-9960: Effective Presentations", 4), L("RES.16-9960: Figure Design", 3),
+    L("RES.16-9960: Websites and Portfolios", 3), L("OWASP LLM01:2025 Prompt Injection", 4),
+    L("OWASP LLM02 Sensitive Information Disclosure và LLM07 System Prompt Leakage", 3),
+    L("OWASP LLM05 Improper Output Handling và LLM06 Excessive Agency", 3.5),
+    L("OWASP LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses", 3),
+    L("OWASP LLM09 Misinformation và LLM10 Unbounded Consumption", 2.5),
+    L("PortSwigger Web LLM attacks: lý thuyết", 4), L("PortSwigger Web LLM attacks: labs", 4),
+    L("Sản phẩm K8: video demo 3 phút, 10 ca thử prompt injection", 5)]},
+ {"id": "R1", "type": "branch", "title": "Dữ liệu Trái đất và khí hậu", "months": "sau K3", "hours": 15,
+  "prerequisites": ["K3"], "final_project": "Phân tích ngắn một bộ dữ liệu Trái đất",
+  "for_contests": ["NASA Space Apps"],
+  "sources": ["NASA Earthdata", "MIT Climate Portal"],
+  "outline_note": "Trang chủ Earthdata đọc được không kèm link tới từng mục; dàn bài phần Earthdata là dự kiến và phải mở lại từng trang khi soạn.",
+  "lessons": [
+    L("NASA Earthdata: tìm dữ liệu theo chủ đề", 3), L("NASA Earthdata: tải và đọc một bộ dữ liệu", 3.5),
+    L("MIT Climate Portal: Climate Primer", 3), L("MIT Climate Portal: Explainers chọn lọc", 2.5),
+    L("Sản phẩm R1: phân tích ngắn một bộ dữ liệu Trái đất", 3)]},
+ {"id": "R2", "type": "branch", "title": "Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất", "months": "sau K2", "hours": 25,
+  "prerequisites": ["K2"], "final_project": "Hồ sơ đề xuất cho một ý tưởng dự thi",
+  "for_contests": ["Cuộc thi yêu cầu hồ sơ đề xuất hoặc mô hình kinh doanh"],
+  "sources": ["MIT OCW 15.390 Spring 2013"],
+  "outline_note": "Gom 12 video trong trang Video Tutorials của 15.390 theo thứ tự.",
+  "lessons": [
+    L("15.390 Lecture 1–2: What is Entrepreneurship; What is Innovation", 3),
+    L("15.390 Lecture 3–5: Varieties of Innovation; Three Ways to Start a Company; Six Myths of Entrepreneurship", 3),
+    L("15.390 Lecture 6–7: How to Do Market Segmentation; What is a Beachhead Market", 4),
+    L("15.390 Lecture 8–10: Our Passion for Entrepreneurship at MIT; Market Segmentation with SensAble Technologies", 3.5),
+    L("15.390 Lecture 11–12: From Passion to Idea or Technology; What Makes a Business", 3.5),
+    L("15.390 Lecture Notes và Assignments: kinh tế đơn vị của một ý tưởng", 3.5),
+    L("Sản phẩm R2: hồ sơ đề xuất cho một ý tưởng dự thi", 4.5)]},
+ {"id": "R3", "type": "branch", "title": "Fintech và trải nghiệm khách hàng ngân hàng", "months": "sau K5", "hours": 20,
+  "prerequisites": ["K5"], "final_project": "Bản phân tích một hành trình khách hàng ngân hàng",
+  "for_contests": ["Hackathon về fintech, ngân hàng"],
+  "sources": ["MIT OCW 15.S08 Spring 2020"],
+  "outline_note": "Chọn 7 trong 12 class của 15.S08; tên class lấy từ trang khoá học.",
+  "lessons": [
+    L("15.S08 Class 1: Intro & Key Technological Trends", 2.5), L("15.S08 Class 2: AI & Machine Learning", 2.5),
+    L("15.S08 Class 3: AI in Finance", 3), L("15.S08 Class 4: Open API & Marketing Channels", 2.5),
+    L("15.S08 Class 6: Payments", 2.5), L("15.S08 Class 7: Credit & Lending", 2.5),
+    L("15.S08 Class 8: Challenger Banks", 2),
+    L("Sản phẩm R3: bản phân tích một hành trình khách hàng ngân hàng", 2.5)]},
+ {"id": "R4", "type": "branch", "title": "Công cụ AI và viết prompt", "months": "sau K1", "hours": 10,
+  "prerequisites": ["K1"], "final_project": "Bộ prompt có ca thử cho một tác vụ học tập",
+  "for_contests": ["Mọi cuộc thi có dùng công cụ AI"],
+  "sources": ["Phần LLM của Google ML Crash Course", "Gemini API quickstart"],
+  "outline_note": "Gemini API cần API key lấy qua AI Studio; trang quickstart không mô tả hạn mức miễn phí, cần kiểm tra lại khi soạn.",
+  "lessons": [
+    L("ML Crash Course: Intro to Large Language Models", 3.5), L("Gemini API quickstart", 3),
+    L("Sản phẩm R4: bộ prompt có ca thử cho một tác vụ học tập", 3.5)]},
+ {"id": "R5", "type": "branch", "title": "An ninh mạng, tấn công và phòng thủ hệ thống AI", "months": "sau K8", "hours": 40,
+  "prerequisites": ["K8"], "final_project": "Báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
+  "for_contests": ["CTF và cuộc thi an ninh mạng"],
+  "sources": ["picoCTF", "PortSwigger Web LLM attacks"],
+  "outline_note": "picoCTF cần tài khoản. Tên chương của picoPrimer và nhóm bài của picoGym chưa đọc được từ trang, nên dàn bài chỉ đánh số phần; sẽ đặt tên khi soạn.",
+  "lessons": [
+    L("picoCTF: Get Started và picoPrimer, phần 1", 4), L("picoPrimer, phần 2", 4), L("picoPrimer, phần 3", 4),
+    L("picoPrimer, phần 4", 4), L("picoGym, nhóm bài thứ nhất", 4), L("picoGym, nhóm bài thứ hai", 4),
+    L("picoGym, nhóm bài thứ ba", 4), L("PortSwigger Web LLM attacks: các lab còn lại", 3.5),
+    L("PortSwigger: AI-powered scanner vulnerabilities", 3.5),
+    L("Sản phẩm R5: báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng", 5)]},
+ {"id": "R6", "type": "branch", "title": "Đóng gói bằng container", "months": "sau K4", "hours": 12,
+  "prerequisites": ["K4"], "final_project": "App K4 chạy trong container",
+  "for_contests": ["Cuộc thi yêu cầu nộp ứng dụng đóng gói"],
+  "sources": ["Docker: Get started with Docker containers"],
+  "outline_note": "Bốn bước của learning path lấy từ trang nguồn.",
+  "lessons": [
+    L("Docker: What is a container?", 2), L("Docker: Run your first container", 2.5),
+    L("Docker: Keep data with volumes and bind mounts", 2.5),
+    L("Docker: Run a multi-container app with Compose", 3),
+    L("Sản phẩm R6: app K4 chạy trong container", 2.5)]},
+ {"id": "R7", "type": "branch", "title": "Tối ưu độ chính xác và tốc độ suy luận", "months": "sau K6", "hours": 20,
+  "prerequisites": ["K6"], "final_project": "Báo cáo đo độ chính xác và tốc độ suy luận trước và sau tối ưu",
+  "for_contests": ["Cuộc thi chấm theo độ chính xác hoặc tốc độ mô hình"],
+  "sources": ["MIT 6.036", "MIT 6.S191", "Kaggle Learn Intermediate Machine Learning"],
+  "outline_note": "Tên bài của Kaggle Learn Intermediate Machine Learning chưa đọc được từ trang Kaggle; dàn bài chỉ đánh số phần.",
+  "lessons": [
+    L("Kaggle Learn Intermediate Machine Learning, phần 1", 3), L("Kaggle Learn Intermediate Machine Learning, phần 2", 3),
+    L("Kaggle Learn Intermediate Machine Learning, phần 3", 3),
+    L("6.036 Week 7: Neural Networks II, đọc lại theo hướng tối ưu huấn luyện", 3.5),
+    L("6.S191 Lecture 6: New Frontiers, đọc lại theo hướng tốc độ suy luận", 3),
+    L("Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận", 4.5)]},
+]
+
+
+def main():
+    modules = []
+    for order, plan in enumerate(PLAN, 1):
+        mid = plan["id"]
+        entry = {k: plan[k] for k in ("id", "type", "title", "months", "hours", "prerequisites", "final_project", "sources")}
+        entry["order"] = order
+        entry["for_contests"] = plan.get("for_contests", [m["title"] for m in MILESTONES] if plan["type"] == "core" else [])
+        path = ROOT / "content" / "modules" / f"{mid}.json"
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            entry["status"] = "soan_xong"
+            entry["outline_note"] = ""
+            entry["lessons"] = [{"id": x["id"], "title": x["title"], "hours": x["hours"], "order": x["order"]} for x in data["lessons"]]
+        else:
+            entry["status"] = "du_kien"
+            entry["outline_note"] = plan["outline_note"]
+            entry["lessons"] = [{"id": f"{mid}-B{i:02d}", "title": t, "hours": h, "order": i}
+                                for i, (t, h) in enumerate(plan["lessons"], 1)]
+        total = sum(x["hours"] for x in entry["lessons"])
+        assert abs(total - plan["hours"]) <= 0.1 * plan["hours"] + 1e-9, (mid, total, plan["hours"])
+        entry["lesson_hours"] = total
+        modules.append(entry)
+    index = {"updated": "2026-12-21", "milestones": MILESTONES, "modules": modules}
+    out = ROOT / "content" / "index.json"
+    out.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for m in modules:
+        print(f"{m['id']:>3} {m['status']:<9} {len(m['lessons']):>2} bài {m['lesson_hours']:>6} / {m['hours']} giờ")
+    print("tổng:", sum(len(m["lessons"]) for m in modules), "bài,", sum(m["lesson_hours"] for m in modules), "giờ")
+
+
+if __name__ == "__main__":
+    main()

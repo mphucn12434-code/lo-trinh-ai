@@ -1,0 +1,9 @@
+Đã thêm: an_trua 35000
+Đã thêm: sach 120000
+Số tiền phải là số nguyên
+Đã thêm: an_trua 40000
+Lệnh không hợp lệ
+Tổng: 195000
+an_trua: 75000
+sach: 120000
+Đã lưu 3 dòng vào expenses.csv

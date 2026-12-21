@@ -1,0 +1,2567 @@
+{
+  "id": "K1",
+  "type": "core",
+  "title": "Python nền tảng",
+  "order": 1,
+  "months": "01–03/2027",
+  "hours": 110,
+  "prerequisites": [],
+  "for_contests": [
+    "Thi thử 1 (cuối 06/2027)",
+    "NASA Space Apps (dự kiến 10–11/2027)",
+    "Thi thử 2 (cuối 02/2028)",
+    "GDGoC Hackathon Vietnam (dự kiến 02–05/2028)"
+  ],
+  "goal": "Viết được chương trình Python có cấu trúc: dùng hàm, list, dict, class, xử lý lỗi, đọc ghi file, và đánh giá được độ phức tạp của mã mình viết.",
+  "final_project": "Một chương trình dòng lệnh từ 200 dòng, đọc và ghi dữ liệu CSV. Gợi ý đề tài: sổ chi tiêu cá nhân, sổ điểm học kỳ hoặc nhật ký giờ học. Chương trình nhận lệnh từ bàn phím, lưu dữ liệu giữa các lần chạy, có ít nhất một báo cáo tổng hợp, và không dừng đột ngột khi người dùng nhập sai.",
+  "project_rubric": [
+    "Chạy được (2 điểm): khởi động không lỗi trên Python 3, có hướng dẫn dùng trong README hoặc lệnh help.",
+    "Đọc ghi CSV (2 điểm): dữ liệu được lưu khi thoát và nạp lại khi mở; file chưa tồn tại không gây lỗi.",
+    "Cấu trúc (2 điểm): từ 200 dòng, chia thành hàm hoặc class có docstring; phần xử lý dữ liệu tách khỏi phần nhập xuất.",
+    "Xử lý lỗi (1,5 điểm): lệnh sai, số sai, dòng CSV hỏng đều được báo rõ và chương trình chạy tiếp.",
+    "Báo cáo (1,5 điểm): có ít nhất một phép tổng hợp theo nhóm, dùng dict.",
+    "Kiểm thử (1 điểm): có ít nhất 8 ca thử bằng assert cho các hàm xử lý dữ liệu."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 27 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Đọc ghi CSV phải đạt đủ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Biểu thức 2 ** 3 ** 2 có giá trị bao nhiêu?",
+      "choices": [
+        "64",
+        "512",
+        "36",
+        "Báo lỗi cú pháp"
+      ],
+      "answer": "512",
+      "explanation": "Toán tử ** kết hợp từ phải sang trái: 3 ** 2 = 9, rồi 2 ** 9 = 512."
+    },
+    {
+      "question": "Với s = \"Python\", s[1:4] là gì?",
+      "choices": [
+        "\"Pyt\"",
+        "\"yth\"",
+        "\"ytho\"",
+        "\"tho\""
+      ],
+      "answer": "\"yth\"",
+      "explanation": "Slice lấy từ vị trí 1 đến trước vị trí 4, tức các ký tự ở vị trí 1, 2, 3."
+    },
+    {
+      "question": "range(2, 11, 3) sinh ra những số nào?",
+      "choices": [
+        "2, 5, 8",
+        "2, 5, 8, 11",
+        "3, 6, 9",
+        "2, 3, 4, ..., 10"
+      ],
+      "answer": "2, 5, 8",
+      "explanation": "Bắt đầu từ 2, mỗi lần cộng 3, và dừng trước 11."
+    },
+    {
+      "question": "Một hàm không có lệnh return thì lời gọi hàm trả về gì?",
+      "choices": [
+        "0",
+        "Chuỗi rỗng",
+        "None",
+        "Báo lỗi"
+      ],
+      "answer": "None",
+      "explanation": "Hàm kết thúc mà không gặp return sẽ trả về None."
+    },
+    {
+      "question": "Cho a = [1, 2]; b = a; b.append(3). Lệnh print(a) in ra gì?",
+      "choices": [
+        "[1, 2]",
+        "[1, 2, 3]",
+        "[3]",
+        "Báo lỗi"
+      ],
+      "answer": "[1, 2, 3]",
+      "explanation": "b = a tạo alias: hai tên cùng trỏ một list, nên thay đổi qua b cũng thấy qua a."
+    },
+    {
+      "question": "Lệnh int(\"abc\") gây ra exception nào?",
+      "choices": [
+        "TypeError",
+        "NameError",
+        "ValueError",
+        "IndexError"
+      ],
+      "answer": "ValueError",
+      "explanation": "Đối số có đúng type (str) nhưng giá trị không biểu diễn một số nguyên."
+    },
+    {
+      "question": "Object nào sau đây không dùng làm key của dict được?",
+      "choices": [
+        "Số nguyên 5",
+        "Chuỗi \"id\"",
+        "Tuple (1, 2)",
+        "List [1, 2]"
+      ],
+      "answer": "List [1, 2]",
+      "explanation": "Key phải là object immutable. List là mutable nên không hash được."
+    },
+    {
+      "question": "Lệnh print(obj) gọi method nào của obj để lấy chuỗi hiển thị?",
+      "choices": [
+        "__init__",
+        "__str__",
+        "__add__",
+        "__eq__"
+      ],
+      "answer": "__str__",
+      "explanation": "print gọi str(obj), và str(obj) gọi obj.__str__()."
+    },
+    {
+      "question": "Hai vòng lặp lồng nhau, vòng ngoài chạy n lần, vòng trong chạy i lần ở lượt thứ i. Độ phức tạp là gì?",
+      "choices": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(2ⁿ)"
+      ],
+      "answer": "O(n²)",
+      "explanation": "Tổng số bước là 0 + 1 + ... + (n - 1) = n(n - 1)/2, bậc tăng là n²."
+    },
+    {
+      "question": "Bisection search trên một list đã sắp xếp có 1 000 000 phần tử cần nhiều nhất khoảng bao nhiêu lần xét phần tử?",
+      "choices": [
+        "20",
+        "1000",
+        "500 000",
+        "1 000 000"
+      ],
+      "answer": "20",
+      "explanation": "Mỗi lần xét loại một nửa số phần tử còn lại; 2²⁰ lớn hơn 1 000 000 nên 20 lần là đủ."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "K1-B01",
+      "order": 1,
+      "title": "Python, object, type và biến",
+      "hours": 4,
+      "objective": "Chạy được chương trình Python đầu tiên và giải thích được object, type, biểu thức, phép gán.",
+      "key_points": [
+        "Phân biệt declarative knowledge và imperative knowledge",
+        "Xác định type của một giá trị bằng type()",
+        "Tính đúng biểu thức có //, %, ** theo thứ tự ưu tiên",
+        "Gán và gán lại biến, giải thích binding",
+        "Chạy file .py trong IDE và đọc kết quả ở console"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 1: Introduction",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+        "part": "Lecture 1: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "part": "3.1.1. Numbers",
+          "why": "Thêm ví dụ về phép chia, luỹ thừa và kiểu int, float khi dùng Python như máy tính.",
+          "verified": true
+        },
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/",
+          "part": "Chapter 2: Variables and Statements (mở từ mục lục)",
+          "why": "Giải thích lại biến và câu lệnh gán bằng sơ đồ trạng thái.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 1",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+          "part": "Finger Exercise của Lecture 1, có file lời giải của nguồn"
+        },
+        {
+          "title": "Problem Set 0",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+          "part": "Problem Set 0 (không chấm điểm): cài đặt môi trường và chạy chương trình đầu tiên"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Chưa chạy máy, ghi giá trị và type của từng biểu thức: 7 // 2, 7 / 2, 7 % 2, 2 ** 3 ** 2, int(3.9), 3 == 3.0, round(2.567, 1). Sau đó chạy để đối chiếu.",
+          "hint": "Toán tử ** kết hợp từ phải sang trái. int() cắt phần thập phân, không làm tròn.",
+          "solution": "Bước 1: 7 // 2 là chia lấy phần nguyên, được 3 (int). Bước 2: 7 / 2 luôn cho float, được 3.5. Bước 3: 7 % 2 là số dư, được 1 (int). Bước 4: 2 ** 3 ** 2 tính 3 ** 2 = 9 trước, rồi 2 ** 9 = 512 (int). Bước 5: int(3.9) cắt phần thập phân, được 3. Bước 6: 3 == 3.0 so sánh giá trị nên là True (bool). Bước 7: round(2.567, 1) được 2.6 (float).",
+          "solution_file": "content/solutions/K1-B01/e1.py",
+          "rubric": "Đúng cả giá trị và type của mỗi biểu thức: 1 điểm mỗi ý, tối đa 7. Đạt khi được từ 6 điểm và giải thích được vì sao 2 ** 3 ** 2 không phải 64.",
+          "tested": true
+        },
+        {
+          "id": "K1-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Một bài chạy thử mô hình mất 3725 giây. Viết chương trình đổi số giây này ra giờ, phút, giây và in theo dạng: 1 giờ 2 phút 5 giây. Chỉ dùng biến, // và %.",
+          "hint": "Một giờ có 3600 giây. Số giây còn lại sau khi lấy hết giờ là total % 3600.",
+          "solution": "Bước 1: gán total = 3725. Bước 2: hours = total // 3600 được 1. Bước 3: phần còn lại total % 3600 = 125; minutes = 125 // 60 được 2. Bước 4: seconds = total % 60 được 5. Bước 5: in ba giá trị kèm đơn vị. Thử lại với total = 86399 phải ra 23 giờ 59 phút 59 giây.",
+          "solution_file": "content/solutions/K1-B01/e2.py",
+          "rubric": "Kết quả đúng với 3725 (4 điểm) và với 86399 (3 điểm). Không gõ tay các số 1, 2, 5 vào lệnh print (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Một vật rơi tự do từ độ cao h = 20 m, g = 9.8 m/s². Tính thời gian chạm đất t = (2h/g) ** 0.5 và vận tốc lúc chạm đất v = g·t, in hai số làm tròn 2 chữ số. Sau đó gán lại h = 45 và in t ngay lập tức. Giải thích vì sao t chưa đổi, rồi tính lại cho đúng.",
+          "hint": "Phép gán t = ... tính biểu thức bên phải một lần rồi gắn tên t với kết quả. Tên t không ghi nhớ công thức.",
+          "solution": "Bước 1: gán g, h rồi tính t và v; in ra 2.02 và 19.8. Bước 2: gán h = 45 rồi in t, vẫn là 2.02 vì t đang gắn với giá trị đã tính từ h cũ. Bước 3: tính lại t và v bằng đúng hai dòng công thức; in ra 3.03 và 29.7. Kết luận: muốn kết quả mới thì phải chạy lại phép gán.",
+          "solution_file": "content/solutions/K1-B01/e3.py",
+          "rubric": "Hai cặp kết quả đúng (2 điểm mỗi cặp). Dòng in thứ hai cho thấy t chưa đổi (2 điểm). Lời giải thích nêu được rằng phép gán không tạo liên kết công thức (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao 7 / 2 và 7 // 2 cho hai type khác nhau?",
+        "Sau lệnh x = 5 rồi y = x rồi x = 9, y bằng bao nhiêu?",
+        "Tên biến nào hợp lệ: 2nd_try, second_try, second-try?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "K1-B02",
+      "order": 2,
+      "title": "String, nhập xuất và rẽ nhánh",
+      "hours": 4,
+      "objective": "Viết được chương trình nhận dữ liệu từ bàn phím, xử lý string và chọn nhánh bằng if/elif/else.",
+      "key_points": [
+        "Lấy ký tự và đoạn con của string bằng index và slice",
+        "Đọc dữ liệu bằng input() và đổi type bằng int(), float()",
+        "Định dạng kết quả bằng f-string",
+        "Viết điều kiện với toán tử so sánh và and, or, not",
+        "Dùng if/elif/else với thụt lề đúng"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 2: Strings, Input/Output, Branching",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+        "part": "Lecture 2: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "part": "3.1.2. Text",
+          "why": "Bảng index dương, index âm và thêm ví dụ slice.",
+          "verified": true
+        },
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "part": "4.1. if Statements",
+          "why": "Cú pháp chính thức của if, elif, else.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 2",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+          "part": "Finger Exercise của Lecture 2, có file lời giải của nguồn"
+        },
+        {
+          "title": "Problem Set 1",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+          "part": "Problem Set 1 và file code kèm theo"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B02-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Cho s = \"OpenCourseWare\". Viết chương trình in lần lượt: độ dài của s, ký tự đầu, ký tự cuối, đoạn s[4:10], s viết ngược, và kết quả của biểu thức \"Ware\" in s. Hãy dự đoán trước khi chạy.",
+          "hint": "Index bắt đầu từ 0. Slice s[a:b] lấy từ vị trí a đến trước vị trí b. Bước âm -1 đi ngược.",
+          "solution": "Bước 1: len(s) là 14. Bước 2: s[0] là O, s[-1] là e. Bước 3: s[4:10] lấy các vị trí 4 đến 9, được Course. Bước 4: s[::-1] được eraWesruoCnepO. Bước 5: \"Ware\" in s là True.",
+          "solution_file": "content/solutions/K1-B02/e1.py",
+          "rubric": "Mỗi dòng in đúng: 1,5 điểm, tối đa 9. Dự đoán trước khi chạy đúng ít nhất 4 trên 6 dòng: 1 điểm.",
+          "tested": true
+        },
+        {
+          "id": "K1-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết chương trình nhập một điểm hệ 10 rồi in xếp loại: từ 8.5 là A, từ 7.0 là B, từ 5.5 là C, từ 4.0 là D, còn lại là F. Điểm ngoài khoảng 0 đến 10 thì in \"Điểm không hợp lệ\". Dòng kết quả có dạng: Điểm 7.25 xếp loại B.",
+          "hint": "Kiểm tra điểm không hợp lệ trước. Sau đó xét từ ngưỡng cao xuống thấp bằng elif để không phải viết điều kiện kép.",
+          "solution": "Bước 1: score = float(input(...)). Bước 2: nhánh đầu kiểm tra score < 0 or score > 10. Bước 3: các nhánh elif lần lượt so với 8.5, 7.0, 5.5, 4.0 và gán grade. Bước 4: nhánh else gán F. Bước 5: in bằng f-string. Vì xét từ cao xuống, đến nhánh 7.0 thì đã chắc chắn score < 8.5.",
+          "solution_file": "content/solutions/K1-B02/e2.py",
+          "rubric": "Đúng ở các ngưỡng 8.5, 7.0, 5.5, 4.0 và ngay dưới ngưỡng (5 điểm). Bắt được điểm ngoài khoảng (2 điểm). Dùng elif, không lặp điều kiện thừa (2 điểm). Dùng f-string (1 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết chương trình nhập một năm. Nếu chuỗi nhập không phải toàn chữ số thì in \"Hãy nhập một số nguyên dương\". Ngược lại, in năm đó có nhuận không và tháng 2 có bao nhiêu ngày. Quy tắc: chia hết cho 4 và không chia hết cho 100, hoặc chia hết cho 400.",
+          "hint": "Phương thức text.isdigit() trả True khi mọi ký tự là chữ số. Kiểm tra nó trước khi gọi int().",
+          "solution": "Bước 1: đọc text bằng input(). Bước 2: nếu not text.isdigit() thì in thông báo và dừng. Bước 3: year = int(text). Bước 4: điều kiện nhuận là (year % 4 == 0 and year % 100 != 0) or year % 400 == 0. Bước 5: in kết quả bằng f-string. Kiểm tra: 2100 không nhuận, 2000 nhuận, 2028 nhuận, 2027 không nhuận.",
+          "solution_file": "content/solutions/K1-B02/e3.py",
+          "rubric": "Đúng với 2100, 2000, 2028, 2027 (1,5 điểm mỗi năm). Nhập \"abc\" không làm chương trình báo lỗi (2 điểm). Điều kiện viết bằng and, or trong một biểu thức (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "input() trả về type gì, kể cả khi người dùng gõ số?",
+        "s[2:5] có bao nhiêu ký tự?",
+        "Khi nào nhánh else của một chuỗi if/elif được chạy?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B01"
+      ]
+    },
+    {
+      "id": "K1-B03",
+      "order": 3,
+      "title": "Vòng lặp while và for",
+      "hours": 4,
+      "objective": "Dùng được while, for và range() để lặp, biết khi nào chọn loại nào và tránh lặp vô hạn.",
+      "key_points": [
+        "Viết vòng while có điều kiện dừng và bước cập nhật",
+        "Dùng for với range(start, stop, step)",
+        "Tích luỹ kết quả bằng biến đếm và biến tổng",
+        "Dừng sớm bằng break",
+        "Nhận ra và sửa vòng lặp vô hạn"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 3: Iteration",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-3-iteration/",
+        "part": "Lecture 3: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "part": "4.2. for Statements, 4.3. The range() Function, 4.4. break and continue Statements",
+          "why": "Mô tả chính thức của for, range() và break, kèm ví dụ ngắn.",
+          "verified": true
+        },
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/introduction.html",
+          "part": "3.2. First Steps Towards Programming",
+          "why": "Một ví dụ while hoàn chỉnh được giải thích từng dòng.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 3",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-3-iteration/",
+          "part": "Finger Exercise của Lecture 3, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B03-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Dự đoán kết quả in ra của ba đoạn sau rồi chạy để đối chiếu: (1) in i với i trong range(2, 11, 3); (2) đếm số lần lặp của range(5, 0, -2) rồi in số đếm; (3) bắt đầu x = 1, lặp x = x * 3 khi x < 50, rồi in x.",
+          "hint": "range không bao gồm giá trị stop. Với đoạn (3), ghi lại x sau mỗi vòng.",
+          "solution": "Bước 1: range(2, 11, 3) sinh 2, 5, 8. Bước 2: range(5, 0, -2) sinh 5, 3, 1 nên đếm được 3. Bước 3: x lần lượt là 3, 9, 27, 81; vòng lặp dừng khi x = 81 vì 81 không nhỏ hơn 50.",
+          "solution_file": "content/solutions/K1-B03/e1.py",
+          "rubric": "Dự đoán đúng mỗi đoạn: 3 điểm. Giải thích được vì sao đoạn (3) in 81 chứ không phải 27: 1 điểm.",
+          "tested": true
+        },
+        {
+          "id": "K1-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Tính tổng mọi số nguyên dương nhỏ hơn 100 chia hết cho 3 hoặc cho 5. In ra tổng.",
+          "hint": "Dùng một biến total bắt đầu từ 0 và một vòng for qua range(1, 100). Số chia hết cho cả 3 và 5 chỉ được cộng một lần.",
+          "solution": "Bước 1: total = 0. Bước 2: lặp k từ 1 đến 99. Bước 3: nếu k % 3 == 0 or k % 5 == 0 thì cộng k vào total. Bước 4: in total, được 2318. Kiểm tra tay: bội của 3 cộng lại là 1683, bội của 5 là 950, bội của 15 bị tính hai lần là 315; 1683 + 950 - 315 = 2318.",
+          "solution_file": "content/solutions/K1-B03/e2.py",
+          "rubric": "Kết quả 2318 (5 điểm). Dùng or trong một điều kiện, không cộng trùng bội của 15 (3 điểm). Đổi được giới hạn 100 thành biến n (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Dãy Collatz: bắt đầu từ n; nếu n chẵn thì chia đôi, nếu lẻ thì thay bằng 3n + 1; lặp đến khi n = 1. Với n = 27, in số bước cần thiết và giá trị lớn nhất dãy đạt tới.",
+          "hint": "Chưa biết trước số lần lặp nên dùng while. Giữ thêm một biến ghi giá trị lớn nhất đã gặp.",
+          "solution": "Bước 1: steps = 0, biggest = n. Bước 2: lặp khi n != 1. Bước 3: trong vòng lặp, cập nhật n theo chẵn lẻ, dùng // để n luôn là int. Bước 4: tăng steps; nếu n > biggest thì cập nhật biggest. Bước 5: in steps và biggest, được 111 và 9232.",
+          "solution_file": "content/solutions/K1-B03/e3.py",
+          "rubric": "Kết quả 111 và 9232 (6 điểm). Dùng // thay vì / (2 điểm). Giải thích được vì sao dùng while chứ không dùng for (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "range(1, 10, 2) sinh những số nào?",
+        "Điều gì xảy ra nếu quên cập nhật biến điều kiện trong while?",
+        "Khi nào nên dùng for thay cho while?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B02"
+      ]
+    },
+    {
+      "id": "K1-B04",
+      "order": 4,
+      "title": "Lặp qua string, guess-and-check và số nhị phân",
+      "hours": 4,
+      "objective": "Duyệt được từng ký tự của string, giải bài toán bằng guess-and-check và đổi số giữa hệ 10 và hệ 2.",
+      "key_points": [
+        "Lặp trực tiếp qua ký tự bằng for ch in s",
+        "Giải bài toán bằng thử lần lượt mọi khả năng (guess-and-check)",
+        "Nêu được giới hạn của guess-and-check",
+        "Đổi số nguyên từ hệ 10 sang hệ 2 và ngược lại",
+        "Giải thích vì sao máy tính lưu số ở hệ 2"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 4: Loops over Strings, Guess-and-Check, Binary",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-4-loops-over-strings-guess-and-check-binary/",
+        "part": "Lecture 4: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 3: String manipulation, guess-and-check, approximations, bisection (slides)",
+          "why": "Cùng chủ đề guess-and-check, trình bày gọn hơn trong một bộ slide của khoá tiền thân.",
+          "verified": true
+        },
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/chap07.html",
+          "part": "7.1. Loops and strings, 7.4. Looping and counting",
+          "why": "Thêm ví dụ lặp qua string và đếm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 4",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-4-loops-over-strings-guess-and-check-binary/",
+          "part": "Finger Exercise của Lecture 4, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B04-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Đếm số nguyên âm (a, e, i, o, u, không phân biệt hoa thường) trong chuỗi \"Introduction to Computer Science\" bằng một vòng for qua từng ký tự.",
+          "hint": "Đổi chuỗi về chữ thường bằng .lower() trước khi lặp. Dùng toán tử in để kiểm tra ký tự có thuộc \"aeiou\" không.",
+          "solution": "Bước 1: count = 0. Bước 2: for ch in s.lower(). Bước 3: nếu ch in \"aeiou\" thì tăng count. Bước 4: in count, được 12 (Introduction có 5, to có 1, Computer có 3, Science có 3).",
+          "solution_file": "content/solutions/K1-B04/e1.py",
+          "rubric": "Kết quả 12 (5 điểm). Lặp trực tiếp qua ký tự, không dùng index (3 điểm). Xử lý được chữ hoa (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Bài toán cổ: vừa gà vừa chó có 36 con, đếm được 100 chân. Dùng guess-and-check để tìm số gà và số chó. Chương trình phải in \"Không có nghiệm\" nếu không tìm được (thử đổi 100 thành 101).",
+          "hint": "Thử số chó từ 0 đến 36; số gà là phần còn lại. Dùng một biến found để biết đã tìm thấy hay chưa.",
+          "solution": "Bước 1: lặp dogs từ 0 đến 36. Bước 2: chickens = 36 - dogs. Bước 3: nếu 4 * dogs + 2 * chickens == 100 thì in kết quả và đặt found = True. Bước 4: sau vòng lặp, nếu not found thì in \"Không có nghiệm\". Kết quả: 22 gà, 14 chó. Kiểm tra: 22 + 14 = 36 và 44 + 56 = 100.",
+          "solution_file": "content/solutions/K1-B04/e2.py",
+          "rubric": "Kết quả 22 gà, 14 chó (5 điểm). In \"Không có nghiệm\" khi số chân là 101 (3 điểm). Không giải phương trình bằng tay rồi in đáp số (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Không dùng bin(), đổi n = 2027 sang hệ 2 bằng cách chia liên tiếp cho cơ số và ghép các số dư. Sau đó đổi chuỗi vừa có về lại hệ 10 để kiểm tra. Cuối cùng lặp lại phép đổi với cơ số 8.",
+          "hint": "Số dư tìm được sau cùng là chữ số đứng đầu, nên ghép số dư mới vào bên trái chuỗi. Khi đổi ngược: value = value * base + chữ số.",
+          "solution": "Bước 1: m = n, digits rỗng. Bước 2: khi m > 0, ghép str(m % base) vào trước digits rồi m = m // base. Bước 3: với base 2 được 11111101011. Bước 4: đổi ngược bằng vòng for qua từng ký tự, được 2027. Bước 5: với base 8 được 3753. Kiểm tra tay: 3·512 + 7·64 + 5·8 + 3 = 2027.",
+          "solution_file": "content/solutions/K1-B04/e3.py",
+          "rubric": "Chuỗi hệ 2 đúng (4 điểm). Đổi ngược ra 2027 (3 điểm). Chuỗi hệ 8 đúng (2 điểm). Nhận xét được rằng đoạn mã bị lặp lại và nên gom thành hàm ở bài 7 (1 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Guess-and-check cần điều kiện gì để chắc chắn dừng?",
+        "Số 13 viết ở hệ 2 là gì?",
+        "Vì sao ghép số dư vào bên trái chứ không phải bên phải?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B03"
+      ]
+    },
+    {
+      "id": "K1-B05",
+      "order": 5,
+      "title": "Số float và phương pháp xấp xỉ",
+      "hours": 4,
+      "objective": "Giải thích được sai số của float và tìm nghiệm gần đúng bằng cách tăng dần một bước nhỏ.",
+      "key_points": [
+        "Giải thích vì sao 0.1 không biểu diễn chính xác ở hệ 2",
+        "So sánh hai float bằng abs(a - b) < epsilon",
+        "Tìm nghiệm xấp xỉ bằng cách tăng guess theo step",
+        "Chọn epsilon và step để cân bằng độ chính xác và số lần thử",
+        "Nhận ra trường hợp vòng lặp xấp xỉ vượt quá nghiệm"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 5: Floats and Approximation Methods",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
+        "part": "Lecture 5: lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+          "part": "15. Floating-Point Arithmetic: Issues and Limitations, gồm 15.1. Representation Error",
+          "why": "Giải thích chính thức vì sao 0.1 + 0.2 khác 0.3 và cách làm việc với sai số.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 3: String manipulation, guess-and-check, approximations, bisection (slides)",
+          "why": "Phần approximations trình bày cùng ý tưởng tăng dần guess.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 5",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
+          "part": "Finger Exercise của Lecture 5, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Dự đoán kết quả của ba biểu thức: 0.1 + 0.2 == 0.3; abs((0.1 + 0.2) - 0.3) < 1e-9; 0.5 + 0.25 == 0.75. Giải thích vì sao biểu thức thứ nhất và thứ ba cho kết quả khác nhau.",
+          "hint": "0.5 và 0.25 là luỹ thừa của 1/2. 0.1 thì không viết được thành tổng hữu hạn các luỹ thừa của 1/2.",
+          "solution": "Bước 1: 0.1 và 0.2 được lưu gần đúng ở hệ 2, nên tổng của chúng lệch khỏi 0.3 một lượng rất nhỏ; biểu thức đầu là False. Bước 2: độ lệch đó nhỏ hơn 1e-9 nên biểu thức thứ hai là True. Bước 3: 0.5, 0.25, 0.75 đều biểu diễn chính xác ở hệ 2 nên biểu thức thứ ba là True.",
+          "solution_file": "content/solutions/K1-B05/e1.py",
+          "rubric": "Ba kết quả đúng (2 điểm mỗi ý). Giải thích nhắc tới biểu diễn hệ 2 (3 điểm). Nêu được cách so sánh an toàn bằng epsilon (1 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Tìm nghiệm gần đúng của phương trình x³ + x = 10 trên đoạn [0, 3] bằng cách bắt đầu từ guess = 0 và tăng mỗi lần 0.0001, dừng khi |guess³ + guess - 10| < 0.01. In nghiệm làm tròn 4 chữ số và số lần tăng. Nếu vượt quá 3 mà chưa đạt thì in thông báo.",
+          "hint": "Điều kiện lặp gồm hai phần nối bằng and: chưa đủ gần, và guess chưa vượt 3. Sau vòng lặp phải kiểm tra lại vì sao đã dừng.",
+          "solution": "Bước 1: đặt target, epsilon, step, guess = 0.0, num_guesses = 0. Bước 2: lặp khi sai số còn từ epsilon trở lên và guess <= 3; mỗi vòng tăng guess và đếm. Bước 3: sau vòng lặp, nếu sai số vẫn từ epsilon trở lên thì in không tìm được; ngược lại in kết quả. Kết quả: 1.9993 sau 19993 lần. Nghiệm đúng là x = 2 vì 8 + 2 = 10; vòng lặp dừng sớm hơn một chút vì chỉ đòi sai số dưới 0.01.",
+          "solution_file": "content/solutions/K1-B05/e2.py",
+          "rubric": "In đúng 1.9993 và 19993 (5 điểm). Có kiểm tra sau vòng lặp để phân biệt hai lý do dừng (3 điểm). Giải thích được vì sao kết quả không phải đúng 2 (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B05-E3",
+          "level": "mo_rong",
+          "type": "tinh_toan",
+          "prompt": "Cộng 0.1 liên tiếp n lần với n = 10, 1000, 100000. Với mỗi n, in ba thứ: n, tổng có đúng bằng n / 10 không, và sai số lần này có lớn hơn sai số của n trước đó không. Rút ra nhận xét về sai số khi cộng dồn float.",
+          "hint": "Dùng vòng while bên ngoài với n = n * 100 và một vòng for bên trong để cộng. Sai số là abs(total - n / 10).",
+          "solution": "Bước 1: n = 10, previous_error = 0.0. Bước 2: với mỗi n, cộng 0.1 đủ n lần vào total. Bước 3: error = abs(total - n / 10). Bước 4: in n, total == n / 10 và error > previous_error. Bước 5: gán previous_error = error, n = n * 100. Cả ba dòng đều in False và True: tổng không bao giờ đúng tuyệt đối, và sai số tăng theo số phép cộng (cỡ 1e-16, 1e-12, 1e-8).",
+          "solution_file": "content/solutions/K1-B05/e3.py",
+          "rubric": "Ba dòng kết quả đúng (5 điểm). Nhận xét nêu được rằng sai số tích luỹ theo số phép tính (3 điểm). Đề xuất được một cách tránh, ví dụ tính n * 0.1 hoặc dùng số nguyên (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao không nên so sánh hai float bằng ==?",
+        "Giảm step đi 10 lần thì số lần thử thay đổi thế nào?",
+        "Điều gì xảy ra nếu step lớn hơn khoảng mà epsilon cho phép?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B04"
+      ]
+    },
+    {
+      "id": "K1-B06",
+      "order": 6,
+      "title": "Bisection search và Newton-Raphson",
+      "hours": 4,
+      "objective": "Tìm được nghiệm gần đúng bằng bisection search và Newton-Raphson, so sánh được tốc độ hội tụ.",
+      "key_points": [
+        "Thu hẹp khoảng chứa nghiệm một nửa sau mỗi bước",
+        "Nêu điều kiện áp dụng bisection: hàm đơn điệu trên khoảng",
+        "Ước lượng số bước bisection từ độ rộng khoảng và epsilon",
+        "Cài đặt công thức lặp Newton-Raphson",
+        "So sánh số bước của các phương pháp xấp xỉ"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 6: Bisection Search",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-6-bisection-search/",
+        "part": "Lecture 6: lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 3: String manipulation, guess-and-check, approximations, bisection (slides)",
+          "why": "Phần bisection minh hoạ bằng hình cách khoảng tìm kiếm co lại.",
+          "verified": true
+        },
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/chap07.html",
+          "part": "7.6. Search",
+          "why": "Mẫu hình tìm kiếm tổng quát, giúp nối bisection với các bài tìm kiếm trên dữ liệu ở bài 23.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 6",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-6-bisection-search/",
+          "part": "Finger Exercise của Lecture 6, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B06-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Bisection search bắt đầu với khoảng [0, 1000]. Cần bao nhiêu bước chia đôi để độ rộng khoảng nhỏ hơn 0.001? Tính tay bằng luỹ thừa của 2, rồi viết vòng lặp đếm để kiểm tra.",
+          "hint": "Sau n bước độ rộng là 1000 / 2ⁿ. Cần 2ⁿ > 1 000 000.",
+          "solution": "Bước 1: điều kiện 1000 / 2ⁿ < 0.001 tương đương 2ⁿ > 10⁶. Bước 2: 2¹⁹ = 524 288 chưa đủ, 2²⁰ = 1 048 576 đủ, nên n = 20. Bước 3: kiểm tra bằng vòng while chia đôi width và đếm số bước, cũng được 20.",
+          "solution_file": "content/solutions/K1-B06/e1.py",
+          "rubric": "Đáp số 20 (4 điểm). Trình bày bất đẳng thức với luỹ thừa của 2 (3 điểm). Có đoạn mã đếm cho cùng kết quả (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Quãng đường của một vật theo thời gian là s(t) = 4.9t² - 0.1t³ (mét), tăng dần trên [0, 10]. Dùng bisection search tìm thời điểm t mà s(t) = 50, dừng khi khoảng tìm kiếm hẹp hơn 1e-6. In t làm tròn 3 chữ số và số bước.",
+          "hint": "Giữ hai biến low, high. Nếu s(mid) < 50 thì nghiệm nằm bên phải mid, gán low = mid; ngược lại gán high = mid.",
+          "solution": "Bước 1: low = 0.0, high = 10.0, steps = 0. Bước 2: lặp khi high - low >= 1e-6. Bước 3: mid = (low + high) / 2; so sánh s(mid) với 50 để bỏ một nửa khoảng. Bước 4: sau vòng lặp lấy t là trung điểm. Kết quả: 3.308 sau 24 bước. Kiểm tra: 4.9 · 3.308² - 0.1 · 3.308³ ≈ 50.000. Số bước khớp với ước lượng 10 / 2²⁴ < 1e-6.",
+          "solution_file": "content/solutions/K1-B06/e2.py",
+          "rubric": "Kết quả 3.308 (4 điểm) và 24 bước (2 điểm). Cập nhật low, high đúng chiều (2 điểm). Nêu được vì sao cần hàm đơn điệu trên khoảng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B06-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tìm căn bậc hai của 2 bằng hai cách với cùng điều kiện dừng |guess² - 2| < 1e-6: (1) Newton-Raphson, bắt đầu từ guess = 1.0, công thức guess = guess - (guess² - 2) / (2·guess); (2) bisection trên [0, 2]. In nghiệm của Newton làm tròn 5 chữ số cùng số bước, rồi in Newton có ít bước hơn bisection không.",
+          "hint": "Viết hai vòng while riêng, mỗi vòng có biến đếm riêng. Ở bisection, tính lại mid sau mỗi lần thu hẹp khoảng.",
+          "solution": "Bước 1: Newton đi qua 1.5, 1.41667, 1.414216, 1.41421356 và dừng sau 4 bước. Bước 2: bisection bắt đầu với mid = 1.0 và mỗi bước chỉ giảm sai số khoảng một nửa nên cần khoảng hai chục bước. Bước 3: in 1.41421 và 4, rồi in True. Newton nhanh hơn vì dùng thêm thông tin về độ dốc của hàm.",
+          "solution_file": "content/solutions/K1-B06/e3.py",
+          "rubric": "Nghiệm 1.41421 và 4 bước (4 điểm). Bisection cài đúng, cùng điều kiện dừng (3 điểm). So sánh và giải thích được vì sao Newton ít bước hơn (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Mỗi bước bisection loại bỏ bao nhiêu phần của khoảng tìm kiếm?",
+        "Bisection có dùng được cho hàm không đơn điệu không? Vì sao?",
+        "Newton-Raphson cần thêm thông tin gì so với bisection?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B05"
+      ]
+    },
+    {
+      "id": "K1-B07",
+      "order": 7,
+      "title": "Hàm: decomposition và abstraction",
+      "hours": 4,
+      "objective": "Tách được chương trình thành các hàm có specification rõ ràng và gọi lại chúng.",
+      "key_points": [
+        "Định nghĩa hàm với def, tham số và return",
+        "Viết docstring nêu đầu vào, đầu ra, giả định",
+        "Phân biệt return với print",
+        "Tách một bài toán thành các hàm nhỏ (decomposition)",
+        "Dùng hàm mà không cần biết phần cài đặt (abstraction)"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 7: Decomposition, Abstraction, Functions",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-7-decomposition-abstraction-functions/",
+        "part": "Lecture 7: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "part": "4.8. Defining Functions, 4.9.7. Documentation Strings",
+          "why": "Cú pháp def và quy ước viết docstring chính thức.",
+          "verified": true
+        },
+        {
+          "title": "Kaggle Learn: Python",
+          "url": "https://www.kaggle.com/learn/python",
+          "part": "Bài \"Functions and Getting Help\". Trang mở được ngày 21/12/2026 nhưng nội dung dựng bằng JavaScript nên chưa đọc được danh sách bài; tên bài lấy từ các trang giới thiệu khoá. Làm bài tập cần tài khoản Kaggle miễn phí.",
+          "why": "Bài tập tương tác ngắn về gọi hàm, định nghĩa hàm và dùng help().",
+          "verified": false
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 7",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-7-decomposition-abstraction-functions/",
+          "part": "Finger Exercise 7, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B07-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết hai hàm: is_even(n) trả True khi n chẵn, và show_even(n) chỉ in ra kết quả đó mà không return. Gán kết quả của mỗi hàm vào một biến rồi so sánh hai biến. Mỗi hàm phải có docstring.",
+          "hint": "Hàm không có lệnh return sẽ trả về None.",
+          "solution": "Bước 1: is_even trả n % 2 == 0. Bước 2: show_even gọi print(n % 2 == 0) và không return. Bước 3: a = is_even(10) là True; b = show_even(10) in True ra màn hình nhưng b là None. Kết luận: giá trị muốn dùng tiếp phải được return.",
+          "solution_file": "content/solutions/K1-B07/e1.py",
+          "rubric": "is_even đúng với số chẵn, lẻ, 0 và số âm (4 điểm). Chỉ ra được b là None (3 điểm). Có docstring cho cả hai hàm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm count_char(s, ch) đếm số lần ký tự ch xuất hiện trong s (không dùng s.count), và hàm is_palindrome(s) trả True khi s đọc xuôi ngược như nhau sau khi bỏ khoảng trắng và đổi về chữ thường.",
+          "hint": "Với is_palindrome, tạo trước một chuỗi sạch bằng vòng lặp, rồi so sánh nó với chính nó viết ngược.",
+          "solution": "Bước 1: count_char lặp qua từng ký tự, tăng biến đếm khi ký tự bằng ch, rồi return biến đếm. Bước 2: is_palindrome tạo clean bằng cách ghép các ký tự khác khoảng trắng của s.lower(). Bước 3: return clean == clean[::-1]. Kiểm tra: count_char(\"banana\", \"a\") là 3; \"A man a plan a canal Panama\" là palindrome; \"Python\" thì không.",
+          "solution_file": "content/solutions/K1-B07/e2.py",
+          "rubric": "count_char đúng, kể cả khi không có ký tự nào khớp (4 điểm). is_palindrome bỏ được khoảng trắng và hoa thường (4 điểm). Hàm return giá trị, không print (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B07-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm is_strong(password) trả True khi mật khẩu dài ít nhất 10 ký tự, có ít nhất một chữ số và một chữ hoa. Bắt buộc tách thành ba hàm con has_digit(s), has_upper(s), long_enough(s, n); is_strong chỉ gọi ba hàm này.",
+          "hint": "Mỗi hàm con trả về bool. Các phương thức ch.isdigit() và ch.isupper() kiểm tra một ký tự.",
+          "solution": "Bước 1: has_digit lặp qua s, gặp ký tự isdigit() thì return True ngay; hết vòng lặp thì return False. Bước 2: has_upper làm tương tự với isupper(). Bước 3: long_enough trả len(s) >= n. Bước 4: is_strong trả long_enough(password, 10) and has_digit(password) and has_upper(password). Thay đổi yêu cầu độ dài sau này chỉ cần sửa một chỗ.",
+          "solution_file": "content/solutions/K1-B07/e3.py",
+          "rubric": "Bốn hàm đúng với các ca kiểm thử (6 điểm). is_strong không chứa vòng lặp nào (2 điểm). Mỗi hàm có docstring một dòng (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Hàm không có return trả về gì?",
+        "Docstring nên nêu những thông tin nào?",
+        "Lợi ích của việc tách is_strong thành ba hàm con là gì?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B06"
+      ]
+    },
+    {
+      "id": "K1-B08",
+      "order": 8,
+      "title": "Scope và hàm như object",
+      "hours": 4,
+      "objective": "Giải thích được scope của biến khi gọi hàm và truyền được hàm làm đối số cho hàm khác.",
+      "key_points": [
+        "Vẽ được environment khi một hàm được gọi",
+        "Phân biệt biến local và biến global",
+        "Truyền một hàm làm đối số cho hàm khác",
+        "Gọi hàm nhận được qua tham số",
+        "Tránh sửa biến global bên trong hàm"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 8: Functions as Objects",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-8-functions-as-objects/",
+        "part": "Lecture 8: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/classes.html",
+          "part": "9.2. Python Scopes and Namespaces, 9.2.1. Scopes and Namespaces Example",
+          "why": "Định nghĩa chính thức của scope và namespace, kèm ví dụ local, nonlocal, global.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 4: Decomposition, abstraction, functions (slides)",
+          "why": "Các sơ đồ scope từng bước khi hàm gọi hàm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 8",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-8-functions-as-objects/",
+          "part": "Finger Exercise của Lecture 8, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B08-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho x = 10 ở mức global; hàm f(x) gán x = x + 1 rồi return x; hàm g() không có tham số, tính y = x * 2 rồi return y. Dự đoán kết quả của ba lệnh theo thứ tự: print(f(3)), print(x), print(g()).",
+          "hint": "Tham số x của f là một tên mới trong scope của f. Hàm g không có x riêng nên tìm ra scope bên ngoài.",
+          "solution": "Bước 1: gọi f(3) tạo scope mới với x = 3; sau phép gán x thành 4; in 4. Bước 2: x global không bị đụng tới, in 10. Bước 3: g đọc x global là 10, y = 20, in 20.",
+          "solution_file": "content/solutions/K1-B08/e1.py",
+          "rubric": "Ba kết quả đúng (2 điểm mỗi ý). Giải thích được x trong f và x global là hai tên khác nhau (2 điểm). Giải thích được vì sao g đọc được x (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm apply_n(f, x, n) áp dụng hàm f lên x liên tiếp n lần rồi trả kết quả. Ví dụ với hàm nhân đôi: apply_n(double, 1, 10) trả 1024.",
+          "hint": "Bên trong apply_n, f là một tên trỏ tới hàm; gọi nó bằng f(x) như mọi hàm khác.",
+          "solution": "Bước 1: lặp n lần, mỗi lần gán x = f(x). Bước 2: return x. Bước 3: định nghĩa double(v) và add_three(v) để thử. Với n = 0 vòng lặp không chạy nên trả lại chính x.",
+          "solution_file": "content/solutions/K1-B08/e2.py",
+          "rubric": "Đúng với double và add_three (5 điểm). Đúng khi n = 0 (2 điểm). Truyền tên hàm không kèm dấu ngoặc khi gọi apply_n (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B08-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm central_diff(f, x, h) tính đạo hàm gần đúng của f tại x theo công thức (f(x + h) - f(x - h)) / (2h), và forward_diff(f, x, h) theo công thức (f(x + h) - f(x)) / h. Với f(x) = x³ tại x = 2 và h = 1e-4, so sánh sai số của hai công thức với giá trị đúng 12.",
+          "hint": "Hai hàm đều nhận f làm tham số. Định nghĩa cube(x) riêng rồi truyền tên cube vào.",
+          "solution": "Bước 1: cài hai hàm đúng theo công thức. Bước 2: giá trị đúng của đạo hàm x³ tại 2 là 3·2² = 12. Bước 3: sai số của central_diff cỡ h² (khoảng 1e-8), của forward_diff cỡ 3·x·h (khoảng 6e-4). Bước 4: kiểm tra central_diff sai lệch dưới 1e-6 và nhỏ hơn sai số của forward_diff.",
+          "solution_file": "content/solutions/K1-B08/e3.py",
+          "rubric": "Hai hàm đúng công thức (4 điểm). Sai số của central_diff dưới 1e-6 (2 điểm). So sánh được hai sai số và nêu công thức nào tốt hơn (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Biến tạo trong hàm còn tồn tại sau khi hàm return không?",
+        "apply_n(double, 3, 2) trả về gì?",
+        "Vì sao truyền double chứ không phải double() vào apply_n?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B07"
+      ]
+    },
+    {
+      "id": "K1-B09",
+      "order": 9,
+      "title": "Lambda, tuple và list",
+      "hours": 4,
+      "objective": "Dùng được tuple và list để gom dữ liệu, trả nhiều giá trị từ hàm và viết hàm ngắn bằng lambda.",
+      "key_points": [
+        "Viết hàm một biểu thức bằng lambda",
+        "Tạo tuple, truy cập phần tử và unpack",
+        "Trả nhiều giá trị từ hàm bằng tuple",
+        "Tạo list, truy cập bằng index và slice",
+        "Lặp qua phần tử của list để tính toán"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 9: Lambda Functions, Tuples, and Lists",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+        "part": "Lecture 9: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html",
+          "part": "5.3. Tuples and Sequences",
+          "why": "Cách đóng gói và unpack tuple, khác biệt giữa tuple và list.",
+          "verified": true
+        },
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "part": "4.9.6. Lambda Expressions",
+          "why": "Giới hạn của lambda: chỉ một biểu thức.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 9",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+          "part": "Finger Exercise của Lecture 9, có file lời giải của nguồn"
+        },
+        {
+          "title": "Problem Set 2",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+          "part": "Problem Set 2 và file code kèm theo"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B09-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết hàm min_max(a, b, c) trả về một tuple gồm số nhỏ nhất và số lớn nhất trong ba số, không dùng min() và max(). Gọi hàm và unpack kết quả vào hai biến.",
+          "hint": "Bắt đầu với smallest = a và largest = a rồi so sánh lần lượt với b và c.",
+          "solution": "Bước 1: gán smallest = largest = a. Bước 2: nếu b nhỏ hơn smallest thì cập nhật; nếu b lớn hơn largest thì cập nhật; làm tương tự với c. Bước 3: return (smallest, largest). Bước 4: lo, hi = min_max(4, 9, 2) cho lo = 2, hi = 9.",
+          "solution_file": "content/solutions/K1-B09/e1.py",
+          "rubric": "Đúng với ba số phân biệt, có số trùng và có số âm (6 điểm). Trả về tuple và unpack được (2 điểm). Không dùng min, max (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B09-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm score_stats(scores) nhận một list điểm không rỗng và trả về tuple (điểm trung bình, điểm cao nhất, số điểm từ 5 trở lên). Tự lặp qua list, không dùng sum() và max().",
+          "hint": "Dùng ba biến tích luỹ trong một vòng for duy nhất.",
+          "solution": "Bước 1: total = 0, highest = scores[0], passed = 0. Bước 2: với mỗi s trong scores, cộng vào total, cập nhật highest, tăng passed nếu s >= 5. Bước 3: return (total / len(scores), highest, passed). Với [6.5, 8.0, 4.5, 9.0, 5.0]: tổng 33.0, trung bình 6.6, cao nhất 9.0, có 4 điểm đạt.",
+          "solution_file": "content/solutions/K1-B09/e2.py",
+          "rubric": "Ba giá trị đúng với ví dụ (6 điểm). Chỉ một vòng lặp (2 điểm). Docstring nêu giả định list không rỗng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B09-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tự viết my_filter(pred, items) trả về list mới gồm các phần tử mà pred(phần tử) là True, và my_map(f, items) trả về list mới gồm f(phần tử). Dùng lambda để: lọc số chẵn trong các số từ 1 đến 10, rồi bình phương các số vừa lọc.",
+          "hint": "Cả hai hàm đều tạo list rỗng rồi append trong vòng lặp. Lambda viết ngay tại chỗ gọi: lambda v: v % 2 == 0.",
+          "solution": "Bước 1: my_filter lặp qua items, append phần tử khi pred(phần tử) đúng. Bước 2: my_map lặp qua items, append f(phần tử). Bước 3: evens = my_filter(lambda v: v % 2 == 0, numbers) được [2, 4, 6, 8, 10]. Bước 4: my_map(lambda v: v * v, evens) được [4, 16, 36, 64, 100]. List gốc không đổi.",
+          "solution_file": "content/solutions/K1-B09/e3.py",
+          "rubric": "Hai hàm trả list mới và không sửa list gốc (5 điểm). Dùng lambda đúng chỗ (3 điểm). Kết quả cuối đúng (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Tuple khác list ở điểm nào quan trọng nhất?",
+        "a, b = (3, 4) làm gì?",
+        "Khi nào nên dùng lambda thay vì def?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B08"
+      ]
+    },
+    {
+      "id": "K1-B10",
+      "order": 10,
+      "title": "List và mutability",
+      "hours": 4,
+      "objective": "Thay đổi được list tại chỗ bằng các phương thức của list và tránh được lỗi khi sửa list đang lặp.",
+      "key_points": [
+        "Dùng append, extend, pop, remove, sort, reverse",
+        "Phân biệt phương thức sửa tại chỗ với phương thức trả về giá trị mới",
+        "Chuyển giữa string và list bằng split và join",
+        "Giải thích mutation: sửa object mà không tạo object mới",
+        "Tránh xoá phần tử khi đang lặp bằng for"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 10: Lists, Mutability",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-10-lists-mutability/",
+        "part": "Lecture 10: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html",
+          "part": "5.1. More on Lists, 5.2. The del statement",
+          "why": "Bảng đầy đủ các phương thức của list và cách dùng del.",
+          "verified": true
+        },
+        {
+          "title": "Kaggle Learn: Python",
+          "url": "https://www.kaggle.com/learn/python",
+          "part": "Bài \"Lists\". Trang mở được ngày 21/12/2026 nhưng nội dung dựng bằng JavaScript nên chưa đọc được danh sách bài; tên bài lấy từ các trang giới thiệu khoá. Làm bài tập cần tài khoản Kaggle miễn phí.",
+          "why": "Bài tập tương tác về index, slice và các phương thức sửa list.",
+          "verified": false
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 10",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-10-lists-mutability/",
+          "part": "Finger Exercise của Lecture 10, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B10-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Bắt đầu với L = [3, 1, 2]. Lần lượt thực hiện: L.append(5); L.extend([4, 1]); L.remove(1); last = L.pop(); L.sort(); L.reverse(). Dự đoán L và last. Sau đó gán M = L.sort() và dự đoán M và L.",
+          "hint": "remove chỉ xoá phần tử đầu tiên bằng giá trị cho trước. sort() sửa tại chỗ và trả về None.",
+          "solution": "Bước 1: sau append: [3, 1, 2, 5]. Bước 2: sau extend: [3, 1, 2, 5, 4, 1]. Bước 3: remove(1) xoá số 1 đầu tiên: [3, 2, 5, 4, 1]. Bước 4: pop() lấy ra 1, còn [3, 2, 5, 4]. Bước 5: sort rồi reverse: [5, 4, 3, 2]. Bước 6: M = L.sort() làm L thành [2, 3, 4, 5] và M là None.",
+          "solution_file": "content/solutions/K1-B10/e1.py",
+          "rubric": "L và last đúng sau sáu thao tác (5 điểm). M là None (3 điểm). Giải thích được vì sao không nên viết L = L.sort() (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B10-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm dedupe_in_place(items) xoá các phần tử trùng lặp khỏi list, giữ lại lần xuất hiện đầu tiên và giữ thứ tự. Hàm phải sửa chính list được truyền vào và không return gì.",
+          "hint": "Dùng while với index i. Chỉ tăng i khi không xoá, vì sau khi pop(i) phần tử kế tiếp đã trượt về vị trí i.",
+          "solution": "Bước 1: i = 0. Bước 2: lặp khi i < len(items). Bước 3: nếu items[i] đã có trong items[:i] thì items.pop(i); ngược lại i += 1. Với [3, 1, 3, 2, 1, 3] kết quả là [3, 1, 2]. Nếu dùng for qua items và xoá bên trong, vòng lặp sẽ bỏ sót phần tử đứng ngay sau phần tử bị xoá.",
+          "solution_file": "content/solutions/K1-B10/e2.py",
+          "rubric": "Kết quả đúng và giữ thứ tự (5 điểm). List gốc bị sửa, hàm trả None (3 điểm). Giải thích được lỗi bỏ sót khi dùng for (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B10-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết rotate_left(items, k) xoay list sang trái k vị trí tại chỗ (phần tử đầu chuyển về cuối), đúng cả khi k lớn hơn độ dài hoặc list rỗng. Viết thêm reverse_words(sentence) trả về câu có thứ tự các từ đảo ngược, dùng split và join.",
+          "hint": "Xoay len(items) lần thì list trở lại như cũ, nên chỉ cần xoay k % len(items) lần. Kiểm tra list rỗng trước khi lấy số dư.",
+          "solution": "Bước 1: nếu list rỗng thì return ngay. Bước 2: lặp k % len(items) lần: items.append(items.pop(0)). Bước 3: reverse_words tách câu bằng split(), đảo list bằng slice [::-1], rồi \" \".join(...). Ví dụ: rotate_left([1, 2, 3, 4, 5], 2) cho [3, 4, 5, 1, 2]; reverse_words(\"học máy cơ bản\") cho \"bản cơ máy học\".",
+          "solution_file": "content/solutions/K1-B10/e3.py",
+          "rubric": "rotate_left đúng với k nhỏ, k lớn hơn độ dài, k = 0 và list rỗng (6 điểm). reverse_words đúng và không sửa gì ngoài giá trị trả về (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "L.sort() và sorted(L) khác nhau thế nào?",
+        "Vì sao xoá phần tử trong vòng for qua chính list đó dễ sai?",
+        "\"a,b,c\".split(\",\") trả về gì?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B09"
+      ]
+    },
+    {
+      "id": "K1-B11",
+      "order": 11,
+      "title": "Aliasing và cloning",
+      "hours": 4,
+      "objective": "Phân biệt được alias với bản sao của list và chọn đúng cách sao chép cho list lồng nhau.",
+      "key_points": [
+        "Nhận ra hai tên cùng trỏ một list (alias)",
+        "Tạo bản sao nông bằng L[:] hoặc L.copy()",
+        "Phân biệt is với ==",
+        "Dự đoán tác động khi hàm sửa list được truyền vào",
+        "Sao chép đúng list lồng nhau"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 11: Aliasing, Cloning",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-11-aliasing-cloning/",
+        "part": "Lecture 11: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 5: Tuples, lists, aliasing, mutability, cloning (slides)",
+          "why": "Các slide về alias và clone với sơ đồ mũi tên tới object.",
+          "verified": true
+        },
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/classes.html",
+          "part": "9.1. A Word About Names and Objects",
+          "why": "Một đoạn ngắn giải thích vì sao nhiều tên có thể gắn với cùng một object.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 11",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-11-aliasing-cloning/",
+          "part": "Finger Exercise của Lecture 11, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B11-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho a = [1, 2, 3]; b = a; c = a[:]. Sau a.append(4), dự đoán b, c và ba biểu thức a is b, a is c, a == c. Tiếp theo c.append(4), dự đoán a == c và a is c.",
+          "hint": "b = a không tạo list mới. a[:] tạo một list mới có cùng phần tử.",
+          "solution": "Bước 1: b là alias của a nên b cũng là [1, 2, 3, 4]. Bước 2: c là bản sao tạo trước khi append nên vẫn là [1, 2, 3]. Bước 3: a is b là True; a is c là False; a == c là False vì nội dung đang khác. Bước 4: sau c.append(4) hai list có nội dung bằng nhau nên a == c là True, nhưng vẫn là hai object nên a is c là False.",
+          "solution_file": "content/solutions/K1-B11/e1.py",
+          "rubric": "Dự đoán đúng b và c (4 điểm). Đúng năm biểu thức so sánh (5 điểm). Nêu được khác biệt giữa is và == (1 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B11-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hai hàm: scaled_copy(items, k) trả về list mới có mỗi phần tử nhân k và không đụng tới list gốc; scale_in_place(items, k) nhân k từng phần tử ngay trong list gốc và không return. Kiểm chứng bằng is.",
+          "hint": "Muốn sửa tại chỗ phải gán qua index: items[i] = items[i] * k. Gán cho biến lặp x không làm đổi list.",
+          "solution": "Bước 1: scaled_copy tạo result rỗng, append x * k, return result. Bước 2: scale_in_place lặp i qua range(len(items)) và gán items[i] *= k. Bước 3: với data = [1, 2, 3], new = scaled_copy(data, 10) cho [10, 20, 30], data không đổi và new is not data. Sau scale_in_place(data, 10), data là [10, 20, 30].",
+          "solution_file": "content/solutions/K1-B11/e2.py",
+          "rubric": "scaled_copy không sửa list gốc (4 điểm). scale_in_place sửa list gốc và trả None (4 điểm). Có kiểm tra bằng is (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B11-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Biểu thức [[0] * 3] * 3 tạo ra ba hàng cùng là một list. Viết make_grid(rows, cols, value) tạo bảng mà mỗi hàng là một list riêng, và deep_copy_2d(grid) sao chép bảng sao cho sửa bản sao không ảnh hưởng bản gốc. Chứng minh cả cái bẫy lẫn cách làm đúng.",
+          "hint": "Tạo từng hàng trong vòng lặp để mỗi hàng là một object mới. Bản sao nông grid[:] chỉ tạo list ngoài mới, các hàng bên trong vẫn dùng chung.",
+          "solution": "Bước 1: bad = [[0] * 3] * 3; gán bad[0][0] = 1 làm cả ba hàng thành [1, 0, 0] vì ba hàng là một object. Bước 2: make_grid lặp rows lần, mỗi lần append [value] * cols. Bước 3: deep_copy_2d lặp qua từng hàng và append row[:]. Bước 4: sửa bản sao rồi kiểm tra bản gốc không đổi; kiểm tra thêm rằng bản sao nông grid[:] thì có đổi.",
+          "solution_file": "content/solutions/K1-B11/e3.py",
+          "rubric": "Minh hoạ đúng cái bẫy (2 điểm). make_grid tạo các hàng độc lập (3 điểm). deep_copy_2d độc lập với bản gốc (3 điểm). Chỉ ra được bản sao nông chưa đủ (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "b = a và b = a[:] khác nhau thế nào?",
+        "Khi nào a == b đúng nhưng a is b sai?",
+        "Vì sao a[:] chưa đủ để sao chép một list chứa list?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B10"
+      ]
+    },
+    {
+      "id": "K1-B12",
+      "order": 12,
+      "title": "List comprehension, đối số mặc định, testing và debugging",
+      "hours": 4,
+      "objective": "Viết được list comprehension, dùng được đối số mặc định và keyword, lập được bộ test để tìm lỗi.",
+      "key_points": [
+        "Viết list comprehension có điều kiện lọc",
+        "Khai báo và dùng default argument, keyword argument",
+        "Thiết kế ca thử theo black-box và glass-box testing",
+        "Khoanh vùng lỗi bằng cách in giá trị trung gian",
+        "Phân biệt syntax error, runtime error và lỗi logic"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 12: List Comprehension, Functions as Objects, Testing, Debugging",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+        "part": "Lecture 12: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html",
+          "part": "5.1.3. List Comprehensions",
+          "why": "Cú pháp đầy đủ của list comprehension, có ví dụ với điều kiện.",
+          "verified": true
+        },
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "part": "4.9.1. Default Argument Values, 4.9.2. Keyword Arguments",
+          "why": "Quy tắc về giá trị mặc định và thứ tự đối số.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 12",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+          "part": "Trang liệt kê file lời giải Finger Exercise của Lecture 12"
+        },
+        {
+          "title": "Problem Set 3",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+          "part": "Problem Set 3 và file code kèm theo"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B12-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết ba hàm, mỗi hàm chỉ gồm một list comprehension: odd_squares(n) trả bình phương các số lẻ nhỏ hơn n; lengths(words) trả độ dài từng từ; long_upper(words) trả các từ dài hơn 3 ký tự, viết hoa.",
+          "hint": "Dạng chung: [biểu_thức for biến in dãy if điều_kiện].",
+          "solution": "Bước 1: odd_squares: [k * k for k in range(n) if k % 2 == 1]. Bước 2: lengths: [len(w) for w in words]. Bước 3: long_upper: [w.upper() for w in words if len(w) > 3]. Kiểm tra: odd_squares(10) là [1, 9, 25, 49, 81].",
+          "solution_file": "content/solutions/K1-B12/e1.py",
+          "rubric": "Ba hàm đúng (2 điểm mỗi hàm). Mỗi hàm chỉ một biểu thức return (2 điểm). Viết lại được một hàm bằng vòng for để đối chiếu (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B12-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm format_name(first, last, upper=False, sep=\" \") trả về họ tên ghép bằng sep; nếu upper là True thì viết hoa toàn bộ. Gọi hàm theo bốn cách: chỉ đối số vị trí, dùng một keyword, dùng hai keyword đảo thứ tự, và toàn keyword.",
+          "hint": "Tham số có giá trị mặc định phải đứng sau tham số không có mặc định. Keyword argument có thể viết theo thứ tự bất kỳ.",
+          "solution": "Bước 1: full = first + sep + last. Bước 2: nếu upper thì full = full.upper(). Bước 3: return full. Các lời gọi: format_name(\"Minh\", \"Phúc\") cho \"Minh Phúc\"; format_name(\"Minh\", \"Phúc\", upper=True) cho \"MINH PHÚC\"; format_name(\"Minh\", \"Phúc\", sep=\"_\", upper=True) cho \"MINH_PHÚC\"; format_name(last=\"Phúc\", first=\"Minh\") cho \"Minh Phúc\".",
+          "solution_file": "content/solutions/K1-B12/e2.py",
+          "rubric": "Hàm đúng với cả bốn cách gọi (6 điểm). Giá trị mặc định đặt đúng vị trí (2 điểm). Giải thích được lời gọi nào dễ đọc hơn và vì sao (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B12-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Hàm median_buggy dưới đây sắp xếp list bằng L.sort() rồi trả L[len(L) // 2]. Nó có hai lỗi. Hãy viết một bảng ca thử black-box (một phần tử, số phần tử lẻ, số phần tử chẵn, có trùng, chưa sắp xếp), chạy để tìm ca thất bại, rồi viết hàm median đúng.",
+          "hint": "Một lỗi nằm ở giá trị trả về, một lỗi là tác dụng phụ lên dữ liệu đầu vào. Ca thử nên kiểm tra cả list gốc sau khi gọi hàm.",
+          "solution": "Bước 1: lập bảng ca thử gồm (đầu vào, kết quả mong đợi). Bước 2: chạy median_buggy trên bản sao của từng ca; ca có số phần tử chẵn sai vì hàm không lấy trung bình hai phần tử giữa. Bước 3: gọi median_buggy trên list gốc và thấy list bị sắp xếp lại. Bước 4: hàm đúng dùng sorted(L) để không sửa đầu vào, và khi độ dài chẵn trả (s[mid - 1] + s[mid]) / 2.",
+          "solution_file": "content/solutions/K1-B12/e3.py",
+          "rubric": "Bảng ca thử phủ đủ năm nhóm (3 điểm). Chỉ ra được cả hai lỗi (4 điểm). Hàm median qua mọi ca và không sửa list gốc (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Viết [x for x in range(5) if x != 2] bằng vòng for thì gồm mấy dòng?",
+        "Black-box testing dựa vào đâu để chọn ca thử?",
+        "Vì sao tham số có mặc định phải đứng sau tham số không có mặc định?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B11"
+      ]
+    },
+    {
+      "id": "K1-B13",
+      "order": 13,
+      "title": "Exception và assertion",
+      "hours": 4,
+      "objective": "Xử lý được lỗi lúc chạy bằng try/except, chủ động báo lỗi bằng raise và ghi giả định bằng assert.",
+      "key_points": [
+        "Đọc traceback để biết loại exception và dòng gây lỗi",
+        "Bắt exception cụ thể bằng try/except",
+        "Dùng else và finally trong khối try",
+        "Báo lỗi dữ liệu bằng raise kèm thông điệp",
+        "Dùng assert để kiểm tra giả định của người viết mã"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 13: Exceptions, Assertions",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-13-exceptions-assertions/",
+        "part": "Lecture 13: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/errors.html",
+          "part": "8.2. Exceptions, 8.3. Handling Exceptions, 8.4. Raising Exceptions",
+          "why": "Mô tả chính thức của try/except/else/finally và raise.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 7: Testing, debugging, exceptions, assertions (slides)",
+          "why": "Tóm tắt khi nào dùng exception, khi nào dùng assertion.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 13",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-13-exceptions-assertions/",
+          "part": "Finger Exercise của Lecture 13, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B13-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Nêu tên exception mà mỗi lệnh sau gây ra: int(\"abc\"); \"3\" + 3; [1, 2, 3][5]; 10 / 0; print(undefined_name). Sau đó viết mỗi lệnh trong một khối try/except bắt đúng loại để kiểm tra.",
+          "hint": "Dòng cuối của traceback luôn ghi tên exception. ValueError là đúng type nhưng sai giá trị; TypeError là sai type.",
+          "solution": "Bước 1: int(\"abc\") gây ValueError vì chuỗi không biểu diễn số. Bước 2: \"3\" + 3 gây TypeError vì không cộng được str với int. Bước 3: index 5 nằm ngoài list ba phần tử nên là IndexError. Bước 4: chia cho 0 gây ZeroDivisionError. Bước 5: tên chưa được gán gây NameError.",
+          "solution_file": "content/solutions/K1-B13/e1.py",
+          "rubric": "Đúng tên exception của mỗi lệnh: 2 điểm, tối đa 10. Đạt khi được từ 8 điểm.",
+          "tested": true
+        },
+        {
+          "id": "K1-B13-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm parse_scores(text) nhận chuỗi các điểm cách nhau bằng dấu phẩy, ví dụ \"8.5, 7, abc, 11, -1, 9\". Hàm trả về tuple gồm list các điểm hợp lệ (số từ 0 đến 10) và list các mục bị loại (giữ nguyên dạng chuỗi). Chương trình không được dừng vì một mục sai.",
+          "hint": "Tách bằng split(\",\"), bỏ khoảng trắng bằng strip(). Dùng try/except ValueError quanh float(); mục đổi được nhưng ngoài khoảng cũng bị loại.",
+          "solution": "Bước 1: tạo valid và rejected rỗng. Bước 2: với mỗi mục sau khi strip, thử value = float(mục). Bước 3: nếu ValueError thì thêm mục vào rejected và continue. Bước 4: nếu 0 <= value <= 10 thì thêm vào valid, ngược lại thêm mục vào rejected. Với ví dụ: valid là [8.5, 7.0, 9.0], rejected là [\"abc\", \"11\", \"-1\"].",
+          "solution_file": "content/solutions/K1-B13/e2.py",
+          "rubric": "Kết quả đúng với ví dụ (5 điểm). Chỉ bắt ValueError, không dùng except trống (3 điểm). Mục ngoài khoảng được ghi nhận, không bị bỏ qua lặng lẽ (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B13-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm average(values): nếu list rỗng thì raise ValueError với thông điệp \"danh sách rỗng\"; trước khi return, dùng assert kiểm tra kết quả nằm giữa giá trị nhỏ nhất và lớn nhất. Viết thêm safe_average(values, default) gọi average và trả default khi gặp ValueError. Giải thích vì sao một chỗ dùng raise, một chỗ dùng assert.",
+          "hint": "raise dành cho dữ liệu đầu vào sai mà người gọi có thể gặp. assert dành cho điều mà người viết hàm tin là luôn đúng; nếu sai thì mã có lỗi.",
+          "solution": "Bước 1: nếu len(values) == 0 thì raise ValueError(\"danh sách rỗng\"). Bước 2: result = sum(values) / len(values). Bước 3: assert min(values) <= result <= max(values). Bước 4: safe_average bọc lời gọi trong try/except ValueError và return default. List rỗng là tình huống của dữ liệu nên dùng raise; trung bình nằm ngoài khoảng chỉ xảy ra khi công thức bị viết sai nên dùng assert.",
+          "solution_file": "content/solutions/K1-B13/e3.py",
+          "rubric": "average báo ValueError đúng thông điệp (3 điểm). Có assert hậu điều kiện (2 điểm). safe_average trả default (2 điểm). Giải thích được khác biệt raise và assert (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao nên bắt ValueError thay vì viết except trống?",
+        "Khối finally chạy khi nào?",
+        "Người dùng nhập sai dữ liệu: dùng assert hay raise?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B12"
+      ]
+    },
+    {
+      "id": "K1-B14",
+      "order": 14,
+      "title": "Dictionary",
+      "hours": 4,
+      "objective": "Dùng được dictionary để tra cứu theo key, đếm tần suất và gom nhóm dữ liệu.",
+      "key_points": [
+        "Tạo dict, thêm, sửa, xoá cặp key-value",
+        "Kiểm tra key bằng in và đọc an toàn bằng get",
+        "Duyệt keys, values và items",
+        "Nêu điều kiện để một object làm key được",
+        "Dùng dict để đếm và gom nhóm"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 14: Dictionaries",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
+        "part": "Lecture 14: lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: bản trang đọc được chỉ liệt kê lecture notes và lecture code, không thấy link video; học theo notes và code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html",
+          "part": "5.5. Dictionaries, 5.6. Looping Techniques",
+          "why": "Các thao tác chính trên dict và cách lặp qua items().",
+          "verified": true
+        },
+        {
+          "title": "Kaggle Learn: Python",
+          "url": "https://www.kaggle.com/learn/python",
+          "part": "Bài \"Strings and Dictionaries\". Trang mở được ngày 21/12/2026 nhưng nội dung dựng bằng JavaScript nên chưa đọc được danh sách bài; tên bài lấy từ các trang giới thiệu khoá. Làm bài tập cần tài khoản Kaggle miễn phí.",
+          "why": "Bài tập tương tác về các thao tác trên dict và string.",
+          "verified": false
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 14",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
+          "part": "Finger Exercise của Lecture 14 (hai câu), có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B14-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Tạo dict grades với \"Giải tích 1\": 7.5 và \"Đại số tuyến tính\": 8.0. Thêm \"Vật lý 1\": 6.5, sửa \"Giải tích 1\" thành 8.0. In số môn, kiểm tra \"Vật lý 1\" và \"Hoá học\" có trong dict không. Xoá \"Vật lý 1\", in từng môn kèm điểm, rồi dùng get để đọc \"Hoá học\" với giá trị thay thế \"chưa có điểm\".",
+          "hint": "Thêm và sửa đều dùng cú pháp grades[key] = value. Đọc key không tồn tại bằng grades[key] sẽ gây KeyError; get thì không.",
+          "solution": "Bước 1: tạo dict và gán hai lần để thêm, sửa. Bước 2: len(grades) là 3; \"Vật lý 1\" in grades là True; \"Hoá học\" in grades là False. Bước 3: del grades[\"Vật lý 1\"]. Bước 4: lặp for course, score in grades.items(). Bước 5: grades.get(\"Hoá học\", \"chưa có điểm\") trả chuỗi thay thế.",
+          "solution_file": "content/solutions/K1-B14/e1.py",
+          "rubric": "Sáu dòng in đúng (6 điểm). Dùng items() để lặp (2 điểm). Dùng get thay cho truy cập trực tiếp ở bước cuối (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B14-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết letter_frequency(text) trả về dict đếm số lần xuất hiện của từng chữ cái (không phân biệt hoa thường, bỏ qua ký tự không phải chữ). Viết most_common(freq) trả về chữ cái xuất hiện nhiều nhất; nếu hoà thì lấy chữ đứng trước theo bảng chữ cái.",
+          "hint": "Mẫu đếm: freq[ch] = freq.get(ch, 0) + 1. Với most_common, duyệt các key đã sắp xếp và chỉ cập nhật khi số đếm lớn hơn hẳn.",
+          "solution": "Bước 1: lặp qua text.lower(); nếu ch.isalpha() thì tăng freq[ch]. Bước 2: most_common duyệt sorted(freq); giữ best và best_count; chỉ thay khi freq[ch] > best_count nên khi hoà chữ đứng trước được giữ. Với \"Machine Learning\": n xuất hiện 3 lần, nhiều nhất.",
+          "solution_file": "content/solutions/K1-B14/e2.py",
+          "rubric": "letter_frequency đúng, bỏ qua khoảng trắng và hoa thường (5 điểm). most_common đúng cả khi hoà (3 điểm). Dùng get hoặc kiểm tra in để tránh KeyError (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B14-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cho dict ánh xạ tên sinh viên sang lớp, ví dụ {\"An\": \"71CS1\", \"Bình\": \"71CS2\", \"Chi\": \"71CS1\"}. Viết group_by_class(students) trả về dict ánh xạ lớp sang list tên đã sắp xếp. Giải thích vì sao list không làm key được còn tuple thì được.",
+          "hint": "Khi gặp một lớp lần đầu, tạo list rỗng cho lớp đó rồi mới append. Key của dict phải là object immutable.",
+          "solution": "Bước 1: groups = {}. Bước 2: với mỗi name, cls trong students.items(): nếu cls chưa có trong groups thì groups[cls] = []; sau đó append name. Bước 3: sắp xếp từng list bằng sort(). Kết quả: {\"71CS1\": [\"An\", \"Chi\"], \"71CS2\": [\"Bình\"]}. List là mutable nên không hash được; tuple immutable thì hash được và dùng làm key được.",
+          "solution_file": "content/solutions/K1-B14/e3.py",
+          "rubric": "Kết quả đúng với ví dụ và với dict rỗng (5 điểm). Mỗi list tên được sắp xếp (2 điểm). Giải thích đúng về key immutable (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "d[\"x\"] và d.get(\"x\") khác nhau thế nào khi không có key \"x\"?",
+        "Vì sao list không làm key của dict được?",
+        "Vòng for k in d lặp qua key hay value?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B13"
+      ]
+    },
+    {
+      "id": "K1-B15",
+      "order": 15,
+      "title": "Đệ quy",
+      "hours": 4,
+      "objective": "Viết được hàm đệ quy có base case và bước đệ quy, lần theo được chuỗi lời gọi.",
+      "key_points": [
+        "Xác định base case và recursive step của một bài toán",
+        "Lần theo chuỗi lời gọi và giá trị trả về",
+        "Giải thích tính đúng bằng lập luận quy nạp",
+        "So sánh lời giải đệ quy với lời giải lặp",
+        "Nhận ra đệ quy không dừng do thiếu base case"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 15: Recursion",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-15-recursion/",
+        "part": "Lecture 15: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/chap05.html",
+          "part": "5.8. Recursion, 5.9. Stack diagrams for recursive functions, 5.10. Infinite recursion",
+          "why": "Sơ đồ stack cho thấy mỗi lời gọi có bộ biến riêng, và điều gì xảy ra khi thiếu base case.",
+          "verified": true
+        },
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/chap06.html",
+          "part": "6.6. Recursion with return values, 6.7. Leap of faith",
+          "why": "Cách tin vào lời gọi đệ quy khi viết hàm có giá trị trả về.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 15",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-15-recursion/",
+          "part": "Finger Exercise của Lecture 15, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B15-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết hàm đệ quy sum_digits(n) trả về tổng các chữ số của số nguyên không âm n. Ghi rõ trong docstring đâu là base case, đâu là recursive step.",
+          "hint": "Chữ số cuối là n % 10, phần còn lại là n // 10. Số chỉ có một chữ số thì tổng chính là nó.",
+          "solution": "Bước 1: base case: n < 10 thì return n. Bước 2: recursive step: return n % 10 + sum_digits(n // 10). Bước 3: lần theo sum_digits(2027): 7 + sum_digits(202), rồi 2 + sum_digits(20), rồi 0 + sum_digits(2), base case trả 2. Cộng ngược lên được 11.",
+          "solution_file": "content/solutions/K1-B15/e1.py",
+          "rubric": "Kết quả đúng với 2027, 0, 9 và 1000 (5 điểm). Không dùng vòng lặp hay str() (3 điểm). Docstring chỉ ra base case và recursive step (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B15-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm đệ quy gcd(a, b) tìm ước chung lớn nhất của hai số nguyên không âm theo thuật toán Euclid: gcd(a, 0) = a và gcd(a, b) = gcd(b, a % b). Dùng nó để viết lcm(a, b) tính bội chung nhỏ nhất.",
+          "hint": "Mỗi lời gọi đệ quy có đối số thứ hai nhỏ hơn hẳn, nên chắc chắn chạm base case.",
+          "solution": "Bước 1: nếu b == 0 thì return a. Bước 2: return gcd(b, a % b). Bước 3: lần theo gcd(48, 18): gcd(18, 12), gcd(12, 6), gcd(6, 0), trả 6. Bước 4: lcm(a, b) = a * b // gcd(a, b); lcm(4, 6) = 12.",
+          "solution_file": "content/solutions/K1-B15/e2.py",
+          "rubric": "gcd đúng với (48, 18), (17, 5), (10, 0) (5 điểm). lcm đúng (2 điểm). Giải thích được vì sao hàm chắc chắn dừng (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B15-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Một cầu thang có n bậc; mỗi bước được lên 1, 2 hoặc 3 bậc. Viết hàm đệ quy count_ways(n) trả về một tuple gồm số cách lên hết cầu thang và tổng số lời gọi hàm đã thực hiện. Chạy với n = 10 và n = 20, nhận xét về số lời gọi.",
+          "hint": "Bước đầu tiên có ba lựa chọn, sau đó còn lại n - 1, n - 2 hoặc n - 3 bậc. Hai base case: n == 0 có đúng 1 cách (đã tới nơi), n < 0 có 0 cách.",
+          "solution": "Bước 1: n < 0 trả (0, 1); n == 0 trả (1, 1). Bước 2: gọi đệ quy cho n - 1, n - 2, n - 3; cộng ba số cách; số lời gọi là 1 cộng tổng ba số lời gọi con. Bước 3: n = 10 có 274 cách; n = 20 có 121415 cách. Bước 4: số lời gọi ở n = 20 lên tới hàng trăm nghìn vì cùng một bài toán con bị tính lại rất nhiều lần; bài 16 sẽ khắc phục bằng memoization.",
+          "solution_file": "content/solutions/K1-B15/e3.py",
+          "rubric": "Số cách đúng với n = 0 đến 5, 10 và 20 (5 điểm). Đếm đúng số lời gọi (2 điểm). Nhận xét nêu được nguyên nhân bùng nổ là tính lặp bài toán con (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Điều gì xảy ra nếu hàm đệ quy không có base case?",
+        "Trong sum_digits(305), có bao nhiêu lời gọi hàm?",
+        "Vì sao gcd(a, b) chắc chắn dừng?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B14"
+      ]
+    },
+    {
+      "id": "K1-B16",
+      "order": 16,
+      "title": "Đệ quy trên string, list và memoization",
+      "hours": 4.5,
+      "objective": "Viết được hàm đệ quy trên string và list lồng nhau, và tăng tốc đệ quy bằng memoization với dict.",
+      "key_points": [
+        "Viết đệ quy trên string bằng cách tách ký tự đầu",
+        "Viết đệ quy trên list lồng nhau",
+        "Nhận ra bài toán con bị tính lặp",
+        "Lưu kết quả bài toán con vào dict (memoization)",
+        "So sánh số lời gọi trước và sau khi memoize"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 16: Recursion on Non-Numerics",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+        "part": "Lecture 16: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/chap06.html",
+          "part": "6.8. Fibonacci, 6.9. Checking types",
+          "why": "Ví dụ đệ quy hai nhánh và cách kiểm tra type của đối số trước khi đệ quy.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 6: Recursion, dictionaries (slides)",
+          "why": "Phần cuối bộ slide trình bày memoization bằng dict.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 16",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+          "part": "Finger Exercise của Lecture 16, có file lời giải của nguồn"
+        },
+        {
+          "title": "Problem Set 4",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+          "part": "Problem Set 4 và file code kèm theo"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B16-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết hàm đệ quy count_char_rec(s, ch) đếm số lần ký tự ch xuất hiện trong chuỗi s, không dùng vòng lặp và không dùng s.count.",
+          "hint": "Chuỗi rỗng là base case. Với chuỗi khác rỗng, xét ký tự đầu s[0] rồi đệ quy trên phần còn lại s[1:].",
+          "solution": "Bước 1: nếu s == \"\" thì return 0. Bước 2: first = 1 nếu s[0] == ch, ngược lại 0. Bước 3: return first + count_char_rec(s[1:], ch). Lần theo với (\"aba\", \"a\"): 1 + (0 + (1 + 0)) = 2.",
+          "solution_file": "content/solutions/K1-B16/e1.py",
+          "rubric": "Đúng với chuỗi rỗng, không có ký tự khớp, nhiều ký tự khớp (6 điểm). Không có vòng lặp (2 điểm). Chỉ ra được base case (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B16-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cho list có thể chứa số hoặc list khác lồng bên trong với độ sâu bất kỳ, ví dụ [1, [2, 3], [4, [5, [6]]]]. Viết nested_sum(items) trả về tổng mọi số, và max_depth(items) trả về độ sâu lồng lớn nhất (list phẳng có độ sâu 1).",
+          "hint": "Dùng isinstance(x, list) để biết phần tử là list hay số. Gặp list thì gọi đệ quy trên chính phần tử đó.",
+          "solution": "Bước 1: nested_sum lặp qua items; phần tử là list thì cộng nested_sum(phần tử), là số thì cộng trực tiếp. Bước 2: max_depth giữ deepest = 0; với mỗi phần tử là list, cập nhật deepest bằng max_depth của nó nếu lớn hơn; cuối cùng return 1 + deepest. Với ví dụ: tổng 21, độ sâu 4.",
+          "solution_file": "content/solutions/K1-B16/e2.py",
+          "rubric": "nested_sum đúng với list phẳng, lồng sâu và list rỗng (5 điểm). max_depth đúng (3 điểm). Vòng lặp chỉ đi qua một tầng, tầng sâu hơn do đệ quy xử lý (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B16-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Quay lại bài cầu thang ở bài 15 (mỗi bước lên 1, 2 hoặc 3 bậc). Viết count_ways_memo(n, memo) dùng dict memo để mỗi bài toán con chỉ tính một lần. Tính số cách với n = 30, kiểm tra bằng một hàm lặp count_ways_loop(n), và cho biết dict lưu bao nhiêu kết quả.",
+          "hint": "Trước khi tính, kiểm tra n đã có trong memo chưa. Sau khi tính xong, ghi kết quả vào memo rồi mới return.",
+          "solution": "Bước 1: n < 0 trả 0; n == 0 trả 1. Bước 2: nếu n in memo thì return memo[n]. Bước 3: tính tổng ba lời gọi đệ quy, gán memo[n], return. Bước 4: count_ways_loop giữ ba giá trị gần nhất và cập nhật dần. Kết quả n = 30 là 53798080 ở cả hai cách; memo chỉ chứa 30 key (từ 1 đến 30) thay cho hàng trăm triệu lời gọi nếu không memoize.",
+          "solution_file": "content/solutions/K1-B16/e3.py",
+          "rubric": "Kết quả 53798080 (4 điểm). Hàm lặp cho cùng kết quả với mọi n từ 0 đến 30 (3 điểm). Nêu được số key trong memo và ý nghĩa của nó (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Memoization đổi cái gì lấy cái gì?",
+        "Vì sao dùng dict chứ không dùng list để làm memo trong trường hợp tổng quát?",
+        "s[1:] của chuỗi một ký tự là gì?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B15"
+      ]
+    },
+    {
+      "id": "K1-B17",
+      "order": 17,
+      "title": "Class: data abstraction, instance và method",
+      "hours": 4,
+      "objective": "Định nghĩa được class có __init__ và method, tạo instance và dùng chúng như một kiểu dữ liệu mới.",
+      "key_points": [
+        "Định nghĩa class với __init__ và data attribute",
+        "Giải thích vai trò của self",
+        "Viết method và gọi bằng dấu chấm",
+        "Phân biệt class với instance",
+        "Che giấu cách lưu dữ liệu sau các method (data abstraction)"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 17: Python Classes",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-17-python-classes/",
+        "part": "Lecture 17: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/classes.html",
+          "part": "9.3. A First Look at Classes (9.3.1 đến 9.3.4)",
+          "why": "Cú pháp class, class object, instance object và method object theo tài liệu chính thức.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 8: Object-oriented programming (slides)",
+          "why": "Phần mở đầu giải thích vì sao gom dữ liệu và thao tác vào một object.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 17",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-17-python-classes/",
+          "part": "Finger Exercise của Lecture 17, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B17-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Định nghĩa class Thermometer lưu một nhiệt độ theo độ C. Class có method to_fahrenheit() trả về nhiệt độ theo độ F (F = C · 9 / 5 + 32) và is_freezing() trả True khi nhiệt độ từ 0 độ C trở xuống. Tạo hai instance và gọi các method.",
+          "hint": "__init__(self, celsius) gán self.celsius = celsius. Mọi method đều nhận self là tham số đầu.",
+          "solution": "Bước 1: trong __init__, lưu celsius vào self.celsius. Bước 2: to_fahrenheit trả self.celsius * 9 / 5 + 32. Bước 3: is_freezing trả self.celsius <= 0. Bước 4: Thermometer(100).to_fahrenheit() là 212.0; Thermometer(-5).is_freezing() là True. Hai instance giữ hai giá trị độc lập.",
+          "solution_file": "content/solutions/K1-B17/e1.py",
+          "rubric": "Class có __init__ và hai method đúng (6 điểm). Hai instance không ảnh hưởng nhau (2 điểm). Giải thích được self là gì (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B17-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Định nghĩa class Student có tên và một dict điểm theo môn. Các method: add_score(course, score) ghi điểm (ghi đè nếu môn đã có); average() trả điểm trung bình, raise ValueError nếu chưa có điểm nào; best_course() trả tên môn điểm cao nhất.",
+          "hint": "Tạo dict rỗng trong __init__, không khai báo ở mức class. Dùng self.scores.values() và items() để tính.",
+          "solution": "Bước 1: __init__ gán self.name và self.scores = {}. Bước 2: add_score gán self.scores[course] = score. Bước 3: average kiểm tra dict rỗng thì raise, ngược lại trả sum(values) / len. Bước 4: best_course duyệt items(), giữ môn có điểm lớn nhất. Với điểm 7.5, 8.0, 6.5 trung bình là 7.333..., môn tốt nhất là môn có 8.0.",
+          "solution_file": "content/solutions/K1-B17/e2.py",
+          "rubric": "Ba method đúng (6 điểm). ValueError khi chưa có điểm (2 điểm). Dict điểm thuộc về từng instance (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B17-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Định nghĩa class Stack với push(item), pop() (raise IndexError khi rỗng), peek() và is_empty(). Bên ngoài chỉ dùng các method, không đụng trực tiếp vào list bên trong. Dùng Stack để viết hàm balanced(text) kiểm tra các dấu ngoặc (), [], {} trong text có cân bằng không.",
+          "hint": "Gặp ngoặc mở thì push. Gặp ngoặc đóng thì stack phải khác rỗng và phần tử lấy ra phải là ngoặc mở tương ứng. Cuối cùng stack phải rỗng.",
+          "solution": "Bước 1: Stack giữ self._items = []; push dùng append, pop dùng pop của list sau khi kiểm tra rỗng. Bước 2: balanced tạo dict pairs ánh xạ ngoặc đóng sang ngoặc mở. Bước 3: duyệt từng ký tự: ngoặc mở thì push; ngoặc đóng thì nếu stack rỗng hoặc pop() khác pairs[ch] thì return False. Bước 4: return stack.is_empty(). \"([]{})\" cân bằng; \"([)]\" và \"((\" thì không.",
+          "solution_file": "content/solutions/K1-B17/e3.py",
+          "rubric": "Stack đúng, pop trên stack rỗng báo IndexError (4 điểm). balanced đúng với các ca cân bằng, sai thứ tự, thiếu ngoặc đóng, thừa ngoặc đóng (4 điểm). balanced chỉ dùng method của Stack (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "self trong một method trỏ tới cái gì?",
+        "Điều gì xảy ra nếu khai báo scores = {} ở mức class thay vì trong __init__?",
+        "Vì sao bên ngoài không nên truy cập trực tiếp _items của Stack?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B16"
+      ]
+    },
+    {
+      "id": "K1-B18",
+      "order": 18,
+      "title": "Dunder method",
+      "hours": 4,
+      "objective": "Định nghĩa được các dunder method để object in ra đẹp, so sánh được và dùng được với toán tử.",
+      "key_points": [
+        "Định nghĩa __str__ để kiểm soát cách in object",
+        "Nạp chồng toán tử bằng __add__, __sub__, __mul__",
+        "Định nghĩa __eq__ và __lt__ để so sánh và sắp xếp",
+        "Trả về instance mới thay vì sửa self trong toán tử",
+        "Giải thích vì sao print(obj) gọi __str__"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 18: More Python Class Methods",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-18-more-python-class-methods/",
+        "part": "Lecture 18: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/classes.html",
+          "part": "9.3.5. Class and Instance Variables, 9.7. Odds and Ends",
+          "why": "Củng cố khác biệt giữa biến của class và của instance trước khi thêm dunder method.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 8: Object-oriented programming (slides)",
+          "why": "Nửa sau bộ slide minh hoạ __str__ và nạp chồng toán tử trên một class số học.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 18",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-18-more-python-class-methods/",
+          "part": "Finger Exercise của Lecture 18, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B18-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Định nghĩa class Money lưu một số tiền nguyên (đồng). Viết __str__ sao cho print(Money(1250000)) in ra: 1.250.000 đ.",
+          "hint": "f\"{n:,}\" chèn dấu phẩy phân cách hàng nghìn; thay dấu phẩy bằng dấu chấm bằng replace.",
+          "solution": "Bước 1: __init__ lưu self.amount. Bước 2: __str__ trả f\"{self.amount:,}\".replace(\",\", \".\") + \" đ\". Bước 3: print gọi str(obj), và str gọi __str__. Money(500) in ra 500 đ; Money(1250000) in ra 1.250.000 đ.",
+          "solution_file": "content/solutions/K1-B18/e1.py",
+          "rubric": "Chuỗi đúng với số nhỏ hơn 1000, số hàng triệu và số 0 (6 điểm). __str__ return chuỗi, không print bên trong (2 điểm). Giải thích được vì sao print dùng __str__ (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B18-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Định nghĩa class Vector2D với toạ độ x, y. Hỗ trợ v + w, v - w, v * k (k là số), v == w, str(v) dạng (x, y), và method length(). Các toán tử phải trả về Vector2D mới, không sửa vector gốc.",
+          "hint": "__add__(self, other) được gọi khi viết v + w. Trả về Vector2D(self.x + other.x, self.y + other.y).",
+          "solution": "Bước 1: __init__ lưu x, y. Bước 2: __add__, __sub__ trả vector mới từ từng toạ độ. Bước 3: __mul__(self, k) trả Vector2D(self.x * k, self.y * k). Bước 4: __eq__ so sánh cả hai toạ độ. Bước 5: __str__ trả f\"({self.x}, {self.y})\". Bước 6: length trả (x² + y²) ** 0.5. Kiểm tra: (1, 2) + (3, 4) là (4, 6); độ dài của (3, 4) là 5.0.",
+          "solution_file": "content/solutions/K1-B18/e2.py",
+          "rubric": "Bốn toán tử và __str__ đúng (6 điểm). Vector gốc không đổi sau phép toán (2 điểm). length đúng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B18-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Định nghĩa class Duration lưu một khoảng thời gian tính bằng phút (không âm, nếu âm thì raise ValueError). Hỗ trợ: cộng hai Duration, so sánh ==, so sánh <, và str dạng 1h 30m. Sau đó sắp xếp một list Duration bằng sorted() mà không truyền key.",
+          "hint": "sorted() chỉ cần __lt__ để so sánh hai phần tử. Giờ là minutes // 60, phút lẻ là minutes % 60.",
+          "solution": "Bước 1: __init__ kiểm tra minutes < 0 thì raise ValueError; lưu self.minutes. Bước 2: __add__ trả Duration(self.minutes + other.minutes). Bước 3: __eq__ và __lt__ so sánh thuộc tính minutes. Bước 4: __str__ trả f\"{self.minutes // 60}h {self.minutes % 60}m\". Bước 5: sorted([Duration(90), Duration(30), Duration(60)]) cho thứ tự 30, 60, 90 phút vì sorted gọi __lt__.",
+          "solution_file": "content/solutions/K1-B18/e3.py",
+          "rubric": "Cộng, ==, < và str đúng (6 điểm). ValueError với số âm (2 điểm). sorted hoạt động không cần key (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Lệnh print(obj) gọi method nào của obj?",
+        "v + w được Python dịch thành lời gọi method nào?",
+        "Vì sao __add__ nên trả về object mới?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B17"
+      ]
+    },
+    {
+      "id": "K1-B19",
+      "order": 19,
+      "title": "Kế thừa",
+      "hours": 4,
+      "objective": "Tạo được subclass kế thừa và ghi đè method của superclass, dùng được đa hình qua một giao diện chung.",
+      "key_points": [
+        "Khai báo subclass và gọi super().__init__",
+        "Ghi đè (override) method của superclass",
+        "Dùng lại method của superclass qua super()",
+        "Kiểm tra quan hệ bằng isinstance",
+        "Gọi cùng một method trên các object thuộc class khác nhau"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 19: Inheritance",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-19-inheritance/",
+        "part": "Lecture 19: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/classes.html",
+          "part": "9.5. Inheritance",
+          "why": "Quy tắc tìm method qua chuỗi kế thừa và cách gọi method của class cha.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 9: Python classes and inheritance (slides)",
+          "why": "Sơ đồ phân cấp class và ví dụ override từng bước.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 19",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-19-inheritance/",
+          "part": "Finger Exercise 19, có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B19-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Định nghĩa class Sensor có tên, method read() raise NotImplementedError, và method describe() trả chuỗi \"<tên>: <giá trị đọc>\". Tạo hai subclass TemperatureSensor và HumiditySensor, mỗi class nhận một giá trị đo trong __init__ và ghi đè read(). Kiểm tra describe() của subclass dùng read() của chính nó.",
+          "hint": "Subclass gọi super().__init__(name) để superclass lưu tên. describe chỉ viết một lần ở Sensor.",
+          "solution": "Bước 1: Sensor.__init__ lưu name; read raise NotImplementedError; describe trả f\"{self.name}: {self.read()}\". Bước 2: TemperatureSensor.__init__(name, celsius) gọi super().__init__(name) rồi lưu celsius; read trả f\"{celsius} °C\". Bước 3: HumiditySensor tương tự với phần trăm. Bước 4: describe() của mỗi subclass gọi self.read(), và self là instance của subclass nên bản read đã ghi đè được dùng.",
+          "solution_file": "content/solutions/K1-B19/e1.py",
+          "rubric": "Hai subclass đúng (4 điểm). describe không bị viết lại trong subclass (3 điểm). Gọi read trên Sensor gốc báo NotImplementedError (1 điểm). isinstance đúng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B19-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Định nghĩa class Account có chủ tài khoản và số dư, với deposit(amount), withdraw(amount) (raise ValueError nếu rút quá số dư) và __str__. Định nghĩa SavingsAccount kế thừa Account, thêm lãi suất năm và method add_interest() cộng lãi một năm vào số dư; __str__ của nó dùng lại __str__ của Account rồi nối thêm lãi suất.",
+          "hint": "Trong subclass, super().__str__() trả về chuỗi do Account tạo; chỉ việc nối thêm phần mới.",
+          "solution": "Bước 1: Account lưu owner, balance; deposit cộng; withdraw kiểm tra rồi trừ; __str__ trả f\"{owner}: {balance}\". Bước 2: SavingsAccount.__init__(owner, balance, rate) gọi super().__init__(owner, balance) và lưu rate. Bước 3: add_interest gọi self.deposit(self.balance * self.rate). Bước 4: __str__ trả super().__str__() + f\" (lãi {rate * 100}%/năm)\". Với số dư 1000 và lãi 0.05, sau một năm là 1050.0.",
+          "solution_file": "content/solutions/K1-B19/e2.py",
+          "rubric": "Account đúng, kể cả ValueError (4 điểm). SavingsAccount dùng super().__init__ và super().__str__ (4 điểm). add_interest dùng lại deposit (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B19-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Thiết kế bộ chấm bài kiểm tra: class Question có nội dung và số điểm, method check(answer) do subclass định nghĩa. Ba subclass: MultipleChoice (đáp án là chỉ số lựa chọn đúng), TrueFalse (đáp án là True hoặc False), ShortAnswer (chấp nhận một trong các chuỗi cho trước, không phân biệt hoa thường và khoảng trắng đầu cuối). Viết hàm grade(questions, answers) trả về tổng điểm mà không cần biết từng câu thuộc loại nào.",
+          "hint": "grade chỉ gọi q.check(a) cho từng cặp. Mỗi subclass tự quyết định thế nào là đúng.",
+          "solution": "Bước 1: Question.__init__ lưu prompt, points; check raise NotImplementedError. Bước 2: MultipleChoice lưu choices và correct_index; check so sánh answer với correct_index. Bước 3: TrueFalse lưu correct; check so sánh answer is correct. Bước 4: ShortAnswer lưu list accepted đã chuẩn hoá; check chuẩn hoá answer bằng strip().lower() rồi kiểm tra in. Bước 5: grade lặp qua chỉ số, cộng q.points khi q.check(answer) đúng. Thêm loại câu hỏi mới không cần sửa grade.",
+          "solution_file": "content/solutions/K1-B19/e3.py",
+          "rubric": "Ba subclass chấm đúng (5 điểm). grade không chứa isinstance hay if theo loại câu hỏi (3 điểm). ShortAnswer chuẩn hoá chuỗi (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "super().__init__(...) dùng để làm gì?",
+        "Khi subclass và superclass cùng có method read, bản nào được gọi?",
+        "isinstance(x, Sensor) đúng với instance của những class nào?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B18"
+      ]
+    },
+    {
+      "id": "K1-B20",
+      "order": 20,
+      "title": "Thiết kế một chương trình hướng đối tượng hoàn chỉnh",
+      "hours": 4.5,
+      "objective": "Thiết kế được một nhóm class phối hợp với nhau, dùng class variable và mở rộng bằng kế thừa mà không sửa mã cũ.",
+      "key_points": [
+        "Phân biệt class variable với instance variable",
+        "Thiết kế class chứa các object của class khác",
+        "Chọn thuộc tính nào lưu, thuộc tính nào tính khi cần",
+        "Mở rộng chương trình bằng subclass mới",
+        "Viết ca thử cho từng method của class"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 20: Fitness Tracker Object-Oriented Programming Example",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+        "part": "Lecture 20: lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: bản trang đọc được chỉ liệt kê lecture notes và lecture code, không thấy link video; học theo notes và code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/classes.html",
+          "part": "9.3.5. Class and Instance Variables",
+          "why": "Ví dụ chính thức về lỗi dùng chung một list ở mức class.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 9: Python classes and inheritance (slides)",
+          "why": "Phần cuối nói về class variable và cách dùng nó để đánh số instance.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 20",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+          "part": "Finger Exercise của Lecture 20, có file lời giải của nguồn"
+        },
+        {
+          "title": "Problem Set 5",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+          "part": "Problem Set 5 và file code kèm theo"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B20-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Định nghĩa class Ticket có class variable next_id bắt đầu từ 1. Mỗi Ticket mới nhận id bằng next_id hiện tại, rồi next_id tăng 1. Tạo ba ticket và kiểm tra id của chúng cùng giá trị Ticket.next_id.",
+          "hint": "Trong __init__, đọc và ghi class variable qua tên class: Ticket.next_id. Gán self.next_id sẽ tạo một instance variable mới.",
+          "solution": "Bước 1: khai báo next_id = 1 ngay dưới dòng class. Bước 2: trong __init__, gán self.id = Ticket.next_id rồi Ticket.next_id += 1. Bước 3: ba ticket có id 1, 2, 3; Ticket.next_id là 4. Class variable dùng chung cho mọi instance, còn id là riêng của từng instance.",
+          "solution_file": "content/solutions/K1-B20/e1.py",
+          "rubric": "Ba id đúng và next_id là 4 (6 điểm). Cập nhật qua Ticket.next_id, không qua self (2 điểm). Giải thích được khác biệt hai loại biến (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B20-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Thiết kế hai class: Task có title, minutes và trạng thái done (mặc định False); StudyPlan chứa nhiều Task với các method add(task), total_minutes(), remaining_minutes() (chỉ tính task chưa xong), mark_done(title) (raise ValueError nếu không có task đó) và __len__.",
+          "hint": "StudyPlan giữ một list Task trong __init__. remaining_minutes là giá trị tính từ list mỗi lần gọi, không lưu sẵn.",
+          "solution": "Bước 1: Task.__init__ lưu title, minutes, done = False. Bước 2: StudyPlan.__init__ tạo self.tasks = []. Bước 3: add append; total_minutes cộng minutes của mọi task; remaining_minutes chỉ cộng task chưa done. Bước 4: mark_done duyệt tìm task theo title, đặt done = True rồi return; hết vòng lặp mà không thấy thì raise ValueError. Bước 5: __len__ trả len(self.tasks). Tính remaining mỗi lần gọi giúp nó không bao giờ lệch với trạng thái thật.",
+          "solution_file": "content/solutions/K1-B20/e2.py",
+          "rubric": "Các method đúng (6 điểm). ValueError khi title không tồn tại (2 điểm). remaining_minutes không được lưu thành thuộc tính riêng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B20-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mở rộng bài trước mà không sửa StudyPlan: thêm ReadingTask (số trang và tốc độ trang mỗi giờ) và VideoTask (độ dài video và tốc độ phát, ví dụ 1.5). Mỗi subclass tự tính minutes rồi chuyển cho Task. Chứng minh StudyPlan cũ vẫn tính đúng với cả ba loại task.",
+          "hint": "Subclass tính số phút trong __init__ rồi gọi super().__init__(title, minutes). StudyPlan chỉ cần thuộc tính minutes và done nên không phải đổi.",
+          "solution": "Bước 1: ReadingTask.__init__(title, pages, pages_per_hour) tính minutes = pages / pages_per_hour * 60 rồi gọi super().__init__. Bước 2: VideoTask.__init__(title, video_minutes, speed) tính minutes = video_minutes / speed. Bước 3: đưa cả Task thường, ReadingTask và VideoTask vào một StudyPlan. Ví dụ: đọc 30 trang với 20 trang mỗi giờ là 90 phút; video 90 phút ở tốc độ 1.5 là 60 phút; cộng task thường 30 phút được 180 phút.",
+          "solution_file": "content/solutions/K1-B20/e3.py",
+          "rubric": "Hai subclass tính đúng số phút (4 điểm). Class StudyPlan không bị sửa (3 điểm). Tổng và phần còn lại đúng với danh sách hỗn hợp (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Class variable được lưu ở đâu và ai dùng chung nó?",
+        "Vì sao remaining_minutes nên được tính khi gọi thay vì lưu sẵn?",
+        "Cần sửa gì trong StudyPlan khi thêm một loại task mới?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B19"
+      ]
+    },
+    {
+      "id": "K1-B21",
+      "order": 21,
+      "title": "Đo thời gian chạy và đếm số phép toán",
+      "hours": 4,
+      "objective": "Đánh giá được hiệu năng chương trình bằng cách đo thời gian và đếm phép toán, biết hạn chế của từng cách.",
+      "key_points": [
+        "Đo thời gian chạy bằng time.perf_counter",
+        "Nêu vì sao thời gian đo phụ thuộc máy và đầu vào",
+        "Đếm số phép toán cơ bản theo kích thước đầu vào",
+        "Viết công thức số phép toán cho vòng lặp lồng nhau",
+        "So sánh hai thuật toán bằng số bước thay vì giây"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 21: Timing Programs, Counting Operations",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-21-timing-programs-counting-operations/",
+        "part": "Lecture 21: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code; trang ghi rõ bài này không có Finger Exercise. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "Python Standard Library: timeit",
+          "url": "https://docs.python.org/3/library/timeit.html",
+          "part": "Basic examples, Python interface",
+          "why": "Công cụ chuẩn để đo thời gian đoạn mã ngắn, giảm nhiễu so với tự bấm giờ.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 10: Program efficiency, part 1 (slides)",
+          "why": "So sánh ba cách đánh giá: bấm giờ, đếm phép toán, bậc tăng trưởng.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K1-B21-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết hàm timed_sum(n) tính tổng các số từ 0 đến n - 1 bằng vòng lặp và trả về tuple (tổng, số giây đã chạy), đo bằng time.perf_counter(). Gọi với n = 10 000, 100 000, 1 000 000 và in kết quả. Chạy lại vài lần, nhận xét số giây có giống nhau không.",
+          "hint": "Lấy thời điểm trước và sau vòng lặp rồi trừ nhau. Chỉ đặt phần cần đo vào giữa hai lần đọc đồng hồ.",
+          "solution": "Bước 1: start = time.perf_counter(). Bước 2: chạy vòng lặp cộng. Bước 3: elapsed = time.perf_counter() - start. Bước 4: return (total, elapsed). Tổng luôn đúng bằng n(n - 1)/2. Số giây thay đổi giữa các lần chạy và giữa các máy; tăng n lên 10 lần thì thời gian tăng xấp xỉ 10 lần, nhưng không đúng tuyệt đối.",
+          "solution_file": "content/solutions/K1-B21/e1.py",
+          "rubric": "Tổng đúng với ba giá trị n (4 điểm). Chỉ vòng lặp nằm trong khoảng đo (3 điểm). Nhận xét nêu được vì sao số giây không ổn định (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B21-E2",
+          "level": "van_dung",
+          "type": "tinh_toan",
+          "prompt": "Xét đoạn mã: vòng ngoài cho i chạy từ 0 đến n - 1, vòng trong cho j chạy từ 0 đến i - 1, thân vòng trong tăng một biến đếm. Lập công thức số lần thân vòng trong chạy theo n. Tính với n = 10 và n = 100, rồi viết mã đếm để kiểm tra.",
+          "hint": "Với mỗi i, vòng trong chạy đúng i lần. Cộng 0 + 1 + ... + (n - 1).",
+          "solution": "Bước 1: số lần chạy là 0 + 1 + 2 + ... + (n - 1). Bước 2: tổng này bằng n(n - 1)/2. Bước 3: n = 10 cho 45; n = 100 cho 4950. Bước 4: hàm count_inner(n) đếm trực tiếp và cho cùng kết quả. Khi n tăng 10 lần, số phép toán tăng khoảng 100 lần.",
+          "solution_file": "content/solutions/K1-B21/e2.py",
+          "rubric": "Công thức n(n - 1)/2 (4 điểm). Hai giá trị 45 và 4950 (2 điểm). Mã đếm khớp công thức với nhiều n (2 điểm). Nhận xét về tốc độ tăng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B21-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hai hàm kiểm tra một list có phần tử trùng hay không, mỗi hàm trả về tuple (kết quả, số bước): has_dup_nested so sánh mọi cặp bằng hai vòng lặp lồng nhau và đếm số phép so sánh; has_dup_dict duyệt một lần, dùng dict ghi các phần tử đã gặp và đếm số lần tra dict. Chạy với list 200 số phân biệt (trường hợp xấu nhất) và so sánh số bước.",
+          "hint": "Ở cách thứ nhất, vòng trong chỉ cần bắt đầu từ i + 1. Ở cách thứ hai, kiểm tra x in seen trước khi thêm x vào seen.",
+          "solution": "Bước 1: has_dup_nested lặp i rồi j từ i + 1; mỗi lần so sánh tăng steps; gặp cặp bằng nhau thì return (True, steps). Bước 2: has_dup_dict tạo seen = {}; với mỗi x tăng steps, nếu x in seen thì return (True, steps), ngược lại seen[x] = True. Bước 3: với 200 số phân biệt, cách thứ nhất cần 200 · 199 / 2 = 19900 phép so sánh, cách thứ hai cần 200 lần tra. Đổi lại, cách thứ hai tốn thêm bộ nhớ cho dict.",
+          "solution_file": "content/solutions/K1-B21/e3.py",
+          "rubric": "Hai hàm trả kết quả đúng với list có và không có phần tử trùng (4 điểm). Số bước 19900 và 200 (3 điểm). Nêu được sự đánh đổi thời gian và bộ nhớ (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao đo bằng giây không đủ để so sánh hai thuật toán?",
+        "Vòng lặp lồng nhau với vòng trong chạy i lần có tổng bao nhiêu bước?",
+        "Đếm phép toán còn phụ thuộc vào điều gì ngoài kích thước đầu vào?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B20"
+      ]
+    },
+    {
+      "id": "K1-B22",
+      "order": 22,
+      "title": "Big O và Big Theta",
+      "hours": 4,
+      "objective": "Phát biểu được bậc tăng trưởng của một đoạn mã bằng ký hiệu O và Θ.",
+      "key_points": [
+        "Phát biểu định nghĩa O và Θ bằng hằng số c và ngưỡng n0",
+        "Bỏ hằng số nhân và số hạng bậc thấp khi viết bậc tăng",
+        "Sắp xếp các lớp 1, log n, n, n log n, n², 2ⁿ",
+        "Xác định bậc tăng của vòng lặp nối tiếp và lồng nhau",
+        "Nhận ra vòng lặp chia đôi cho bậc log n"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 22: Big Oh and Theta",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-22-big-oh-and-theta/",
+        "part": "Lecture 22: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 10: Program efficiency, part 1 (slides)",
+          "why": "Định nghĩa bậc tăng trưởng và quy tắc cộng, nhân cho vòng lặp.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 11: Program efficiency, part 2 (slides)",
+          "why": "Ví dụ cho từng lớp độ phức tạp, từ hằng số đến luỹ thừa.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 22",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-22-big-oh-and-theta/",
+          "part": "Trang liệt kê file lời giải Finger Exercise của Lecture 22"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B22-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sắp xếp sáu hàm theo bậc tăng trưởng từ chậm đến nhanh: 1000n, n log n, 2ⁿ, n², log n, 1. Giải thích vì sao 1000n đứng trước n log n dù với n = 10 000 thì 1000n lớn hơn.",
+          "hint": "Bậc tăng trưởng xét khi n rất lớn. Hãy xét tỉ số của hai hàm khi n tăng: tỉ số tăng mãi thì hàm ở tử tăng nhanh hơn.",
+          "solution": "Bước 1: thứ tự là 1, log n, 1000n, n log n, n², 2ⁿ. Bước 2: tỉ số (n log n) / (1000n) = log n / 1000 tăng mãi theo n, nên n log n tăng nhanh hơn dù phải tới n > 2¹⁰⁰⁰ nó mới vượt 1000n. Bước 3: đoạn mã kiểm tra tính tỉ số của từng cặp liền kề tại n = 16, 64, 256 và thấy tỉ số luôn tăng.",
+          "solution_file": "content/solutions/K1-B22/e1.py",
+          "rubric": "Thứ tự đúng cả sáu hàm (5 điểm). Giải thích bằng tỉ số hoặc giới hạn (3 điểm). Nêu được rằng hằng số 1000 không đổi bậc tăng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B22-E2",
+          "level": "van_dung",
+          "type": "tinh_toan",
+          "prompt": "Xác định bậc Θ theo n của bốn đoạn mã: (a) i = n, lặp i = i // 2 khi i > 1; (b) vòng i từ 0 đến n - 1, bên trong vòng j từ i đến n - 1; (c) một vòng n lần rồi tiếp một vòng 2n lần; (d) vòng i chạy n lần, bên trong j bắt đầu từ 1 và nhân đôi khi j < n. Với mỗi đoạn, tính số bước tại một giá trị n cụ thể để kiểm tra.",
+          "hint": "Vòng lặp nối tiếp thì cộng, lồng nhau thì nhân. Biến chia đôi hoặc nhân đôi cho khoảng log₂ n bước.",
+          "solution": "Bước 1: (a) i giảm một nửa mỗi bước nên Θ(log n); n = 1024 cho 10 bước. Bước 2: (b) số bước là n + (n - 1) + ... + 1 = n(n + 1)/2 nên Θ(n²); n = 100 cho 5050. Bước 3: (c) n + 2n = 3n nên Θ(n); n = 100 cho 300. Bước 4: (d) mỗi lượt ngoài tốn khoảng log₂ n bước nên Θ(n log n); n = 64 cho 64 · 6 = 384.",
+          "solution_file": "content/solutions/K1-B22/e2.py",
+          "rubric": "Mỗi đoạn đúng bậc Θ: 2 điểm, tối đa 8. Có số bước cụ thể khớp với mã đếm (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B22-E3",
+          "level": "mo_rong",
+          "type": "tinh_toan",
+          "prompt": "Chứng minh f(n) = 3n² + 10n + 5 thuộc O(n²) bằng cách chỉ ra một hằng số c và một ngưỡng n0 sao cho f(n) ≤ c·n² với mọi n ≥ n0. Dùng c = 4 và tìm n0 nhỏ nhất. Viết mã kiểm tra bất đẳng thức.",
+          "hint": "Bất đẳng thức 3n² + 10n + 5 ≤ 4n² tương đương n² - 10n - 5 ≥ 0. Giải bất phương trình bậc hai này.",
+          "solution": "Bước 1: cần n² - 10n - 5 ≥ 0. Bước 2: nghiệm dương của n² - 10n - 5 = 0 là n = 5 + √30 ≈ 10.48. Bước 3: với n nguyên, bất đẳng thức đúng từ n = 11 trở đi, nên chọn c = 4, n0 = 11. Bước 4: kiểm tra: n = 10 cho f = 405 > 400 (chưa đúng); n = 11 cho f = 478 ≤ 484 (đúng). Mã kiểm tra xác nhận bất đẳng thức đúng với mọi n từ 11 đến 10 000.",
+          "solution_file": "content/solutions/K1-B22/e3.py",
+          "rubric": "Biến đổi về bất phương trình bậc hai (3 điểm). Tìm đúng n0 = 11 (3 điểm). Kiểm tra được n = 10 chưa thoả (2 điểm). Kết luận đúng theo định nghĩa O (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "O(n²) và Θ(n²) khác nhau ở điểm nào?",
+        "Vì sao 5n + 100 và n cùng bậc tăng trưởng?",
+        "Vòng lặp nào cho bậc log n?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B21"
+      ]
+    },
+    {
+      "id": "K1-B23",
+      "order": 23,
+      "title": "Ví dụ các lớp độ phức tạp và tìm kiếm",
+      "hours": 4,
+      "objective": "Phân tích được độ phức tạp của các thao tác trên string, list và cài đặt được tìm kiếm tuyến tính, tìm kiếm nhị phân.",
+      "key_points": [
+        "Phân tích độ phức tạp của vòng lặp trên string và list",
+        "Cài đặt linear search và nêu độ phức tạp O(n)",
+        "Cài đặt bisection search trên list đã sắp xếp",
+        "Giải thích vì sao bisection search là O(log n)",
+        "Cân nhắc chi phí sắp xếp trước khi tìm kiếm nhiều lần"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 23: Complexity Classes Examples",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-23-complexity-classes-examples/",
+        "part": "Lecture 23: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 11: Program efficiency, part 2 (slides)",
+          "why": "Phân tích từng bước của bisection search và các ví dụ O(n), O(n²).",
+          "verified": true
+        },
+        {
+          "title": "Think Python, 3rd edition",
+          "url": "https://allendowney.github.io/ThinkPython/chap07.html",
+          "part": "7.5. The in operator, 7.6. Search",
+          "why": "Mẫu linear search viết bằng vòng lặp, làm mốc so sánh với bisection search.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Finger Exercise Lecture 23",
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-23-complexity-classes-examples/",
+          "part": "Finger Exercise của Lecture 23 (ba câu), có file lời giải của nguồn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K1-B23-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Một list đã sắp xếp có 1 000 000 phần tử. Trong trường hợp xấu nhất, linear search và bisection search lần lượt phải xét bao nhiêu phần tử? Tính tay rồi viết vòng lặp chia đôi để kiểm tra con số của bisection search.",
+          "hint": "Mỗi bước bisection giảm số phần tử còn phải xét xuống một nửa. Đếm số lần chia đôi cho đến khi không còn phần tử nào.",
+          "solution": "Bước 1: linear search xấu nhất xét cả 1 000 000 phần tử. Bước 2: bisection search: 2¹⁹ = 524 288 ≤ 1 000 000 < 2²⁰, nên cần nhiều nhất 20 lần xét. Bước 3: vòng lặp n = n // 2 chạy đến khi n = 0 đếm được đúng 20.",
+          "solution_file": "content/solutions/K1-B23/e1.py",
+          "rubric": "Hai con số 1 000 000 và 20 (6 điểm). Lập luận bằng luỹ thừa của 2 (2 điểm). Mã đếm cho cùng kết quả (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B23-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm first_ge(sorted_items, x) dùng bisection search trả về chỉ số của phần tử đầu tiên lớn hơn hoặc bằng x trong list đã sắp xếp tăng dần; nếu không có phần tử nào như vậy thì trả về len(sorted_items). Không dùng module bisect.",
+          "hint": "Giữ hai biến low, high với ý nghĩa: đáp án nằm trong [low, high]. Nếu phần tử giữa nhỏ hơn x thì đáp án ở bên phải nó.",
+          "solution": "Bước 1: low = 0, high = len(sorted_items). Bước 2: lặp khi low < high: mid = (low + high) // 2. Bước 3: nếu sorted_items[mid] < x thì low = mid + 1, ngược lại high = mid. Bước 4: return low. Kiểm tra với [2, 4, 4, 7, 9]: x = 4 cho 1; x = 5 cho 3; x = 10 cho 5; x = 1 cho 0. Lời giải được đối chiếu với cách dò tuần tự trên dữ liệu ngẫu nhiên.",
+          "solution_file": "content/solutions/K1-B23/e2.py",
+          "rubric": "Đúng với phần tử có trong list, không có, trùng lặp, nhỏ hơn tất cả, lớn hơn tất cả (6 điểm). Đúng với list rỗng (1 điểm). Vòng lặp chắc chắn dừng, không rơi vào lặp vô hạn (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B23-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cần kiểm tra mọi phần tử của list a có nằm trong list b không. Viết hai phiên bản, mỗi phiên bản trả về tuple (kết quả, số bước): is_subset_slow dò tuần tự b cho từng phần tử của a; is_subset_fast sắp xếp b một lần rồi dùng bisection search cho từng phần tử. So sánh số bước khi a và b cùng có 500 phần tử, và nêu bậc độ phức tạp của mỗi cách.",
+          "hint": "Viết riêng hàm contains_sorted(sorted_items, x) trả về (tìm thấy không, số bước) để is_subset_fast gọi lại. Chi phí sắp xếp là O(m log m) và chỉ trả một lần.",
+          "solution": "Bước 1: is_subset_slow: với mỗi x trong a, duyệt b và đếm từng phép so sánh; không thấy thì trả False ngay. Bước 2: contains_sorted là bisection search có đếm bước. Bước 3: is_subset_fast gọi sorted(b) một lần rồi cộng số bước của từng lần tìm. Bước 4: với a là 0 đến 499 và b là dãy đó viết ngược, cách chậm cần 500 · 501 / 2 = 125 250 phép so sánh, cách nhanh cần chưa tới 5000 bước tìm. Độ phức tạp: O(n·m) so với O((n + m) log m).",
+          "solution_file": "content/solutions/K1-B23/e3.py",
+          "rubric": "Hai phiên bản cho kết quả giống nhau trên các ca thử (4 điểm). Số bước của cách chậm là 125 250 (2 điểm). Nêu đúng hai bậc độ phức tạp, có tính chi phí sắp xếp (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Bisection search đòi hỏi điều kiện gì ở dữ liệu?",
+        "Khi nào sắp xếp trước rồi tìm kiếm là có lợi?",
+        "Vì sao low = mid + 1 chứ không phải low = mid?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B22"
+      ]
+    },
+    {
+      "id": "K1-B24",
+      "order": 24,
+      "title": "Các thuật toán sắp xếp",
+      "hours": 4,
+      "objective": "Cài đặt và so sánh được các thuật toán sắp xếp cơ bản, giải thích được vì sao merge sort đạt O(n log n).",
+      "key_points": [
+        "Chạy tay bubble sort và selection sort trên list nhỏ",
+        "Nêu độ phức tạp O(n²) của bubble sort và selection sort",
+        "Cài đặt merge sort bằng chia đôi và trộn",
+        "Giải thích vì sao merge sort là O(n log n)",
+        "Nêu thế nào là sắp xếp ổn định (stable)"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 24: Sorting Algorithms",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-24-sorting-algorithms/",
+        "part": "Lecture 24: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code; trang ghi rõ bài này không có Finger Exercise. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "Sorting Techniques (Python HOWTO)",
+          "url": "https://docs.python.org/3/howto/sorting.html",
+          "part": "Sorting Basics, Key Functions, Sort Stability and Complex Sorts",
+          "why": "Cách dùng sorted và key trong thực tế, và tính ổn định của sắp xếp trong Python.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 12: Searching and sorting (slides)",
+          "why": "Hình minh hoạ từng lượt của bubble sort, selection sort và merge sort.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K1-B24-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Chạy tay selection sort trên list [5, 2, 9, 1]: ở lượt thứ i, tìm phần tử nhỏ nhất trong đoạn từ vị trí i đến cuối rồi đổi chỗ nó với phần tử ở vị trí i. Ghi lại list sau mỗi lượt, rồi viết mã in ra để đối chiếu.",
+          "hint": "List bốn phần tử cần ba lượt. Có lượt không làm thay đổi list.",
+          "solution": "Bước 1: lượt 1: nhỏ nhất là 1 ở vị trí 3, đổi với vị trí 0, được [1, 2, 9, 5]. Bước 2: lượt 2: nhỏ nhất của đoạn [2, 9, 5] là 2, đã đúng chỗ, list giữ nguyên. Bước 3: lượt 3: nhỏ nhất của đoạn [9, 5] là 5, đổi chỗ, được [1, 2, 5, 9].",
+          "solution_file": "content/solutions/K1-B24/e1.py",
+          "rubric": "Ba trạng thái đúng (2 điểm mỗi lượt). Mã cài đặt đúng thuật toán (2 điểm). Nêu được số phép so sánh là 3 + 2 + 1 = 6 (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B24-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài đặt insertion sort: lần lượt lấy từng phần tử và chèn nó vào đúng vị trí trong phần đã sắp xếp ở bên trái, bằng cách dịch các phần tử lớn hơn sang phải. Hàm sắp xếp tại chỗ và trả về số lần dịch chuyển. Cho biết số lần dịch chuyển khi đầu vào đã sắp xếp sẵn và khi sắp xếp ngược.",
+          "hint": "Giữ giá trị đang xét trong biến current. Dịch items[j] sang items[j + 1] khi items[j] > current, rồi đặt current vào chỗ trống.",
+          "solution": "Bước 1: với i từ 1 đến hết: current = items[i], j = i - 1. Bước 2: khi j >= 0 và items[j] > current: items[j + 1] = items[j], giảm j, tăng shifts. Bước 3: items[j + 1] = current. Bước 4: return shifts. Đầu vào đã sắp xếp: 0 lần dịch (trường hợp tốt nhất, O(n)). Sắp xếp ngược với n phần tử: n(n - 1)/2 lần, ví dụ n = 6 là 15 (trường hợp xấu nhất, O(n²)).",
+          "solution_file": "content/solutions/K1-B24/e2.py",
+          "rubric": "Sắp xếp đúng, đối chiếu với sorted() (4 điểm). Số lần dịch là 0 và 15 ở hai trường hợp (3 điểm). Nêu đúng trường hợp tốt nhất và xấu nhất (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B24-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài đặt merge_sort(items, key) trả về list mới đã sắp xếp theo key(phần tử), và phải ổn định: hai phần tử có key bằng nhau giữ nguyên thứ tự ban đầu. Dùng nó để xếp danh sách (tên, điểm) theo điểm giảm dần. Đối chiếu với sorted().",
+          "hint": "Khi trộn hai nửa, nếu key bằng nhau thì lấy phần tử của nửa trái trước; đó là điều làm cho thuật toán ổn định. Xếp giảm dần theo điểm bằng key trả về số đối của điểm.",
+          "solution": "Bước 1: list có nhiều nhất một phần tử thì trả về bản sao. Bước 2: chia đôi, gọi đệ quy cho hai nửa. Bước 3: trộn: so sánh key(left[i]) <= key(right[j]); dấu <= bảo đảm phần tử bên trái đi trước khi hoà. Bước 4: nối phần còn lại của hai nửa. Với [(\"An\", 8), (\"Bình\", 9), (\"Chi\", 8), (\"Dũng\", 7)] và key là số đối của điểm: Bình, An, Chi, Dũng; An vẫn đứng trước Chi.",
+          "solution_file": "content/solutions/K1-B24/e3.py",
+          "rubric": "Kết quả khớp sorted() trên dữ liệu ngẫu nhiên (4 điểm). Tính ổn định được giữ (3 điểm). Không sửa list đầu vào (1 điểm). Giải thích được vì sao có log n tầng chia và mỗi tầng tốn n bước (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Selection sort cần bao nhiêu phép so sánh với list n phần tử?",
+        "Merge sort đổi bộ nhớ lấy cái gì?",
+        "Sắp xếp ổn định có ích khi nào?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B23"
+      ]
+    },
+    {
+      "id": "K1-B25",
+      "order": 25,
+      "title": "Vẽ đồ thị với matplotlib",
+      "hours": 4,
+      "objective": "Vẽ được đồ thị đường, cột và histogram có nhãn đầy đủ bằng matplotlib và lưu ra file ảnh.",
+      "key_points": [
+        "Vẽ đồ thị đường bằng plt.plot từ hai list",
+        "Thêm tiêu đề, nhãn trục và legend",
+        "Vẽ nhiều đường và dùng thang log",
+        "Chia nhiều ô vẽ bằng plt.subplots",
+        "Lưu hình bằng savefig"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 25: Plotting",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-25-plotting/",
+        "part": "Lecture 25: lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: bản trang đọc được chỉ liệt kê lecture notes và lecture code, không thấy link video; trang ghi rõ bài này không có Finger Exercise. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "Matplotlib: Pyplot tutorial",
+          "url": "https://matplotlib.org/stable/tutorials/pyplot.html",
+          "part": "Introduction to pyplot, Formatting the style of your plot, Working with multiple figures and Axes, Logarithmic and other nonlinear axes",
+          "why": "Hướng dẫn chính thức của matplotlib cho đúng các thao tác trong bài: vẽ, định dạng, chia ô, thang log.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K1-B25-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Cài matplotlib (pip install matplotlib). Vẽ đồ thị y = x² với x nguyên từ 0 đến 10, có tiêu đề, nhãn hai trục, và lưu thành file parabola.png. Viết thành hàm nhận đường dẫn file và trả về list các giá trị y.",
+          "hint": "Tạo xs bằng list(range(11)) và ys bằng list comprehension. Gọi plt.savefig(path) trước plt.close().",
+          "solution": "Bước 1: xs = list(range(11)); ys = [x * x for x in xs]. Bước 2: plt.figure(); plt.plot(xs, ys, marker=\"o\"). Bước 3: plt.title, plt.xlabel, plt.ylabel. Bước 4: plt.savefig(path) rồi plt.close(). Bước 5: return ys. Khi tự học có thể dùng plt.show() để xem hình thay cho savefig.",
+          "solution_file": "content/solutions/K1-B25/e1.py",
+          "rubric": "File ảnh được tạo và khác rỗng (4 điểm). Có tiêu đề và nhãn hai trục (3 điểm). Dữ liệu vẽ đúng, y cuối cùng là 100 (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B25-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Vẽ trên cùng một hình hai đường cho n từ 1 đến 50: số bước của thuật toán tuyến tính (n) và bậc hai (n²). Thêm legend, nhãn trục, và dùng thang log cho trục y. Lưu thành growth.png. Nhận xét thang log làm hai đường trông khác thế nào so với thang thường.",
+          "hint": "Mỗi lần gọi plt.plot thêm tham số label. plt.yscale(\"log\") đổi thang trục y. plt.legend() hiện chú thích.",
+          "solution": "Bước 1: ns = list(range(1, 51)); linear = ns; quadratic = [n * n for n in ns]. Bước 2: gọi plt.plot hai lần với label \"n\" và \"n²\". Bước 3: plt.yscale(\"log\"), đặt nhãn trục, plt.legend(). Bước 4: savefig và close. Trên thang thường, đường n gần như nằm sát trục; trên thang log cả hai đều nhìn rõ và khoảng cách giữa chúng tăng đều.",
+          "solution_file": "content/solutions/K1-B25/e2.py",
+          "rubric": "File ảnh được tạo (3 điểm). Có hai đường kèm legend (3 điểm). Trục y ở thang log (2 điểm). Nhận xét hợp lý về thang log (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B25-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tạo một hình gồm hai ô đặt cạnh nhau bằng plt.subplots(1, 2): ô trái là biểu đồ cột tần suất chữ cái của chuỗi \"machine learning\" (dùng lại letter_frequency ở bài 14, các cột xếp theo bảng chữ cái); ô phải là histogram của một list 20 điểm thi với 5 khoảng từ 0 đến 10. Lưu thành summary.png.",
+          "hint": "plt.subplots(1, 2) trả về figure và một mảng hai Axes. Trên từng Axes dùng ax.bar, ax.hist, ax.set_title thay cho các hàm plt.",
+          "solution": "Bước 1: tính freq bằng letter_frequency, lấy letters = sorted(freq) và counts tương ứng. Bước 2: fig, axes = plt.subplots(1, 2, figsize=(10, 4)). Bước 3: axes[0].bar(letters, counts) và đặt tiêu đề. Bước 4: axes[1].hist(scores, bins=5, range=(0, 10)) và đặt tiêu đề, nhãn. Bước 5: fig.tight_layout(), fig.savefig(path), plt.close(fig). Tổng chiều cao các cột histogram phải bằng 20.",
+          "solution_file": "content/solutions/K1-B25/e3.py",
+          "rubric": "Hình có hai ô (2 điểm). Biểu đồ cột đúng số liệu, cột n cao 3 (3 điểm). Histogram có 5 khoảng, tổng 20 (3 điểm). Mỗi ô có tiêu đề (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao một đồ thị cần nhãn trục và tiêu đề?",
+        "Khi nào nên dùng thang log cho trục y?",
+        "plt.subplots(1, 2) trả về những gì?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B24"
+      ]
+    },
+    {
+      "id": "K1-B26",
+      "order": 26,
+      "title": "Truy cập list, hashing và mô phỏng",
+      "hours": 4,
+      "objective": "Giải thích được vì sao truy cập list và tra dict nhanh, và ước lượng được xác suất bằng mô phỏng ngẫu nhiên.",
+      "key_points": [
+        "Giải thích vì sao truy cập L[i] là O(1)",
+        "Mô tả hàm băm ánh xạ key vào ngăn (bucket)",
+        "Xử lý va chạm (collision) bằng danh sách trong mỗi ngăn",
+        "Viết mô phỏng ngẫu nhiên có seed để lặp lại được",
+        "So sánh kết quả mô phỏng với xác suất tính chính xác"
+      ],
+      "primary_source": {
+        "title": "6.100L Lecture 26: List Access, Hashing, Simulations, and Wrap-Up",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-26-list-access-hashing-simulations-and-wrap-up/",
+        "part": "Lecture 26: video, lecture notes và lecture code",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code; trang ghi rõ bài này không có Finger Exercise. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/datastructures.html",
+          "part": "5.4. Sets, 5.5. Dictionaries",
+          "why": "Hai kiểu dữ liệu của Python dựng trên bảng băm; đọc để nối lý thuyết hashing với công cụ dùng hằng ngày.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.0001 Fall 2016: Lecture Slides and Code",
+          "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+          "part": "Lecture 11: Program efficiency, part 2 (slides)",
+          "why": "Bảng tổng hợp độ phức tạp của các thao tác trên list và dict.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K1-B26-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Một bảng băm có 8 ngăn và dùng hàm băm h(k) = k % 8. Các key 13, 21, 8, 30 rơi vào ngăn nào? Những key nào va chạm với nhau? Viết mã in từng key kèm số ngăn để kiểm tra.",
+          "hint": "Chỉ cần lấy số dư khi chia cho 8. Hai key va chạm khi có cùng số ngăn.",
+          "solution": "Bước 1: 13 % 8 = 5. Bước 2: 21 % 8 = 5. Bước 3: 8 % 8 = 0. Bước 4: 30 % 8 = 6. Bước 5: 13 và 21 cùng vào ngăn 5 nên va chạm; ngăn đó phải lưu cả hai cặp key-value.",
+          "solution_file": "content/solutions/K1-B26/e1.py",
+          "rubric": "Bốn số ngăn đúng (6 điểm). Chỉ ra đúng cặp va chạm (2 điểm). Nêu được một cách xử lý va chạm (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B26-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài đặt class SimpleHashMap cho key là chuỗi, với số ngăn cố định cho trước. Hàm băm: tổng mã ký tự (ord) của key chia lấy dư cho số ngăn. Mỗi ngăn là một list các cặp [key, value]. Viết put(key, value) (ghi đè nếu key đã có), get(key) (raise KeyError nếu không có), __len__ và longest_chain() trả về độ dài ngăn dài nhất.",
+          "hint": "Trong put, duyệt ngăn tương ứng: gặp key trùng thì sửa value rồi return; hết ngăn mà không gặp thì append cặp mới.",
+          "solution": "Bước 1: __init__ tạo list gồm buckets list rỗng (mỗi ngăn một list riêng) và size = 0. Bước 2: _index(key) trả sum(ord(ch) for ch in key) % số ngăn. Bước 3: put và get cùng duyệt ngăn self.table[self._index(key)]. Bước 4: longest_chain trả max độ dài các ngăn. \"ab\" và \"ba\" có cùng tổng mã ký tự nên luôn va chạm; bảng vẫn phải trả đúng giá trị của từng key.",
+          "solution_file": "content/solutions/K1-B26/e2.py",
+          "rubric": "put, get, ghi đè và KeyError đúng (5 điểm). Hai key va chạm vẫn đọc đúng (3 điểm). Các ngăn là các list riêng biệt, không dùng [[]] * n (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B26-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Ước lượng xác suất tổng hai con xúc xắc lớn hơn hoặc bằng 10 bằng mô phỏng: viết simulate(trials, seed) gieo hai xúc xắc trials lần và trả về tỉ lệ số lần đạt. Viết exact_probability() đếm trên cả 36 kết quả có thể. So sánh hai con số với 100 000 lần gieo và seed 2027.",
+          "hint": "Gọi random.seed(seed) một lần ở đầu hàm để kết quả lặp lại được. random.randint(1, 6) gieo một xúc xắc.",
+          "solution": "Bước 1: simulate đặt seed, lặp trials lần, mỗi lần cộng hai lần gieo và đếm khi tổng >= 10. Bước 2: exact_probability dùng hai vòng for từ 1 đến 6, đếm các cặp có tổng >= 10; có 6 cặp là (4, 6), (5, 5), (5, 6), (6, 4), (6, 5), (6, 6), nên xác suất là 6/36 = 1/6 ≈ 0.1667. Bước 3: với 100 000 lần gieo, sai số chuẩn khoảng 0.0012 nên ước lượng nằm cách 1/6 chưa tới 0.01. Tăng số lần gieo thì ước lượng tiến gần giá trị đúng.",
+          "solution_file": "content/solutions/K1-B26/e3.py",
+          "rubric": "exact_probability trả 1/6 (3 điểm). simulate dùng seed và cho kết quả lặp lại được (3 điểm). Ước lượng nằm trong khoảng 0.01 quanh 1/6 (2 điểm). Nhận xét về số lần gieo và độ chính xác (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao tra một key trong dict nhanh hơn tìm một phần tử trong list?",
+        "Va chạm trong bảng băm là gì?",
+        "Đặt seed cho bộ sinh số ngẫu nhiên để làm gì?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B25"
+      ]
+    },
+    {
+      "id": "K1-B27",
+      "order": 27,
+      "title": "Sản phẩm K1: chương trình dòng lệnh đọc ghi CSV",
+      "hours": 5,
+      "objective": "Hoàn thành một chương trình dòng lệnh từ 200 dòng, tổ chức bằng hàm và class, đọc và ghi dữ liệu CSV.",
+      "key_points": [
+        "Đọc file CSV bằng csv.DictReader",
+        "Ghi file CSV có dòng tiêu đề bằng csv.DictWriter",
+        "Xử lý file không tồn tại và dòng dữ liệu sai",
+        "Tách phần xử lý dữ liệu khỏi phần nhập xuất",
+        "Viết vòng lặp nhận lệnh từ bàn phím"
+      ],
+      "primary_source": {
+        "title": "6.100L Fall 2022: Material by Lecture",
+        "provider": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+        "part": "Danh sách 26 lecture; ôn lại Lecture 7, 12, 13, 14 và 17 đến 20 khi cần trong lúc làm sản phẩm",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 21/12/2026: trang liệt kê 26 lecture, không lecture nào có tiêu đề về đọc ghi file. Phần CSV học từ tài liệu chính thức của Python ở mục đọc mở rộng."
+      },
+      "further_reading": [
+        {
+          "title": "The Python Tutorial",
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+          "part": "7.2. Reading and writing files, 7.2.1. Methods of file objects",
+          "why": "Cách mở file bằng with và đọc ghi văn bản; khoá 6.100L không có lecture riêng về chủ đề này.",
+          "verified": true
+        },
+        {
+          "title": "Python Standard Library: csv",
+          "url": "https://docs.python.org/3/library/csv.html",
+          "part": "Module contents (DictReader, DictWriter), Examples",
+          "why": "Tài liệu chính thức của module dùng để đọc ghi CSV trong sản phẩm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [],
+      "exercises": [
+        {
+          "id": "K1-B27-E1",
+          "level": "nhan_biet",
+          "type": "code",
+          "prompt": "Viết hàm write_sample(path) tạo một file CSV có dòng tiêu đề name,score và ba dòng dữ liệu, và hàm read_rows(path) đọc file bằng csv.DictReader rồi trả về list các dict. In số dòng và tên các cột.",
+          "hint": "Mở file bằng with open(path, newline=\"\", encoding=\"utf-8\"). Mỗi dòng DictReader trả về là một dict có key là tên cột; mọi giá trị đều là chuỗi.",
+          "solution": "Bước 1: write_sample mở file ở chế độ \"w\", tạo csv.writer, ghi dòng tiêu đề rồi ba dòng dữ liệu. Bước 2: read_rows mở file ở chế độ đọc, tạo csv.DictReader và trả về list(reader). Bước 3: len(rows) là 3; list(rows[0].keys()) là [\"name\", \"score\"]; rows[0][\"score\"] là chuỗi \"8.5\", muốn tính toán phải đổi sang float.",
+          "solution_file": "content/solutions/K1-B27/e1.py",
+          "rubric": "File được tạo đúng định dạng (3 điểm). read_rows trả list ba dict với đúng key (4 điểm). Dùng with và encoding utf-8 (2 điểm). Nhận ra giá trị đọc được là chuỗi (1 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B27-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết load_expenses(path) đọc file CSV có hai cột category, amount và trả về tuple (list các dict với amount đã đổi sang int, số dòng bị bỏ qua vì amount không phải số nguyên). Nếu file chưa tồn tại thì trả ([], 0). Viết save_expenses(path, rows) ghi lại bằng csv.DictWriter. Kiểm tra bằng cách ghi rồi đọc lại.",
+          "hint": "Bắt FileNotFoundError quanh lệnh open. Bắt ValueError quanh int(...) cho từng dòng. DictWriter cần fieldnames và một lần gọi writeheader().",
+          "solution": "Bước 1: load_expenses thử mở file; FileNotFoundError thì return ([], 0). Bước 2: với mỗi dòng, thử int(row[\"amount\"]); ValueError thì tăng skipped và continue; ngược lại append dict mới. Bước 3: save_expenses tạo DictWriter(f, fieldnames=[\"category\", \"amount\"]), writeheader(), writerows(rows). Bước 4: ghi ba dòng, đọc lại phải ra đúng ba dòng đó; thêm tay một dòng sai rồi đọc lại phải thấy skipped = 1.",
+          "solution_file": "content/solutions/K1-B27/e2.py",
+          "rubric": "File chưa có trả ([], 0) (2 điểm). Ghi rồi đọc lại ra đúng dữ liệu (4 điểm). Dòng sai được đếm, chương trình không dừng (3 điểm). amount có type int sau khi đọc (1 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K1-B27-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết bộ khung cho sản phẩm: chương trình đọc lệnh từ bàn phím đến khi gặp quit. Các lệnh: add <mục> <số tiền> thêm một khoản chi; total in tổng; report in tổng theo từng mục, xếp theo tên mục; quit lưu mọi khoản chi vào expenses.csv rồi thoát. Lệnh sai hoặc số tiền không phải số nguyên phải được báo lại, chương trình không được dừng. Tách riêng hàm xử lý một dòng lệnh để kiểm thử được.",
+          "hint": "Hàm handle(line, expenses) nhận một dòng lệnh và list khoản chi, trả về chuỗi cần in. Vòng lặp chính chỉ lo đọc dòng, gọi handle và in kết quả.",
+          "solution": "Bước 1: handle tách dòng bằng split(). Bước 2: lệnh add cần đúng ba phần; thử int(phần thứ ba), ValueError thì trả thông báo lỗi; ngược lại append và trả dòng xác nhận. Bước 3: total trả tổng amount. Bước 4: report gom theo mục bằng dict rồi ghép các dòng theo sorted(key). Bước 5: main lặp input(); gặp quit thì ghi CSV bằng DictWriter và in số dòng đã lưu. Chỉ hiện dấu nhắc khi chạy trực tiếp trên terminal để đầu ra kiểm thử gọn.",
+          "solution_file": "content/solutions/K1-B27/e3.py",
+          "rubric": "Bốn lệnh chạy đúng với kịch bản mẫu (5 điểm). Lệnh sai và số tiền sai được báo, chương trình chạy tiếp (2 điểm). handle không gọi input hay print (2 điểm). File CSV được ghi khi quit (1 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao nên mở file bằng with?",
+        "csv.DictReader trả về giá trị thuộc type gì cho mỗi ô?",
+        "Tách handle khỏi vòng lặp nhập xuất giúp gì cho việc kiểm thử?"
+      ],
+      "prerequisite_lessons": [
+        "K1-B13",
+        "K1-B14",
+        "K1-B20"
+      ]
+    }
+  ]
+}

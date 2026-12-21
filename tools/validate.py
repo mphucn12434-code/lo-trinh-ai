@@ -1,0 +1,137 @@
+"""Kiểm tra content/modules/*.json theo định dạng trong CLAUDE.md và các ràng buộc của đề.
+
+Dùng: python3 tools/validate.py
+Thoát mã 0 khi không có lỗi.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LEVELS = {"nhan_biet", "van_dung", "mo_rong"}
+TYPES = {"code", "tinh_toan", "ly_thuyet"}
+
+MODULE_KEYS = {"id": str, "type": str, "title": str, "order": int, "months": str, "hours": (int, float),
+               "prerequisites": list, "for_contests": list, "goal": str, "final_project": str,
+               "project_rubric": list, "pass_criteria": list, "quiz": list, "lessons": list}
+LESSON_KEYS = {"id": str, "order": int, "title": str, "hours": (int, float), "objective": str,
+               "key_points": list, "primary_source": dict, "further_reading": list,
+               "source_exercises": list, "exercises": list, "self_check": list, "prerequisite_lessons": list}
+SOURCE_KEYS = {"title": str, "provider": str, "url": str, "part": str, "language": str,
+               "requires_account": bool, "verified": bool, "note": str}
+FURTHER_KEYS = {"title": str, "url": str, "part": str, "why": str, "verified": bool}
+EXERCISE_KEYS = {"id": str, "level": str, "type": str, "prompt": str, "hint": str, "solution": str,
+                 "solution_file": str, "rubric": str, "tested": bool}
+
+
+def check_keys(obj, spec, where, errors):
+    for key, typ in spec.items():
+        if key not in obj:
+            errors.append(f"{where}: thiếu khoá {key}")
+        elif not isinstance(obj[key], typ) or (typ is int and isinstance(obj[key], bool)):
+            errors.append(f"{where}: khoá {key} sai kiểu")
+    for key in obj:
+        if key not in spec:
+            errors.append(f"{where}: khoá lạ {key}")
+
+
+def validate_module(path, errors, warnings):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    mid = data.get("id", path.stem)
+    check_keys(data, MODULE_KEYS, mid, errors)
+    if data.get("type") not in ("core", "branch"):
+        errors.append(f"{mid}: type phải là core hoặc branch")
+    if len(data.get("quiz", [])) != 10:
+        errors.append(f"{mid}: quiz phải có đúng 10 câu")
+    for i, q in enumerate(data.get("quiz", []), 1):
+        check_keys(q, {"question": str, "choices": list, "answer": str, "explanation": str}, f"{mid} quiz {i}", errors)
+        if q.get("answer") not in q.get("choices", []):
+            errors.append(f"{mid} quiz {i}: answer không nằm trong choices")
+    if not data.get("project_rubric"):
+        errors.append(f"{mid}: thiếu project_rubric")
+    lessons = data.get("lessons", [])
+    total = sum(x.get("hours", 0) for x in lessons)
+    if abs(total - data.get("hours", 0)) > 0.1 * data.get("hours", 0):
+        errors.append(f"{mid}: tổng giờ các bài {total} lệch quá 10% so với {data.get('hours')}")
+    seen = set()
+    for n, les in enumerate(lessons, 1):
+        lid = les.get("id", f"{mid}-?{n}")
+        check_keys(les, LESSON_KEYS, lid, errors)
+        if les.get("order") != n:
+            errors.append(f"{lid}: order phải là {n}")
+        if not 2 <= les.get("hours", 0) <= 5:
+            errors.append(f"{lid}: số giờ phải từ 2 đến 5")
+        kp = les.get("key_points", [])
+        if not 3 <= len(kp) <= 6:
+            errors.append(f"{lid}: cần 3 đến 6 key_points")
+        for k in kp:
+            if len(k.split()) > 15:
+                errors.append(f"{lid}: key_point dài hơn 15 từ: {k}")
+        check_keys(les.get("primary_source", {}), SOURCE_KEYS, f"{lid} primary_source", errors)
+        fr = les.get("further_reading", [])
+        if not 1 <= len(fr) <= 2:
+            errors.append(f"{lid}: cần 1 đến 2 further_reading")
+        for f in fr:
+            check_keys(f, FURTHER_KEYS, f"{lid} further_reading", errors)
+            if not f.get("verified"):
+                warnings.append(f"{lid}: further_reading chưa xác minh: {f.get('url')}")
+        if not les.get("primary_source", {}).get("verified"):
+            warnings.append(f"{lid}: primary_source chưa xác minh")
+        for s in les.get("source_exercises", []):
+            check_keys(s, {"title": str, "url": str, "part": str}, f"{lid} source_exercises", errors)
+        exs = les.get("exercises", [])
+        if not 3 <= len(exs) <= 5:
+            errors.append(f"{lid}: cần 3 đến 5 bài tập tự soạn")
+        if {e.get("level") for e in exs} != LEVELS:
+            errors.append(f"{lid}: bài tập phải đủ ba mức")
+        for e in exs:
+            eid = e.get("id", lid + "-E?")
+            check_keys(e, EXERCISE_KEYS, eid, errors)
+            if e.get("level") not in LEVELS or e.get("type") not in TYPES:
+                errors.append(f"{eid}: level hoặc type không hợp lệ")
+            if e.get("solution_file") and not (ROOT / e["solution_file"]).exists():
+                errors.append(f"{eid}: không thấy file {e['solution_file']}")
+            if not e.get("tested"):
+                warnings.append(f"{eid}: chưa chạy thử")
+        for p in les.get("prerequisite_lessons", []):
+            if p not in seen:
+                errors.append(f"{lid}: bài tiên quyết {p} không đứng trước")
+        seen.add(lid)
+    return data
+
+
+def main():
+    errors, warnings = [], []
+    modules = {}
+    for path in sorted((ROOT / "content" / "modules").glob("*.json")):
+        try:
+            modules[path.stem] = validate_module(path, errors, warnings)
+        except json.JSONDecodeError as exc:
+            errors.append(f"{path.name}: JSON không hợp lệ: {exc}")
+    index_path = ROOT / "content" / "index.json"
+    if index_path.exists():
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        ids = [m["id"] for m in index["modules"]]
+        if len(ids) != len(set(ids)):
+            errors.append("index.json: trùng id module")
+        for m in index["modules"]:
+            if m["id"] in modules:
+                want = [(x["id"], x["title"], x["hours"], x["order"]) for x in modules[m["id"]]["lessons"]]
+                got = [(x["id"], x["title"], x["hours"], x["order"]) for x in m["lessons"]]
+                if want != got:
+                    errors.append(f"index.json: danh sách bài của {m['id']} lệch với file module; chạy lại tools/build_index.py")
+            for p in m.get("prerequisites", []):
+                if p not in ids:
+                    errors.append(f"index.json: {m['id']} có prerequisite lạ {p}")
+    else:
+        errors.append("thiếu content/index.json")
+    for w in warnings:
+        print("CẢNH BÁO", w)
+    for e in errors:
+        print("LỖI", e)
+    print(f"{len(modules)} module, {len(errors)} lỗi, {len(warnings)} cảnh báo")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

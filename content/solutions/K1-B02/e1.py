@@ -1,0 +1,7 @@
+s = "OpenCourseWare"
+print(len(s))
+print(s[0])
+print(s[-1])
+print(s[4:10])
+print(s[::-1])
+print("Ware" in s)

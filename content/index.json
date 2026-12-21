@@ -1,0 +1,1517 @@
+{
+  "updated": "2026-12-21",
+  "milestones": [
+    {
+      "id": "thi-thu-1",
+      "title": "Thi thử 1",
+      "when": "cuối 06/2027",
+      "sort": "2027-06-30",
+      "tentative": false
+    },
+    {
+      "id": "nasa-space-apps",
+      "title": "NASA Space Apps",
+      "when": "dự kiến 10–11/2027",
+      "sort": "2027-10-15",
+      "tentative": true
+    },
+    {
+      "id": "thi-thu-2",
+      "title": "Thi thử 2",
+      "when": "cuối 02/2028",
+      "sort": "2028-02-28",
+      "tentative": false
+    },
+    {
+      "id": "gdgoc",
+      "title": "GDGoC Hackathon Vietnam",
+      "when": "dự kiến 02–05/2028",
+      "sort": "2028-03-15",
+      "tentative": true
+    }
+  ],
+  "modules": [
+    {
+      "id": "K1",
+      "type": "core",
+      "title": "Python nền tảng",
+      "months": "01–03/2027",
+      "hours": 110,
+      "prerequisites": [],
+      "final_project": "Chương trình dòng lệnh từ 200 dòng, đọc ghi CSV",
+      "sources": [
+        "MIT OCW 6.100L Fall 2022",
+        "Kaggle Learn Python"
+      ],
+      "order": 1,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "soan_xong",
+      "outline_note": "",
+      "lessons": [
+        {
+          "id": "K1-B01",
+          "title": "Python, object, type và biến",
+          "hours": 4,
+          "order": 1
+        },
+        {
+          "id": "K1-B02",
+          "title": "String, nhập xuất và rẽ nhánh",
+          "hours": 4,
+          "order": 2
+        },
+        {
+          "id": "K1-B03",
+          "title": "Vòng lặp while và for",
+          "hours": 4,
+          "order": 3
+        },
+        {
+          "id": "K1-B04",
+          "title": "Lặp qua string, guess-and-check và số nhị phân",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K1-B05",
+          "title": "Số float và phương pháp xấp xỉ",
+          "hours": 4,
+          "order": 5
+        },
+        {
+          "id": "K1-B06",
+          "title": "Bisection search và Newton-Raphson",
+          "hours": 4,
+          "order": 6
+        },
+        {
+          "id": "K1-B07",
+          "title": "Hàm: decomposition và abstraction",
+          "hours": 4,
+          "order": 7
+        },
+        {
+          "id": "K1-B08",
+          "title": "Scope và hàm như object",
+          "hours": 4,
+          "order": 8
+        },
+        {
+          "id": "K1-B09",
+          "title": "Lambda, tuple và list",
+          "hours": 4,
+          "order": 9
+        },
+        {
+          "id": "K1-B10",
+          "title": "List và mutability",
+          "hours": 4,
+          "order": 10
+        },
+        {
+          "id": "K1-B11",
+          "title": "Aliasing và cloning",
+          "hours": 4,
+          "order": 11
+        },
+        {
+          "id": "K1-B12",
+          "title": "List comprehension, đối số mặc định, testing và debugging",
+          "hours": 4,
+          "order": 12
+        },
+        {
+          "id": "K1-B13",
+          "title": "Exception và assertion",
+          "hours": 4,
+          "order": 13
+        },
+        {
+          "id": "K1-B14",
+          "title": "Dictionary",
+          "hours": 4,
+          "order": 14
+        },
+        {
+          "id": "K1-B15",
+          "title": "Đệ quy",
+          "hours": 4,
+          "order": 15
+        },
+        {
+          "id": "K1-B16",
+          "title": "Đệ quy trên string, list và memoization",
+          "hours": 4.5,
+          "order": 16
+        },
+        {
+          "id": "K1-B17",
+          "title": "Class: data abstraction, instance và method",
+          "hours": 4,
+          "order": 17
+        },
+        {
+          "id": "K1-B18",
+          "title": "Dunder method",
+          "hours": 4,
+          "order": 18
+        },
+        {
+          "id": "K1-B19",
+          "title": "Kế thừa",
+          "hours": 4,
+          "order": 19
+        },
+        {
+          "id": "K1-B20",
+          "title": "Thiết kế một chương trình hướng đối tượng hoàn chỉnh",
+          "hours": 4.5,
+          "order": 20
+        },
+        {
+          "id": "K1-B21",
+          "title": "Đo thời gian chạy và đếm số phép toán",
+          "hours": 4,
+          "order": 21
+        },
+        {
+          "id": "K1-B22",
+          "title": "Big O và Big Theta",
+          "hours": 4,
+          "order": 22
+        },
+        {
+          "id": "K1-B23",
+          "title": "Ví dụ các lớp độ phức tạp và tìm kiếm",
+          "hours": 4,
+          "order": 23
+        },
+        {
+          "id": "K1-B24",
+          "title": "Các thuật toán sắp xếp",
+          "hours": 4,
+          "order": 24
+        },
+        {
+          "id": "K1-B25",
+          "title": "Vẽ đồ thị với matplotlib",
+          "hours": 4,
+          "order": 25
+        },
+        {
+          "id": "K1-B26",
+          "title": "Truy cập list, hashing và mô phỏng",
+          "hours": 4,
+          "order": 26
+        },
+        {
+          "id": "K1-B27",
+          "title": "Sản phẩm K1: chương trình dòng lệnh đọc ghi CSV",
+          "hours": 5,
+          "order": 27
+        }
+      ],
+      "lesson_hours": 110.0
+    },
+    {
+      "id": "K2",
+      "type": "core",
+      "title": "Dòng lệnh, Git, GitHub",
+      "months": "04/2027",
+      "hours": 25,
+      "prerequisites": [
+        "K1"
+      ],
+      "final_project": "Repo có README, 10 commit, 1 pull request",
+      "sources": [
+        "The Missing Semester",
+        "Pro Git chương 1–3"
+      ],
+      "order": 2,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Theo 5 bài đầu của The Missing Semester bản 2026 và mục lục Pro Git chương 1 đến 3.",
+      "lessons": [
+        {
+          "id": "K2-B01",
+          "title": "Shell: Course Overview + Introduction to the Shell",
+          "hours": 3,
+          "order": 1
+        },
+        {
+          "id": "K2-B02",
+          "title": "Command-line Environment",
+          "hours": 3,
+          "order": 2
+        },
+        {
+          "id": "K2-B03",
+          "title": "Development Environment and Tools",
+          "hours": 2.5,
+          "order": 3
+        },
+        {
+          "id": "K2-B04",
+          "title": "Debugging and Profiling",
+          "hours": 2,
+          "order": 4
+        },
+        {
+          "id": "K2-B05",
+          "title": "Version Control and Git",
+          "hours": 3,
+          "order": 5
+        },
+        {
+          "id": "K2-B06",
+          "title": "Pro Git chương 1: Getting Started",
+          "hours": 2,
+          "order": 6
+        },
+        {
+          "id": "K2-B07",
+          "title": "Pro Git chương 2: Git Basics",
+          "hours": 3.5,
+          "order": 7
+        },
+        {
+          "id": "K2-B08",
+          "title": "Pro Git chương 3: Git Branching",
+          "hours": 3.5,
+          "order": 8
+        },
+        {
+          "id": "K2-B09",
+          "title": "Sản phẩm K2: repo có README, 10 commit, 1 pull request",
+          "hours": 2.5,
+          "order": 9
+        }
+      ],
+      "lesson_hours": 25.0
+    },
+    {
+      "id": "K3",
+      "type": "core",
+      "title": "Dữ liệu và tư duy tính toán",
+      "months": "05–06/2027",
+      "hours": 60,
+      "prerequisites": [
+        "K2"
+      ],
+      "final_project": "Notebook phân tích một bộ dữ liệu mở của NASA",
+      "sources": [
+        "MIT OCW 6.0002 Fall 2016, bài 1–10",
+        "Kaggle Learn Pandas",
+        "Kaggle Learn Data Visualization"
+      ],
+      "order": 3,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Tên 10 lecture lấy từ trang Lecture Videos của 6.0002. Tên bài của Kaggle Learn Data Visualization chưa đọc được từ trang Kaggle, sẽ chốt khi soạn.",
+      "lessons": [
+        {
+          "id": "K3-B01",
+          "title": "Lecture 1: Introduction and Optimization Problems",
+          "hours": 4,
+          "order": 1
+        },
+        {
+          "id": "K3-B02",
+          "title": "Lecture 2: Optimization Problems",
+          "hours": 4,
+          "order": 2
+        },
+        {
+          "id": "K3-B03",
+          "title": "Lecture 3: Graph-theoretic Models",
+          "hours": 4,
+          "order": 3
+        },
+        {
+          "id": "K3-B04",
+          "title": "Lecture 4: Stochastic Thinking",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K3-B05",
+          "title": "Lecture 5: Random Walks",
+          "hours": 4,
+          "order": 5
+        },
+        {
+          "id": "K3-B06",
+          "title": "Lecture 6: Monte Carlo Simulation",
+          "hours": 4,
+          "order": 6
+        },
+        {
+          "id": "K3-B07",
+          "title": "Lecture 7: Confidence Intervals",
+          "hours": 4,
+          "order": 7
+        },
+        {
+          "id": "K3-B08",
+          "title": "Lecture 8: Sampling and Standard Error",
+          "hours": 4,
+          "order": 8
+        },
+        {
+          "id": "K3-B09",
+          "title": "Lecture 9: Understanding Experimental Data",
+          "hours": 4,
+          "order": 9
+        },
+        {
+          "id": "K3-B10",
+          "title": "Lecture 10: Understanding Experimental Data (cont.)",
+          "hours": 4,
+          "order": 10
+        },
+        {
+          "id": "K3-B11",
+          "title": "Kaggle Learn Pandas, phần 1: tạo, đọc, ghi, chọn và tóm tắt dữ liệu",
+          "hours": 3.5,
+          "order": 11
+        },
+        {
+          "id": "K3-B12",
+          "title": "Kaggle Learn Pandas, phần 2: gom nhóm, kiểu dữ liệu, giá trị thiếu, ghép bảng",
+          "hours": 3.5,
+          "order": 12
+        },
+        {
+          "id": "K3-B13",
+          "title": "Kaggle Learn Data Visualization, phần 1",
+          "hours": 3,
+          "order": 13
+        },
+        {
+          "id": "K3-B14",
+          "title": "Kaggle Learn Data Visualization, phần 2",
+          "hours": 3,
+          "order": 14
+        },
+        {
+          "id": "K3-B15",
+          "title": "Sản phẩm K3: notebook phân tích một bộ dữ liệu mở của NASA",
+          "hours": 5,
+          "order": 15
+        }
+      ],
+      "lesson_hours": 58.0
+    },
+    {
+      "id": "K4",
+      "type": "core",
+      "title": "Dựng ứng dụng và triển khai",
+      "months": "07–08/2027",
+      "hours": 70,
+      "prerequisites": [
+        "K3"
+      ],
+      "final_project": "Web app có link công khai",
+      "sources": [
+        "FastAPI Tutorial",
+        "Streamlit docs"
+      ],
+      "order": 4,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Gom các trang của FastAPI Tutorial - User Guide theo thứ tự trên trang mục lục; phần Streamlit theo mục Get started và Deploy.",
+      "lessons": [
+        {
+          "id": "K4-B01",
+          "title": "FastAPI: First Steps",
+          "hours": 3,
+          "order": 1
+        },
+        {
+          "id": "K4-B02",
+          "title": "Path Parameters và Query Parameters",
+          "hours": 3.5,
+          "order": 2
+        },
+        {
+          "id": "K4-B03",
+          "title": "Request Body",
+          "hours": 3.5,
+          "order": 3
+        },
+        {
+          "id": "K4-B04",
+          "title": "Validation cho query parameter và path parameter",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K4-B05",
+          "title": "Body: Multiple Parameters, Fields, Nested Models",
+          "hours": 3.5,
+          "order": 5
+        },
+        {
+          "id": "K4-B06",
+          "title": "Example data, Extra Data Types, Cookie và Header Parameters",
+          "hours": 3,
+          "order": 6
+        },
+        {
+          "id": "K4-B07",
+          "title": "Response Model, Extra Models, Response Status Code",
+          "hours": 4,
+          "order": 7
+        },
+        {
+          "id": "K4-B08",
+          "title": "Form Data và Request Files",
+          "hours": 3,
+          "order": 8
+        },
+        {
+          "id": "K4-B09",
+          "title": "Handling Errors, Path Operation Configuration, JSON Compatible Encoder, Body - Updates",
+          "hours": 3.5,
+          "order": 9
+        },
+        {
+          "id": "K4-B10",
+          "title": "Dependencies",
+          "hours": 4.5,
+          "order": 10
+        },
+        {
+          "id": "K4-B11",
+          "title": "Security: OAuth2 với Password, Bearer và JWT",
+          "hours": 4.5,
+          "order": 11
+        },
+        {
+          "id": "K4-B12",
+          "title": "Middleware và CORS",
+          "hours": 2.5,
+          "order": 12
+        },
+        {
+          "id": "K4-B13",
+          "title": "SQL (Relational) Databases",
+          "hours": 4.5,
+          "order": 13
+        },
+        {
+          "id": "K4-B14",
+          "title": "Bigger Applications - Multiple Files",
+          "hours": 3.5,
+          "order": 14
+        },
+        {
+          "id": "K4-B15",
+          "title": "Background Tasks, Metadata and Docs URLs, Static Files",
+          "hours": 3,
+          "order": 15
+        },
+        {
+          "id": "K4-B16",
+          "title": "Testing và Debugging",
+          "hours": 3.5,
+          "order": 16
+        },
+        {
+          "id": "K4-B17",
+          "title": "Streamlit: Installation và Fundamentals",
+          "hours": 3.5,
+          "order": 17
+        },
+        {
+          "id": "K4-B18",
+          "title": "Streamlit: First steps",
+          "hours": 4,
+          "order": 18
+        },
+        {
+          "id": "K4-B19",
+          "title": "Streamlit: triển khai lên Streamlit Community Cloud",
+          "hours": 3,
+          "order": 19
+        },
+        {
+          "id": "K4-B20",
+          "title": "Sản phẩm K4: web app có link công khai",
+          "hours": 5,
+          "order": 20
+        }
+      ],
+      "lesson_hours": 72.5
+    },
+    {
+      "id": "K5",
+      "type": "core",
+      "title": "Học máy cơ bản",
+      "months": "09–10/2027",
+      "hours": 110,
+      "prerequisites": [
+        "K4"
+      ],
+      "final_project": "Mô hình có tập validation, gắn vào app K4",
+      "sources": [
+        "Google ML Crash Course",
+        "MIT 6.036 Fall 2020, tuần 1–7",
+        "MIT OCW 18.05 Spring 2022, Unit 1"
+      ],
+      "order": 5,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Tên module của ML Crash Course và tên tuần của 6.036 lấy từ trang nguồn. Hai module AutoML và Intro to Large Language Models không nằm trong K5 (phần LLM học ở R4 và K7). Nội dung 6.036 nằm trên MIT Open Learning Library, xem được không cần đăng nhập; làm bài chấm điểm thì cần tài khoản miễn phí.",
+      "lessons": [
+        {
+          "id": "K5-B01",
+          "title": "ML Crash Course: Linear Regression",
+          "hours": 4,
+          "order": 1
+        },
+        {
+          "id": "K5-B02",
+          "title": "ML Crash Course: Logistic Regression",
+          "hours": 3.5,
+          "order": 2
+        },
+        {
+          "id": "K5-B03",
+          "title": "ML Crash Course: Classification",
+          "hours": 4,
+          "order": 3
+        },
+        {
+          "id": "K5-B04",
+          "title": "ML Crash Course: Working with Numerical Data",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K5-B05",
+          "title": "ML Crash Course: Working with Categorical Data",
+          "hours": 3.5,
+          "order": 5
+        },
+        {
+          "id": "K5-B06",
+          "title": "ML Crash Course: Datasets, Generalization, and Overfitting",
+          "hours": 4,
+          "order": 6
+        },
+        {
+          "id": "K5-B07",
+          "title": "ML Crash Course: Neural Networks",
+          "hours": 4.5,
+          "order": 7
+        },
+        {
+          "id": "K5-B08",
+          "title": "ML Crash Course: Embeddings",
+          "hours": 3.5,
+          "order": 8
+        },
+        {
+          "id": "K5-B09",
+          "title": "ML Crash Course: Production ML Systems",
+          "hours": 3,
+          "order": 9
+        },
+        {
+          "id": "K5-B10",
+          "title": "ML Crash Course: ML Fairness",
+          "hours": 2.5,
+          "order": 10
+        },
+        {
+          "id": "K5-B11",
+          "title": "18.05 Unit 1, Class 1–3: đếm, xác suất có điều kiện, Bayes",
+          "hours": 3,
+          "order": 11
+        },
+        {
+          "id": "K5-B12",
+          "title": "18.05 Unit 1, Class 4–6: biến ngẫu nhiên, kỳ vọng, phương sai",
+          "hours": 3,
+          "order": 12
+        },
+        {
+          "id": "K5-B13",
+          "title": "6.036 Week 1: Basics (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 13
+        },
+        {
+          "id": "K5-B14",
+          "title": "6.036 Week 1: Homework 1",
+          "hours": 4.5,
+          "order": 14
+        },
+        {
+          "id": "K5-B15",
+          "title": "6.036 Week 2: Perceptrons (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 15
+        },
+        {
+          "id": "K5-B16",
+          "title": "6.036 Week 2: lab và homework",
+          "hours": 4.5,
+          "order": 16
+        },
+        {
+          "id": "K5-B17",
+          "title": "6.036 Week 3: Features (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 17
+        },
+        {
+          "id": "K5-B18",
+          "title": "6.036 Week 3: lab và homework",
+          "hours": 4.5,
+          "order": 18
+        },
+        {
+          "id": "K5-B19",
+          "title": "6.036 Week 4: Margin Maximization (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 19
+        },
+        {
+          "id": "K5-B20",
+          "title": "6.036 Week 4: lab và homework",
+          "hours": 4.5,
+          "order": 20
+        },
+        {
+          "id": "K5-B21",
+          "title": "6.036 Week 5: Regression (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 21
+        },
+        {
+          "id": "K5-B22",
+          "title": "6.036 Week 5: lab và homework",
+          "hours": 4.5,
+          "order": 22
+        },
+        {
+          "id": "K5-B23",
+          "title": "6.036 Week 6: Neural Networks I (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 23
+        },
+        {
+          "id": "K5-B24",
+          "title": "6.036 Week 6: lab và homework",
+          "hours": 4.5,
+          "order": 24
+        },
+        {
+          "id": "K5-B25",
+          "title": "6.036 Week 7: Neural Networks II (bài đọc và exercises)",
+          "hours": 4.5,
+          "order": 25
+        },
+        {
+          "id": "K5-B26",
+          "title": "6.036 Week 7: homework",
+          "hours": 4,
+          "order": 26
+        },
+        {
+          "id": "K5-B27",
+          "title": "Sản phẩm K5: mô hình có tập validation, gắn vào app K4",
+          "hours": 5,
+          "order": 27
+        }
+      ],
+      "lesson_hours": 110.0
+    },
+    {
+      "id": "K6",
+      "type": "core",
+      "title": "Học sâu cơ bản",
+      "months": "11–12/2027",
+      "hours": 60,
+      "prerequisites": [
+        "K5"
+      ],
+      "final_project": "Tinh chỉnh một mô hình nhỏ trên RTX 5070",
+      "sources": [
+        "MIT 6.S191",
+        "MIT 6.036 Fall 2020, tuần 8–13"
+      ],
+      "order": 6,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Ngày 21/12/2026 trang 6.S191 hiển thị lịch bản 2027 (04–08/01/2027), slide và video ghi coming soon; tên lecture và lab lấy từ lịch đó. Tên tuần của 6.036 lấy từ Open Learning Library.",
+      "lessons": [
+        {
+          "id": "K6-B01",
+          "title": "6.S191 Lecture 1: Intro to Deep Learning",
+          "hours": 4,
+          "order": 1
+        },
+        {
+          "id": "K6-B02",
+          "title": "6.S191 Lecture 2: Deep Sequence Modeling",
+          "hours": 4,
+          "order": 2
+        },
+        {
+          "id": "K6-B03",
+          "title": "6.S191 Software Lab 1: Deep Learning in Python; Music Generation",
+          "hours": 5,
+          "order": 3
+        },
+        {
+          "id": "K6-B04",
+          "title": "6.S191 Lecture 3: Deep Computer Vision",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K6-B05",
+          "title": "6.S191 Lecture 4: Deep Generative Modeling",
+          "hours": 4,
+          "order": 5
+        },
+        {
+          "id": "K6-B06",
+          "title": "6.S191 Software Lab 2: Facial Detection Systems",
+          "hours": 5,
+          "order": 6
+        },
+        {
+          "id": "K6-B07",
+          "title": "6.S191 Lecture 5: Deep Reinforcement Learning",
+          "hours": 3.5,
+          "order": 7
+        },
+        {
+          "id": "K6-B08",
+          "title": "6.S191 Lecture 6: New Frontiers",
+          "hours": 3,
+          "order": 8
+        },
+        {
+          "id": "K6-B09",
+          "title": "6.S191 Software Lab 3: Fine-Tune an LLM, You Must!",
+          "hours": 5,
+          "order": 9
+        },
+        {
+          "id": "K6-B10",
+          "title": "6.036 Week 8: Convolutional Neural Networks",
+          "hours": 4.5,
+          "order": 10
+        },
+        {
+          "id": "K6-B11",
+          "title": "6.036 Week 9: State Machines and Markov Decision Processes",
+          "hours": 3.5,
+          "order": 11
+        },
+        {
+          "id": "K6-B12",
+          "title": "6.036 Week 10: Reinforcement Learning",
+          "hours": 3.5,
+          "order": 12
+        },
+        {
+          "id": "K6-B13",
+          "title": "6.036 Week 11: Recurrent Neural Networks",
+          "hours": 4.5,
+          "order": 13
+        },
+        {
+          "id": "K6-B14",
+          "title": "Sản phẩm K6: tinh chỉnh một mô hình nhỏ trên RTX 5070",
+          "hours": 5,
+          "order": 14
+        }
+      ],
+      "lesson_hours": 58.5
+    },
+    {
+      "id": "K7",
+      "type": "core",
+      "title": "Ứng dụng LLM và AI agent",
+      "months": "01–02/2028",
+      "hours": 70,
+      "prerequisites": [
+        "K6"
+      ],
+      "final_project": "Agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử",
+      "sources": [
+        "Hugging Face LLM Course chương 1–4",
+        "Hugging Face Agents Course",
+        "Gemini API quickstart"
+      ],
+      "order": 7,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Mục của chương 1 và 2 LLM Course đã thấy trên trang; mục của chương 3 và 4 chưa thấy, sẽ chốt khi soạn. Agents Course cần tài khoản Hugging Face miễn phí. Gemini API cần API key.",
+      "lessons": [
+        {
+          "id": "K7-B01",
+          "title": "LLM Course chương 1: Transformer models, phần 1",
+          "hours": 3.5,
+          "order": 1
+        },
+        {
+          "id": "K7-B02",
+          "title": "LLM Course chương 1: Transformer models, phần 2",
+          "hours": 3.5,
+          "order": 2
+        },
+        {
+          "id": "K7-B03",
+          "title": "LLM Course chương 2: Using 🤗 Transformers, phần 1",
+          "hours": 4,
+          "order": 3
+        },
+        {
+          "id": "K7-B04",
+          "title": "LLM Course chương 2: Using 🤗 Transformers, phần 2",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K7-B05",
+          "title": "LLM Course chương 3: Fine-tuning a pretrained model, phần 1",
+          "hours": 4.5,
+          "order": 5
+        },
+        {
+          "id": "K7-B06",
+          "title": "LLM Course chương 3: Fine-tuning a pretrained model, phần 2",
+          "hours": 4.5,
+          "order": 6
+        },
+        {
+          "id": "K7-B07",
+          "title": "LLM Course chương 4: Sharing models and tokenizers",
+          "hours": 3.5,
+          "order": 7
+        },
+        {
+          "id": "K7-B08",
+          "title": "Agents Course Unit 1: Introduction to Agents, phần 1",
+          "hours": 4,
+          "order": 8
+        },
+        {
+          "id": "K7-B09",
+          "title": "Agents Course Unit 1: Introduction to Agents, phần 2",
+          "hours": 4,
+          "order": 9
+        },
+        {
+          "id": "K7-B10",
+          "title": "Agents Course Unit 2.1: The smolagents framework",
+          "hours": 4.5,
+          "order": 10
+        },
+        {
+          "id": "K7-B11",
+          "title": "Agents Course Unit 2.2: The LlamaIndex framework",
+          "hours": 4,
+          "order": 11
+        },
+        {
+          "id": "K7-B12",
+          "title": "Agents Course Unit 2.3: The LangGraph framework",
+          "hours": 4.5,
+          "order": 12
+        },
+        {
+          "id": "K7-B13",
+          "title": "Agents Course Unit 3: Use Case for Agentic RAG",
+          "hours": 4.5,
+          "order": 13
+        },
+        {
+          "id": "K7-B14",
+          "title": "Agents Course Unit 4: Final Project - Create, Test, and Certify Your Agent",
+          "hours": 5,
+          "order": 14
+        },
+        {
+          "id": "K7-B15",
+          "title": "Gemini API quickstart",
+          "hours": 3,
+          "order": 15
+        },
+        {
+          "id": "K7-B16",
+          "title": "Sản phẩm K7: agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử",
+          "hours": 5,
+          "order": 16
+        }
+      ],
+      "lesson_hours": 66.0
+    },
+    {
+      "id": "K8",
+      "type": "core",
+      "title": "Demo, thuyết trình, an toàn cho ứng dụng AI",
+      "months": "03/2028",
+      "hours": 40,
+      "prerequisites": [
+        "K7"
+      ],
+      "final_project": "Video demo 3 phút, 10 ca thử prompt injection",
+      "sources": [
+        "MIT OCW RES.16-9960 Spring 2026",
+        "OWASP Top 10 for LLM Applications",
+        "PortSwigger Web LLM attacks"
+      ],
+      "order": 8,
+      "for_contests": [
+        "Thi thử 1",
+        "NASA Space Apps",
+        "Thi thử 2",
+        "GDGoC Hackathon Vietnam"
+      ],
+      "status": "du_kien",
+      "outline_note": "Chọn 3 trong 13 trang của RES.16-9960 liên quan tới demo và thuyết trình. Mười rủi ro OWASP theo bản 2025 đang hiển thị trên trang.",
+      "lessons": [
+        {
+          "id": "K8-B01",
+          "title": "RES.16-9960: Effective Presentations",
+          "hours": 4,
+          "order": 1
+        },
+        {
+          "id": "K8-B02",
+          "title": "RES.16-9960: Figure Design",
+          "hours": 3,
+          "order": 2
+        },
+        {
+          "id": "K8-B03",
+          "title": "RES.16-9960: Websites and Portfolios",
+          "hours": 3,
+          "order": 3
+        },
+        {
+          "id": "K8-B04",
+          "title": "OWASP LLM01:2025 Prompt Injection",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "K8-B05",
+          "title": "OWASP LLM02 Sensitive Information Disclosure và LLM07 System Prompt Leakage",
+          "hours": 3,
+          "order": 5
+        },
+        {
+          "id": "K8-B06",
+          "title": "OWASP LLM05 Improper Output Handling và LLM06 Excessive Agency",
+          "hours": 3.5,
+          "order": 6
+        },
+        {
+          "id": "K8-B07",
+          "title": "OWASP LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses",
+          "hours": 3,
+          "order": 7
+        },
+        {
+          "id": "K8-B08",
+          "title": "OWASP LLM09 Misinformation và LLM10 Unbounded Consumption",
+          "hours": 2.5,
+          "order": 8
+        },
+        {
+          "id": "K8-B09",
+          "title": "PortSwigger Web LLM attacks: lý thuyết",
+          "hours": 4,
+          "order": 9
+        },
+        {
+          "id": "K8-B10",
+          "title": "PortSwigger Web LLM attacks: labs",
+          "hours": 4,
+          "order": 10
+        },
+        {
+          "id": "K8-B11",
+          "title": "Sản phẩm K8: video demo 3 phút, 10 ca thử prompt injection",
+          "hours": 5,
+          "order": 11
+        }
+      ],
+      "lesson_hours": 39.0
+    },
+    {
+      "id": "R1",
+      "type": "branch",
+      "title": "Dữ liệu Trái đất và khí hậu",
+      "months": "sau K3",
+      "hours": 15,
+      "prerequisites": [
+        "K3"
+      ],
+      "final_project": "Phân tích ngắn một bộ dữ liệu Trái đất",
+      "sources": [
+        "NASA Earthdata",
+        "MIT Climate Portal"
+      ],
+      "order": 9,
+      "for_contests": [
+        "NASA Space Apps"
+      ],
+      "status": "du_kien",
+      "outline_note": "Trang chủ Earthdata đọc được không kèm link tới từng mục; dàn bài phần Earthdata là dự kiến và phải mở lại từng trang khi soạn.",
+      "lessons": [
+        {
+          "id": "R1-B01",
+          "title": "NASA Earthdata: tìm dữ liệu theo chủ đề",
+          "hours": 3,
+          "order": 1
+        },
+        {
+          "id": "R1-B02",
+          "title": "NASA Earthdata: tải và đọc một bộ dữ liệu",
+          "hours": 3.5,
+          "order": 2
+        },
+        {
+          "id": "R1-B03",
+          "title": "MIT Climate Portal: Climate Primer",
+          "hours": 3,
+          "order": 3
+        },
+        {
+          "id": "R1-B04",
+          "title": "MIT Climate Portal: Explainers chọn lọc",
+          "hours": 2.5,
+          "order": 4
+        },
+        {
+          "id": "R1-B05",
+          "title": "Sản phẩm R1: phân tích ngắn một bộ dữ liệu Trái đất",
+          "hours": 3,
+          "order": 5
+        }
+      ],
+      "lesson_hours": 15.0
+    },
+    {
+      "id": "R2",
+      "type": "branch",
+      "title": "Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất",
+      "months": "sau K2",
+      "hours": 25,
+      "prerequisites": [
+        "K2"
+      ],
+      "final_project": "Hồ sơ đề xuất cho một ý tưởng dự thi",
+      "sources": [
+        "MIT OCW 15.390 Spring 2013"
+      ],
+      "order": 10,
+      "for_contests": [
+        "Cuộc thi yêu cầu hồ sơ đề xuất hoặc mô hình kinh doanh"
+      ],
+      "status": "du_kien",
+      "outline_note": "Gom 12 video trong trang Video Tutorials của 15.390 theo thứ tự.",
+      "lessons": [
+        {
+          "id": "R2-B01",
+          "title": "15.390 Lecture 1–2: What is Entrepreneurship; What is Innovation",
+          "hours": 3,
+          "order": 1
+        },
+        {
+          "id": "R2-B02",
+          "title": "15.390 Lecture 3–5: Varieties of Innovation; Three Ways to Start a Company; Six Myths of Entrepreneurship",
+          "hours": 3,
+          "order": 2
+        },
+        {
+          "id": "R2-B03",
+          "title": "15.390 Lecture 6–7: How to Do Market Segmentation; What is a Beachhead Market",
+          "hours": 4,
+          "order": 3
+        },
+        {
+          "id": "R2-B04",
+          "title": "15.390 Lecture 8–10: Our Passion for Entrepreneurship at MIT; Market Segmentation with SensAble Technologies",
+          "hours": 3.5,
+          "order": 4
+        },
+        {
+          "id": "R2-B05",
+          "title": "15.390 Lecture 11–12: From Passion to Idea or Technology; What Makes a Business",
+          "hours": 3.5,
+          "order": 5
+        },
+        {
+          "id": "R2-B06",
+          "title": "15.390 Lecture Notes và Assignments: kinh tế đơn vị của một ý tưởng",
+          "hours": 3.5,
+          "order": 6
+        },
+        {
+          "id": "R2-B07",
+          "title": "Sản phẩm R2: hồ sơ đề xuất cho một ý tưởng dự thi",
+          "hours": 4.5,
+          "order": 7
+        }
+      ],
+      "lesson_hours": 25.0
+    },
+    {
+      "id": "R3",
+      "type": "branch",
+      "title": "Fintech và trải nghiệm khách hàng ngân hàng",
+      "months": "sau K5",
+      "hours": 20,
+      "prerequisites": [
+        "K5"
+      ],
+      "final_project": "Bản phân tích một hành trình khách hàng ngân hàng",
+      "sources": [
+        "MIT OCW 15.S08 Spring 2020"
+      ],
+      "order": 11,
+      "for_contests": [
+        "Hackathon về fintech, ngân hàng"
+      ],
+      "status": "du_kien",
+      "outline_note": "Chọn 7 trong 12 class của 15.S08; tên class lấy từ trang khoá học.",
+      "lessons": [
+        {
+          "id": "R3-B01",
+          "title": "15.S08 Class 1: Intro & Key Technological Trends",
+          "hours": 2.5,
+          "order": 1
+        },
+        {
+          "id": "R3-B02",
+          "title": "15.S08 Class 2: AI & Machine Learning",
+          "hours": 2.5,
+          "order": 2
+        },
+        {
+          "id": "R3-B03",
+          "title": "15.S08 Class 3: AI in Finance",
+          "hours": 3,
+          "order": 3
+        },
+        {
+          "id": "R3-B04",
+          "title": "15.S08 Class 4: Open API & Marketing Channels",
+          "hours": 2.5,
+          "order": 4
+        },
+        {
+          "id": "R3-B05",
+          "title": "15.S08 Class 6: Payments",
+          "hours": 2.5,
+          "order": 5
+        },
+        {
+          "id": "R3-B06",
+          "title": "15.S08 Class 7: Credit & Lending",
+          "hours": 2.5,
+          "order": 6
+        },
+        {
+          "id": "R3-B07",
+          "title": "15.S08 Class 8: Challenger Banks",
+          "hours": 2,
+          "order": 7
+        },
+        {
+          "id": "R3-B08",
+          "title": "Sản phẩm R3: bản phân tích một hành trình khách hàng ngân hàng",
+          "hours": 2.5,
+          "order": 8
+        }
+      ],
+      "lesson_hours": 20.0
+    },
+    {
+      "id": "R4",
+      "type": "branch",
+      "title": "Công cụ AI và viết prompt",
+      "months": "sau K1",
+      "hours": 10,
+      "prerequisites": [
+        "K1"
+      ],
+      "final_project": "Bộ prompt có ca thử cho một tác vụ học tập",
+      "sources": [
+        "Phần LLM của Google ML Crash Course",
+        "Gemini API quickstart"
+      ],
+      "order": 12,
+      "for_contests": [
+        "Mọi cuộc thi có dùng công cụ AI"
+      ],
+      "status": "du_kien",
+      "outline_note": "Gemini API cần API key lấy qua AI Studio; trang quickstart không mô tả hạn mức miễn phí, cần kiểm tra lại khi soạn.",
+      "lessons": [
+        {
+          "id": "R4-B01",
+          "title": "ML Crash Course: Intro to Large Language Models",
+          "hours": 3.5,
+          "order": 1
+        },
+        {
+          "id": "R4-B02",
+          "title": "Gemini API quickstart",
+          "hours": 3,
+          "order": 2
+        },
+        {
+          "id": "R4-B03",
+          "title": "Sản phẩm R4: bộ prompt có ca thử cho một tác vụ học tập",
+          "hours": 3.5,
+          "order": 3
+        }
+      ],
+      "lesson_hours": 10.0
+    },
+    {
+      "id": "R5",
+      "type": "branch",
+      "title": "An ninh mạng, tấn công và phòng thủ hệ thống AI",
+      "months": "sau K8",
+      "hours": 40,
+      "prerequisites": [
+        "K8"
+      ],
+      "final_project": "Báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
+      "sources": [
+        "picoCTF",
+        "PortSwigger Web LLM attacks"
+      ],
+      "order": 13,
+      "for_contests": [
+        "CTF và cuộc thi an ninh mạng"
+      ],
+      "status": "du_kien",
+      "outline_note": "picoCTF cần tài khoản. Tên chương của picoPrimer và nhóm bài của picoGym chưa đọc được từ trang, nên dàn bài chỉ đánh số phần; sẽ đặt tên khi soạn.",
+      "lessons": [
+        {
+          "id": "R5-B01",
+          "title": "picoCTF: Get Started và picoPrimer, phần 1",
+          "hours": 4,
+          "order": 1
+        },
+        {
+          "id": "R5-B02",
+          "title": "picoPrimer, phần 2",
+          "hours": 4,
+          "order": 2
+        },
+        {
+          "id": "R5-B03",
+          "title": "picoPrimer, phần 3",
+          "hours": 4,
+          "order": 3
+        },
+        {
+          "id": "R5-B04",
+          "title": "picoPrimer, phần 4",
+          "hours": 4,
+          "order": 4
+        },
+        {
+          "id": "R5-B05",
+          "title": "picoGym, nhóm bài thứ nhất",
+          "hours": 4,
+          "order": 5
+        },
+        {
+          "id": "R5-B06",
+          "title": "picoGym, nhóm bài thứ hai",
+          "hours": 4,
+          "order": 6
+        },
+        {
+          "id": "R5-B07",
+          "title": "picoGym, nhóm bài thứ ba",
+          "hours": 4,
+          "order": 7
+        },
+        {
+          "id": "R5-B08",
+          "title": "PortSwigger Web LLM attacks: các lab còn lại",
+          "hours": 3.5,
+          "order": 8
+        },
+        {
+          "id": "R5-B09",
+          "title": "PortSwigger: AI-powered scanner vulnerabilities",
+          "hours": 3.5,
+          "order": 9
+        },
+        {
+          "id": "R5-B10",
+          "title": "Sản phẩm R5: báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
+          "hours": 5,
+          "order": 10
+        }
+      ],
+      "lesson_hours": 40.0
+    },
+    {
+      "id": "R6",
+      "type": "branch",
+      "title": "Đóng gói bằng container",
+      "months": "sau K4",
+      "hours": 12,
+      "prerequisites": [
+        "K4"
+      ],
+      "final_project": "App K4 chạy trong container",
+      "sources": [
+        "Docker: Get started with Docker containers"
+      ],
+      "order": 14,
+      "for_contests": [
+        "Cuộc thi yêu cầu nộp ứng dụng đóng gói"
+      ],
+      "status": "du_kien",
+      "outline_note": "Bốn bước của learning path lấy từ trang nguồn.",
+      "lessons": [
+        {
+          "id": "R6-B01",
+          "title": "Docker: What is a container?",
+          "hours": 2,
+          "order": 1
+        },
+        {
+          "id": "R6-B02",
+          "title": "Docker: Run your first container",
+          "hours": 2.5,
+          "order": 2
+        },
+        {
+          "id": "R6-B03",
+          "title": "Docker: Keep data with volumes and bind mounts",
+          "hours": 2.5,
+          "order": 3
+        },
+        {
+          "id": "R6-B04",
+          "title": "Docker: Run a multi-container app with Compose",
+          "hours": 3,
+          "order": 4
+        },
+        {
+          "id": "R6-B05",
+          "title": "Sản phẩm R6: app K4 chạy trong container",
+          "hours": 2.5,
+          "order": 5
+        }
+      ],
+      "lesson_hours": 12.5
+    },
+    {
+      "id": "R7",
+      "type": "branch",
+      "title": "Tối ưu độ chính xác và tốc độ suy luận",
+      "months": "sau K6",
+      "hours": 20,
+      "prerequisites": [
+        "K6"
+      ],
+      "final_project": "Báo cáo đo độ chính xác và tốc độ suy luận trước và sau tối ưu",
+      "sources": [
+        "MIT 6.036",
+        "MIT 6.S191",
+        "Kaggle Learn Intermediate Machine Learning"
+      ],
+      "order": 15,
+      "for_contests": [
+        "Cuộc thi chấm theo độ chính xác hoặc tốc độ mô hình"
+      ],
+      "status": "du_kien",
+      "outline_note": "Tên bài của Kaggle Learn Intermediate Machine Learning chưa đọc được từ trang Kaggle; dàn bài chỉ đánh số phần.",
+      "lessons": [
+        {
+          "id": "R7-B01",
+          "title": "Kaggle Learn Intermediate Machine Learning, phần 1",
+          "hours": 3,
+          "order": 1
+        },
+        {
+          "id": "R7-B02",
+          "title": "Kaggle Learn Intermediate Machine Learning, phần 2",
+          "hours": 3,
+          "order": 2
+        },
+        {
+          "id": "R7-B03",
+          "title": "Kaggle Learn Intermediate Machine Learning, phần 3",
+          "hours": 3,
+          "order": 3
+        },
+        {
+          "id": "R7-B04",
+          "title": "6.036 Week 7: Neural Networks II, đọc lại theo hướng tối ưu huấn luyện",
+          "hours": 3.5,
+          "order": 4
+        },
+        {
+          "id": "R7-B05",
+          "title": "6.S191 Lecture 6: New Frontiers, đọc lại theo hướng tốc độ suy luận",
+          "hours": 3,
+          "order": 5
+        },
+        {
+          "id": "R7-B06",
+          "title": "Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận",
+          "hours": 4.5,
+          "order": 6
+        }
+      ],
+      "lesson_hours": 20.0
+    }
+  ]
+}
