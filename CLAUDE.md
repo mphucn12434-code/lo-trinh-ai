@@ -43,8 +43,19 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 
 `content/index.json` liệt kê mọi module và mọi bài (id, title, hours, order) cùng các mốc thi.
 
+## Thay đổi so với BRIEF.md do người dùng yêu cầu
+
+- Không cần chờ duyệt SKILLS.md; skill thiết kế chọn theo số sao (21/12/2026).
+- Website có đăng nhập Google và lưu lộ trình lên tài khoản, làm bằng Firebase ở gói miễn phí, cấu hình trong `site/config.js`. Ràng buộc "không đăng nhập" của BRIEF.md không còn áp dụng; site vẫn tĩnh, không backend tự viết.
+- Bài kiểm tra cuối module là trắc nghiệm chấm tự động; bài tập từng bài tự chấm theo rubric.
+
+## Sau mỗi module
+
+Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.
+
 ## Quy ước thư mục
 
 - `content/modules/<id>.json`: dữ liệu module. `content/solutions/<mã bài>/`: lời giải bài lập trình, đã chạy thử mới đặt "tested": true.
-- `tools/`: script kiểm tra (schema, link, chạy lại lời giải). `research/`: dữ liệu thô đã tra, kèm ngày tra.
+- `tools/`: script kiểm tra (schema, link, chạy lại lời giải, nghiệm thu site). `research/`: dữ liệu thô đã tra, kèm ngày tra.
+- `site/`: website tĩnh, đọc `content/` qua thẻ `<meta name="content-base">`. `BUILD_BRIEF.md`: nguyên tắc giao diện phải giữ khi sửa site.
 - `SKILLS.md`: khảo sát skill thiết kế. Không cài skill nào khi người dùng chưa duyệt.

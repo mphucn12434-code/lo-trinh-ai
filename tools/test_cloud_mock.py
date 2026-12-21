@@ -1,0 +1,93 @@
+"""Thử luồng đăng nhập và đồng bộ của site với Firebase GIẢ LẬP.
+
+Script chặn các yêu cầu tới SDK Firebase và site/config.js rồi trả về module giả chạy trong
+trình duyệt. Nó kiểm tra phần mã nối của site (đăng nhập, kéo về, gộp, đẩy lên, đăng xuất),
+KHÔNG kiểm tra dịch vụ Firebase thật hay màn hình đăng nhập của Google.
+
+Cần: pip install playwright; playwright install chromium; máy chủ tĩnh chạy ở gốc dự án:
+    python3 -m http.server 8765 --bind 127.0.0.1
+Dùng: python3 tools/test_cloud_mock.py
+"""
+import json
+import sys
+
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:8765/site/"
+CONFIG = 'export const firebaseConfig = { apiKey: "test", authDomain: "test.firebaseapp.com", projectId: "test", appId: "test" };'
+APP = "export function initializeApp(cfg) { return { cfg }; }"
+AUTH = """
+const listeners = []; let user = null;
+export function getAuth() { return { useDeviceLanguage() {} }; }
+export class GoogleAuthProvider {}
+export async function getRedirectResult() { return null; }
+export function onAuthStateChanged(auth, cb) { listeners.push(cb); setTimeout(() => cb(user), 0); }
+export async function signInWithPopup() { user = { uid: "u1", displayName: "Người thử", email: "thu@example.com" }; listeners.forEach((cb) => cb(user)); }
+export async function signInWithRedirect() {}
+export async function signOut() { user = null; listeners.forEach((cb) => cb(null)); }
+"""
+STORE = """
+export function getFirestore() { return {}; }
+export function doc(db, col, id) { return { key: col + "/" + id }; }
+export async function getDoc(ref) { const raw = localStorage.getItem("mock:" + ref.key); return { exists: () => raw !== null, data: () => JSON.parse(raw) }; }
+export async function setDoc(ref, data) { localStorage.setItem("mock:" + ref.key, JSON.stringify(data)); window.__pushes = (window.__pushes || 0) + 1; }
+export function serverTimestamp() { return Date.now(); }
+"""
+
+
+def js(body):
+    return {"status": 200, "content_type": "text/javascript", "body": body}
+
+
+def main():
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/site/config.js", lambda r: r.fulfill(**js(CONFIG)))
+        page.route("**/firebasejs/**/firebase-app.js", lambda r: r.fulfill(**js(APP)))
+        page.route("**/firebasejs/**/firebase-auth.js", lambda r: r.fulfill(**js(AUTH)))
+        page.route("**/firebasejs/**/firebase-firestore.js", lambda r: r.fulfill(**js(STORE)))
+
+        page.goto(BASE)
+        page.wait_for_selector(".route li")
+        # Bản trên "tài khoản": B02 đã học; B01 bị bỏ đánh dấu ở một thời điểm rất muộn.
+        remote = {"v": 1, "lessons": {"K1-B02": [1, 5], "K1-B01": [0, 9e15]}, "exercises": {}, "branches": {"R4": [1, 5]}, "quizzes": {}, "last": None}
+        page.evaluate("(r) => localStorage.setItem('mock:progress/u1', JSON.stringify({ json: JSON.stringify(r) }))", remote)
+        # Bản trên máy: B01 và B03 đã học.
+        for lesson in ("K1-B01", "K1-B03"):
+            page.goto(BASE + f"#/bai/{lesson}")
+            page.get_by_role("button", name="Đánh dấu đã học").click()
+
+        page.get_by_role("button", name="Đăng nhập bằng Google").click()
+        page.wait_for_function("document.getElementById('account').textContent.includes('đã đồng bộ')")
+        local = json.loads(page.evaluate("localStorage.getItem('lo-trinh-ai.tien-do.v1')"))
+        cloud = json.loads(json.loads(page.evaluate("localStorage.getItem('mock:progress/u1')"))["json"])
+        assert local["lessons"]["K1-B02"][0] == 1, "bài chỉ có trên tài khoản phải được kéo về"
+        assert local["lessons"]["K1-B03"][0] == 1, "bài chỉ có trên máy phải được giữ"
+        assert local["lessons"]["K1-B01"][0] == 0, "lần sửa muộn hơn (bỏ đánh dấu) phải thắng"
+        assert local["branches"]["R4"][0] == 1, "nhánh đã chọn trên tài khoản phải được kéo về"
+        assert cloud["lessons"] == local["lessons"], "sau khi gộp, bản trên tài khoản phải bằng bản trên máy"
+
+        # Thay đổi sau khi đăng nhập được đẩy lên sau khoảng trễ ngắn.
+        pushes = page.evaluate("window.__pushes")
+        page.goto(BASE + "#/bai/K1-B04")
+        page.get_by_role("button", name="Đánh dấu đã học").click()
+        page.wait_for_function(f"window.__pushes > {pushes}", timeout=10000)
+        cloud = json.loads(json.loads(page.evaluate("localStorage.getItem('mock:progress/u1')"))["json"])
+        assert cloud["lessons"]["K1-B04"][0] == 1, "thay đổi mới phải lên tài khoản"
+
+        page.get_by_role("button", name="Đăng xuất").click()
+        page.wait_for_selector("#account button:has-text('Đăng nhập bằng Google')")
+        page.goto(BASE + "#/tien-do")
+        page.wait_for_selector(".notice")
+        assert "Đăng nhập để lưu lộ trình" in page.inner_text(".notice")
+        assert not errors, errors
+        browser.close()
+    print("OK: đăng nhập, kéo về, gộp, đẩy lên, đăng xuất chạy đúng với Firebase giả lập")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -232,6 +232,24 @@ def main():
         assert abs(total - plan["hours"]) <= 0.1 * plan["hours"] + 1e-9, (mid, total, plan["hours"])
         entry["lesson_hours"] = total
         modules.append(entry)
+    # Module có file JSON nhưng không nằm trong PLAN: tự thêm vào mục lục từ chính file đó.
+    known = {m["id"] for m in modules}
+    for path in sorted((ROOT / "content" / "modules").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data["id"] in known:
+            continue
+        lessons = [{"id": x["id"], "title": x["title"], "hours": x["hours"], "order": x["order"]} for x in data["lessons"]]
+        providers = []
+        for x in data["lessons"]:
+            name = x["primary_source"]["provider"]
+            if name and name not in providers:
+                providers.append(name)
+        modules.append({
+            "id": data["id"], "type": data["type"], "title": data["title"], "months": data["months"],
+            "hours": data["hours"], "prerequisites": data["prerequisites"], "final_project": data["final_project"],
+            "sources": providers, "order": len(modules) + 1, "for_contests": data["for_contests"],
+            "status": "soan_xong", "outline_note": "", "lessons": lessons,
+            "lesson_hours": sum(x["hours"] for x in lessons)})
     index = {"updated": "2026-12-21", "milestones": MILESTONES, "modules": modules}
     out = ROOT / "content" / "index.json"
     out.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
