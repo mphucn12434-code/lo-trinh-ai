@@ -727,9 +727,9 @@
         {
           "title": "Kaggle Learn: Python",
           "url": "https://www.kaggle.com/learn/python",
-          "part": "Bài \"Functions and Getting Help\". Trang mở được ngày 21/12/2026 nhưng nội dung dựng bằng JavaScript nên chưa đọc được danh sách bài; tên bài lấy từ các trang giới thiệu khoá. Làm bài tập cần tài khoản Kaggle miễn phí.",
+          "part": "Bài 2, \"Functions and Getting Help\", gồm Tutorial và Exercise. Mở bằng trình duyệt ngày 21/12/2026: khoá có 7 bài, trang ghi không mất phí và ước tính 5 giờ cho cả khoá.",
           "why": "Bài tập tương tác ngắn về gọi hàm, định nghĩa hàm và dùng help().",
-          "verified": false
+          "verified": true
         }
       ],
       "source_exercises": [
@@ -1002,9 +1002,9 @@
         {
           "title": "Kaggle Learn: Python",
           "url": "https://www.kaggle.com/learn/python",
-          "part": "Bài \"Lists\". Trang mở được ngày 21/12/2026 nhưng nội dung dựng bằng JavaScript nên chưa đọc được danh sách bài; tên bài lấy từ các trang giới thiệu khoá. Làm bài tập cần tài khoản Kaggle miễn phí.",
+          "part": "Bài 4, \"Lists\", gồm Tutorial và Exercise. Mở bằng trình duyệt ngày 21/12/2026: khoá có 7 bài, trang ghi không mất phí và ước tính 5 giờ cho cả khoá.",
           "why": "Bài tập tương tác về index, slice và các phương thức sửa list.",
-          "verified": false
+          "verified": true
         }
       ],
       "source_exercises": [
@@ -1350,11 +1350,11 @@
         "title": "6.100L Lecture 14: Dictionaries",
         "provider": "MIT OpenCourseWare",
         "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
-        "part": "Lecture 14: lecture notes và lecture code",
+        "part": "Lecture 14: video, lecture notes và lecture code",
         "language": "English",
         "requires_account": false,
         "verified": true,
-        "note": "Mở ngày 21/12/2026: bản trang đọc được chỉ liệt kê lecture notes và lecture code, không thấy link video; học theo notes và code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code (kiểm lại bằng trình duyệt cùng ngày). Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
       },
       "further_reading": [
         {
@@ -1367,9 +1367,9 @@
         {
           "title": "Kaggle Learn: Python",
           "url": "https://www.kaggle.com/learn/python",
-          "part": "Bài \"Strings and Dictionaries\". Trang mở được ngày 21/12/2026 nhưng nội dung dựng bằng JavaScript nên chưa đọc được danh sách bài; tên bài lấy từ các trang giới thiệu khoá. Làm bài tập cần tài khoản Kaggle miễn phí.",
+          "part": "Bài 6, \"Strings and Dictionaries\", gồm Tutorial và Exercise. Mở bằng trình duyệt ngày 21/12/2026: khoá có 7 bài, trang ghi không mất phí và ước tính 5 giờ cho cả khoá.",
           "why": "Bài tập tương tác về các thao tác trên dict và string.",
-          "verified": false
+          "verified": true
         }
       ],
       "source_exercises": [
@@ -1895,11 +1895,11 @@
         "title": "6.100L Lecture 20: Fitness Tracker Object-Oriented Programming Example",
         "provider": "MIT OpenCourseWare",
         "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
-        "part": "Lecture 20: lecture notes và lecture code",
+        "part": "Lecture 20: video, lecture notes và lecture code",
         "language": "English",
         "requires_account": false,
         "verified": true,
-        "note": "Mở ngày 21/12/2026: bản trang đọc được chỉ liệt kê lecture notes và lecture code, không thấy link video; học theo notes và code. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code (kiểm lại bằng trình duyệt cùng ngày). Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
       },
       "further_reading": [
         {
@@ -2338,11 +2338,11 @@
         "title": "6.100L Lecture 25: Plotting",
         "provider": "MIT OpenCourseWare",
         "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-25-plotting/",
-        "part": "Lecture 25: lecture notes và lecture code",
+        "part": "Lecture 25: video, lecture notes và lecture code",
         "language": "English",
         "requires_account": false,
         "verified": true,
-        "note": "Mở ngày 21/12/2026: bản trang đọc được chỉ liệt kê lecture notes và lecture code, không thấy link video; trang ghi rõ bài này không có Finger Exercise. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
+        "note": "Mở ngày 21/12/2026: trang có video, lecture notes và lecture code (kiểm lại bằng trình duyệt cùng ngày); trang ghi rõ bài này không có Finger Exercise. Mục Readings là sách giáo trình trả phí, không dùng trong bài này."
       },
       "further_reading": [
         {
