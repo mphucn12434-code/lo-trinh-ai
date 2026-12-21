@@ -336,90 +336,90 @@
         "LotusHacks",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Tên 10 lecture lấy từ trang Lecture Videos của 6.0002. Tên bài của Kaggle Learn Data Visualization chưa đọc được từ trang Kaggle, sẽ chốt khi soạn.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K3-B01",
-          "title": "Lecture 1: Introduction and Optimization Problems",
+          "title": "Bài toán tối ưu: knapsack và thuật toán tham lam",
           "hours": 4,
           "order": 1
         },
         {
           "id": "K3-B02",
-          "title": "Lecture 2: Optimization Problems",
+          "title": "Quy hoạch động cho bài toán tối ưu",
           "hours": 4,
           "order": 2
         },
         {
           "id": "K3-B03",
-          "title": "Lecture 3: Graph-theoretic Models",
+          "title": "Mô hình đồ thị: DFS và BFS",
           "hours": 4,
           "order": 3
         },
         {
           "id": "K3-B04",
-          "title": "Lecture 4: Stochastic Thinking",
+          "title": "Tư duy ngẫu nhiên: xác suất và mô phỏng",
           "hours": 4,
           "order": 4
         },
         {
           "id": "K3-B05",
-          "title": "Lecture 5: Random Walks",
+          "title": "Random walk: dựng mô phỏng và vẽ kết quả",
           "hours": 4,
           "order": 5
         },
         {
           "id": "K3-B06",
-          "title": "Lecture 6: Monte Carlo Simulation",
+          "title": "Mô phỏng Monte Carlo và luật số lớn",
           "hours": 4,
           "order": 6
         },
         {
           "id": "K3-B07",
-          "title": "Lecture 7: Confidence Intervals",
+          "title": "Phân phối chuẩn, định lý giới hạn trung tâm và khoảng tin cậy",
           "hours": 4,
           "order": 7
         },
         {
           "id": "K3-B08",
-          "title": "Lecture 8: Sampling and Standard Error",
+          "title": "Lấy mẫu và sai số chuẩn",
           "hours": 4,
           "order": 8
         },
         {
           "id": "K3-B09",
-          "title": "Lecture 9: Understanding Experimental Data",
+          "title": "Hiểu dữ liệu thực nghiệm: khớp đường cong và R²",
           "hours": 4,
           "order": 9
         },
         {
           "id": "K3-B10",
-          "title": "Lecture 10: Understanding Experimental Data (cont.)",
+          "title": "Chọn mô hình: overfitting và cross-validation",
           "hours": 4,
           "order": 10
         },
         {
           "id": "K3-B11",
-          "title": "Kaggle Learn Pandas, phần 1: tạo, đọc, ghi, chọn và tóm tắt dữ liệu",
+          "title": "Pandas 1: tạo, đọc, chọn và tóm tắt dữ liệu",
           "hours": 3.5,
           "order": 11
         },
         {
           "id": "K3-B12",
-          "title": "Kaggle Learn Pandas, phần 2: gom nhóm, kiểu dữ liệu, giá trị thiếu, ghép bảng",
+          "title": "Pandas 2: gom nhóm, kiểu dữ liệu, giá trị thiếu, ghép bảng",
           "hours": 3.5,
           "order": 12
         },
         {
           "id": "K3-B13",
-          "title": "Kaggle Learn Data Visualization, phần 1",
+          "title": "Trực quan hoá 1: line chart, bar chart, heatmap",
           "hours": 3,
           "order": 13
         },
         {
           "id": "K3-B14",
-          "title": "Kaggle Learn Data Visualization, phần 2",
+          "title": "Trực quan hoá 2: scatter plot, phân phối, chọn loại đồ thị",
           "hours": 3,
           "order": 14
         },
