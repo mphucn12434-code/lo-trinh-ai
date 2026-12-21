@@ -21,6 +21,8 @@ Mở http://localhost:8765/site/. Không mở `index.html` bằng cách bấm đ
 | `SKILLS.md` | Khảo sát skill thiết kế trên GitHub |
 | `BUILD_BRIEF.md` | Stack, nguyên tắc giao diện, tiêu chí nghiệm thu |
 | `content/index.json` | Mục lục toàn khoá và các mốc thi |
+| `content/contests.json` | Cuộc thi: khối lõi cần xong, nhánh học sâu, kênh theo dõi (trang Cuộc thi) |
+| `content/guide.json` | Nội dung trang Hướng dẫn học |
 | `content/modules/<id>.json` | Nội dung từng module đã soạn |
 | `content/solutions/<mã bài>/` | Lời giải bài tập, kèm stdin và kết quả mong đợi nếu có |
 | `site/` | Website tĩnh |

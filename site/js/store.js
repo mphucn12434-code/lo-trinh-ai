@@ -5,7 +5,7 @@ const KEY = "lo-trinh-ai.tien-do.v1";
 const listeners = new Set();
 
 export function emptyState() {
-  return { v: 1, lessons: {}, exercises: {}, branches: {}, quizzes: {}, last: null };
+  return { v: 1, lessons: {}, exercises: {}, branches: {}, contests: {}, quizzes: {}, last: null };
 }
 
 function read() {
@@ -21,7 +21,7 @@ function read() {
 export function normalize(obj) {
   const s = emptyState();
   if (!obj || typeof obj !== "object") return s;
-  for (const kind of ["lessons", "exercises", "branches"]) {
+  for (const kind of ["lessons", "exercises", "branches", "contests"]) {
     for (const [id, entry] of Object.entries(obj[kind] || {})) {
       if (Array.isArray(entry) && entry.length === 2 && Number.isFinite(entry[1])) s[kind][id] = [entry[0] ? 1 : 0, entry[1]];
     }
@@ -73,7 +73,7 @@ export function setLast(lessonId) {
 // Gộp hai bản: với từng mục, bản có thời điểm mới hơn thắng.
 export function merge(a, b) {
   const out = emptyState();
-  for (const kind of ["lessons", "exercises", "branches"]) {
+  for (const kind of ["lessons", "exercises", "branches", "contests"]) {
     const ids = new Set([...Object.keys(a[kind]), ...Object.keys(b[kind])]);
     for (const id of ids) {
       const x = a[kind][id], y = b[kind][id];

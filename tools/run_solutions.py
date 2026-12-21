@@ -1,6 +1,6 @@
 """Chạy lại mọi lời giải trong content/solutions/ và báo kết quả.
 
-Quy ước cho mỗi file eN.py:
+Quy ước cho mỗi file eN.py (hoặc eN.sh, chạy bằng bash):
 - Có eN.stdin.txt thì nội dung đó được đưa vào stdin.
 - Có eN.expected.txt thì stdout phải khớp nội dung đó (bỏ khoảng trắng cuối dòng).
 - Không có file expected thì chương trình phải kết thúc với mã 0 và dòng cuối là "OK"
@@ -32,7 +32,10 @@ def run_one(py):
     env = dict(os.environ, PYTHONIOENCODING="utf-8", MPLBACKEND="Agg")
     with tempfile.TemporaryDirectory() as tmp:  # file do lời giải sinh ra không rơi vào repo
         try:
-            p = subprocess.run([sys.executable, str(py)], input=stdin, capture_output=True,
+            cmd = ["bash", str(py)] if py.suffix == ".sh" else [sys.executable, str(py)]
+            if py.suffix == ".sh":   # lời giải shell và git chạy với HOME tạm để không đụng cấu hình của máy
+                env.update(HOME=tmp, GIT_CONFIG_NOSYSTEM="1", LC_ALL="C.UTF-8")
+            p = subprocess.run(cmd, input=stdin, capture_output=True,
                                text=True, timeout=120, cwd=tmp, env=env, encoding="utf-8")
         except subprocess.TimeoutExpired:
             return False, "quá 120 giây"
@@ -55,7 +58,7 @@ def main():
     update = "--update" in sys.argv
     prefix = args[0] if args else ""
     results = {}
-    for py in sorted(SOL.glob("*/e*.py")):
+    for py in sorted(list(SOL.glob("*/e*.py")) + list(SOL.glob("*/e*.sh"))):
         if not py.parent.name.startswith(prefix):
             continue
         ok, detail = run_one(py)

@@ -7,10 +7,15 @@
   "hours": 110,
   "prerequisites": [],
   "for_contests": [
-    "Thi thử 1 (cuối 06/2027)",
-    "NASA Space Apps (dự kiến 10–11/2027)",
-    "Thi thử 2 (cuối 02/2028)",
-    "GDGoC Hackathon Vietnam (dự kiến 02–05/2028)"
+    "NASA Space Apps Challenge",
+    "GDGoC Hackathon Vietnam",
+    "Swin Hackathon",
+    "Hack CX in Banking Together",
+    "RMIT Hackathon",
+    "Vietnamese Student HackAIthon, bảng B",
+    "Asian Hackathon for Green Future",
+    "LotusHacks",
+    "Vietnam AI Innovation Challenge"
   ],
   "goal": "Viết được chương trình Python có cấu trúc: dùng hàm, list, dict, class, xử lý lỗi, đọc ghi file, và đánh giá được độ phức tạp của mã mình viết.",
   "final_project": "Một chương trình dòng lệnh từ 200 dòng, đọc và ghi dữ liệu CSV. Gợi ý đề tài: sổ chi tiêu cá nhân, sổ điểm học kỳ hoặc nhật ký giờ học. Chương trình nhận lệnh từ bàn phím, lưu dữ liệu giữa các lần chạy, có ít nhất một báo cáo tổng hợp, và không dừng đột ngột khi người dùng nhập sai.",

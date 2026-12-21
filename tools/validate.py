@@ -100,6 +100,58 @@ def validate_module(path, errors, warnings):
     return data
 
 
+def validate_extras(index, errors, warnings):
+    """contests.json (cuộc thi) và guide.json (hướng dẫn học): hai file dữ liệu phụ của website."""
+    cpath = ROOT / "content" / "contests.json"
+    if cpath.exists() and index:
+        data = json.loads(cpath.read_text(encoding="utf-8"))
+        kinds = {m["id"]: m["type"] for m in index["modules"]}
+        groups = {g["id"] for g in data["groups"]}
+        seen = set()
+        for c in data["contests"]:
+            cid = c.get("id", "?")
+            for key in ("id", "title", "group", "level", "team", "seasons", "earliest", "core", "core_note", "branches", "deeper", "facts", "channels"):
+                if key not in c:
+                    errors.append(f"contests.json: {cid} thiếu trường {key}")
+            if cid in seen:
+                errors.append(f"contests.json: trùng id {cid}")
+            seen.add(cid)
+            if c.get("group") not in groups:
+                errors.append(f"contests.json: {cid} có nhóm lạ {c.get('group')}")
+            for mid in c.get("core") or []:
+                if kinds.get(mid) != "core":
+                    errors.append(f"contests.json: {cid} ghi khối lõi lạ {mid}")
+            for mid in c.get("branches", []):
+                if kinds.get(mid) != "branch":
+                    errors.append(f"contests.json: {cid} ghi nhánh lạ {mid}")
+            for f in c.get("facts", []):
+                if f.get("src") not in ("trang", "khao_sat"):
+                    errors.append(f"contests.json: {cid} có dữ kiện thiếu nguồn")
+            for ch in c.get("channels", []):
+                if not str(ch.get("url", "")).startswith("http"):
+                    errors.append(f"contests.json: {cid} có kênh thiếu url")
+                if not ch.get("verified"):
+                    if not ch.get("note"):
+                        errors.append(f"contests.json: {cid} có kênh verified=false nhưng thiếu note")
+                    warnings.append(f"contests.json: {cid}: link chưa xác minh {ch.get('url')}")
+        cores = {m["id"] for m in index["modules"] if m["type"] == "core"}
+        covered = {x["module"] for x in data.get("core_coverage", [])}
+        if cores - covered:
+            errors.append(f"contests.json: core_coverage thiếu {sorted(cores - covered)}")
+    gpath = ROOT / "content" / "guide.json"
+    if gpath.exists():
+        guide = json.loads(gpath.read_text(encoding="utf-8"))
+        ids = [s.get("id") for s in guide.get("sections", [])]
+        if len(ids) != len(set(ids)) or not all(ids):
+            errors.append("guide.json: id mục trống hoặc trùng")
+        for s in guide.get("sections", []):
+            if not s.get("title") or not s.get("blocks"):
+                errors.append(f"guide.json: mục {s.get('id')} thiếu title hoặc blocks")
+            for b in s.get("blocks", []):
+                if not (set(b) & {"p", "steps", "points", "widget", "links"}):
+                    errors.append(f"guide.json: mục {s.get('id')} có khối lạ {list(b)}")
+
+
 def main():
     errors, warnings = [], []
     modules = {}
@@ -125,6 +177,7 @@ def main():
                     errors.append(f"index.json: {m['id']} có prerequisite lạ {p}")
     else:
         errors.append("thiếu content/index.json")
+    validate_extras(index if index_path.exists() else None, errors, warnings)
     for w in warnings:
         print("CẢNH BÁO", w)
     for e in errors:

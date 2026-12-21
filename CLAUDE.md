@@ -49,6 +49,9 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 - Website có đăng nhập Google và lưu lộ trình lên tài khoản, làm bằng Firebase ở gói miễn phí, cấu hình trong `site/config.js`. Ràng buộc "không đăng nhập" của BRIEF.md không còn áp dụng; site vẫn tĩnh, không backend tự viết.
 - Bài kiểm tra cuối module là trắc nghiệm chấm tự động; bài tập từng bài tự chấm theo rubric.
 
+- 17:28 và 17:33 ngày 21/12/2026: thanh trên có thêm hai mục. **Hướng dẫn học** (`#/huong-dan`, dữ liệu ở `content/guide.json`). **Cuộc thi** (`#/cuoc-thi`, dữ liệu ở `content/contests.json`): 7 nhánh tách khỏi trang Lộ trình, gom theo cuộc thi; mỗi cuộc có trang riêng ghi khối lõi cần xong và nhánh học sâu. Trang Lộ trình chỉ còn 8 khối lõi (lộ trình chung) kèm bảng khối nào dùng cho cuộc thi nào. Bảng đối chiếu cuộc thi, khối, nhánh lấy từ bản khảo sát cuộc thi ngày 21/12/2026 của người dùng; `for_contests` của từng module do `tools/build_index.py` suy ra từ `content/contests.json`.
+- Lời giải bài tập về shell và git lưu thành `eN.sh`, `tools/run_solutions.py` chạy bằng bash với HOME tạm.
+
 ## Sau mỗi module
 
 Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.

@@ -40,3 +40,13 @@ export async function getSolutionCode(solutionFile) {
   }
   return textCache.get(rel);
 }
+
+// File dữ liệu phụ nằm cạnh index.json: "contests" (cuộc thi), "guide" (hướng dẫn học). Trả về null nếu chưa có.
+const extraCache = new Map();
+export async function getExtra(name) {
+  await getIndex();
+  if (!extraCache.has(name)) {
+    extraCache.set(name, fetch(`${base}${name}.json`, { cache: "no-cache" }).then((res) => (res.ok ? res.json() : null)).catch(() => null));
+  }
+  return extraCache.get(name);
+}

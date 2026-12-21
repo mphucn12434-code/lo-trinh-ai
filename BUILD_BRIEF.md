@@ -39,7 +39,9 @@ Chỗ không theo skill, có lý do: dữ liệu font và màu theo ngành của
 
 | Trang | Địa chỉ | Nội dung |
 | --- | --- | --- |
-| Lộ trình | `#/` | Tuyến 8 khối, 7 nhánh, 4 mốc thi theo thời gian; lọc Tất cả, Khối lõi, Nhánh; chọn nhánh sẽ học; phần trăm hoàn thành; nút Học tiếp |
+| Lộ trình | `#/` | Lộ trình chung: tuyến 8 khối lõi và 4 mốc thi theo thời gian; phần trăm hoàn thành; nút Học tiếp; bảng đúc kết khối nào dùng cho cuộc thi nào (thay đổi 21/12/2026: nhánh chuyển sang mục Cuộc thi) |
+| Cuộc thi | `#/cuoc-thi`, `#/cuoc-thi/<id>` | Danh sách cuộc thi theo nhóm định kỳ và bất thường; 7 nhánh với ô chọn học; trang riêng từng cuộc: khối lõi cần xong, nhánh học sâu kèm danh sách bài, điều đã biết, kênh theo dõi; nút chọn dự cuộc thi |
+| Hướng dẫn học | `#/huong-dan` | Cách học một bài, kết thúc module, nhịp giờ mỗi tuần tính từ `index.json`, cách dùng nhánh cuộc thi; nội dung ở `content/guide.json` |
 | Module | `#/module/K1` | Mục tiêu, thông tin, sản phẩm, rubric, danh sách bài, bài kiểm tra 10 câu chấm ngay. Module chưa soạn hiện dàn bài dự kiến |
 | Bài học | `#/bai/K1-B01` | Ý cần học, nguồn chính, đọc mở rộng, bài tập của nguồn, bài tập tự soạn (gợi ý và lời giải ẩn), tự kiểm tra, đánh dấu đã học, bài kế tiếp |
 | Tiến độ | `#/tien-do` | Tổng và từng module, điểm kiểm tra, tài khoản, tải và nạp bản sao lưu |
@@ -49,10 +51,11 @@ Chỗ không theo skill, có lý do: dữ liệu font và màu theo ngành của
 
 Kết quả chạy ngày 21/12/2026: `tools/test_site.py` 48/48, `tools/check_design.py` 0 lỗi, `tools/test_store.mjs` đạt, `tools/test_cloud_mock.py` đạt.
 
-- [x] Lộ trình hiện đủ 8 khối, 7 nhánh, 4 mốc thi đúng thứ tự thời gian.
+- [x] Lộ trình chung hiện đủ 8 khối và 4 mốc thi đúng thứ tự thời gian; mục Cuộc thi hiện đủ 7 nhánh và mọi cuộc thi trong `content/contests.json`.
+- [x] Thanh trên có mục Hướng dẫn học và mục Cuộc thi; mỗi cuộc thi có trang riêng.
 - [x] Đánh dấu hoàn thành bài và bài tập; tải lại trang vẫn còn.
 - [x] Nút bài kế tiếp; bài cuối dẫn tới bài kiểm tra.
-- [x] Lọc theo khối lõi và nhánh; tìm kiếm; lọc kết quả theo module.
+- [x] Nhánh tách riêng ở mục Cuộc thi, gom theo cuộc thi; tìm kiếm; lọc kết quả theo khối lõi, nhánh hoặc module.
 - [x] Phần trăm hoàn thành tính theo giờ, trên khối lõi và các nhánh đã chọn.
 - [x] Link nguồn mở tab mới; có nhãn cho nguồn cần tài khoản và link chưa xác minh.
 - [x] Gợi ý và lời giải ẩn mặc định, bấm mới hiện; mã lời giải đọc từ `content/solutions/`.

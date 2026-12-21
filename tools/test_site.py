@@ -48,6 +48,8 @@ def add_temp_module():
 def main():
     k1 = json.loads((ROOT / "content/modules/K1.json").read_text(encoding="utf-8"))
     index = json.loads((ROOT / "content/index.json").read_text(encoding="utf-8"))
+    contests = json.loads((ROOT / "content/contests.json").read_text(encoding="utf-8"))
+    guide = json.loads((ROOT / "content/guide.json").read_text(encoding="utf-8"))
     n_core = sum(1 for m in index["modules"] if m["type"] == "core")
     n_branch = sum(1 for m in index["modules"] if m["type"] == "branch")
     errors = []
@@ -58,22 +60,61 @@ def main():
         page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)[:300]))
 
-        # Lộ trình: 8 khối, 7 nhánh, mốc thi theo thời gian; lọc
+        # Lộ trình chung: chỉ khối lõi và mốc thi; bảng đúc kết khối nào dùng cho cuộc thi nào
         page.goto(BASE); page.wait_for_selector(".route li")
-        check("Lộ trình có đủ khối lõi", page.locator(".route .core").count() == n_core, f"{n_core}")
-        check("Lộ trình có đủ nhánh", page.locator(".route .branch").count() == n_branch, f"{n_branch}")
+        nav = page.locator(".topbar nav a").all_inner_texts()
+        check("Thanh trên có Lộ trình, Cuộc thi, Hướng dẫn học, Tiến độ", nav == ["Lộ trình", "Cuộc thi", "Hướng dẫn học", "Tiến độ"], str(nav))
+        check("Lộ trình chung có đủ khối lõi", page.locator(".route .core").count() == n_core, f"{n_core}")
+        check("Lộ trình chung không lẫn nhánh cuộc thi", page.locator(".route .branch").count() == 0)
         order = page.evaluate("[...document.querySelectorAll('.route > li')].map(li => li.className.includes('milestone') ? 'M' : li.querySelector('.code-id').textContent)")
         check("Mốc thi nằm đúng chỗ theo thời gian",
               order.index("M") > order.index("K3") and order.index("M") < order.index("K4") and len([x for x in order if x == "M"]) == len(index["milestones"]), " ".join(order))
+        known = [c for c in contests["contests"] if isinstance(c["core"], list)]
+        cover = page.locator("#phu-cuoc-thi ~ .table-scroll tbody tr")
+        want = f"{sum(1 for c in known if 'K8' in c['core'])}/{len(known)}"
+        check("Bảng đúc kết: mỗi khối lõi một dòng, đếm đúng số cuộc thi", cover.count() == n_core and want in cover.nth(n_core - 1).inner_text(), want)
+        hours_before = page.locator(".summary dd small").first.inner_text()
         shot(page, "lo-trinh.png")
-        page.get_by_role("button", name="Khối lõi").click()
-        check("Lọc khối lõi", page.locator(".route > li").count() == n_core)
-        page.get_by_role("button", name="Nhánh", exact=True).click()
-        check("Lọc nhánh", page.locator(".route > li").count() == n_branch)
-        before = page.locator(".summary dd").first.inner_text()
+
+        # Mục Cuộc thi: danh sách, nhánh, trang riêng từng cuộc
+        page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
+        check("Mục Cuộc thi liệt kê đủ cuộc thi", page.locator("main a[href^='#/cuoc-thi/']").count() >= len(contests["contests"]))
+        check("Mục Cuộc thi có đủ nhánh", page.locator("input[id^='chon-R']").count() == n_branch, f"{n_branch}")
+        shot(page, "cuoc-thi.png")
         page.locator("#chon-R4").check()
-        check("Chọn nhánh làm đổi mẫu số phần trăm", page.locator(".summary dd").first.inner_text() != before)
+        page.goto(BASE); page.wait_for_selector(".route li")
+        check("Chọn nhánh làm đổi mẫu số phần trăm", page.locator(".summary dd small").first.inner_text() != hours_before)
+        page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
         page.locator("#chon-R4").uncheck()
+        nasa = next(c for c in contests["contests"] if c["id"] == "nasa-space-apps")
+        page.goto(BASE + "#/cuoc-thi/nasa-space-apps"); page.wait_for_selector("table.ruled")
+        first = page.locator("table.ruled").first.locator("tbody tr")
+        check("Trang cuộc thi: đúng các khối lõi cần xong", first.count() == len(nasa["core"]))
+        check("Trang cuộc thi: có nhánh học sâu kèm danh sách bài", page.locator("main h3 a[href='#/module/R1']").count() == 1)
+        page.get_by_role("button", name="Chọn dự cuộc này").click()
+        st = page.evaluate("JSON.parse(localStorage.getItem('lo-trinh-ai.tien-do.v1'))")
+        check("Chọn cuộc thi bật nhánh của nó", st["contests"]["nasa-space-apps"][0] == 1 and st["branches"]["R1"][0] == 1)
+        shot(page, "cuoc-thi-nasa.png")
+        page.get_by_role("button", name="Đã chọn dự cuộc này").click()
+        st = page.evaluate("JSON.parse(localStorage.getItem('lo-trinh-ai.tien-do.v1'))")
+        check("Bỏ chọn cuộc thi tắt nhánh không còn ai cần", st["contests"]["nasa-space-apps"][0] == 0 and st["branches"]["R1"][0] == 0)
+        page.goto(BASE + "#/cuoc-thi/gdgoc"); page.wait_for_selector("h1")
+        check("Kênh theo dõi: nhãn link chưa xác minh, mở tab mới",
+              page.locator(".tag:has-text('Link chưa xác minh')").count() >= 1
+              and page.evaluate("[...document.querySelectorAll('main a[href^=http]')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"))
+        page.goto(BASE + "#/module/R1"); page.wait_for_selector("h1")
+        check("Module nhánh thuộc mục Cuộc thi", page.locator(".topbar nav a[aria-current=page]").inner_text() == "Cuộc thi")
+
+        # Hướng dẫn học
+        page.goto(BASE + "#/huong-dan"); page.wait_for_selector("main h2")
+        check("Hướng dẫn học: đủ các mục trong guide.json", page.locator("main h2").count() == len(guide["sections"]))
+        pace = page.locator("#nhip-hoc ~ .table-scroll tbody tr")
+        check("Hướng dẫn học: bảng nhịp học tính đúng cho K1", pace.count() == n_core and pace.first.locator("td").nth(3).inner_text() == "13" and pace.first.locator("td").nth(4).inner_text() == "8,5",
+              pace.first.inner_text().replace("\t", " | "))
+        shot(page, "huong-dan.png")
+        page.locator(".toc a").nth(3).click(); page.wait_for_function("location.hash === '#/huong-dan/nhip-hoc'")
+        page.wait_for_timeout(150)
+        check("Mục lục hướng dẫn cuộn tới đúng mục", page.evaluate("Math.abs(document.getElementById('nhip-hoc').getBoundingClientRect().top) < 120"))
 
         # Bài học
         page.goto(BASE + "#/bai/K1-B15"); page.wait_for_selector(".exercise")
@@ -129,8 +170,10 @@ def main():
         check("Lọc kết quả theo module", page.locator("table.ruled tbody tr").count() == 0)
 
         # Module chưa soạn
-        page.goto(BASE + "#/module/K5"); page.wait_for_selector(".notice")
-        check("Module chưa soạn hiện dàn bài, không có link bài", page.locator("table.ruled a").count() == 0)
+        planned = [m["id"] for m in index["modules"] if m["status"] == "du_kien"]
+        if planned:
+            page.goto(BASE + f"#/module/{planned[0]}"); page.wait_for_selector(".notice")
+            check("Module chưa soạn hiện dàn bài, không có link bài", page.locator("table.ruled a").count() == 0)
 
         # Chữ tiếng Việt, font, bố cục
         page.goto(BASE + "#/bai/K1-B24"); page.wait_for_selector(".exercise")
@@ -149,7 +192,7 @@ def main():
         check("Dòng đọc 45 đến 75 ký tự", 45 <= per_line <= 75, str(per_line))
         for width in (1280, 820, 768, 390):
             page.set_viewport_size({"width": width, "height": 900})
-            for path in ("", "#/module/K1", "#/bai/K1-B24", "#/tien-do"):
+            for path in ("", "#/module/K1", "#/bai/K1-B24", "#/tien-do", "#/cuoc-thi", "#/cuoc-thi/rmit", "#/huong-dan"):
                 page.goto(BASE + path); page.wait_for_selector("h1")
                 wide = page.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth")
                 check(f"Không cuộn ngang ở {width}px {path or 'lộ trình'}", not wide)
@@ -166,8 +209,8 @@ def main():
             page.goto(BASE + "#/module/X9"); page.reload(); page.wait_for_selector("table.ruled")   # tải lại để đọc index.json mới
             ok = page.locator("table.ruled a").count() == 2
             page.goto(BASE + "#/bai/X9-B02"); page.wait_for_selector(".exercise")
-            page.goto(BASE); page.wait_for_selector(".route li")
-            check("Thêm module mới chỉ bằng file JSON", ok and page.locator(".route .code-id:has-text('X9')").count() == 1)
+            page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
+            check("Thêm module mới chỉ bằng file JSON", ok and page.locator("#chon-X9").count() == 1)
         finally:
             temp.unlink()
             subprocess.run([sys.executable, str(ROOT / "tools/build_index.py")], check=True, capture_output=True)

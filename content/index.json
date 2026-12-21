@@ -45,10 +45,15 @@
       ],
       "order": 1,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "NASA Space Apps Challenge",
+        "GDGoC Hackathon Vietnam",
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng B",
+        "Asian Hackathon for Green Future",
+        "LotusHacks",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "soan_xong",
       "outline_note": "",
@@ -234,10 +239,15 @@
       ],
       "order": 2,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "NASA Space Apps Challenge",
+        "GDGoC Hackathon Vietnam",
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng B",
+        "Asian Hackathon for Green Future",
+        "LotusHacks",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Theo 5 bài đầu của The Missing Semester bản 2026 và mục lục Pro Git chương 1 đến 3.",
@@ -316,10 +326,15 @@
       ],
       "order": 3,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "NASA Space Apps Challenge",
+        "GDGoC Hackathon Vietnam",
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng B",
+        "Asian Hackathon for Green Future",
+        "LotusHacks",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Tên 10 lecture lấy từ trang Lecture Videos của 6.0002. Tên bài của Kaggle Learn Data Visualization chưa đọc được từ trang Kaggle, sẽ chốt khi soạn.",
@@ -433,10 +448,15 @@
       ],
       "order": 4,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "NASA Space Apps Challenge",
+        "GDGoC Hackathon Vietnam",
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng B",
+        "Asian Hackathon for Green Future",
+        "LotusHacks",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Gom các trang của FastAPI Tutorial - User Guide theo thứ tự trên trang mục lục; phần Streamlit theo mục Get started và Deploy.",
@@ -581,10 +601,12 @@
       ],
       "order": 5,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng C",
+        "Asian Hackathon for Green Future",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Tên module của ML Crash Course và tên tuần của 6.036 lấy từ trang nguồn. Hai module AutoML và Intro to Large Language Models không nằm trong K5 (phần LLM học ở R4 và K7). Nội dung 6.036 nằm trên MIT Open Learning Library, xem được không cần đăng nhập; làm bài chấm điểm thì cần tài khoản miễn phí.",
@@ -770,10 +792,9 @@
       ],
       "order": 6,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng C",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Ngày 21/12/2026 trang 6.S191 hiển thị lịch bản 2027 (04–08/01/2027), slide và video ghi coming soon; tên lecture và lab lấy từ lịch đó. Tên tuần của 6.036 lấy từ Open Learning Library.",
@@ -882,10 +903,13 @@
       ],
       "order": 7,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "GDGoC Hackathon Vietnam",
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "RMIT Hackathon",
+        "Vietnamese Student HackAIthon, bảng B",
+        "LotusHacks",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Mục của chương 1 và 2 LLM Course đã thấy trên trang; mục của chương 3 và 4 chưa thấy, sẽ chốt khi soạn. Agents Course cần tài khoản Hugging Face miễn phí. Gemini API cần API key.",
@@ -1006,10 +1030,7 @@
       ],
       "order": 8,
       "for_contests": [
-        "Thi thử 1",
-        "NASA Space Apps",
-        "Thi thử 2",
-        "GDGoC Hackathon Vietnam"
+        "RMIT Hackathon"
       ],
       "status": "du_kien",
       "outline_note": "Chọn 3 trong 13 trang của RES.16-9960 liên quan tới demo và thuyết trình. Mười rủi ro OWASP theo bản 2025 đang hiển thị trên trang.",
@@ -1099,7 +1120,9 @@
       ],
       "order": 9,
       "for_contests": [
-        "NASA Space Apps"
+        "NASA Space Apps Challenge",
+        "Asian Hackathon for Green Future",
+        "ActInSpace Việt Nam"
       ],
       "status": "du_kien",
       "outline_note": "Trang chủ Earthdata đọc được không kèm link tới từng mục; dàn bài phần Earthdata là dự kiến và phải mở lại từng trang khi soạn.",
@@ -1152,7 +1175,12 @@
       ],
       "order": 10,
       "for_contests": [
-        "Cuộc thi yêu cầu hồ sơ đề xuất hoặc mô hình kinh doanh"
+        "SE-HaUI Hackathon",
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "Vietnamese Student HackAIthon, bảng B",
+        "Asian Hackathon for Green Future",
+        "Vietnam AI Innovation Challenge"
       ],
       "status": "du_kien",
       "outline_note": "Gom 12 video trong trang Video Tutorials của 15.390 theo thứ tự.",
@@ -1217,7 +1245,9 @@
       ],
       "order": 11,
       "for_contests": [
-        "Hackathon về fintech, ngân hàng"
+        "Swin Hackathon",
+        "Hack CX in Banking Together",
+        "BK Fintech Hackday"
       ],
       "status": "du_kien",
       "outline_note": "Chọn 7 trong 12 class của 15.S08; tên class lấy từ trang khoá học.",
@@ -1289,7 +1319,8 @@
       ],
       "order": 12,
       "for_contests": [
-        "Mọi cuộc thi có dùng công cụ AI"
+        "GDGoC Hackathon Vietnam",
+        "Vietnamese Student HackAIthon, bảng A"
       ],
       "status": "du_kien",
       "outline_note": "Gemini API cần API key lấy qua AI Studio; trang quickstart không mô tả hạn mức miễn phí, cần kiểm tra lại khi soạn.",
@@ -1331,7 +1362,7 @@
       ],
       "order": 13,
       "for_contests": [
-        "CTF và cuộc thi an ninh mạng"
+        "RMIT Hackathon"
       ],
       "status": "du_kien",
       "outline_note": "picoCTF cần tài khoản. Tên chương của picoPrimer và nhóm bài của picoGym chưa đọc được từ trang, nên dàn bài chỉ đánh số phần; sẽ đặt tên khi soạn.",
@@ -1414,7 +1445,7 @@
       ],
       "order": 14,
       "for_contests": [
-        "Cuộc thi yêu cầu nộp ứng dụng đóng gói"
+        "RMIT Hackathon"
       ],
       "status": "du_kien",
       "outline_note": "Bốn bước của learning path lấy từ trang nguồn.",
@@ -1469,7 +1500,7 @@
       ],
       "order": 15,
       "for_contests": [
-        "Cuộc thi chấm theo độ chính xác hoặc tốc độ mô hình"
+        "Vietnamese Student HackAIthon, bảng C"
       ],
       "status": "du_kien",
       "outline_note": "Tên bài của Kaggle Learn Intermediate Machine Learning chưa đọc được từ trang Kaggle; dàn bài chỉ đánh số phần.",

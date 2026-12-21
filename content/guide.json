@@ -1,0 +1,159 @@
+{
+  "title": "Hướng dẫn học",
+  "intro": "Cách dùng trang này để học đều mỗi tuần: học một bài thế nào, khi nào sang module sau, khi nào mở nhánh cuộc thi.",
+  "note": "Các chỉ dẫn dưới đây là cách làm việc của khoá học này, không phải nội dung trích từ nguồn nào.",
+  "sections": [
+    {
+      "id": "thu-tu",
+      "title": "Học theo thứ tự nào",
+      "blocks": [
+        {
+          "p": "Lộ trình chung gồm 8 khối lõi, học lần lượt từ K1 đến K8. Bài sau chỉ dùng kiến thức của bài trước, nên không nhảy cóc trong một khối."
+        },
+        {
+          "p": "Nhánh cuộc thi không nằm trên đường chính. Khi định dự một cuộc thi, mở mục Cuộc thi, chọn cuộc đó: trang sẽ ghi phải xong khối lõi nào trước ngày thi và học thêm nhánh nào."
+        },
+        {
+          "points": [
+            "Mỗi lần chỉ học một nhánh, ngay sau khối lõi mà nhánh đó yêu cầu.",
+            "Nhánh không thuộc cuộc thi định dự thì bỏ qua; phần trăm tiến độ chỉ tính nhánh đã chọn."
+          ]
+        },
+        {
+          "links": [
+            {
+              "label": "Mở mục Cuộc thi",
+              "href": "#/cuoc-thi"
+            },
+            {
+              "label": "Mở lộ trình chung",
+              "href": "#/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mot-bai",
+      "title": "Học một bài",
+      "blocks": [
+        {
+          "p": "Một bài dài 2 đến 5 giờ, đã gồm thời gian làm bài tập. Làm đủ sáu bước theo thứ tự:"
+        },
+        {
+          "steps": [
+            "Đọc mục tiêu và mục Các ý cần học để biết học xong phải làm được gì.",
+            "Mở nguồn chính, học đúng phần ghi ở dòng Phần cần học. Gõ lại và chạy từng ví dụ, không chỉ xem.",
+            "Làm bài tập của nguồn nếu bài có liệt kê.",
+            "Làm bài tập tự soạn theo thứ tự nhận biết, vận dụng, mở rộng. Tự làm trước; bí thì mở gợi ý; làm xong mới mở lời giải và tự chấm theo dòng tiêu chí chấm của bài.",
+            "Gấp tài liệu lại, trả lời các câu ở mục Tự kiểm tra bằng lời của mình.",
+            "Bấm Đánh dấu đã học. Còn giờ thì đọc mục Đọc mở rộng."
+          ]
+        },
+        {
+          "points": [
+            "Bài tập lập trình: chạy file lời giải trên máy mình, sửa một chỗ rồi đoán trước kết quả trước khi chạy lại.",
+            "Bài tập tính toán và lý thuyết: so từng bước với lời giải, không chỉ so đáp số."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "het-module",
+      "title": "Kết thúc một module",
+      "blocks": [
+        {
+          "steps": [
+            "Làm sản phẩm ở bài cuối. Tự chấm theo mục Rubric chấm sản phẩm trên trang module; tiêu chí nào chưa đạt thì sửa.",
+            "Làm bài kiểm tra 10 câu trên trang module. Trang chấm ngay và giải thích từng câu.",
+            "Đối chiếu mục Điều kiện qua module. Đạt hết mới sang module sau; chưa đạt thì học lại đúng các bài có câu sai."
+          ]
+        },
+        {
+          "p": "Bài kiểm tra là trắc nghiệm nên trang tự chấm được. Bài tập và sản phẩm là tự luận, bạn tự chấm theo tiêu chí."
+        }
+      ]
+    },
+    {
+      "id": "nhip-hoc",
+      "title": "Nhịp học mỗi tuần",
+      "blocks": [
+        {
+          "p": "Bảng dưới chia số giờ của từng khối cho số tuần của khối đó. Số giờ mỗi tuần là phép chia, không phải quy định: tuần bận học ít hơn thì tuần sau bù."
+        },
+        {
+          "p": "Chia giờ trong tuần thành các buổi 1,5 đến 2 giờ. Một bài 4 giờ là hai buổi: buổi đầu học nguồn và làm bài tập của nguồn, buổi sau làm bài tập tự soạn."
+        },
+        {
+          "widget": "pace"
+        }
+      ]
+    },
+    {
+      "id": "khi-bi",
+      "title": "Khi bí",
+      "blocks": [
+        {
+          "steps": [
+            "Đọc lại nguyên văn thông báo lỗi, tìm dòng mã mà nó chỉ tới.",
+            "Thu nhỏ bài toán: chạy riêng đoạn nghi ngờ với dữ liệu nhỏ nhất làm lộ lỗi.",
+            "Mở gợi ý của bài tập.",
+            "Tra đúng mục trong tài liệu chính thức ở mục Đọc mở rộng.",
+            "Sau 30 phút vẫn bí: mở lời giải, đọc hiểu, đóng lại, hôm sau tự làm lại từ đầu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dung-ai",
+      "title": "Dùng trợ lý AI khi học",
+      "blocks": [
+        {
+          "points": [
+            "Không nhờ AI giải bài trước khi tự làm: bài tập ở đây đã có lời giải, thứ cần luyện là tự nghĩ ra.",
+            "Dùng AI để hỏi vì sao một lỗi xảy ra, nhờ giải thích một đoạn mã, nhờ ra thêm bài tương tự.",
+            "Câu trả lời của AI phải kiểm lại bằng cách chạy mã hoặc đối chiếu tài liệu chính thức.",
+            "Trong cuộc thi, đọc thể lệ về việc dùng AI trước khi dùng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thi-thu",
+      "title": "Hai lần thi thử",
+      "blocks": [
+        {
+          "p": "Lộ trình có hai mốc thi thử: cuối 06/2027, sau K3, và cuối 02/2028, sau K7. Gợi ý cách tổ chức:"
+        },
+        {
+          "steps": [
+            "Lập đội 3 đến 5 người, chọn một đề cũ của cuộc thi định dự.",
+            "Làm liền trong khoảng thời gian bằng cuộc thi thật, nộp đúng những thứ cuộc thi đòi: sản phẩm, link, bài trình bày.",
+            "Hôm sau họp đội: việc nào tốn giờ nhất, thiếu kỹ năng nào, rồi học bù đúng bài đó trên trang."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tien-do",
+      "title": "Tiến độ và sao lưu",
+      "blocks": [
+        {
+          "points": [
+            "Tiến độ lưu trong trình duyệt của máy đang dùng. Xoá dữ liệu trình duyệt là mất.",
+            "Trang Tiến độ có nút tải bản sao lưu và nạp lại; dùng nó để chuyển tiến độ giữa máy tính và máy tính bảng.",
+            "Khi trang đã được cấu hình đăng nhập Google, đăng nhập trên cả hai máy thì tiến độ tự gộp."
+          ]
+        },
+        {
+          "links": [
+            {
+              "label": "Mở trang Tiến độ",
+              "href": "#/tien-do"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

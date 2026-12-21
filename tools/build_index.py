@@ -210,16 +210,33 @@ PLAN = [
 ]
 
 
+def contests_by_module():
+    """Tên các cuộc thi cần tới từng module, lấy từ content/contests.json."""
+    path = ROOT / "content" / "contests.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for c in data["contests"]:
+        for mid in list(c["core"] or []) + list(c["branches"]):
+            out.setdefault(mid, []).append(c["title"])
+    return out
+
+
 def main():
+    by_module = contests_by_module()
     modules = []
     for order, plan in enumerate(PLAN, 1):
         mid = plan["id"]
         entry = {k: plan[k] for k in ("id", "type", "title", "months", "hours", "prerequisites", "final_project", "sources")}
         entry["order"] = order
-        entry["for_contests"] = plan.get("for_contests", [m["title"] for m in MILESTONES] if plan["type"] == "core" else [])
+        entry["for_contests"] = by_module.get(mid) or plan.get("for_contests", [])
         path = ROOT / "content" / "modules" / f"{mid}.json"
         if path.exists():
             data = json.loads(path.read_text(encoding="utf-8"))
+            if data.get("for_contests") != entry["for_contests"]:   # giữ file module khớp với contests.json
+                data["for_contests"] = entry["for_contests"]
+                path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             entry["status"] = "soan_xong"
             entry["outline_note"] = ""
             entry["lessons"] = [{"id": x["id"], "title": x["title"], "hours": x["hours"], "order": x["order"]} for x in data["lessons"]]

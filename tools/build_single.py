@@ -27,8 +27,12 @@ def main():
     embed = {"index.json": (ROOT / "content/index.json").read_text(encoding="utf-8")}
     for path in sorted((ROOT / "content/modules").glob("*.json")):
         embed[f"modules/{path.name}"] = path.read_text(encoding="utf-8")
-    for path in sorted((ROOT / "content/solutions").glob("*/e*.py")):
-        embed[f"solutions/{path.parent.name}/{path.name}"] = path.read_text(encoding="utf-8")
+    for name in ("contests.json", "guide.json"):
+        if (ROOT / "content" / name).exists():
+            embed[name] = (ROOT / "content" / name).read_text(encoding="utf-8")
+    for path in sorted((ROOT / "content/solutions").glob("*/e*")):
+        if path.suffix in (".py", ".sh"):
+            embed[f"solutions/{path.parent.name}/{path.name}"] = path.read_text(encoding="utf-8")
 
     css = (SITE / "css/site.css").read_text(encoding="utf-8")
 
@@ -49,7 +53,7 @@ def main():
         + wrap("store", read("store.js"))
         + wrap("cloud", read("cloud.js"), prefix="const firebaseConfig = null;\n")
         + wrap("data", read("data.js").replace("fetch(", "__fetch("))
-        + "(() => {\nconst { getIndex, getModule, getSolutionCode } = data;\n"
+        + "(() => {\nconst { getIndex, getModule, getSolutionCode, getExtra } = data;\n"
         + re.sub(r"^import .*?;[ \t]*$", "", read("app.js"), flags=re.M)
         + "\n})();\n"
     )
