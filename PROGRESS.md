@@ -24,7 +24,7 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 
 | Mã | Tên | Giờ chốt | Trạng thái |
 | --- | --- | --- | --- |
-| K1 | Python nền tảng | 110 | xong: 27 bài, 110 giờ, 81 bài tập, 81/81 lời giải có file đã chạy đúng, quiz 10 câu, 3 link chưa xác minh |
+| K1 | Python nền tảng | 110 | xong: 27 bài, 110 giờ, 81 bài tập, 81/81 lời giải có file đã chạy đúng, quiz 10 câu |
 | K2 | Dòng lệnh, Git, GitHub | 25 | xong: 9 bài, 25 giờ, 27 bài tập, 26/26 lời giải có file đã chạy đúng, quiz 10 câu |
 | K3 | Dữ liệu và tư duy tính toán | 60 | chưa làm (dàn bài 15 bài trong index.json) |
 | K4 | Dựng ứng dụng và triển khai | 70 | chưa làm (dàn bài 20 bài trong index.json) |

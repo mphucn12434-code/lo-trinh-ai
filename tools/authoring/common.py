@@ -19,9 +19,13 @@ def fr(title, url, part, why, verified=True):
     return {"title": title, "url": url, "part": part, "why": why, "verified": verified}
 
 
-def src(title, provider, url, part, note="", language="English", requires_account=False, verified=True):
-    return {"title": title, "provider": provider, "url": url, "part": part, "language": language,
-            "requires_account": requires_account, "verified": verified, "note": note}
+def src(title, provider, url, part, note="", language="English", requires_account=False, verified=True, youtube_id=None):
+    """youtube_id: mã video YouTube mà trang nguồn nhúng (đọc từ chính trang nguồn), để trang bài học nhúng lại."""
+    out = {"title": title, "provider": provider, "url": url}
+    if youtube_id:
+        out["youtube_id"] = youtube_id
+    out.update({"part": part, "language": language, "requires_account": requires_account, "verified": verified, "note": note})
+    return out
 
 
 def ex(level, kind, prompt, hint, solution, rubric, code=None, lang="py", stdin=None, expected=None):

@@ -119,6 +119,13 @@ def main():
         # Bài học
         page.goto(BASE + "#/bai/K1-B15"); page.wait_for_selector(".exercise")
         check("Bài học có 3 đến 5 bài tập", 3 <= page.locator(".exercise").count() <= 5)
+        b15 = next(l for l in k1["lessons"] if l["id"] == "K1-B15")
+        frame = page.locator(".video iframe")
+        check("Video YouTube của nguồn được nhúng vào bài", frame.count() == 1 and b15["primary_source"]["youtube_id"] in frame.get_attribute("src"))
+        heads = page.locator("main h2").all_inner_texts()
+        check("Nhúng video không làm mất nội dung đã soạn",
+              all(h in heads for h in ["Các ý cần học", "Nguồn chính", "Đọc mở rộng", "Bài tập của nguồn", "Bài tập tự soạn", "Tự kiểm tra"])
+              and page.locator("main li").count() >= len(b15["key_points"]) and "Phần cần học" in page.locator(".source").first.inner_text(), str(heads))
         check("Gợi ý và lời giải ẩn mặc định", page.locator(".reveal").count() == 0)
         ex = page.locator(".exercise").nth(2)
         ex.get_by_role("button", name="Xem gợi ý").click()
@@ -134,8 +141,14 @@ def main():
         check("Đánh dấu đã học", page.locator(".next button").get_attribute("aria-pressed") == "true")
         page.locator(".next a").click(); page.wait_for_function("location.hash === '#/bai/K1-B16'")
         check("Nút bài kế tiếp", True)
-        page.goto(BASE + "#/bai/K1-B07"); page.wait_for_selector(".exercise")
-        check("Nhãn cho link chưa xác minh", page.locator(".tag:has-text('Link chưa xác minh')").count() >= 1)
+        unverified = None
+        for path in sorted((ROOT / "content/modules").glob("*.json")):
+            for les in json.loads(path.read_text(encoding="utf-8"))["lessons"]:
+                if not les["primary_source"]["verified"] or any(not f["verified"] for f in les["further_reading"]):
+                    unverified = unverified or les["id"]
+        if unverified:   # nhãn ở trang bài học; nhãn ở trang cuộc thi được kiểm riêng phía trên
+            page.goto(BASE + f"#/bai/{unverified}"); page.wait_for_selector(".exercise")
+            check("Nhãn cho link chưa xác minh", page.locator(".tag:has-text('Link chưa xác minh')").count() >= 1)
 
         # Lưu trên trình duyệt
         page.reload(); page.goto(BASE + "#/module/K1"); page.wait_for_selector("table.ruled")

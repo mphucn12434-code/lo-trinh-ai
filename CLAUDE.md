@@ -52,6 +52,8 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 - 17:28 và 17:33 ngày 21/12/2026: thanh trên có thêm hai mục. **Hướng dẫn học** (`#/huong-dan`, dữ liệu ở `content/guide.json`). **Cuộc thi** (`#/cuoc-thi`, dữ liệu ở `content/contests.json`): 7 nhánh tách khỏi trang Lộ trình, gom theo cuộc thi; mỗi cuộc có trang riêng ghi khối lõi cần xong và nhánh học sâu. Trang Lộ trình chỉ còn 8 khối lõi (lộ trình chung) kèm bảng khối nào dùng cho cuộc thi nào. Bảng đối chiếu cuộc thi, khối, nhánh lấy từ bản khảo sát cuộc thi ngày 21/12/2026 của người dùng; `for_contests` của từng module do `tools/build_index.py` suy ra từ `content/contests.json`.
 - Lời giải bài tập về shell và git lưu thành `eN.sh`, `tools/run_solutions.py` chạy bằng bash với HOME tạm.
 
+- 17:58 và 18:02 ngày 21/12/2026: bài nào nguồn chính có video YouTube thì nhúng thẳng video vào trang bài học, và giữ nguyên toàn bộ nội dung đã soạn (ý cần học, phần cần học, bài tập, lời giải). `primary_source` có thêm khoá tuỳ chọn `"youtube_id"`: mã 11 ký tự đọc từ chính trang nguồn, kiểm lại bằng YouTube oEmbed khi được; không bịa mã. Người dùng cũng yêu cầu đưa website lên mạng công khai (thay cho ràng buộc "không triển khai khi chưa bảo").
+
 ## Sau mỗi module
 
 Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.

@@ -572,6 +572,20 @@ async function renderModule(id) {
 
 /* ---------- Bài học ---------- */
 
+// Video bài giảng nhúng thẳng từ YouTube bằng mã video mà trang nguồn dùng. Mọi phần khác của bài giữ nguyên.
+function videoBlock(src) {
+  return el("figure", { class: "video" },
+    el("div", { class: "video-frame" },
+      el("iframe", {
+        src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(src.youtube_id)}`,
+        title: `Video: ${src.title}`, loading: "lazy", allowfullscreen: true,
+        referrerpolicy: "strict-origin-when-cross-origin",
+        allow: "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      })),
+    el("figcaption", { class: "meta" }, "Video bài giảng của nguồn, phát từ YouTube. Không hiện được thì ",
+      extLink(`https://www.youtube.com/watch?v=${encodeURIComponent(src.youtube_id)}`, "mở trên YouTube"), "."));
+}
+
 function sourceBlock(src) {
   const tags = [];
   if (src.requires_account) tags.push(el("span", { class: "tag" }, "Cần tài khoản miễn phí"));
@@ -580,6 +594,7 @@ function sourceBlock(src) {
     el("div", { class: "title" }, extLink(src.url, src.title)),
     el("p", { class: "meta" }, [src.provider, src.language].filter(Boolean).join(", ")),
     el("p", null, el("strong", null, "Phần cần học: "), rich(src.part)),
+    src.youtube_id ? videoBlock(src) : null,
     src.note ? el("p", { class: "meta" }, src.note) : null,
     tags.length ? el("div", { class: "tags" }, tags) : null);
 }

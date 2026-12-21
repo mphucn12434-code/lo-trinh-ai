@@ -4,6 +4,7 @@ Dùng: python3 tools/validate.py
 Thoát mã 0 khi không có lỗi.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,10 @@ EXERCISE_KEYS = {"id": str, "level": str, "type": str, "prompt": str, "hint": st
                  "solution_file": str, "rubric": str, "tested": bool}
 
 
+# Khoá tuỳ chọn, thêm theo yêu cầu ngày 21/12/2026: mã video YouTube của bài giảng để nhúng vào trang bài học.
+OPTIONAL_KEYS = {id(SOURCE_KEYS): ("youtube_id",)}
+
+
 def check_keys(obj, spec, where, errors):
     for key, typ in spec.items():
         if key not in obj:
@@ -31,7 +36,7 @@ def check_keys(obj, spec, where, errors):
         elif not isinstance(obj[key], typ) or (typ is int and isinstance(obj[key], bool)):
             errors.append(f"{where}: khoá {key} sai kiểu")
     for key in obj:
-        if key not in spec:
+        if key not in spec and key not in OPTIONAL_KEYS.get(id(spec), ()):
             errors.append(f"{where}: khoá lạ {key}")
 
 
@@ -68,6 +73,9 @@ def validate_module(path, errors, warnings):
             if len(k.split()) > 15:
                 errors.append(f"{lid}: key_point dài hơn 15 từ: {k}")
         check_keys(les.get("primary_source", {}), SOURCE_KEYS, f"{lid} primary_source", errors)
+        yt = les.get("primary_source", {}).get("youtube_id")
+        if yt is not None and not re.fullmatch(r"[\w-]{11}", str(yt)):
+            errors.append(f"{lid}: youtube_id không đúng dạng 11 ký tự")
         fr = les.get("further_reading", [])
         if not 1 <= len(fr) <= 2:
             errors.append(f"{lid}: cần 1 đến 2 further_reading")

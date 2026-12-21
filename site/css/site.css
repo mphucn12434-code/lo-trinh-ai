@@ -216,6 +216,10 @@ input[type="search"], input[type="text"], select {
 .source { border-top: 1px solid var(--color-rule); padding: var(--space-3) 0 0; margin: 0 0 var(--space-4); max-width: var(--measure); }
 .source .title { font-family: var(--font-ui); font-weight: 600; font-size: var(--step-0); }
 .source p { margin: var(--space-1) 0 0; }
+.video { margin: var(--space-4) 0 var(--space-3); max-width: 48rem; }
+.video-frame { aspect-ratio: 16 / 9; background: var(--color-ink); border: 1px solid var(--color-rule-strong); }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video figcaption { margin-top: var(--space-2); }
 .source .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 .source-list { list-style: none; padding: 0; }
 .source-list > li { max-width: none; }
@@ -269,5 +273,5 @@ details[open] summary { margin-bottom: var(--space-3); }
   .btn:active { transform: none; }
 }
 @media print {
-  .topbar, .footer, .row-actions, .filters { display: none; }
+  .topbar, .footer, .row-actions, .filters, .video-frame { display: none; }
 }
