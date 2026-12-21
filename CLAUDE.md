@@ -54,6 +54,8 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 
 - 17:58 và 18:02 ngày 21/12/2026: bài nào nguồn chính có video YouTube thì nhúng thẳng video vào trang bài học, và giữ nguyên toàn bộ nội dung đã soạn (ý cần học, phần cần học, bài tập, lời giải). `primary_source` có thêm khoá tuỳ chọn `"youtube_id"`: mã 11 ký tự đọc từ chính trang nguồn, kiểm lại bằng YouTube oEmbed khi được; không bịa mã. Người dùng cũng yêu cầu đưa website lên mạng công khai (thay cho ràng buộc "không triển khai khi chưa bảo").
 
+- 19:29 đến 19:32 ngày 21/12/2026: nút Đăng nhập không được chuyển sang trang Tiến độ; nó mở hộp thoại hướng dẫn tạo Firebase và nhận cấu hình dán trên trang (lưu localStorage, khoá `lo-trinh-ai.firebase-config`). Người dùng muốn nơi xuất bản bền hơn Netlify, chấp nhận một file HTML: hướng chính là GitHub Pages với bản một file làm `index.html`.
+
 ## Sau mỗi module
 
 Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.

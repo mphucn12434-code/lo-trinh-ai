@@ -46,3 +46,14 @@ Trạng thái ngày 21/12/2026: mã đăng nhập và đồng bộ đã viết x
 - Khi đăng nhập, bản trên máy và bản trên tài khoản được gộp: với từng mục, lần sửa sau cùng thắng.
 - Phiên bản SDK nạp từ CDN là 13.1.0, lấy theo trang "Alternative ways to add Firebase to your JavaScript project" của Firebase xem ngày 21/12/2026. Đổi phiên bản ở hằng `SDK` trong `site/js/cloud.js`.
 - Không muốn dùng Firebase: để `firebaseConfig = null`. Trang Tiến độ có nút tải và nạp bản sao lưu để chuyển tiến độ giữa các máy bằng file.
+
+## Cách nhanh hơn (từ 21/12/2026)
+
+Không cần sửa file `site/config.js`: bấm nút **Đăng nhập** trên thanh trên, làm theo các bước trong hộp thoại, dán đoạn `firebaseConfig` copy từ Firebase console rồi bấm **Lưu cấu hình**. Cấu hình được lưu trong trình duyệt; mỗi máy (PC, máy tính bảng) dán một lần. Đăng nhập chỉ chạy khi trang mở qua địa chỉ web (https://... hoặc http://localhost), không chạy khi mở thẳng file HTML từ ổ đĩa. Nhớ thêm địa chỉ của trang (ví dụ `<tên-tài-khoản>.github.io`) vào Authentication, Settings, Authorized domains.
+
+## Đưa website lên GitHub Pages (bền, miễn phí)
+
+1. Tạo repo công khai mới trên GitHub, ví dụ `lo-trinh-ai`.
+2. Add file, Upload files: tải lên file `index.html` (bản một file, đổi tên từ `lo-trinh-ai-mot-file.html`). Commit.
+3. Settings, Pages, Build and deployment: Source là Deploy from a branch, Branch là `main`, thư mục `/ (root)`. Save.
+4. Sau vài phút trang có ở `https://<tên-tài-khoản>.github.io/lo-trinh-ai/`. Mỗi lần có bản mới, tải `index.html` mới lên đè file cũ.
