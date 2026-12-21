@@ -275,3 +275,11 @@ details[open] summary { margin-bottom: var(--space-3); }
 @media print {
   .topbar, .footer, .row-actions, .filters, .video-frame { display: none; }
 }
+
+/* Hộp thoại đăng nhập */
+.dialog { max-width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: var(--space-5); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); }
+.dialog::backdrop { background: oklch(21% 0.014 262 / 0.45); }
+.dialog h2 { margin-top: 0; }
+.dialog label { display: block; margin-top: var(--space-4); font-family: var(--font-ui); font-weight: 600; }
+.dialog textarea { width: 100%; margin-top: var(--space-2); font-family: var(--font-code); font-size: var(--step--1); padding: var(--space-2); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); }
+.dialog-error { color: var(--color-mark); }

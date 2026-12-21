@@ -716,7 +716,8 @@ function accountNotice() {
   if (!cloud.configured) {
     return el("div", { class: "notice" },
       el("p", null, el("strong", null, "Chưa bật đăng nhập Google.")),
-      el("p", null, "Tiến độ đang lưu trên trình duyệt này. Để dùng chung giữa PC và máy tính bảng, tạo một project Firebase miễn phí rồi dán cấu hình vào file site/config.js theo hướng dẫn trong docs/DANG_NHAP_GOOGLE.md."));
+      el("p", null, "Tiến độ đang lưu trên trình duyệt này. Để dùng chung giữa PC và máy tính bảng, cần một project Firebase miễn phí."),
+      el("p", null, el("button", { class: "btn", type: "button", onclick: () => openLoginDialog() }, "Bật đăng nhập Google")));
   }
   const u = cloud.user();
   if (!u) {
@@ -862,7 +863,7 @@ function setSync(status) {
 function renderAccount() {
   const u = cloud.user();
   if (!cloud.configured) {
-    accountBox.replaceChildren(el("a", { class: "btn btn-plain", href: "#/tien-do" }, "Đăng nhập"));
+    accountBox.replaceChildren(el("button", { class: "btn btn-plain", type: "button", onclick: () => openLoginDialog() }, "Đăng nhập"));
   } else if (!u) {
     accountBox.replaceChildren(el("button", { class: "btn btn-plain", type: "button", onclick: doSignIn }, "Đăng nhập bằng Google"));
   } else {
@@ -874,8 +875,92 @@ function renderAccount() {
 }
 
 async function doSignIn() {
+  if (!cloud.webOrigin) return openLoginDialog();
   try { await cloud.signIn(); }
-  catch (e) { alert(`Không đăng nhập được: ${e.message || e}`); }
+  catch (e) { openLoginDialog(signInMessage(e)); }
+}
+
+function signInMessage(e) {
+  const code = (e && e.code) || "";
+  if (code === "auth/unauthorized-domain")
+    return `Firebase chưa cho phép địa chỉ ${location.hostname}. Vào Firebase console, Authentication, Settings, Authorized domains, thêm ${location.hostname} rồi thử lại.`;
+  if (code === "auth/operation-not-allowed")
+    return "Project Firebase chưa bật cách đăng nhập Google. Vào Authentication, Sign-in method, bật Google rồi thử lại.";
+  if (code === "auth/invalid-api-key" || code === "auth/api-key-not-valid.-please-pass-a-valid-api-key.")
+    return "apiKey trong cấu hình không đúng. Dán lại cấu hình của web app từ Firebase console.";
+  if (code === "auth/network-request-failed") return "Không kết nối được tới Google. Kiểm tra mạng rồi thử lại.";
+  return `Không đăng nhập được: ${(e && e.message) || e}`;
+}
+
+const FIRESTORE_RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}`;
+
+// Hộp thoại đăng nhập: giải thích vì sao chưa đăng nhập được và cho dán cấu hình Firebase ngay trên trang.
+function openLoginDialog(errorText) {
+  document.getElementById("login-dialog")?.remove();
+  const status = el("p", { class: "dialog-error", role: "alert", hidden: !errorText }, errorText || "");
+  const area = el("textarea", { id: "firebase-config", rows: 8, spellcheck: "false",
+    placeholder: 'const firebaseConfig = {\n  apiKey: "...",\n  authDomain: "....firebaseapp.com",\n  projectId: "...",\n  appId: "..."\n};' });
+  const dlg = el("dialog", { id: "login-dialog", class: "dialog", "aria-labelledby": "login-title" });
+  const close = () => { dlg.close(); dlg.remove(); };
+  const save = () => {
+    try {
+      const cfg = cloud.parseConfig(area.value);
+      cloud.saveConfig(cfg);
+      location.reload();
+    } catch (e) {
+      status.textContent = e.message;
+      status.hidden = false;
+      area.focus();
+    }
+  };
+  const fileNote = !cloud.webOrigin
+    ? el("p", { class: "dialog-error" }, "Trang đang mở trực tiếp từ file trên máy. Google chỉ cho đăng nhập khi trang mở qua một địa chỉ web (https://..., hoặc http://localhost khi chạy python -m http.server trong thư mục dự án). Bản trên mạng sẽ đăng nhập được.")
+    : null;
+  let body;
+  if (cloud.configured) {
+    body = [
+      el("p", null, cloud.configSource === "browser"
+        ? "Trang đang dùng cấu hình Firebase đã dán trên trình duyệt này."
+        : "Trang đang dùng cấu hình Firebase trong site/config.js."),
+      cloud.configSource === "browser"
+        ? el("p", null, el("button", { class: "btn btn-plain", type: "button", onclick: () => { cloud.clearConfig(); location.reload(); } }, "Xoá cấu hình đã dán"))
+        : null,
+      el("p", null, "Muốn đổi sang project khác thì dán cấu hình mới vào ô dưới."),
+    ];
+  } else {
+    body = [
+      el("p", null, "Đăng nhập Google cần một project Firebase miễn phí làm nơi lưu tiến độ. Trang chưa có project này nên chưa đăng nhập được. Làm một lần, khoảng 5 phút:"),
+      el("ol", null,
+        el("li", null, "Mở ", extLink("https://console.firebase.google.com/", "Firebase console"), ", đăng nhập Google, tạo project mới (không cần bật Google Analytics)."),
+        el("li", null, "Build, Authentication, Get started, tab Sign-in method: bật Google."),
+        el("li", null, "Build, Firestore Database, Create database. Vào tab Rules, thay toàn bộ bằng đoạn dưới rồi bấm Publish, để mỗi người chỉ đọc và ghi được tiến độ của chính mình:",
+          el("pre", null, el("code", null, FIRESTORE_RULES))),
+        el("li", null, "Project settings, mục Your apps, bấm biểu tượng </> để thêm web app, rồi copy đoạn firebaseConfig."),
+        el("li", null, "Authentication, Settings, Authorized domains: thêm địa chỉ của trang (ví dụ lo-trinh-ai-15-thang.netlify.app)."),
+        el("li", null, "Dán đoạn firebaseConfig vào ô dưới rồi bấm Lưu. Trang tải lại và hiện nút Đăng nhập bằng Google.")),
+    ];
+  }
+  dlg.append(...[
+    el("h2", { id: "login-title" }, "Đăng nhập Google"),
+    fileNote, ...body,
+    el("label", { for: "firebase-config" }, "Cấu hình firebaseConfig"),
+    area, status,
+    el("p", { class: "row-actions" },
+      el("button", { class: "btn", type: "button", onclick: save }, "Lưu cấu hình"),
+      el("button", { class: "btn btn-plain", type: "button", onclick: close }, "Đóng")),
+    el("p", { class: "meta" }, "Cấu hình Firebase là định danh công khai của project, không phải mật khẩu; nó chỉ được lưu trên trình duyệt này. Không có cấu hình thì tiến độ vẫn lưu trên máy như bình thường."),
+  ].filter(Boolean));
+  dlg.addEventListener("cancel", (ev) => { ev.preventDefault(); close(); });
+  document.body.append(dlg);
+  dlg.showModal();
+  (errorText || cloud.configured ? area : dlg.querySelector("a, button")).focus();
 }
 
 async function doPush() {

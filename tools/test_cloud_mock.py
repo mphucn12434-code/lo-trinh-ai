@@ -86,7 +86,67 @@ def main():
         assert not errors, errors
         browser.close()
     print("OK: đăng nhập, kéo về, gộp, đẩy lên, đăng xuất chạy đúng với Firebase giả lập")
+    test_login_button()
+    print("OK: nút Đăng nhập mở hộp thoại, dán cấu hình rồi đăng nhập được (Firebase giả lập)")
     return 0
+
+
+PASTE = """// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: 'AIzaSyThu',
+  authDomain: "thu-lo-trinh.firebaseapp.com",
+  projectId: "thu-lo-trinh",
+  storageBucket: "thu-lo-trinh.firebasestorage.app",
+  appId: "1:123:web:abc",
+};"""
+
+
+def test_login_button():
+    """Không có site/config.js: nút Đăng nhập phải mở hộp thoại (không chuyển sang trang Tiến độ),
+    nhận cấu hình dán vào, rồi đăng nhập được."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/firebasejs/**/firebase-app.js", lambda r: r.fulfill(**js(APP)))
+        page.route("**/firebasejs/**/firebase-auth.js", lambda r: r.fulfill(**js(AUTH)))
+        page.route("**/firebasejs/**/firebase-firestore.js", lambda r: r.fulfill(**js(STORE)))
+        page.goto(BASE)
+        page.wait_for_selector(".route li")
+        page.evaluate("localStorage.clear()")
+        page.reload()
+        page.wait_for_selector(".route li")
+
+        page.locator("#account").get_by_role("button", name="Đăng nhập").click()
+        dlg = page.locator("dialog#login-dialog[open]")
+        dlg.wait_for()
+        assert page.evaluate("location.hash") in ("", "#/"), "nút Đăng nhập không được chuyển trang"
+        assert "Firebase console" in dlg.inner_text()
+
+        page.fill("#firebase-config", "abc")                      # dán sai
+        dlg.get_by_role("button", name="Lưu cấu hình").click()
+        assert dlg.locator(".dialog-error").inner_text().strip(), "dán sai phải báo lỗi"
+        page.fill("#firebase-config", PASTE)                       # dán đúng đoạn copy từ Firebase console
+        with page.expect_navigation():
+            dlg.get_by_role("button", name="Lưu cấu hình").click()
+        saved = json.loads(page.evaluate("localStorage.getItem('lo-trinh-ai.firebase-config')"))
+        assert saved["projectId"] == "thu-lo-trinh" and saved["apiKey"] == "AIzaSyThu"
+
+        page.locator("#account").get_by_role("button", name="Đăng nhập bằng Google").click()
+        page.wait_for_function("document.getElementById('account').textContent.includes('Người thử')")
+        page.get_by_role("button", name="Đăng xuất").click()
+        page.wait_for_selector("#account button:has-text('Đăng nhập bằng Google')")
+
+        page.goto(BASE + "#/tien-do")                              # nút trên trang Tiến độ khi chưa có cấu hình
+        page.evaluate("localStorage.removeItem('lo-trinh-ai.firebase-config')")
+        page.reload()
+        page.get_by_role("button", name="Bật đăng nhập Google").click()
+        page.locator("dialog#login-dialog[open]").wait_for()
+        page.keyboard.press("Escape")
+        assert page.locator("dialog#login-dialog").count() == 0
+        assert not errors, errors
+        browser.close()
 
 
 if __name__ == "__main__":

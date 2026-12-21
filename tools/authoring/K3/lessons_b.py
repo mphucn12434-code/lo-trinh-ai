@@ -458,7 +458,7 @@ if __name__ == "__main__":
 
 lesson("K3", 10, "Chọn mô hình: overfitting và cross-validation", 4,
     "Chọn được độ phức tạp của mô hình bằng dữ liệu kiểm tra tách riêng và nhận ra overfitting.",
-    ["Giải thích vì sao R² trên dữ liệu huấn luyện luôn tăng theo bậc đa thức",
+    ["Giải thích vì sao R² huấn luyện không giảm khi tăng bậc",
      "Tách dữ liệu thành tập huấn luyện và tập kiểm tra",
      "Nhận ra overfitting khi lỗi kiểm tra tăng trở lại",
      "Cài k-fold cross-validation để chọn bậc mô hình",

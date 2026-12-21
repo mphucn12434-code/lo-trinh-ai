@@ -2,10 +2,38 @@
 // Chỉ nạp SDK khi site/config.js có cấu hình. Không có cấu hình thì mọi hàm ở đây là rỗng
 // và site chạy hoàn toàn bằng localStorage.
 
-import { firebaseConfig } from "../config.js";
+import { firebaseConfig as fileConfig } from "../config.js";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.1.0/";
+const KEY = "lo-trinh-ai.firebase-config";
+
+// Cấu hình lấy từ site/config.js; nếu file để trống thì lấy bản người dùng dán trên trang (lưu trong trình duyệt).
+function savedConfig() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch { return null; }
+}
+const firebaseConfig = fileConfig || savedConfig();
 export const configured = !!firebaseConfig;
+export const configSource = fileConfig ? "file" : (firebaseConfig ? "browser" : null);
+// Đăng nhập Google của Firebase chỉ chạy khi trang mở qua http(s), không chạy khi mở file trực tiếp.
+export const webOrigin = location.protocol === "https:" || location.protocol === "http:";
+
+// Nhận đoạn cấu hình copy từ Firebase console: JSON, hoặc đoạn mã "const firebaseConfig = { apiKey: "...", ... };".
+export function parseConfig(text) {
+  const a = text.indexOf("{"), b = text.lastIndexOf("}");
+  if (a < 0 || b < a) throw new Error("Không thấy đoạn { ... } trong nội dung đã dán.");
+  const body = text.slice(a, b + 1)
+    .replace(/\/\/[^\n]*/g, "")
+    .replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g, '$1"$2":')
+    .replace(/'([^'\\]*)'/g, '"$1"')
+    .replace(/,\s*}/g, "}");
+  let cfg;
+  try { cfg = JSON.parse(body); } catch { throw new Error("Đoạn đã dán không đọc được thành cấu hình."); }
+  const missing = ["apiKey", "authDomain", "projectId", "appId"].filter((k) => typeof cfg[k] !== "string" || !cfg[k]);
+  if (missing.length) throw new Error(`Thiếu trường: ${missing.join(", ")}.`);
+  return cfg;
+}
+export function saveConfig(cfg) { localStorage.setItem(KEY, JSON.stringify(cfg)); }
+export function clearConfig() { localStorage.removeItem(KEY); }
 
 let fb = null;          // các hàm của SDK sau khi nạp
 let auth = null;

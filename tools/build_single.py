@@ -51,7 +51,7 @@ def main():
     bundle = (
         shim
         + wrap("store", read("store.js"))
-        + wrap("cloud", read("cloud.js"), prefix="const firebaseConfig = null;\n")
+        + wrap("cloud", read("cloud.js"), prefix="const fileConfig = null;\n")
         + wrap("data", read("data.js").replace("fetch(", "__fetch("))
         + "(() => {\nconst { getIndex, getModule, getSolutionCode, getExtra } = data;\n"
         + re.sub(r"^import .*?;[ \t]*$", "", read("app.js"), flags=re.M)
