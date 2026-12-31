@@ -1,0 +1,765 @@
+{
+  "id": "R2",
+  "type": "branch",
+  "title": "Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất",
+  "order": 10,
+  "months": "sau K2",
+  "hours": 25,
+  "prerequisites": [
+    "K2"
+  ],
+  "for_contests": [
+    "SE-HaUI Hackathon",
+    "Swin Hackathon",
+    "Hack CX in Banking Together",
+    "Vietnamese Student HackAIthon, bảng B",
+    "Asian Hackathon for Green Future",
+    "Vietnam AI Innovation Challenge"
+  ],
+  "goal": "Biến một ý tưởng kỹ thuật thành hồ sơ đề xuất có kỷ luật theo khung của MIT 15.390: phân khúc và chọn thị trường đầu cầu bằng dữ liệu phỏng vấn, đề xuất giá trị định lượng, mô hình kinh doanh và kinh tế đơn vị, cạnh tranh, tài chính ba kịch bản, và executive summary thuyết phục ban giám khảo.",
+  "final_project": "Hồ sơ đề xuất 8 đến 10 trang cho một ý tưởng dự thi (dựa trên sản phẩm K4 đến K7): executive summary một trang, beachhead có dữ liệu phỏng vấn, đề xuất giá trị định lượng có nguồn, mô hình kinh doanh với bảng kinh tế đơn vị, phân tích cạnh tranh có bằng chứng, mô hình tài chính 36 tháng ba kịch bản, đội ngũ, rủi ro, phụ lục; qua công cụ kiểm hồ sơ và một buổi phản biện chéo.",
+  "project_rubric": [
+    "Khách hàng và beachhead (2 điểm): ma trận phân khúc từ 6 phân khúc, từ 5 phỏng vấn sơ cấp có trích dẫn, beachhead thoả ba điều kiện.",
+    "Đề xuất giá trị và mô hình kinh doanh (2 điểm): định lượng có nguồn; ai trả, trả cho gì, định giá theo giá trị; LTV/CAC tính đúng.",
+    "Cạnh tranh và thu hút khách (2 điểm): bảng 4 đối thủ × 6 tiêu chí của khách có bằng chứng; kế hoạch 90 ngày đo được.",
+    "Tài chính (2 điểm): mô hình 36 tháng ba kịch bản, giả định tách riêng có nguồn, vốn cần và hoà vốn.",
+    "Trình bày và trung thực (2 điểm): executive summary dưới 350 từ với 5 con số; qua công cụ kiểm (đủ mục, số có nguồn, không từ cấm); có nhật ký sửa sau phản biện."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 7 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; xem đủ 12 video tutorial của 15.390.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Khách hàng và beachhead phải từ 1,5 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Theo Bill Aulet, khởi nghiệp kiểu IDE khác SME ở điểm nào?",
+      "choices": [
+        "Nhắm thị trường rộng, cần vốn, lỗ trước rồi tăng theo cấp số",
+        "Chỉ phục vụ địa phương và có lãi ngay",
+        "Không cần khách hàng",
+        "Luôn là công ty phần mềm"
+      ],
+      "answer": "Nhắm thị trường rộng, cần vốn, lỗ trước rồi tăng theo cấp số",
+      "explanation": "SME tăng tuyến tính theo nhân lực và ít cần vốn ngoài."
+    },
+    {
+      "question": "Đổi mới (innovation) theo Lecture 2 là gì?",
+      "choices": [
+        "Phát minh được thương mại hoá, tức có người trả tiền",
+        "Bằng sáng chế mới",
+        "Công nghệ phức tạp nhất",
+        "Ý tưởng chưa ai nghĩ tới"
+      ],
+      "answer": "Phát minh được thương mại hoá, tức có người trả tiền",
+      "explanation": "Đổi mới có thể không cần phát minh mới, chỉ cần cách thương mại hoá mới."
+    },
+    {
+      "question": "Bước bắt buộc sau khi xuất phát từ đam mê, ý tưởng hay công nghệ là gì?",
+      "choices": [
+        "Xác định khách hàng cụ thể",
+        "Đăng ký công ty",
+        "Gọi vốn",
+        "Viết mã sản phẩm hoàn chỉnh"
+      ],
+      "answer": "Xác định khách hàng cụ thể",
+      "explanation": "Lecture 4 và 11: mọi điểm xuất phát đều phải đi qua khách hàng."
+    },
+    {
+      "question": "Ma trận phân khúc nên bắt đầu từ đâu?",
+      "choices": [
+        "Liệt kê rộng nhiều người dùng cuối rồi thu hẹp bằng dữ liệu",
+        "Chọn ngay thị trường lớn nhất",
+        "Hỏi bạn bè thích sản phẩm không",
+        "Sao chép đối thủ"
+      ],
+      "answer": "Liệt kê rộng nhiều người dùng cuối rồi thu hẹp bằng dữ liệu",
+      "explanation": "Thu hẹp bằng phỏng vấn sơ cấp và các cột của ma trận."
+    },
+    {
+      "question": "Ba điều kiện của một beachhead tốt là gì?",
+      "choices": [
+        "Khách mua sản phẩm giống nhau, chu kỳ bán giống nhau, truyền miệng cho nhau",
+        "Lớn nhất, giàu nhất, xa nhất",
+        "Có nhiều đối thủ, nhiều kênh, nhiều tính năng",
+        "Không cần phỏng vấn, không cần tham chiếu, không cần bán"
+      ],
+      "answer": "Khách mua sản phẩm giống nhau, chu kỳ bán giống nhau, truyền miệng cho nhau",
+      "explanation": "Lecture 7: thị trường đầu cầu đủ nhỏ để thắng và lan sang phân khúc kế."
+    },
+    {
+      "question": "Ca SensAble dạy điều gì về công nghệ tốt?",
+      "choices": [
+        "Vẫn phải phân khúc và loại dần bằng dữ liệu để tìm đúng khách",
+        "Công nghệ tốt tự bán được",
+        "Nên theo đuổi mọi phân khúc cùng lúc",
+        "Chỉ cần một bằng sáng chế"
+      ],
+      "answer": "Vẫn phải phân khúc và loại dần bằng dữ liệu để tìm đúng khách",
+      "explanation": "Nhiều phân khúc hấp dẫn bị loại vì chu kỳ bán dài hoặc thiếu tính năng."
+    },
+    {
+      "question": "Điều kiện cần và đủ của một doanh nghiệp theo Lecture 12 là gì?",
+      "choices": [
+        "Có khách hàng trả tiền",
+        "Có nhiều người dùng miễn phí",
+        "Có văn phòng",
+        "Có nhà đầu tư"
+      ],
+      "answer": "Có khách hàng trả tiền",
+      "explanation": "Người dùng miễn phí không tạo doanh nghiệp nếu không có ai trả."
+    },
+    {
+      "question": "LTV của mô hình thuê bao tính thế nào?",
+      "choices": [
+        "Biên gộp mỗi tháng chia tỉ lệ rời bỏ tháng",
+        "Giá nhân 12",
+        "CAC nhân 3",
+        "Doanh thu năm 1 chia số khách"
+      ],
+      "answer": "Biên gộp mỗi tháng chia tỉ lệ rời bỏ tháng",
+      "explanation": "LTV/CAC dưới 3 là dấu hiệu mô hình chưa bền."
+    },
+    {
+      "question": "Lợi thế cạnh tranh bền vững là gì?",
+      "choices": [
+        "Tài sản tích luỹ khó sao chép: dữ liệu, quan hệ khách, chi phí chuyển đổi",
+        "Một tính năng mới",
+        "Giá rẻ nhất tháng này",
+        "Giao diện đẹp"
+      ],
+      "answer": "Tài sản tích luỹ khó sao chép: dữ liệu, quan hệ khách, chi phí chuyển đổi",
+      "explanation": "Tính năng sao chép được trong vài tuần."
+    },
+    {
+      "question": "Executive summary nên như thế nào?",
+      "choices": [
+        "Dưới một trang, viết sau cùng, có các con số quan trọng nhất",
+        "Dài 5 trang, viết đầu tiên",
+        "Chỉ có lời hứa và tầm nhìn",
+        "Không cần nếu đã có slide"
+      ],
+      "answer": "Dưới một trang, viết sau cùng, có các con số quan trọng nhất",
+      "explanation": "Assignment 2 và 10 của khoá viết rồi viết lại executive summary."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R2-B01",
+      "order": 1,
+      "title": "15.390 Lecture 1–2: What is Entrepreneurship; What is Innovation",
+      "hours": 3,
+      "objective": "Phân biệt hai kiểu khởi nghiệp (SME và IDE) và phân biệt phát minh với đổi mới theo Bill Aulet; định vị ý tưởng dự thi của bạn trên hai trục đó để chọn cách viết hồ sơ phù hợp với cuộc thi.",
+      "key_points": [
+        "SME tăng tuyến tính, IDE cần vốn và tăng theo cấp số",
+        "Đổi mới = phát minh × thương mại hoá",
+        "Ý tưởng hackathon thường là IDE giai đoạn rất sớm",
+        "Hồ sơ dự thi phải nói rõ ai trả tiền và vì sao",
+        "Chọn kiểu khởi nghiệp trước khi chọn mô hình kinh doanh"
+      ],
+      "primary_source": {
+        "title": "15.390 Lecture 1: What is Entrepreneurship",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-1/",
+        "youtube_id": "Xcsp0486olY",
+        "part": "Toàn bộ video và transcript; xem tiếp Lecture 2 ở phần đọc mở rộng.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript PDF; mã YouTube đọc từ trang nguồn (oEmbed kiểm được cho Lecture 1; các mã khác đọc trực tiếp từ trang)."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Lecture 2: What is Innovation",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-2/",
+          "part": "Toàn bộ video (mã YouTube oD7X3KvJAVk đọc từ trang)",
+          "why": "Nguồn chính thứ hai của bài: phát minh khác đổi mới ở thương mại hoá.",
+          "verified": true
+        },
+        {
+          "title": "15.390 Syllabus",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/syllabus/",
+          "part": "Course Description and Overview",
+          "why": "Khung 24 bước mà toàn bộ nhánh bám theo.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Assignments 1A và 1B",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+          "part": "Nộp ba ý tưởng và một elevator pitch theo mẫu của khoá"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Lecture 1, SME và IDE khác nhau ở bốn điểm nào (thị trường, vốn, tăng trưởng, rủi ro)? (b) Theo Lecture 2, cho ví dụ một phát minh không thành đổi mới và một đổi mới không cần phát minh mới. (c) Xếp ba ý tưởng dự thi của bạn (từ các module K4 đến K7) vào SME hay IDE và nêu hệ quả cho hồ sơ: cần chứng minh gì?",
+          "hint": "IDE nhắm thị trường toàn cầu, lỗ trước lãi sau; SME phục vụ địa phương, có lãi sớm.",
+          "solution": "(a) SME: thị trường địa phương, ít vốn ngoài, tăng tuyến tính theo nhân lực, rủi ro thấp; IDE: thị trường rộng, cần vốn đầu tư, tăng theo cấp số sau giai đoạn lỗ, rủi ro cao. (b) Phát minh không đổi mới: công nghệ trong phòng thí nghiệm không ai mua; đổi mới không phát minh: mô hình thuê bao áp dụng cho dịch vụ cũ. (c) Ba dòng, mỗi dòng ghi kiểu và điều cần chứng minh: IDE cần quy mô thị trường và lợi thế; SME cần khách trả tiền sớm.",
+          "solution_file": "",
+          "rubric": "(a) bốn điểm (4 điểm). (b) hai ví dụ (2 điểm). (c) ba ý tưởng với hệ quả (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Mô phỏng hai đường tăng trưởng theo Lecture 1: SME có doanh thu tăng tuyến tính và dương từ năm 1; IDE lỗ 3 năm đầu rồi tăng 60%/năm. Viết hàm dòng tiền tích luỹ 10 năm cho mỗi kiểu, tìm năm hoà vốn tích luỹ, vốn tối thiểu cần huy động (đáy của tích luỹ) và tổng tích luỹ năm 10; vẽ hai đường; kiểm: IDE có đáy âm sâu hơn, hoà vốn muộn hơn nhưng tổng năm 10 lớn hơn.",
+          "hint": "Tích luỹ = cumsum của dòng tiền năm. Năm hoà vốn là năm đầu tích luỹ ≥ 0.",
+          "solution": "Bước 1: hai hàm dòng tiền. Bước 2: ba chỉ số. Bước 3: vẽ và assert.",
+          "solution_file": "content/solutions/R2-B01/e2.py",
+          "rubric": "Hai mô hình đúng mô tả (3 điểm). Ba chỉ số (4 điểm). Vẽ và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B01-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết elevator pitch 60 giây (dưới 150 từ) cho ý tưởng dự thi theo mẫu Assignment 1B: khách hàng, vấn đề, giải pháp, vì sao bạn, vì sao bây giờ, điều cần từ người nghe. Viết hai phiên bản: một cho ban giám khảo kỹ thuật, một cho nhà đầu tư; chỉ ra ba từ thay đổi giữa hai bản và lý do.",
+          "hint": "Giám khảo kỹ thuật muốn nghe tính khả thi và dữ liệu; nhà đầu tư muốn nghe thị trường và lợi thế.",
+          "solution": "Hai đoạn dưới 150 từ; bảng ba từ thay đổi với lý do.",
+          "solution_file": "",
+          "rubric": "Đủ sáu thành phần (4 điểm). Dưới 150 từ, nói được trong 60 giây (2 điểm). Khác biệt hai bản có lý do (4 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "SME và IDE khác nhau ở gì?",
+        "Đổi mới khác phát minh thế nào?",
+        "Ý tưởng dự thi của bạn thuộc kiểu nào và hồ sơ cần chứng minh gì?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R2-B02",
+      "order": 2,
+      "title": "15.390 Lecture 3–5: Varieties of Innovation; Three Ways to Start a Company; Six Myths of Entrepreneurship",
+      "hours": 3,
+      "objective": "Nhận diện các loại đổi mới (công nghệ, quy trình, mô hình kinh doanh, định vị), ba điểm xuất phát (đam mê, ý tưởng, công nghệ) và sáu lầm tưởng về khởi nghiệp; dùng chúng để viết phần 'đổi mới ở đâu' trong hồ sơ cho đúng.",
+      "key_points": [
+        "Đổi mới không chỉ là công nghệ",
+        "Xuất phát từ đam mê, ý tưởng hay công nghệ đều cần qua khách hàng",
+        "Khởi nghiệp là kỷ luật và quy trình, không phải tính cách",
+        "Hồ sơ ghi rõ loại đổi mới và bằng chứng",
+        "Tránh lầm tưởng khi trình bày đội và kế hoạch"
+      ],
+      "primary_source": {
+        "title": "15.390 Lecture 3: Varieties of Innovation",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-3/",
+        "youtube_id": "1mw_Uo5ba58",
+        "part": "Toàn bộ video; xem tiếp Lecture 4 và 5 ở phần đọc mở rộng.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript PDF; mã YouTube đọc từ trang nguồn (oEmbed kiểm được cho Lecture 1; các mã khác đọc trực tiếp từ trang)."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Lecture 4: Three Ways to Start a Company",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-4/",
+          "part": "Toàn bộ video (mã YouTube NExvTgq5IM4)",
+          "why": "Nguồn chính thứ hai của bài.",
+          "verified": true
+        },
+        {
+          "title": "15.390 Lecture 5: Six Myths of Entrepreneurship",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-5/",
+          "part": "Toàn bộ video (mã YouTube _zWgGX71Iws)",
+          "why": "Nguồn chính thứ ba của bài.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Lecture Notes session 2 và 3",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+          "part": "Generating ideas; Filtering ideas with a sanity check"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Lecture 3, liệt kê các loại đổi mới và cho mỗi loại một ví dụ công ty bằng lời của bạn; ý tưởng dự thi của bạn đổi mới ở loại nào? (b) Theo Lecture 4, bạn xuất phát từ đam mê, ý tưởng hay công nghệ; bước kế tiếp bắt buộc là gì? (c) Chọn ba trong sáu lầm tưởng của Lecture 5 mà bạn từng tin, và nêu điều video nói ngược lại.",
+          "hint": "Lầm tưởng hay gặp ở sinh viên: cần ý tưởng độc nhất, cần tính cách lôi cuốn, cần bỏ học.",
+          "solution": "(a) Bảng loại đổi mới với ví dụ riêng; ý tưởng dự thi thường là đổi mới quy trình hoặc mô hình dựa trên công nghệ sẵn có. (b) Xuất phát điểm bất kỳ nhưng phải chuyển sang xác định khách hàng. (c) Ba lầm tưởng với phản bác từ video.",
+          "solution_file": "",
+          "rubric": "(a) đủ loại và định vị (4 điểm). (b) đúng bước kế tiếp (2 điểm). (c) ba lầm tưởng (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết công cụ 'sanity check' lọc ý tưởng theo Lecture Notes session 3: nhập danh sách ý tưởng với điểm 1 đến 5 cho 6 tiêu chí (đam mê của đội, kỹ năng đội, quy mô thị trường, mức đau của khách, khả năng tiếp cận khách, tính khả thi trong 48 giờ hackathon) và trọng số; tính điểm có trọng số, loại ý tưởng có tiêu chí nào bằng 1 (điểm chết), xếp hạng, và in bảng Markdown. Kiểm với 5 ý tưởng trong đó một ý tưởng điểm trung bình cao nhưng có điểm chết.",
+          "hint": "Điểm chết: một tiêu chí = 1 thì loại dù tổng cao. Trọng số chuẩn hoá về tổng 1.",
+          "solution": "Bước 1: dữ liệu. Bước 2: hàm chấm. Bước 3: bảng và assert.",
+          "solution_file": "content/solutions/R2-B02/e2.py",
+          "rubric": "Điểm có trọng số (3 điểm). Luật điểm chết (3 điểm). Bảng xếp hạng và kiểm (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B02-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết mục 'Đổi mới và đội ngũ' một trang cho hồ sơ: loại đổi mới và bằng chứng (số đo từ sản phẩm K4 đến K7); điểm xuất phát của đội và việc đã làm với khách hàng; ba lầm tưởng mà giám khảo có thể gán cho đội sinh viên và cách hồ sơ chủ động trả lời (bằng dữ liệu, không bằng lời hứa).",
+          "hint": "Chủ động trả lời lầm tưởng 'sinh viên không có kỷ luật' bằng nhật ký commit và bộ kiểm thử.",
+          "solution": "Ba phần; mỗi lầm tưởng kèm một bằng chứng cụ thể (link repo, số ca kiểm thử, số người dùng thử).",
+          "solution_file": "",
+          "rubric": "Loại đổi mới có bằng chứng (4 điểm). Điểm xuất phát và việc với khách (3 điểm). Trả lời ba lầm tưởng bằng dữ liệu (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Các loại đổi mới là gì?",
+        "Ba điểm xuất phát khởi nghiệp là gì?",
+        "Lầm tưởng nào hay xuất hiện trong hồ sơ sinh viên?"
+      ],
+      "prerequisite_lessons": [
+        "R2-B01"
+      ]
+    },
+    {
+      "id": "R2-B03",
+      "order": 3,
+      "title": "15.390 Lecture 6–7: How to Do Market Segmentation; What is a Beachhead Market",
+      "hours": 4,
+      "objective": "Thực hiện phân khúc thị trường có kỷ luật: liệt kê người dùng cuối tiềm năng, phỏng vấn sơ bộ, lập ma trận phân khúc theo các tiêu chí, rồi chọn một thị trường đầu cầu (beachhead) đủ nhỏ để thắng và đủ lớn để có ý nghĩa.",
+      "key_points": [
+        "Bắt đầu từ người dùng cuối, không từ sản phẩm",
+        "Ma trận phân khúc: khách, vấn đề, lợi ích, cạnh tranh, quy mô",
+        "Beachhead: nhỏ, đồng nhất, tiếp cận được, lan sang phân khúc kế",
+        "Phỏng vấn khách thật trước khi chốt phân khúc",
+        "Hồ sơ dự thi cần một beachhead rõ, không phải 'mọi người'"
+      ],
+      "primary_source": {
+        "title": "15.390 Lecture 6: How to Do Market Segmentation",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-6/",
+        "youtube_id": "JyYoXu0cJwA",
+        "part": "Toàn bộ video; xem tiếp Lecture 7 ở phần đọc mở rộng.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript PDF; mã YouTube đọc từ trang nguồn (oEmbed kiểm được cho Lecture 1; các mã khác đọc trực tiếp từ trang)."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Lecture 7: What is a Beachhead Market",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-7/",
+          "part": "Toàn bộ video (mã YouTube 2KpOZ9N2QOQ)",
+          "why": "Nguồn chính thứ hai của bài.",
+          "verified": true
+        },
+        {
+          "title": "15.390 Lecture Notes session 6 và 7",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+          "part": "Identifying target customers; Narrowing market segments and doing primary customer research",
+          "why": "Slide của buổi học về phân khúc và nghiên cứu khách hàng sơ cấp.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Assignment 3 và 4",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+          "part": "Description of Target Customer & Value Proposition; Market Definition Section"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Lecture 6, vì sao phải liệt kê rộng nhiều phân khúc trước khi thu hẹp, và các cột của ma trận phân khúc gồm gì? (b) Theo Lecture 7, ba điều kiện của một beachhead tốt là gì và vì sao 'thị trường lớn' không phải tiêu chí đầu? (c) Với ý tưởng dự thi của bạn, liệt kê 8 phân khúc người dùng cuối khác nhau (không trùng vai trò).",
+          "hint": "Phân khúc theo người dùng cuối và tình huống dùng, không theo đặc điểm nhân khẩu chung chung.",
+          "solution": "(a) Để không bỏ sót phân khúc tốt và để so sánh có kỷ luật; cột: người dùng cuối, nhiệm vụ, lợi ích, khách tham chiếu, quy mô, cạnh tranh, kênh, điều kiện bổ sung. (b) Khách trong phân khúc mua sản phẩm giống nhau, có chu kỳ bán giống nhau, truyền miệng cho nhau; thị trường lớn đến sau vì phải thắng được trước. (c) Tám dòng phân khúc.",
+          "solution_file": "",
+          "rubric": "(a) lý do và cột (4 điểm). (b) ba điều kiện và lý do (3 điểm). (c) tám phân khúc khác vai trò (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng ma trận phân khúc có trọng số và chọn beachhead: nhập 6 phân khúc với 7 tiêu chí (khách có tiền, tiếp cận được, lý do mua mạnh, giao được sản phẩm trọn vẹn, cạnh tranh yếu, lan sang phân khúc khác, hợp giá trị đội) chấm 1 đến 5; tính điểm, ước lượng TAM của beachhead bằng phương pháp từ dưới lên (số khách × doanh thu mỗi khách mỗi năm); đánh dấu phân khúc TAM dưới ngưỡng tối thiểu hoặc trên ngưỡng 'quá lớn để thắng'; in bảng và beachhead đề xuất. Kiểm với dữ liệu giả lập có một phân khúc điểm cao nhưng TAM quá lớn.",
+          "hint": "TAM từ dưới lên: số người dùng cuối × tỉ lệ có thể chuyển đổi × giá trị hằng năm. Beachhead nên có TAM trong một khoảng vừa phải.",
+          "solution": "Bước 1: dữ liệu. Bước 2: điểm và TAM. Bước 3: lọc theo khoảng TAM. Bước 4: bảng và assert.",
+          "solution_file": "content/solutions/R2-B03/e2.py",
+          "rubric": "Ma trận có trọng số (3 điểm). TAM từ dưới lên (3 điểm). Chọn beachhead với luật khoảng TAM (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B03-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Thực hiện 5 cuộc phỏng vấn sơ cấp (trực tiếp hoặc gọi điện) với người thuộc 2 phân khúc đứng đầu ma trận của bạn, theo kịch bản 8 câu hỏi mở (không hỏi 'bạn có mua không'); ghi lại nguyên văn 3 câu đáng chú ý mỗi người; cập nhật ma trận sau phỏng vấn và ghi điều gì thay đổi; chốt beachhead và viết đoạn 'Thị trường đầu cầu' 150 từ cho hồ sơ.",
+          "hint": "Hỏi về việc họ đang làm, cách họ giải quyết hiện nay, chi phí và nỗi khó chịu; không giới thiệu sản phẩm trước.",
+          "solution": "Kịch bản 8 câu; bảng 5 người × 3 trích dẫn; ma trận trước và sau; đoạn 150 từ có số từ phỏng vấn.",
+          "solution_file": "",
+          "rubric": "Phỏng vấn đúng phương pháp (4 điểm). Ma trận cập nhật có thay đổi được giải thích (3 điểm). Đoạn beachhead (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Ma trận phân khúc có những cột nào?",
+        "Ba điều kiện của beachhead là gì?",
+        "Vì sao phải phỏng vấn trước khi chốt phân khúc?"
+      ],
+      "prerequisite_lessons": [
+        "R2-B02"
+      ]
+    },
+    {
+      "id": "R2-B04",
+      "order": 4,
+      "title": "15.390 Lecture 8–10: Our Passion for Entrepreneurship at MIT; Market Segmentation with SensAble Technologies",
+      "hours": 3.5,
+      "objective": "Học qua ca thực tế SensAble: một công nghệ (3D haptics) được phân khúc như thế nào, các phân khúc bị loại vì sao, và bài học về bám khách hàng; rút ra mẫu phân khúc cho công nghệ AI của đội.",
+      "key_points": [
+        "Công nghệ hay vẫn phải tìm đúng khách",
+        "Phân khúc ban đầu nhiều, loại dần bằng dữ liệu",
+        "Khách tham chiếu và chu kỳ bán quyết định chọn phân khúc",
+        "Động lực khởi nghiệp gắn với bài toán xã hội",
+        "Ghi lại quyết định và lý do để hồ sơ có câu chuyện"
+      ],
+      "primary_source": {
+        "title": "15.390 Lecture 9: Market Segmentation with SensAble Technologies: Part I",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-9/",
+        "part": "Toàn bộ video Part I; xem tiếp Part II và Lecture 8 ở phần đọc mở rộng.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được; video này lưu trên archive.org (không có mã YouTube) nên không nhúng được, xem trực tiếp trên trang OCW."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Lecture 10: Market Segmentation with SensAble Technologies: Part II",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-10/",
+          "part": "Toàn bộ video (lưu trên archive.org)",
+          "why": "Nguồn chính thứ hai của bài.",
+          "verified": true
+        },
+        {
+          "title": "15.390 Lecture 8: Our Passion for Entrepreneurship at MIT",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-8/",
+          "part": "Toàn bộ video (lưu trên archive.org)",
+          "why": "Lý do khởi nghiệp gắn với các bài toán lớn; dùng cho phần động lực của hồ sơ.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Lecture Notes session 8 và 9",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+          "part": "What your business can offer customers; What makes your offering distinctive"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B04-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sau khi xem hai phần SensAble: (a) công nghệ gốc là gì và đội đã liệt kê những phân khúc nào; (b) tiêu chí nào khiến họ loại phần lớn phân khúc; (c) phân khúc được chọn có đặc điểm gì về khách tham chiếu và chu kỳ bán; (d) viết lại quy trình đó thành 6 bước áp dụng cho công nghệ của đội bạn (ví dụ mô hình phân loại ảnh K6 hoặc agent K7).",
+          "hint": "Chú ý các phân khúc hấp dẫn về quy mô nhưng bị loại vì chu kỳ bán dài hoặc cần tính năng đội chưa có.",
+          "solution": "(a) đến (c) tóm tắt bằng lời của bạn từ video. (d) sáu bước: liệt kê người dùng cuối, phỏng vấn, ma trận, loại theo tiêu chí, chọn beachhead, kiểm bằng khách tham chiếu.",
+          "solution_file": "",
+          "rubric": "(a) đến (c) đúng nội dung video (6 điểm). (d) sáu bước áp dụng được (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Mô phỏng quyết định của SensAble dưới dạng bài toán tối ưu nhỏ: 8 phân khúc với quy mô, chu kỳ bán (tháng), chi phí phát triển tính năng còn thiếu (tháng công), xác suất có khách tham chiếu; đội có 12 tháng tiền mặt và 2 kỹ sư; tính cho mỗi phân khúc thời gian tới doanh thu đầu = phát triển/2 + chu kỳ bán; loại phân khúc vượt 12 tháng; trong số còn lại chọn theo giá trị kỳ vọng = quy mô × xác suất tham chiếu; vẽ biểu đồ bong bóng; kiểm phân khúc lớn nhất bị loại vì thời gian.",
+          "hint": "Thời gian tới doanh thu phải nhỏ hơn số tháng tiền mặt còn lại; đó là ràng buộc cứng.",
+          "solution": "Bước 1: dữ liệu. Bước 2: ràng buộc và điểm. Bước 3: vẽ. Bước 4: assert.",
+          "solution_file": "content/solutions/R2-B04/e2.py",
+          "rubric": "Ràng buộc thời gian (3 điểm). Giá trị kỳ vọng (3 điểm). Biểu đồ và kiểm (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B04-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết 'câu chuyện phân khúc' 300 từ cho hồ sơ của đội theo cấu trúc video SensAble: công nghệ ban đầu, các phân khúc đã cân nhắc (ít nhất 6), dữ liệu khiến loại từng phân khúc, phân khúc chọn và khách tham chiếu đầu tiên (tên hoặc vai trò thật nếu có), điều đội sẽ làm trong 3 tháng tới. Kết bằng một đoạn 'động lực' 80 từ lấy cảm hứng từ Lecture 8 nhưng bằng trải nghiệm của chính bạn.",
+          "hint": "Câu chuyện có dữ liệu loại bỏ thuyết phục hơn danh sách lợi ích.",
+          "solution": "Năm phần với số liệu; đoạn động lực không sáo rỗng, gắn với một việc cụ thể bạn đã làm.",
+          "solution_file": "",
+          "rubric": "Sáu phân khúc với dữ liệu loại (4 điểm). Khách tham chiếu và kế hoạch 3 tháng (3 điểm). Đoạn động lực (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "SensAble loại phân khúc theo tiêu chí nào?",
+        "Khách tham chiếu quan trọng vì sao?",
+        "Ràng buộc nào quyết định phân khúc khả thi với đội nhỏ?"
+      ],
+      "prerequisite_lessons": [
+        "R2-B03"
+      ]
+    },
+    {
+      "id": "R2-B05",
+      "order": 5,
+      "title": "15.390 Lecture 11–12: From Passion to Idea or Technology; What Makes a Business",
+      "hours": 3.5,
+      "objective": "Chuyển đam mê thành ý tưởng hoặc công nghệ bằng bộ câu hỏi của Aulet, và nắm điều kiện cần và đủ của một doanh nghiệp: khách hàng trả tiền; từ đó viết đề xuất giá trị định lượng và mô hình kinh doanh.",
+      "key_points": [
+        "Từ đam mê sang ý tưởng: hỏi ai, việc gì, vì sao chưa ai làm",
+        "Điều kiện cần và đủ của doanh nghiệp: khách trả tiền",
+        "Đề xuất giá trị định lượng: lợi ích đo được so với hiện trạng",
+        "Mô hình kinh doanh: ai trả, trả cho gì, bao nhiêu, khi nào",
+        "Hồ sơ phải có con số về giá trị và cách thu tiền"
+      ],
+      "primary_source": {
+        "title": "15.390 Lecture 11: From Passion to Idea or Technology",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-11/",
+        "youtube_id": "NS0pxSF0Kmo",
+        "part": "Toàn bộ video; xem tiếp Lecture 12 ở phần đọc mở rộng.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript PDF; mã YouTube đọc từ trang nguồn (oEmbed kiểm được cho Lecture 1; các mã khác đọc trực tiếp từ trang)."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Lecture 12: What Makes a Business",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-12/",
+          "part": "Toàn bộ video (mã YouTube cKJ0Bx3N2tQ)",
+          "why": "Nguồn chính thứ hai của bài.",
+          "verified": true
+        },
+        {
+          "title": "15.390 Lecture Notes session 13 và 14",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+          "part": "How you earn revenue and capture value; Business plans and business model design",
+          "why": "Slide về mô hình kinh doanh và cách thu tiền.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Assignment 3 và 7",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+          "part": "Value Proposition; Go To Market Section (Sales, Marketing, Pricing)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Lecture 11, bộ câu hỏi để đi từ đam mê sang ý tưởng gồm gì; trả lời cho đam mê của bạn. (b) Theo Lecture 12, điều kiện cần và đủ của một doanh nghiệp là gì và vì sao 'nhiều người dùng' chưa đủ? (c) Viết đề xuất giá trị định lượng cho beachhead của bạn theo dạng: khách hiện mất X (thời gian hoặc tiền) để làm việc Y; với sản phẩm, còn Z; nguồn của X và Z.",
+          "hint": "X và Z phải đến từ phỏng vấn hoặc đo thử, không ước đoán.",
+          "solution": "(a) Bộ câu hỏi và câu trả lời cá nhân. (b) Có khách hàng sẵn sàng trả tiền; người dùng miễn phí không tạo doanh nghiệp nếu không có ai trả. (c) Một câu định lượng với nguồn.",
+          "solution_file": "",
+          "rubric": "(a) đủ và cá nhân hoá (3 điểm). (b) đúng và giải thích (3 điểm). (c) định lượng có nguồn (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ tính kinh tế đơn vị cho ba mô hình thu tiền (thuê bao tháng, trả theo lượt dùng, bán giấy phép năm) với cùng beachhead: nhập giá, chi phí biến đổi mỗi khách (gồm chi phí gọi API LLM ước lượng từ K7), tỉ lệ rời bỏ tháng, chi phí có được khách (CAC); tính LTV, LTV/CAC, tháng hoàn vốn CAC, doanh thu năm 1 với 100 khách đầu; in bảng so sánh và đề xuất; kiểm: mô hình có LTV/CAC dưới 3 bị đánh dấu; thuê bao với churn 5% cho LTV = biên × 20.",
+          "hint": "LTV = biên gộp hằng tháng / tỉ lệ rời bỏ. Hoàn vốn CAC = CAC / biên gộp tháng.",
+          "solution": "Bước 1: tham số ba mô hình. Bước 2: công thức. Bước 3: bảng và đề xuất. Bước 4: assert.",
+          "solution_file": "content/solutions/R2-B05/e2.py",
+          "rubric": "Công thức đúng (4 điểm). Ba mô hình so sánh được (3 điểm). Kiểm và đề xuất (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B05-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết mục 'Mô hình kinh doanh và định giá' một trang: ai trả tiền (có thể khác người dùng), trả cho gì, cách tính giá (dựa trên giá trị định lượng của bài tập 1, không dựa trên chi phí), ba mức giá thử nghiệm và cách kiểm trong 2 tuần (landing page, thư chào, bán thử), rủi ro chính của mô hình và cách giảm. Kèm bảng kinh tế đơn vị từ bài tập 2 với giả định được ghi nguồn.",
+          "hint": "Định giá theo giá trị: lấy một phần (ví dụ 10 đến 30%) của giá trị khách tiết kiệm được.",
+          "solution": "Năm phần; mỗi giả định số có nguồn (phỏng vấn, đo thử, bảng giá công khai của API).",
+          "solution_file": "",
+          "rubric": "Ai trả và trả cho gì rõ (3 điểm). Định giá theo giá trị với ba mức và cách kiểm (4 điểm). Rủi ro và bảng có nguồn (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Điều kiện cần và đủ của doanh nghiệp là gì?",
+        "Đề xuất giá trị định lượng viết thế nào?",
+        "LTV và CAC dùng để kết luận gì?"
+      ],
+      "prerequisite_lessons": [
+        "R2-B04"
+      ]
+    },
+    {
+      "id": "R2-B06",
+      "order": 6,
+      "title": "15.390 Lecture Notes và Assignments: kinh tế đơn vị, cạnh tranh, tài chính của một ý tưởng",
+      "hours": 3.5,
+      "objective": "Dùng slide các buổi 11 đến 18 của khoá (cạnh tranh, thu hút khách, thu tiền, mô hình kinh doanh, bán hàng, tài chính) để hoàn thiện các mục còn thiếu của hồ sơ: lợi thế cạnh tranh, kênh thu hút khách, báo cáo tài chính 3 năm đơn giản.",
+      "key_points": [
+        "Lợi thế cạnh tranh: điều đối thủ khó sao chép, không phải tính năng",
+        "Chi phí có được khách tính theo kênh, kiểm bằng thử nhỏ",
+        "Dự báo tài chính: giả định rõ, kịch bản thấp và cao",
+        "Kế hoạch bán hàng theo chu kỳ và quy mô đội",
+        "Mọi con số trong hồ sơ có nguồn hoặc cách đo"
+      ],
+      "primary_source": {
+        "title": "15.390 Lecture Notes",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+        "part": "Slide các buổi 11 (Competition), 12 (How customers find and acquire your product), 13 (How you earn revenue), 14 (Business plans and business model design), 15 (Sales and distribution plans), 18 (Building financial statements).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được, slide PDF tải tự do; buổi 10, 16, 23, 24 không có slide trên trang."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Assignments",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+          "part": "Assignment 5 Competitive Advantage, 6 Customer Acquisition Analysis, 9 Financial Section and Human Resources Section",
+          "why": "Mẫu các mục hồ sơ mà bài tập điền.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Assignment 5, 6, 9",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+          "part": "Ba mục của kế hoạch kinh doanh"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B06-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo slide buổi 11, phân biệt lợi thế cạnh tranh bền vững với tính năng; với ý tưởng của bạn, điều gì đối thủ có vốn lớn vẫn khó sao chép trong 12 tháng (dữ liệu, quan hệ khách, chi phí chuyển đổi, cộng đồng)? (b) Theo buổi 12, vẽ hành trình khách từ lúc biết tới lúc trả tiền với 5 bước và người ra quyết định ở mỗi bước. (c) Theo buổi 18, ba báo cáo tài chính là gì và hồ sơ dự thi cần tối thiểu báo cáo nào?",
+          "hint": "Trả lời thật: nếu chưa có lợi thế bền vững, ghi 'chưa có' và kế hoạch xây.",
+          "solution": "(a) Lợi thế bền vững đến từ tài sản tích luỹ; tính năng sao chép được trong vài tuần; đội sinh viên thường có lợi thế tiếp cận cộng đồng và dữ liệu riêng. (b) Biết, quan tâm, dùng thử, quyết định mua, gia hạn; người dùng khác người quyết định ở tổ chức. (c) Kết quả kinh doanh, dòng tiền, cân đối kế toán; hồ sơ cần dòng tiền và kết quả kinh doanh 3 năm với giả định.",
+          "solution_file": "",
+          "rubric": "(a) phân biệt và trả lời thật (4 điểm). (b) hành trình 5 bước (3 điểm). (c) ba báo cáo (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết mô hình tài chính 36 tháng theo buổi 18 với giả định trong một dict: khách mới mỗi tháng tăng theo công thức, churn, giá, chi phí biến đổi, chi phí cố định (lương 2 người, máy chủ), CAC theo kênh; xuất bảng kết quả kinh doanh theo quý, dòng tiền tích luỹ, tháng hoà vốn, vốn cần; chạy ba kịch bản (thấp, cơ sở, cao) chỉ khác tỉ lệ tăng khách và churn; vẽ ba đường tích luỹ; kiểm: kịch bản cao hoà vốn sớm nhất, vốn cần của kịch bản thấp lớn nhất, mọi số có trong dict giả định.",
+          "hint": "Khách cuối tháng = khách đầu × (1 − churn) + khách mới. Lưu giả định riêng để in kèm bảng.",
+          "solution": "Bước 1: dict giả định. Bước 2: vòng 36 tháng. Bước 3: ba kịch bản. Bước 4: vẽ và assert.",
+          "solution_file": "content/solutions/R2-B06/e2.py",
+          "rubric": "Mô hình đúng cơ chế (4 điểm). Ba kịch bản và chỉ số (3 điểm). Giả định tách rõ, kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B06-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Lập bảng phân tích cạnh tranh theo slide buổi 11 với 4 đối thủ hoặc giải pháp thay thế (kể cả 'không làm gì' và 'bảng tính Excel'), 6 tiêu chí mà khách hàng ưu tiên (theo phỏng vấn, không phải tiêu chí bạn thích), chấm từng ô có bằng chứng (link, giá công khai, dùng thử); kết luận lợi thế và điểm yếu trung thực; viết kế hoạch thu hút khách 90 ngày với 3 kênh, chi phí và chỉ số theo dõi từng kênh.",
+          "hint": "Tiêu chí lấy từ khách: 'rẻ hơn' hiếm khi là tiêu chí đầu; 'tin được' và 'ít việc phải đổi' thường quan trọng hơn.",
+          "solution": "Bảng 4 × 6 có nguồn; kết luận có cả điểm yếu; kế hoạch 90 ngày với ngân sách và chỉ số.",
+          "solution_file": "",
+          "rubric": "Bảng cạnh tranh có bằng chứng (4 điểm). Kết luận trung thực (2 điểm). Kế hoạch 90 ngày đo được (4 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Lợi thế cạnh tranh bền vững khác tính năng thế nào?",
+        "Hồ sơ cần báo cáo tài chính nào?",
+        "Vì sao cần ba kịch bản?"
+      ],
+      "prerequisite_lessons": [
+        "R2-B05"
+      ]
+    },
+    {
+      "id": "R2-B07",
+      "order": 7,
+      "title": "Sản phẩm R2: hồ sơ đề xuất cho một ý tưởng dự thi",
+      "hours": 4.5,
+      "objective": "Ghép các mục đã làm thành hồ sơ đề xuất 8 đến 10 trang theo cấu trúc bài tập của 15.390, có executive summary một trang, phụ lục dữ liệu phỏng vấn và mô hình tài chính; tự phản biện và sửa theo tiêu chí chấm của cuộc thi mục tiêu.",
+      "key_points": [
+        "Executive summary một trang viết sau cùng, đọc trước tiên",
+        "Mỗi mục có con số và nguồn; không có khẳng định không chứng minh",
+        "Phụ lục: phỏng vấn, giả định tài chính, kết quả kỹ thuật",
+        "Đối chiếu với tiêu chí chấm của cuộc thi mục tiêu",
+        "Phản biện chéo với người ngoài đội trước khi nộp"
+      ],
+      "primary_source": {
+        "title": "15.390 Assignments",
+        "provider": "MIT OpenCourseWare, 15.390 New Enterprises (Spring 2013), Bill Aulet, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+        "part": "Dùng Assignment 2 (Executive Summary), 3 đến 9 (các mục) và 10 (Executive Summary Re-write) làm cấu trúc hồ sơ.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được, liệt kê 12 bài tập của khoá."
+      },
+      "further_reading": [
+        {
+          "title": "15.390 Lecture Notes session 21",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+          "part": "Scaling the business, the team section, and presenting a plan",
+          "why": "Mục đội ngũ và cách trình bày kế hoạch.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.390 Assignment 12: Final Paper",
+          "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+          "part": "Bài cuối của khoá, tương đương hồ sơ của bạn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R2-B07-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Lập mục lục hồ sơ 8 đến 10 trang với số trang dự kiến từng mục: executive summary; khách hàng và beachhead; đề xuất giá trị định lượng; sản phẩm và bằng chứng kỹ thuật (K4 đến K7); cạnh tranh và lợi thế; mô hình kinh doanh và định giá; thu hút khách và bán hàng; tài chính 3 năm; đội ngũ; rủi ro; phụ lục. Với mỗi mục ghi bài nào của nhánh đã tạo ra nội dung và còn thiếu gì.",
+          "hint": "Executive summary dưới một trang, có 5 con số quan trọng nhất.",
+          "solution": "Bảng 11 mục × (số trang, nguồn nội dung, còn thiếu).",
+          "solution_file": "",
+          "rubric": "Mục lục đủ và cân đối (5 điểm). Còn thiếu ghi thật (3 điểm). Năm con số của executive summary (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R2-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết công cụ kiểm hồ sơ: đọc hồ sơ Markdown, kiểm (1) có đủ 11 mục theo tiêu đề; (2) mỗi khẳng định có số (câu chứa chữ số) đi kèm dấu nguồn [n] hoặc 'theo phỏng vấn'; (3) executive summary dưới 350 từ; (4) không có từ cấm kiểu 'cách mạng', 'độc nhất', 'không có đối thủ'; (5) mọi [n] có mục tương ứng trong Tài liệu tham khảo. In báo cáo lỗi theo dòng. Kiểm với hồ sơ mẫu tốt và hồ sơ mẫu lỗi.",
+          "hint": "Tách câu bằng regex; câu có chữ số mà không có [n] hoặc 'theo phỏng vấn' là thiếu nguồn.",
+          "solution": "Bước 1: năm hàm kiểm. Bước 2: hai hồ sơ mẫu ngắn. Bước 3: assert.",
+          "solution_file": "content/solutions/R2-B07/e2.py",
+          "rubric": "Năm phép kiểm (5 điểm). Báo lỗi theo dòng (2 điểm). Hai mẫu và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R2-B07-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Tổ chức một buổi phản biện 30 phút với 2 người ngoài đội (một kỹ thuật, một không kỹ thuật) đọc hồ sơ trước; ghi lại mọi câu hỏi họ đặt, xếp theo mục; với mỗi câu hỏi ghi: trả lời được bằng dữ liệu có sẵn, cần thêm dữ liệu (lấy ở đâu, bao lâu), hay là điểm yếu thật phải ghi vào mục Rủi ro. Sửa hồ sơ và viết nhật ký thay đổi 10 dòng. Đối chiếu lần cuối với tiêu chí chấm công khai của cuộc thi mục tiêu.",
+          "hint": "Câu hỏi không trả lời được là nội dung quý nhất của buổi phản biện.",
+          "solution": "Bảng câu hỏi × phân loại; nhật ký 10 dòng; bảng đối chiếu tiêu chí cuộc thi.",
+          "solution_file": "",
+          "rubric": "Ghi đủ câu hỏi và phân loại (4 điểm). Sửa và nhật ký (3 điểm). Đối chiếu tiêu chí cuộc thi (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Executive summary viết khi nào và dài bao nhiêu?",
+        "Mỗi con số trong hồ sơ cần gì?",
+        "Phản biện chéo nhằm tìm gì?"
+      ],
+      "prerequisite_lessons": [
+        "R2-B06"
+      ]
+    }
+  ]
+}

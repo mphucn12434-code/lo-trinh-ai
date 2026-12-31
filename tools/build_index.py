@@ -146,8 +146,8 @@ PLAN = [
  {"id": "R2", "type": "branch", "title": "Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất", "months": "sau K2", "hours": 25,
   "prerequisites": ["K2"], "final_project": "Hồ sơ đề xuất cho một ý tưởng dự thi",
   "for_contests": ["Cuộc thi yêu cầu hồ sơ đề xuất hoặc mô hình kinh doanh"],
-  "sources": ["MIT OCW 15.390 Spring 2013"],
-  "outline_note": "Gom 12 video trong trang Video Tutorials của 15.390 theo thứ tự.",
+  "sources": ["MIT OCW 15.390 New Enterprises (Spring 2013), Bill Aulet: 12 Video Tutorials (9 video YouTube nhúng, 3 video lưu trên archive.org), Lecture Notes, Assignments"],
+  "outline_note": "Toàn bộ nguồn là MIT. 12 video tutorial gom theo chủ đề thành 5 bài, Lecture Notes và Assignments làm 2 bài còn lại; mã YouTube đọc từ từng trang video (Lecture 8, 9, 10 không có mã vì video lưu trên archive.org). Mọi trang đã mở ngày 31/12/2026. Lời giải là các công cụ tính (sanity check, ma trận phân khúc, TAM, kinh tế đơn vị, mô hình tài chính 36 tháng, kiểm hồ sơ) với số liệu minh hoạ.",
   "lessons": [
     L("15.390 Lecture 1–2: What is Entrepreneurship; What is Innovation", 3),
     L("15.390 Lecture 3–5: Varieties of Innovation; Three Ways to Start a Company; Six Myths of Entrepreneurship", 3),

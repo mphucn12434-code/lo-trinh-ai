@@ -1178,7 +1178,7 @@
       ],
       "final_project": "Hồ sơ đề xuất cho một ý tưởng dự thi",
       "sources": [
-        "MIT OCW 15.390 Spring 2013"
+        "MIT OCW 15.390 New Enterprises (Spring 2013), Bill Aulet: 12 Video Tutorials (9 video YouTube nhúng, 3 video lưu trên archive.org), Lecture Notes, Assignments"
       ],
       "order": 10,
       "for_contests": [
@@ -1189,8 +1189,8 @@
         "Asian Hackathon for Green Future",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Gom 12 video trong trang Video Tutorials của 15.390 theo thứ tự.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R2-B01",
@@ -1224,7 +1224,7 @@
         },
         {
           "id": "R2-B06",
-          "title": "15.390 Lecture Notes và Assignments: kinh tế đơn vị của một ý tưởng",
+          "title": "15.390 Lecture Notes và Assignments: kinh tế đơn vị, cạnh tranh, tài chính của một ý tưởng",
           "hours": 3.5,
           "order": 6
         },
