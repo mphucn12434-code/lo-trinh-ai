@@ -1030,32 +1030,32 @@
       ],
       "final_project": "Video demo 3 phút, 10 ca thử prompt injection",
       "sources": [
-        "MIT OCW RES.16-9960 Spring 2026",
-        "OWASP Top 10 for LLM Applications",
-        "PortSwigger Web LLM attacks"
+        "MIT OCW RES.16-9960 The Engineering Student's Guide to Effective Technical Communication (Spring 2026): Effective Presentations, Figure Design, Websites and Portfolios (video YouTube nhúng, phiếu hoạt động PDF và DOCX)",
+        "OWASP Top 10 for LLM Applications 2025 (10 trang rủi ro, CC BY-SA)",
+        "PortSwigger Web Security Academy: Web LLM attacks (lý thuyết mở; 3 lab cần tài khoản miễn phí)"
       ],
       "order": 8,
       "for_contests": [
         "RMIT Hackathon"
       ],
-      "status": "du_kien",
-      "outline_note": "Chọn 3 trong 13 trang của RES.16-9960 liên quan tới demo và thuyết trình. Mười rủi ro OWASP theo bản 2025 đang hiển thị trên trang.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K8-B01",
-          "title": "RES.16-9960: Effective Presentations",
+          "title": "RES.16-9960: Effective Presentations và bài pitch hackathon",
           "hours": 4,
           "order": 1
         },
         {
           "id": "K8-B02",
-          "title": "RES.16-9960: Figure Design",
+          "title": "RES.16-9960: Figure Design cho biểu đồ kết quả",
           "hours": 3,
           "order": 2
         },
         {
           "id": "K8-B03",
-          "title": "RES.16-9960: Websites and Portfolios",
+          "title": "RES.16-9960: Websites and Portfolios, trang dự án và README",
           "hours": 3,
           "order": 3
         },
@@ -1103,7 +1103,7 @@
         },
         {
           "id": "K8-B11",
-          "title": "Sản phẩm K8: video demo 3 phút, 10 ca thử prompt injection",
+          "title": "Sản phẩm K8: video demo 3 phút và 10 ca thử prompt injection",
           "hours": 5,
           "order": 11
         }

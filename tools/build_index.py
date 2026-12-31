@@ -123,8 +123,8 @@ PLAN = [
     L("Gemini API quickstart", 3), L("Sản phẩm K7: agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử", 5)]},
  {"id": "K8", "type": "core", "title": "Demo, thuyết trình, an toàn cho ứng dụng AI", "months": "03/2028", "hours": 40,
   "prerequisites": ["K7"], "final_project": "Video demo 3 phút, 10 ca thử prompt injection",
-  "sources": ["MIT OCW RES.16-9960 Spring 2026", "OWASP Top 10 for LLM Applications", "PortSwigger Web LLM attacks"],
-  "outline_note": "Chọn 3 trong 13 trang của RES.16-9960 liên quan tới demo và thuyết trình. Mười rủi ro OWASP theo bản 2025 đang hiển thị trên trang.",
+  "sources": ["MIT OCW RES.16-9960 The Engineering Student's Guide to Effective Technical Communication (Spring 2026): Effective Presentations, Figure Design, Websites and Portfolios (video YouTube nhúng, phiếu hoạt động PDF và DOCX)", "OWASP Top 10 for LLM Applications 2025 (10 trang rủi ro, CC BY-SA)", "PortSwigger Web Security Academy: Web LLM attacks (lý thuyết mở; 3 lab cần tài khoản miễn phí)"],
+  "outline_note": "Xét MIT trước: phần demo và thuyết trình lấy 3 trong 13 trang của RES.16-9960 (địa chỉ đúng của khoá là res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026; mã video đọc từ trang và kiểm bằng YouTube oEmbed). MIT không có khoá công khai về an toàn ứng dụng LLM nên phần an toàn dùng OWASP (bản 2025, gộp 10 rủi ro thành 5 bài) và PortSwigger (lý thuyết và 3 lab Web LLM attacks). Mọi trang đã mở ngày 31/12/2026. Lời giải là mô phỏng cục bộ (FastAPI TestClient, LLM giả theo luật, sklearn) để học cơ chế tấn công và phòng thủ trên hệ thống của chính người học.",
   "lessons": [
     L("RES.16-9960: Effective Presentations", 4), L("RES.16-9960: Figure Design", 3),
     L("RES.16-9960: Websites and Portfolios", 3), L("OWASP LLM01:2025 Prompt Injection", 4),
