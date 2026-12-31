@@ -1505,55 +1505,62 @@
       ],
       "final_project": "Báo cáo đo độ chính xác và tốc độ suy luận trước và sau tối ưu",
       "sources": [
-        "MIT 6.036",
-        "MIT 6.S191",
-        "Kaggle Learn Intermediate Machine Learning"
+        "MIT 6.5940 TinyML and Efficient Deep Learning Computing, Fall 2024 (video YouTube nhúng, slide)",
+        "MIT 6.036 Week 7 trên Open Learning Library",
+        "Kaggle Learn Intermediate Machine Learning (7 bài)",
+        "ONNX Runtime: Quantize ONNX models"
       ],
       "order": 15,
       "for_contests": [
         "Vietnamese Student HackAIthon, bảng C"
       ],
-      "status": "du_kien",
-      "outline_note": "Tên bài của Kaggle Learn Intermediate Machine Learning chưa đọc được từ trang Kaggle; dàn bài chỉ đánh số phần.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R7-B01",
-          "title": "Kaggle Learn Intermediate Machine Learning, phần 1",
-          "hours": 3,
+          "title": "Kaggle Intermediate ML, phần 1: giá trị thiếu, biến phân loại, pipeline",
+          "hours": 2.5,
           "order": 1
         },
         {
           "id": "R7-B02",
-          "title": "Kaggle Learn Intermediate Machine Learning, phần 2",
-          "hours": 3,
+          "title": "Kaggle Intermediate ML, phần 2: cross-validation, XGBoost, rò rỉ dữ liệu",
+          "hours": 2.5,
           "order": 2
         },
         {
           "id": "R7-B03",
-          "title": "Kaggle Learn Intermediate Machine Learning, phần 3",
-          "hours": 3,
+          "title": "MIT 6.036 Week 7: tối ưu huấn luyện để tăng độ chính xác",
+          "hours": 2.5,
           "order": 3
         },
         {
           "id": "R7-B04",
-          "title": "6.036 Week 7: Neural Networks II, đọc lại theo hướng tối ưu huấn luyện",
-          "hours": 3.5,
+          "title": "MIT 6.5940 Lecture 3: Pruning, cắt tỉa mạng",
+          "hours": 3,
           "order": 4
         },
         {
           "id": "R7-B05",
-          "title": "6.S191 Lecture 6: New Frontiers, đọc lại theo hướng tốc độ suy luận",
+          "title": "MIT 6.5940 Lecture 5: Quantization, lượng tử hoá",
           "hours": 3,
           "order": 5
         },
         {
           "id": "R7-B06",
-          "title": "Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận",
-          "hours": 4.5,
+          "title": "MIT 6.5940 Lecture 9 và 13: Knowledge Distillation, triển khai LLM",
+          "hours": 3,
           "order": 6
+        },
+        {
+          "id": "R7-B07",
+          "title": "Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận",
+          "hours": 4,
+          "order": 7
         }
       ],
-      "lesson_hours": 20.0
+      "lesson_hours": 20.5
     }
   ]
 }

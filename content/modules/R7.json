@@ -1,0 +1,774 @@
+{
+  "id": "R7",
+  "type": "branch",
+  "title": "Tối ưu độ chính xác và tốc độ suy luận",
+  "order": 15,
+  "months": "sau K6",
+  "hours": 20,
+  "prerequisites": [
+    "K6"
+  ],
+  "for_contests": [
+    "Vietnamese Student HackAIthon, bảng C"
+  ],
+  "goal": "Nâng điểm một mô hình theo hai trục mà cuộc thi chấm: độ chính xác (tiền xử lý đúng, không rò rỉ, huấn luyện có hệ thống) và tốc độ (cắt tỉa, lượng tử hoá, chưng cất, KV cache); luôn đo trước, đổi một yếu tố, đo lại, rồi quyết định theo ràng buộc đã nêu.",
+  "final_project": "Báo cáo đo độ chính xác và tốc độ suy luận trước và sau tối ưu cho một mô hình của bạn: đề cương có ràng buộc định trước, bộ đo lặp lại được, ít nhất hai kỹ thuật, bảng đánh đổi có p50, p95 và khoảng tin cậy, một quyết định có căn cứ.",
+  "project_rubric": [
+    "Cách đo (3 điểm): ghi rõ máy, phiên bản, số luồng, kích thước lô; bỏ phần làm nóng; có p50 và p95; người khác chạy lại được.",
+    "Độ chính xác (2 điểm): tập test không rò rỉ, không dùng để chọn; chênh lệch có khoảng tin cậy hoặc nhiều hạt giống.",
+    "Kỹ thuật (3 điểm): ít nhất hai kỹ thuật, mỗi lần đổi một yếu tố, giải thích vì sao có hoặc không có tác dụng.",
+    "Quyết định (1 điểm): theo ràng buộc viết trước khi đo và cách chấm của cuộc thi.",
+    "Trình bày (1 điểm): một bảng, một biểu đồ đánh đổi, nêu giới hạn."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 7 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó Cách đo phải từ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Vì sao nên đặt bước điền giá trị thiếu vào trong pipeline?",
+      "choices": [
+        "Để chạy được trên GPU",
+        "Để thống kê dùng để điền chỉ học từ phần huấn luyện của mỗi fold",
+        "Vì scikit-learn không cho làm cách khác",
+        "Để không cần tập validation"
+      ],
+      "answer": "Để thống kê dùng để điền chỉ học từ phần huấn luyện của mỗi fold",
+      "explanation": "Tính thống kê trên toàn bộ dữ liệu là rò rỉ từ validation sang huấn luyện."
+    },
+    {
+      "question": "Nhãn ngẫu nhiên nhưng cross-validation cho độ chính xác 0,9. Khả năng cao nhất là gì?",
+      "choices": [
+        "Đặc trưng đã được chọn trên toàn bộ dữ liệu trước khi chia fold",
+        "Mô hình rất giỏi",
+        "Dữ liệu quá nhiều",
+        "Learning rate quá nhỏ"
+      ],
+      "answer": "Đặc trưng đã được chọn trên toàn bộ dữ liệu trước khi chia fold",
+      "explanation": "Không có tín hiệu thì điểm đúng phải quanh 0,5; điểm cao là dấu hiệu rò rỉ."
+    },
+    {
+      "question": "Nhân hàm mất mát với 100 thì bước đi của Adam (bỏ qua ε) thay đổi thế nào?",
+      "choices": [
+        "Tăng 100 lần",
+        "Tăng 10 lần",
+        "Giảm 100 lần",
+        "Không đổi"
+      ],
+      "answer": "Không đổi",
+      "explanation": "Tử số và căn của mẫu số cùng nhân 100 nên tỉ số giữ nguyên."
+    },
+    {
+      "question": "Cắt tỉa rời rạc 75% trọng số nhưng thời gian chạy không giảm. Vì sao?",
+      "choices": [
+        "Vì đã quên bias",
+        "Vì mô hình tự mọc lại trọng số",
+        "Phép nhân ma trận đặc vẫn tính cả các số 0",
+        "Vì số 0 chiếm nhiều bộ nhớ hơn"
+      ],
+      "answer": "Phép nhân ma trận đặc vẫn tính cả các số 0",
+      "explanation": "Cần phần cứng hoặc thư viện hỗ trợ ma trận thưa, hoặc cắt theo cấu trúc."
+    },
+    {
+      "question": "Cắt một nửa số kênh ra của một lớp tích chập còn làm giảm phép tính ở đâu?",
+      "choices": [
+        "Ở lớp kế tiếp, vì số kênh vào giảm theo",
+        "Ở lớp đầu tiên của mạng",
+        "Không ở đâu khác",
+        "Ở hàm mất mát"
+      ],
+      "answer": "Ở lớp kế tiếp, vì số kênh vào giảm theo",
+      "explanation": "Vì vậy cắt theo cấu trúc lợi hai lần."
+    },
+    {
+      "question": "Trong công thức r ≈ S × (q − Z), Z là gì?",
+      "choices": [
+        "Trọng số lớn nhất",
+        "Số bit",
+        "Giá trị nguyên tương ứng với số thực 0",
+        "Sai số làm tròn"
+      ],
+      "answer": "Giá trị nguyên tương ứng với số thực 0",
+      "explanation": "Zero-point bảo đảm số 0 được biểu diễn chính xác."
+    },
+    {
+      "question": "Khi nào lượng tử per-channel hơn hẳn per-tensor?",
+      "choices": [
+        "Khi mọi kênh giống hệt nhau",
+        "Khi độ lớn trọng số giữa các kênh lệch nhau nhiều",
+        "Khi không có trọng số âm",
+        "Khi dùng float16"
+      ],
+      "answer": "Khi độ lớn trọng số giữa các kênh lệch nhau nhiều",
+      "explanation": "Per-tensor dùng một scale theo kênh lớn nhất nên kênh nhỏ bị làm tròn thô."
+    },
+    {
+      "question": "Trong chưng cất kiến thức, tăng nhiệt độ T có tác dụng gì?",
+      "choices": [
+        "Làm trò có nhiều tham số hơn",
+        "Làm GPU chạy nhanh hơn",
+        "Biến nhãn mềm thành nhãn cứng",
+        "Làm phân phối của thầy mềm hơn, lộ quan hệ giữa các lớp"
+      ],
+      "answer": "Làm phân phối của thầy mềm hơn, lộ quan hệ giữa các lớp",
+      "explanation": "T lớn kéo các xác suất lại gần nhau, phần nhỏ trở nên đủ lớn để học."
+    },
+    {
+      "question": "KV cache lưu gì và đổi lấy gì?",
+      "choices": [
+        "Key và value của token cũ, đổi bộ nhớ lấy thời gian",
+        "Câu trả lời cũ, đổi chính xác lấy thời gian",
+        "Trọng số mô hình, đổi đĩa lấy RAM",
+        "Gradient, đổi thời gian lấy bộ nhớ"
+      ],
+      "answer": "Key và value của token cũ, đổi bộ nhớ lấy thời gian",
+      "explanation": "Bộ nhớ cache tăng tuyến tính theo độ dài ngữ cảnh và số chuỗi phục vụ cùng lúc."
+    },
+    {
+      "question": "Báo cáo độ trễ nên có p95 bên cạnh p50 vì sao?",
+      "choices": [
+        "p95 luôn nhỏ hơn p50",
+        "p95 cho biết các lần chậm mà người dùng vẫn gặp",
+        "p50 không đo được",
+        "p95 là độ chính xác"
+      ],
+      "answer": "p95 cho biết các lần chậm mà người dùng vẫn gặp",
+      "explanation": "Trung vị che mất phần đuôi chậm; ràng buộc phục vụ thường đặt trên p95."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R7-B01",
+      "order": 1,
+      "title": "Kaggle Intermediate ML, phần 1: giá trị thiếu, biến phân loại, pipeline",
+      "hours": 2.5,
+      "objective": "Tăng độ chính xác ở chỗ rẻ nhất: xử lý đúng giá trị thiếu và biến phân loại; gói tiền xử lý và mô hình thành một pipeline để lúc huấn luyện và lúc suy luận dùng cùng một phép biến đổi.",
+      "key_points": [
+        "Ba cách xử lý giá trị thiếu: bỏ cột, điền, điền kèm cờ",
+        "Ordinal encoding cho biến có thứ tự, one-hot cho biến không",
+        "Giá trị lạ khi suy luận: handle_unknown='ignore'",
+        "Pipeline chỉ fit tiền xử lý trên tập huấn luyện",
+        "Lưu cả pipeline, không lưu riêng mô hình"
+      ],
+      "primary_source": {
+        "title": "Intermediate Machine Learning: Missing Values",
+        "provider": "Kaggle Learn, khoá Intermediate Machine Learning (7 bài, 4 giờ theo trang), miễn phí",
+        "url": "https://www.kaggle.com/code/alexisbcook/missing-values",
+        "part": "Bài 2 Missing Values (Three Approaches, Example, Conclusion); rồi bài 3 Categorical Variables và bài 4 Pipelines theo menu Course step của trang.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 bằng trình duyệt: phần Tutorial đọc được không cần đăng nhập; phần Exercise cần tài khoản Kaggle miễn phí. Trang ghi khoá này là Legacy, không còn bảo trì, nên mã mẫu có thể lệch phiên bản thư viện mới."
+      },
+      "further_reading": [
+        {
+          "title": "Kaggle Learn: Intermediate Machine Learning, danh sách bài",
+          "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+          "part": "Bài 3 Categorical Variables, bài 4 Pipelines",
+          "why": "Trang có link tutorial và exercise của cả bảy bài.",
+          "verified": true
+        },
+        {
+          "title": "scikit-learn: Pipelines and composite estimators",
+          "url": "https://scikit-learn.org/stable/modules/compose.html",
+          "part": "Mục 8.1.1 Pipeline và 8.1.4 ColumnTransformer for heterogeneous data",
+          "why": "Tài liệu chính thức, đúng với phiên bản scikit-learn hiện hành.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Kaggle: Intermediate Machine Learning, Exercise của bài 2, 3, 4",
+          "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+          "part": "Cột Exercise ở hàng Missing Values, Categorical Variables, Pipelines (cần đăng nhập)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Bộ dữ liệu giá phòng trọ có các cột: diện tích (thiếu 5%), số năm xây (thiếu 45%), quận (12 giá trị), tình trạng (kém, trung bình, tốt), mã tin (mỗi dòng một giá trị). (a) Chọn cách xử lý cho từng cột và nêu lý do. (b) Vì sao tính trung vị trên toàn bộ dữ liệu trước khi tách validation là sai? (c) Khi chạy thật xuất hiện quận mới chưa có trong tập huấn luyện thì điều gì xảy ra với one-hot encoder mặc định?",
+          "hint": "Cột thiếu nhiều có thể mang thông tin ở chính việc nó thiếu.",
+          "solution": "(a) Diện tích: điền trung vị. Số năm xây: điền kèm cờ thiếu, so với phương án bỏ cột bằng validation. Quận: one-hot. Tình trạng: ordinal vì có thứ tự. Mã tin: bỏ, không mang thông tin và gây học thuộc. (b) Trung vị khi đó chứa thông tin của tập validation, điểm đo lạc quan hơn thực tế. (c) Báo lỗi; đặt handle_unknown='ignore' thì mọi cột one-hot của quận đó bằng 0.",
+          "solution_file": "",
+          "rubric": "(a) năm cột có lý do (5 điểm). (b) đúng khái niệm rò rỉ (3 điểm). (c) 2 điểm.",
+          "tested": false
+        },
+        {
+          "id": "R7-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Sinh dữ liệu giá phòng có giá trị thiếu và biến phân loại, trong đó tập validation có một quận chưa từng gặp. So sai số tuyệt đối trung bình (MAE) của hai pipeline cùng mô hình rừng ngẫu nhiên: (1) bỏ mọi cột có giá trị thiếu và mọi cột chữ; (2) ColumnTransformer điền trung vị kèm cờ thiếu cho cột số, one-hot cho cột chữ. Kiểm pipeline (2) tốt hơn và không lỗi khi gặp quận lạ.",
+          "hint": "SimpleImputer(strategy='median', add_indicator=True); OneHotEncoder(handle_unknown='ignore').",
+          "solution": "Bước 1: sinh dữ liệu với hạt giống cố định. Bước 2: tách train và validation, đổi một phần quận ở validation thành giá trị lạ. Bước 3: hai pipeline, cùng RandomForestRegressor. Bước 4: so MAE. Bỏ cột làm mất diện tích và quận, hai yếu tố quyết định giá, nên sai số lớn hơn nhiều.",
+          "solution_file": "content/solutions/R7-B01/e2.py",
+          "rubric": "Tiền xử lý nằm trong pipeline (4 điểm). Quận lạ không gây lỗi (3 điểm). So sánh công bằng cùng mô hình (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chứng minh lỗi 'lệch giữa huấn luyện và suy luận' (training-serving skew). Huấn luyện một mô hình với StandardScaler. Ở phía phục vụ, thử hai cách: (1) nạp lại cả pipeline từ tệp joblib; (2) chỉ nạp mô hình rồi chuẩn hoá lại lô dữ liệu mới bằng trung bình của chính lô đó. Với một lô lệch phân bố (chỉ toàn khách lớn tuổi), đo độ chính xác của hai cách và chỉ ra cách (2) sai mà không báo lỗi.",
+          "hint": "Lô mới lệch phân bố: chọn các dòng có đặc trưng quan trọng nằm ở một phía.",
+          "solution": "Bước 1: huấn luyện pipeline, lưu joblib. Bước 2: lấy lô chỉ gồm các dòng có đặc trưng thứ nhất lớn. Bước 3: cách (1) dùng trung bình đã học, độ chính xác giữ nguyên. Bước 4: cách (2) kéo lô về trung bình 0 nên mô hình tưởng khách lớn tuổi là khách trung bình, độ chính xác giảm mạnh. Chỉ nạp tệp joblib do chính mình tạo: joblib có thể chạy mã khi nạp.",
+          "solution_file": "content/solutions/R7-B01/e3.py",
+          "rubric": "Tái hiện được lỗi bằng số (5 điểm). Lưu và nạp cả pipeline (3 điểm). Nêu rủi ro khi nạp tệp joblib lạ (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào nên thêm cờ 'giá trị này từng bị thiếu'?",
+        "Vì sao phải lưu cả pipeline?",
+        "Điều gì xảy ra khi suy luận gặp giá trị phân loại lạ?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R7-B02",
+      "order": 2,
+      "title": "Kaggle Intermediate ML, phần 2: cross-validation, XGBoost, rò rỉ dữ liệu",
+      "hours": 2.5,
+      "objective": "Đo đúng trước khi tối ưu: dùng cross-validation khi dữ liệu ít, phát hiện rò rỉ dữ liệu làm điểm số đẹp giả, và chọn số cây của gradient boosting theo cả độ chính xác lẫn thời gian suy luận.",
+      "key_points": [
+        "Cross-validation cho ước lượng ổn định hơn một lần tách",
+        "Boosting thêm từng cây để sửa lỗi phần còn lại",
+        "Early stopping chọn số cây theo tập validation",
+        "Rò rỉ: dùng thông tin không có lúc dự đoán thật",
+        "Mọi bước học từ dữ liệu phải nằm trong từng fold"
+      ],
+      "primary_source": {
+        "title": "Intermediate Machine Learning: Cross-Validation",
+        "provider": "Kaggle Learn, khoá Intermediate Machine Learning (7 bài, 4 giờ theo trang), miễn phí",
+        "url": "https://www.kaggle.com/code/alexisbcook/cross-validation",
+        "part": "Bài 5 Cross-Validation; rồi bài 6 XGBoost và bài 7 Data Leakage theo menu Course step của trang.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 bằng trình duyệt: phần Tutorial đọc được không cần đăng nhập; phần Exercise cần tài khoản Kaggle miễn phí. Trang ghi khoá này là Legacy, không còn bảo trì, nên mã mẫu có thể lệch phiên bản thư viện mới."
+      },
+      "further_reading": [
+        {
+          "title": "scikit-learn: Common pitfalls and recommended practices",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+          "part": "Mục 12.1 Inconsistent preprocessing và 12.2 Data leakage",
+          "why": "Ví dụ chính thức về rò rỉ khi chọn đặc trưng, cùng ý với bài tập 2.",
+          "verified": true
+        },
+        {
+          "title": "Kaggle Learn: Intermediate Machine Learning, danh sách bài",
+          "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+          "part": "Bài 6 XGBoost, bài 7 Data Leakage",
+          "why": "Link tutorial và exercise của hai bài còn lại.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Kaggle: Intermediate Machine Learning, Exercise của bài 5, 6, 7",
+          "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+          "part": "Cột Exercise ở hàng Cross-Validation, XGBoost, Data Leakage (cần đăng nhập)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Mỗi tình huống có rò rỉ không, vì sao, sửa thế nào? (a) Dự đoán khách có trả nợ không, đặc trưng gồm 'số lần bị gọi nhắc nợ'. (b) Dự báo điện tiêu thụ ngày mai, tách train và validation bằng xáo trộn ngẫu nhiên. (c) Phân loại ảnh X-quang, một bệnh nhân có nhiều ảnh nằm ở cả hai tập. (d) Chuẩn hoá đặc trưng bằng pipeline bên trong từng fold.",
+          "hint": "Hỏi: tại thời điểm dự đoán thật, thông tin này đã có chưa?",
+          "solution": "(a) Có, rò rỉ mục tiêu: việc nhắc nợ chỉ xảy ra sau khi khách chậm trả; bỏ đặc trưng đó hoặc chỉ dùng số liệu trước ngày vay. (b) Có: mô hình thấy tương lai để đoán quá khứ; tách theo thời gian. (c) Có: mô hình nhận ra bệnh nhân; tách theo bệnh nhân (GroupKFold). (d) Không.",
+          "solution_file": "",
+          "rubric": "(a), (b), (c) đúng loại rò rỉ và cách sửa (3 điểm mỗi câu). (d) 1 điểm.",
+          "tested": false
+        },
+        {
+          "id": "R7-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Tạo dữ liệu nhiễu thuần tuý: 100 mẫu, 5000 đặc trưng ngẫu nhiên, nhãn ngẫu nhiên. Đo độ chính xác 5-fold của hai cách: (1) chọn 20 đặc trưng tương quan cao nhất trên toàn bộ dữ liệu rồi mới cross-validation; (2) đặt bước chọn đặc trưng trong pipeline. Nhãn là ngẫu nhiên nên kết quả đúng phải quanh 0,5. Lặp 10 hạt giống và so trung bình.",
+          "hint": "SelectKBest(f_classif, k=20). Cách (2): make_pipeline(SelectKBest(...), LogisticRegression()).",
+          "solution": "Bước 1: sinh X, y ngẫu nhiên. Bước 2: cách (1) đã nhìn nhãn của mọi fold khi chọn đặc trưng nên điểm rất cao dù không có tín hiệu. Bước 3: cách (2) chọn lại ở từng fold, điểm quanh 0,5. Bước 4: trung bình trên 10 hạt giống.",
+          "solution_file": "content/solutions/R7-B02/e2.py",
+          "rubric": "Tái hiện điểm số giả (4 điểm). Pipeline đúng (4 điểm). Lặp nhiều hạt giống (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chọn số cây cho mô hình gradient boosting khi điểm thi tính cả tốc độ. Huấn luyện GradientBoostingRegressor với 600 cây, dùng staged_predict để lấy MAE trên validation theo số cây. Tìm số cây tốt nhất, rồi tìm số cây nhỏ nhất có MAE không tệ hơn quá 2% so với tốt nhất. Huấn luyện lại bản nhỏ và đo thời gian suy luận của hai bản (lấy trung vị của nhiều lần đo). Báo cáo đánh đổi trên tập test chưa dùng lần nào.",
+          "hint": "staged_predict trả về dự đoán sau từng cây nên không phải huấn luyện lại nhiều lần.",
+          "solution": "Bước 1: tách train, validation, test. Bước 2: đường cong MAE theo số cây. Bước 3: áp ngưỡng 2%. Bước 4: đo thời gian bằng perf_counter, bỏ vài lần đầu, lấy trung vị. Bước 5: đánh giá trên test. Số mili giây tuỳ máy, nên phần kiểm tự động chỉ dựa trên số cây và MAE. XGBoost làm tương tự với early_stopping_rounds và iteration_range.",
+          "solution_file": "content/solutions/R7-B02/e3.py",
+          "rubric": "Chọn bằng validation, báo cáo bằng test (4 điểm). Ngưỡng đánh đổi rõ (3 điểm). Cách đo thời gian hợp lý (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Rò rỉ dữ liệu là gì, cho một ví dụ của bạn?",
+        "Vì sao chọn đặc trưng phải nằm trong từng fold?",
+        "Chọn số cây thế nào khi bài thi tính cả thời gian?"
+      ],
+      "prerequisite_lessons": [
+        "R7-B01"
+      ]
+    },
+    {
+      "id": "R7-B03",
+      "order": 3,
+      "title": "MIT 6.036 Week 7: tối ưu huấn luyện để tăng độ chính xác",
+      "hours": 2.5,
+      "objective": "Đọc lại tuần 7 của 6.036 theo hướng thực dụng: chọn bộ tối ưu và learning rate có hệ thống, dùng dropout, weight decay, early stopping khi dữ liệu ít, và so sánh bằng nhiều hạt giống thay vì một lần chạy may rủi.",
+      "key_points": [
+        "Momentum lấy trung bình trượt của gradient",
+        "Adam chia bước theo độ lớn gradient gần đây",
+        "Learning rate là siêu tham số cần thử đầu tiên",
+        "Dropout, weight decay, early stopping giảm overfitting",
+        "So sánh trên nhiều hạt giống, báo cáo trung bình và độ lệch"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 7: Making NN's Work",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
+        "youtube_id": "S4l7XuMVxwA",
+        "part": "Xem lại các video về batch gradient descent, momentum, Adam, dropout và batch normalization trong mục Making NN's Work. Đã học lần đầu ở bài K5-B15; lần này ghi ra quy trình thử siêu tham số của bạn.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Trang được mở và kiểm ở bài K5-B15 ngày 31/12/2026: xem được không cần đăng nhập; phần Exercises, Homework cần tài khoản miễn phí."
+      },
+      "further_reading": [
+        {
+          "title": "MIT 6.390 notes, Chapter 6: Neural Networks",
+          "url": "https://introml.mit.edu/notes/neural_networks.html",
+          "part": "Mục 6.7 Optimizing neural network parameters và 6.8 Regularization",
+          "why": "Công thức của từng kỹ thuật, bản ghi chú mới hơn của cùng khoá.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.390 notes, Appendix B: Optimizing Neural Networks",
+          "url": "https://introml.mit.edu/notes/neural_network_appendix.html",
+          "part": "Mục B.1 Momentum and adaptive learning rates",
+          "why": "Suy ra Adam từng bước để đối chiếu với bài tập 1.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 7: Making NN's Work",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
+          "part": "Các câu hỏi xen giữa video; phần Homework cần tài khoản miễn phí"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B03-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Một tham số w = 1, hàm mất mát L(w) = w². Dùng Adam với learning rate 0,1, β1 = 0,9, β2 = 0,999, ε bỏ qua. (a) Tính tay hai bước đầu của w. (b) Làm lại với L(w) = 100·w². (c) So sánh hai kết quả và giải thích. (d) SGD với cùng learning rate 0,1 cho hai hàm này sẽ ra sao?",
+          "hint": "Sau hiệu chỉnh độ lệch ở bước 1: m̂ = g và v̂ = g², nên bước đi bằng learning rate nhân dấu của g.",
+          "solution": "(a) Bước 1: g = 2, m̂ = 2, v̂ = 4, w = 1 − 0,1 = 0,9. Bước 2: g = 1,8; m = 0,9·0,2 + 0,1·1,8 = 0,36, m̂ = 0,36/0,19 = 1,8947; v = 0,999·0,004 + 0,001·3,24 = 0,007236, v̂ = 0,007236/0,001999 = 3,6198; w = 0,9 − 0,1·1,8947/1,9026 = 0,8004. (b) Giống hệt: 0,9 rồi 0,8004. (c) Nhân hàm mất mát với hằng số thì m̂ và căn của v̂ cùng nhân lên, tỉ số không đổi, nên Adam ít nhạy với tỉ lệ của gradient. (d) L = w²: w = 1 − 0,1·2 = 0,8, hội tụ. L = 100w²: w = 1 − 0,1·200 = −19, phân kỳ.",
+          "solution_file": "content/solutions/R7-B03/e1.py",
+          "rubric": "(a) đúng hai bước (4 điểm). (b), (c) 3 điểm. (d) 3 điểm.",
+          "tested": true
+        },
+        {
+          "id": "R7-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm thử learning rate cho SGD, SGD có momentum và Adam trên bộ chữ số viết tay có sẵn trong scikit-learn, cùng một mạng nhỏ, cùng số epoch. Mỗi cấu hình chạy 3 hạt giống, báo cáo trung bình độ chính xác validation. In bảng 3 bộ tối ưu × 4 learning rate, rút ra: learning rate sai làm hỏng cả bộ tối ưu tốt, và mỗi bộ tối ưu có vùng learning rate riêng.",
+          "hint": "Dùng torch.manual_seed cho từng hạt giống. Không nhìn tập test khi chọn.",
+          "solution": "Bước 1: tách train và validation cố định. Bước 2: hàm huấn luyện trả về độ chính xác. Bước 3: lưới 3 × 4 × 3 lần chạy. Bước 4: in bảng, chọn ô tốt nhất của mỗi hàng. Kết quả: SGD thường cần learning rate lớn hơn Adam khoảng một đến hai bậc; Adam ở learning rate quá lớn kém hẳn.",
+          "solution_file": "content/solutions/R7-B03/e2.py",
+          "rubric": "Lưới thử có hệ thống (4 điểm). Trung bình nhiều hạt giống (3 điểm). Kết luận khớp số liệu (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Dữ liệu ít: chỉ 200 ảnh chữ số để huấn luyện. So bốn cấu hình của cùng một mạng rộng: không điều chuẩn; weight decay; dropout; tăng cường dữ liệu bằng dịch ảnh một điểm ảnh. Mỗi cấu hình 5 hạt giống. Trước khi chạy, ghi dự đoán của bạn. Báo cáo trung bình và độ lệch chuẩn, rồi nói cấu hình nào khác mốc so sánh thật, cấu hình nào chưa đủ bằng chứng, và dự đoán của bạn sai ở đâu.",
+          "hint": "Dịch ảnh: thêm viền 0 rồi cắt lại khung 8 × 8 lệch một ô. So hiệu trung bình với độ lệch chuẩn. Tự hỏi: ảnh trong bộ này đã được căn giữa chưa?",
+          "solution": "Bước 1: cố định 200 mẫu huấn luyện, phần còn lại để đánh giá. Bước 2: thêm từng kỹ thuật, giữ nguyên mọi thứ khác. Bước 3: 5 hạt giống. Bước 4: đọc kết quả. Weight decay và dropout chênh ít hơn độ nhiễu: chưa đủ bằng chứng. Tăng cường bằng dịch ảnh lại làm kém đi rõ rệt (khoảng 2,5 điểm phần trăm): chữ số ở đây đã căn giữa trong khung 8 × 8, dịch một ô tạo ra ảnh không có trong tập test và làm mất nét ở mép. Bài học: tăng cường dữ liệu chỉ giúp khi mô phỏng đúng biến thiên của dữ liệu thật, và phải đo.",
+          "solution_file": "content/solutions/R7-B03/e3.py",
+          "rubric": "Bốn cấu hình chỉ khác một yếu tố (4 điểm). Trung bình và độ lệch chuẩn (3 điểm). Kết luận không nói quá (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao nhân hàm mất mát với 100 không đổi bước đi của Adam?",
+        "Bạn thử siêu tham số nào trước?",
+        "Khi nào mức tăng 0,3% là chưa đủ bằng chứng?"
+      ],
+      "prerequisite_lessons": [
+        "R7-B02"
+      ]
+    },
+    {
+      "id": "R7-B04",
+      "order": 4,
+      "title": "MIT 6.5940 Lecture 3: Pruning, cắt tỉa mạng",
+      "hours": 3,
+      "objective": "Làm mô hình nhỏ đi bằng cách bỏ bớt trọng số: phân biệt cắt tỉa rời rạc và cắt tỉa theo cấu trúc, tính được số tham số và số phép nhân còn lại, tinh chỉnh lại sau khi cắt, và biết vì sao nhiều số 0 chưa chắc đã chạy nhanh hơn.",
+      "key_points": [
+        "Cắt tỉa theo độ lớn: bỏ trọng số gần 0",
+        "Cắt rời rạc giữ độ chính xác tốt nhưng cần phần cứng hỗ trợ",
+        "Cắt theo cấu trúc bỏ hẳn nơ-ron, chạy nhanh ngay",
+        "Tinh chỉnh lại sau khi cắt để lấy lại độ chính xác",
+        "MAC đếm phép nhân cộng, không phải thời gian thật"
+      ],
+      "primary_source": {
+        "title": "6.5940 Lecture 3: Pruning and Sparsity (Part I)",
+        "provider": "MIT 6.5940 TinyML and Efficient Deep Learning Computing (Fall 2024, Song Han), trang khoá học công khai",
+        "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+        "youtube_id": "EjsB0WgIfUM",
+        "part": "Video và slide Lecture 3; xem thêm Lecture 4 (Part II) phần chọn tỉ lệ cắt cho từng lớp và fine-tuning. Lab 1 trên trang là bài thực hành cắt tỉa.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang khoá có lịch học, slide PDF và video YouTube cho từng lecture, xem không cần tài khoản. Trang ghi bản quyền MIT Han Lab, không ghi giấy phép mở, nên chỉ dẫn link."
+      },
+      "further_reading": [
+        {
+          "title": "PyTorch: Pruning Tutorial",
+          "url": "https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html",
+          "part": "Toàn bộ trang",
+          "why": "Công cụ torch.nn.utils.prune: mặt nạ, cắt toàn cục, cắt theo cấu trúc.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.S191 Lecture 6: New Frontiers",
+          "url": "https://introtodeeplearning.com/2026/index.html",
+          "part": "Phần giới hạn của học sâu hiện nay",
+          "why": "Bối cảnh: vì sao mô hình ngày càng lớn và nhu cầu thu nhỏ (đã học ở K6-B12).",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.5940 Lab 1: Pruning",
+          "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+          "part": "Link Colab ở cột Logistics, hàng Lecture 4 (cần tài khoản Google để chạy)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B04-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Lớp tích chập có 64 kênh vào, 128 kênh ra, bộ lọc 3 × 3, không bias, đầu ra 28 × 28. (a) Tính số tham số và số MAC. (b) Cắt rời rạc 75% trọng số: còn bao nhiêu tham số khác 0? Trên GPU thông thường có nhanh hơn 4 lần không? (c) Cắt theo cấu trúc bỏ một nửa kênh ra của lớp này; lớp kế tiếp (128 vào, 256 ra, 3 × 3, đầu ra 14 × 14) giảm bao nhiêu MAC?",
+          "hint": "Tham số = kênh vào × kênh ra × 3 × 3. MAC = tham số × số vị trí đầu ra.",
+          "solution": "(a) Tham số: 64 · 128 · 9 = 73.728. MAC: 73.728 · 784 = 57.802.752. (b) Còn 18.432. Không: phép nhân ma trận đặc vẫn nhân cả số 0; cần định dạng thưa và phần cứng hoặc thư viện hỗ trợ. (c) Lớp kế tiếp ban đầu: 128 · 256 · 9 · 196 = 57.802.752 MAC; còn 64 kênh vào nên giảm một nửa, còn 28.901.376. Bỏ kênh lợi hai lần, ở lớp này và lớp sau.",
+          "solution_file": "content/solutions/R7-B04/e1.py",
+          "rubric": "(a) 3 điểm. (b) 3 điểm. (c) 4 điểm.",
+          "tested": true
+        },
+        {
+          "id": "R7-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cắt tỉa theo độ lớn trên mạng phân loại chữ số: huấn luyện mạng gốc, rồi với các tỉ lệ 50%, 80%, 90%, 95%, đặt về 0 những trọng số nhỏ nhất tính trên toàn mạng. Đo độ chính xác ngay sau khi cắt và sau khi tinh chỉnh thêm vài epoch với mặt nạ giữ nguyên. In bảng và chỉ ra tỉ lệ cắt lớn nhất mà độ chính xác sau tinh chỉnh giảm không quá 1 điểm phần trăm.",
+          "hint": "Mặt nạ: |w| > ngưỡng, ngưỡng là phân vị của mọi trọng số. Sau mỗi bước cập nhật nhân lại với mặt nạ.",
+          "solution": "Bước 1: huấn luyện mạng gốc. Bước 2: tính ngưỡng toàn cục, tạo mặt nạ cho ma trận trọng số (không cắt bias). Bước 3: đo ngay. Bước 4: tinh chỉnh, áp mặt nạ sau mỗi bước. Bước 5: lập bảng. Cắt mạnh làm độ chính xác rơi hẳn, tinh chỉnh lấy lại phần lớn.",
+          "solution_file": "content/solutions/R7-B04/e2.py",
+          "rubric": "Mặt nạ giữ đúng sau tinh chỉnh (4 điểm). Bảng trước và sau tinh chỉnh (3 điểm). Chọn tỉ lệ theo ngưỡng nêu trước (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cắt theo cấu trúc: bỏ hẳn nơ-ron ít quan trọng ở lớp ẩn rồi dựng mạng nhỏ thật sự (ma trận nhỏ hơn, không phải ma trận có nhiều số 0). Giữ 25% nơ-ron có chuẩn trọng số ra lớn nhất, chép trọng số sang mạng mới, tinh chỉnh. So số tham số, MAC, độ chính xác, và thời gian suy luận với bản cắt rời rạc cùng tỉ lệ. Kết luận bản nào nhanh hơn thật và vì sao.",
+          "hint": "Lớp 1 giữ các hàng được chọn, lớp 2 giữ các cột tương ứng.",
+          "solution": "Bước 1: huấn luyện mạng 64-512-10. Bước 2: điểm của nơ-ron j là chuẩn hàng j của W1 nhân chuẩn cột j của W2. Bước 3: dựng mạng 64-128-10 từ các chỉ số giữ lại, tinh chỉnh. Bước 4: bản rời rạc chỉ nhân mặt nạ nên kích thước ma trận không đổi. Bước 5: đo thời gian bằng trung vị; bản cấu trúc có MAC bằng một phần tư nên nhanh hơn, bản rời rạc gần như không đổi. Bản rời rạc ở đây chưa tinh chỉnh nên chỉ dùng để so thời gian, không so độ chính xác. Số đo tuỳ máy nên phần kiểm tự động dựa trên kích thước và độ chính xác.",
+          "solution_file": "content/solutions/R7-B04/e3.py",
+          "rubric": "Dựng mạng nhỏ đúng chỉ số (4 điểm). Bảng bốn số đo (4 điểm). Kết luận về thời gian có giải thích (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao ma trận 75% số 0 chưa chắc chạy nhanh hơn?",
+        "Cắt theo cấu trúc lợi thêm ở lớp nào?",
+        "Sau khi cắt cần làm gì để lấy lại độ chính xác?"
+      ],
+      "prerequisite_lessons": [
+        "R7-B03"
+      ]
+    },
+    {
+      "id": "R7-B05",
+      "order": 5,
+      "title": "MIT 6.5940 Lecture 5: Quantization, lượng tử hoá",
+      "hours": 3,
+      "objective": "Đổi trọng số từ số thực 32 bit sang số nguyên 8 bit: tính được scale và zero-point, biết khi nào lượng tử theo kênh cần thiết, và lượng tử hoá một mô hình thật bằng ONNX Runtime rồi đo lại kích thước, độ chính xác, độ trễ.",
+      "key_points": [
+        "Lượng tử tuyến tính: r ≈ S × (q − Z)",
+        "int8 giảm bốn lần kích thước so với float32",
+        "Per-channel giữ chính xác khi các kênh lệch nhau nhiều",
+        "Dynamic hợp transformer và RNN, static hợp CNN",
+        "Luôn đo lại độ chính xác sau khi lượng tử hoá"
+      ],
+      "primary_source": {
+        "title": "6.5940 Lecture 5: Quantization (Part I)",
+        "provider": "MIT 6.5940 TinyML and Efficient Deep Learning Computing (Fall 2024, Song Han), trang khoá học công khai",
+        "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+        "youtube_id": "ymAzUz3qlIA",
+        "part": "Video và slide Lecture 5, phần K-means-based quantization xem lướt, phần Linear quantization học kỹ; xem thêm Lecture 6 (Part II) phần per-channel và post-training quantization. Lab 2 là bài thực hành.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang khoá có lịch học, slide PDF và video YouTube cho từng lecture, xem không cần tài khoản. Trang ghi bản quyền MIT Han Lab, không ghi giấy phép mở, nên chỉ dẫn link. Tên video kiểm bằng YouTube oEmbed."
+      },
+      "further_reading": [
+        {
+          "title": "ONNX Runtime: Quantize ONNX models",
+          "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+          "part": "Phần dynamic và static quantization, khuyến nghị chọn phương pháp",
+          "why": "Công cụ dùng ở bài tập 3 và cho sản phẩm.",
+          "verified": true
+        },
+        {
+          "title": "6.5940 Lecture 6: Quantization (Part II)",
+          "url": "https://youtu.be/wrcgWm_nUeE",
+          "part": "Phần quantization granularity và post-training quantization",
+          "why": "Giải thích per-channel, đúng hiện tượng bạn tái hiện ở bài tập 2.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.5940 Lab 2: Quantization",
+          "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+          "part": "Link Colab ở cột Logistics, hàng Lecture 7 (cần tài khoản Google để chạy)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B05-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Trọng số nằm trong khoảng [−1,0; 3,0]. Lượng tử tuyến tính không đối xứng sang int8, q từ −128 đến 127. (a) Tính scale S và zero-point Z (làm tròn). (b) Lượng tử hoá r = 0; 1,0; 2,5 rồi giải lượng tử, tính sai số. (c) r = 3,4 thì sao? (d) Mô hình 7 tỉ tham số chiếm bao nhiêu GB ở float16, int8, int4? Bản nào vừa RTX 5070 12 GB khi cần chừa khoảng 2 GB cho KV cache và phần khác?",
+          "hint": "S = (r_max − r_min)/(q_max − q_min); Z = round(q_min − r_min/S).",
+          "solution": "(a) S = 4/255 = 0,015686; Z = round(−128 + 63,75) = −64. (b) r = 0: q = −64, giải ra 0, sai số 0. r = 1,0: q = round(63,75) − 64 = 0, giải ra 1,00392, sai số 0,0039. r = 2,5: 2,5/S = 159,375, q = 159 − 64 = 95, giải ra 2,49412, sai số −0,0059. Mọi sai số không quá S/2 = 0,0078. (c) Ngoài khoảng nên bị cắt ở 127, giải ra (127 + 64)·S = 2,996: sai số lớn 0,404. (d) 14 GB, 7 GB, 3,5 GB (tính 1 GB = 10⁹ byte, chỉ trọng số). int8 và int4 vừa; float16 không vừa.",
+          "solution_file": "content/solutions/R7-B05/e1.py",
+          "rubric": "(a) 3 điểm. (b) 3 điểm. (c) 1 điểm. (d) 3 điểm.",
+          "tested": true
+        },
+        {
+          "id": "R7-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài lượng tử hoá int8 đối xứng cho trọng số của một mạng nhỏ bằng NumPy, hai kiểu: một scale cho cả ma trận (per-tensor) và một scale cho từng hàng (per-channel). Để thấy khác biệt, nhân 50 lần trọng số vào của vài nơ-ron ẩn và chia 50 ở trọng số ra tương ứng: mạng vẫn cho cùng kết quả nhưng các hàng lệch tỉ lệ. So độ chính xác của float32, per-tensor và per-channel ở 8 bit và 4 bit.",
+          "hint": "ReLU(c·x) = c·ReLU(x) với c > 0 nên phép nhân và chia bù nhau.",
+          "solution": "Bước 1: huấn luyện mạng bằng MLPClassifier, lấy trọng số. Bước 2: đổi tỉ lệ vài nơ-ron, kiểm kết quả không đổi. Bước 3: hàm lượng tử rồi giải lượng tử với scale = max|w|/(2^(b−1) − 1). Bước 4: lập bảng. Với per-tensor, các hàng bị nhân 50 quyết định scale nên hàng nhỏ bị làm tròn thô. Ở 8 bit mức giảm còn nhỏ (khoảng 1 điểm phần trăm), ở 4 bit bản per-tensor rơi về mức đoán bừa trong khi per-channel vẫn dùng được.",
+          "solution_file": "content/solutions/R7-B05/e2.py",
+          "rubric": "Phép đổi tỉ lệ giữ nguyên kết quả (3 điểm). Hai kiểu lượng tử đúng công thức (4 điểm). Bảng và giải thích (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Lượng tử hoá một mô hình PyTorch thật: huấn luyện, xuất ra ONNX, chạy quantize_dynamic của ONNX Runtime, rồi so ba thứ giữa bản float32 và int8: kích thước tệp, độ chính xác, độ trễ p50 và p95 với lô một mẫu. Kiểm trước rằng bản ONNX float32 cho cùng kết quả với PyTorch. Viết một câu kết luận có nên dùng bản int8 cho bài này không.",
+          "hint": "pip install onnx onnxruntime onnxscript. Khi xuất, khai báo chiều lô là động.",
+          "solution": "Bước 1: huấn luyện mạng rộng để thấy khác biệt kích thước. Bước 2: torch.onnx.export và so đầu ra với PyTorch. Bước 3: quantize_dynamic. Bước 4: đo độ trễ từng mẫu, bỏ phần làm nóng. Bước 5: kết luận theo số đo trên máy của bạn: tệp nhỏ đi gần bốn lần; tốc độ có thể tăng hoặc giảm tuỳ CPU và kích thước ma trận, nên phải đo chứ không đoán.",
+          "solution_file": "content/solutions/R7-B05/e3.py",
+          "rubric": "Kiểm tương đương trước khi lượng tử (3 điểm). Ba số đo đúng cách (4 điểm). Kết luận dựa trên số đo (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Scale và zero-point được tính từ đâu?",
+        "Khi nào per-tensor làm hỏng độ chính xác?",
+        "Vì sao phải đo độ trễ thay vì tin rằng int8 luôn nhanh hơn?"
+      ],
+      "prerequisite_lessons": [
+        "R7-B04"
+      ]
+    },
+    {
+      "id": "R7-B06",
+      "order": 6,
+      "title": "MIT 6.5940 Lecture 9 và 13: Knowledge Distillation, triển khai LLM",
+      "hours": 3,
+      "objective": "Dạy mô hình nhỏ bằng mô hình lớn, và hiểu ba yếu tố quyết định tốc độ của LLM khi phục vụ: KV cache, gộp lô và bộ nhớ; tính được bộ nhớ cache cho cấu hình của mình trước khi thuê hoặc mượn máy.",
+      "key_points": [
+        "Nhãn mềm của thầy chứa quan hệ giữa các lớp",
+        "Nhiệt độ T cao làm phân phối mềm hơn",
+        "KV cache tránh tính lại key và value của token cũ",
+        "Bộ nhớ cache tăng tuyến tính theo độ dài ngữ cảnh",
+        "Gộp lô tăng thông lượng nhưng có thể tăng độ trễ"
+      ],
+      "primary_source": {
+        "title": "6.5940 Lecture 9: Knowledge Distillation",
+        "provider": "MIT 6.5940 TinyML and Efficient Deep Learning Computing (Fall 2024, Song Han), trang khoá học công khai",
+        "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+        "youtube_id": "Ubj3QXv4rjw",
+        "part": "Video và slide Lecture 9; rồi Lecture 13 (LLM Deployment Techniques), video và slide ở cùng trang, chú ý phần lượng tử hoá và phục vụ LLM.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang khoá có lịch học, slide PDF và video YouTube cho từng lecture, xem không cần tài khoản. Trang ghi bản quyền MIT Han Lab, không ghi giấy phép mở, nên chỉ dẫn link. Tên hai video kiểm bằng YouTube oEmbed."
+      },
+      "further_reading": [
+        {
+          "title": "PyTorch: Knowledge Distillation Tutorial",
+          "url": "https://docs.pytorch.org/tutorials/beginner/knowledge_distillation_tutorial.html",
+          "part": "Phần dùng nhãn mềm với nhiệt độ",
+          "why": "Mã mẫu chính thức để đối chiếu với bài tập 2.",
+          "verified": true
+        },
+        {
+          "title": "Hugging Face Transformers: How caching works",
+          "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
+          "part": "Toàn bộ trang",
+          "why": "Cách KV cache được cài trong thư viện bạn dùng ở K7.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.5940 Lab 4: LLM compression",
+          "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+          "part": "Link Colab ở cột Logistics, hàng Lecture 13 (cần tài khoản Google và GPU)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B06-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "(a) Thầy cho logit [4, 2, 0] cho ba lớp mèo, chó, xe. Tính softmax với T = 1 và T = 4. Con số nào cho trò biết 'chó giống mèo hơn xe'? (b) Mô hình 32 lớp, mỗi lớp 32 đầu attention, mỗi đầu 128 chiều, float16. Tính bộ nhớ KV cache cho một chuỗi 4096 token. (c) Phục vụ 8 người cùng lúc với cấu hình đó cần bao nhiêu? (d) Nêu một cách giảm.",
+          "hint": "KV cache = 2 × số lớp × số đầu × chiều mỗi đầu × số token × số byte.",
+          "solution": "(a) T = 1: [0,867; 0,117; 0,016]. T = 4: [0,506; 0,307; 0,186]. Tỉ lệ chó so với xe cho biết quan hệ giữa các lớp; T cao làm phần nhỏ đủ lớn để trò học. (b) 2 · 32 · 32 · 128 · 4096 · 2 byte = 2.147.483.648 byte = 2 GiB. (c) 16 GiB, chưa kể trọng số. (d) Dùng ít đầu key-value hơn (grouped-query attention), rút ngắn ngữ cảnh, lượng tử hoá cache.",
+          "solution_file": "content/solutions/R7-B06/e1.py",
+          "rubric": "(a) hai phân phối và ý nghĩa (4 điểm). (b) 3 điểm. (c) 1 điểm. (d) 2 điểm.",
+          "tested": true
+        },
+        {
+          "id": "R7-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Chưng cất kiến thức khi nhãn khan hiếm: chỉ 80 ảnh chữ số có nhãn, còn khoảng 1300 ảnh không nhãn. Thầy là mô hình đã học trên nhiều dữ liệu có nhãn (đóng vai mô hình lớn có sẵn). Trò là mạng rất nhỏ. So trò học từ 80 nhãn thật với trò học từ nhãn mềm của thầy trên ảnh không nhãn, 5 hạt giống. Báo cáo số tham số của thầy và trò.",
+          "hint": "Mất mát chưng cất: KL giữa softmax(logit trò/T) và softmax(logit thầy/T), nhân T².",
+          "solution": "Bước 1: chia dữ liệu: phần cho thầy, 80 mẫu có nhãn cho trò, phần không nhãn, phần test. Bước 2: huấn luyện thầy. Bước 3: trò A học cross-entropy trên 80 mẫu. Bước 4: trò B học KL với T = 3 trên ảnh không nhãn. Bước 5: so trung bình. Trò B tốt hơn vì thầy gán nhãn cho nhiều dữ liệu hơn; hãy kiểm điều khoản của mô hình thầy khi thầy là API thương mại.",
+          "solution_file": "content/solutions/R7-B06/e2.py",
+          "rubric": "Chia dữ liệu không rò rỉ sang test (3 điểm). Mất mát đúng công thức (4 điểm). Nhiều hạt giống và kết luận (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B06-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài attention một đầu có mặt nạ nhân quả bằng NumPy và sinh 64 token theo hai cách: tính lại toàn bộ chuỗi ở mỗi bước, và dùng KV cache chỉ tính token mới. Kiểm hai cách cho kết quả giống nhau từng số. Đếm số lần nhân ma trận chiếu cho token và số cặp query-key được tính ở mỗi cách, đối chiếu với công thức. Giải thích vì sao vẫn chậm dần khi ngữ cảnh dài dù có cache.",
+          "hint": "Không cache: bước t chiếu t token và tính t² cặp. Có cache: chiếu 1 token và tính t cặp.",
+          "solution": "Bước 1: ma trận Wq, Wk, Wv, Wo ngẫu nhiên; token kế tiếp là hàm xác định của đầu ra cuối. Bước 2: bản không cache. Bước 3: bản có cache, nối thêm k và v. Bước 4: so kết quả. Bước 5: đếm. Tổng số token phải chiếu: n(n+1)/2 so với n; tổng số cặp: n(n+1)(2n+1)/6 so với n(n+1)/2. Có cache thì mỗi bước vẫn nhìn lại t token cũ nên chi phí mỗi bước tăng tuyến tính.",
+          "solution_file": "content/solutions/R7-B06/e3.py",
+          "rubric": "Hai cách cho kết quả trùng khớp (4 điểm). Đếm khớp công thức (4 điểm). Giải thích (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Nhãn mềm cho trò biết thêm điều gì so với nhãn cứng?",
+        "KV cache tiết kiệm phép tính nào và tốn gì?",
+        "Tính bộ nhớ cache cho mô hình bạn định dùng?"
+      ],
+      "prerequisite_lessons": [
+        "R7-B05"
+      ]
+    },
+    {
+      "id": "R7-B07",
+      "order": 7,
+      "title": "Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận",
+      "hours": 4,
+      "objective": "Lập báo cáo trước và sau tối ưu cho một mô hình của bạn (từ K5 hoặc K6): cách đo lặp lại được, ít nhất hai kỹ thuật tối ưu, bảng đánh đổi và một quyết định có căn cứ theo cách chấm của cuộc thi.",
+      "key_points": [
+        "Cố định máy, dữ liệu, kích thước lô trước khi đo",
+        "Bỏ phần làm nóng, báo cáo p50 và p95",
+        "Đổi một yếu tố mỗi lần, giữ mốc so sánh",
+        "Kiểm chênh lệch độ chính xác bằng bootstrap ghép cặp",
+        "Chọn theo ràng buộc đề ra trước khi xem kết quả"
+      ],
+      "primary_source": {
+        "title": "6.5940 Lecture 1 đến 13: chọn kỹ thuật cho báo cáo",
+        "provider": "MIT 6.5940 TinyML and Efficient Deep Learning Computing (Fall 2024, Song Han), trang khoá học công khai",
+        "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+        "part": "Dùng lịch học làm danh sách kỹ thuật: pruning (Lecture 3, 4), quantization (Lecture 5, 6), distillation (Lecture 9), LLM deployment (Lecture 13). Xem lại slide của hai kỹ thuật bạn chọn.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang khoá có lịch học, slide PDF và video YouTube cho từng lecture, xem không cần tài khoản. Trang ghi bản quyền MIT Han Lab, không ghi giấy phép mở, nên chỉ dẫn link."
+      },
+      "further_reading": [
+        {
+          "title": "ONNX Runtime: Quantize ONNX models",
+          "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+          "part": "Phần chọn dynamic hay static và phần gỡ lỗi độ chính xác",
+          "why": "Cách nhanh nhất để có bản tối ưu thứ nhất trên CPU.",
+          "verified": true
+        },
+        {
+          "title": "MIT Missing Semester: Debugging and Profiling",
+          "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
+          "part": "Phần Profiling",
+          "why": "Đo đúng chỗ chậm trước khi tối ưu (đã học ở K2-B04).",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.5940 Lab 2: Quantization",
+          "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+          "part": "Dùng lab làm khung cho phần lượng tử hoá của báo cáo"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R7-B07-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết đề cương báo cáo một trang: (1) mô hình, dữ liệu test và số đo chính; (2) máy đo: CPU, GPU, RAM, phiên bản thư viện, số luồng; (3) ràng buộc định trước, ví dụ p95 dưới 50 ms và độ chính xác giảm không quá 1 điểm phần trăm; (4) hai kỹ thuật sẽ thử và vì sao hợp với mô hình này; (5) điều gì sẽ khiến bạn kết luận là không nên tối ưu.",
+          "hint": "Ràng buộc phải viết trước khi đo, nếu không bạn sẽ chọn ngưỡng cho vừa kết quả.",
+          "solution": "Mẫu: phân loại ảnh rác, độ chính xác macro trên 600 ảnh test tách theo địa điểm chụp; RTX 5070, PyTorch ghi rõ phiên bản, 1 luồng CPU khi đo CPU; p95 dưới 50 ms ở lô 1; thử float16 và chưng cất sang mạng nhỏ hơn; không tối ưu nếu suy luận chỉ chiếm 5% thời gian phản hồi của app.",
+          "solution_file": "",
+          "rubric": "Đủ năm mục (5 điểm). Ràng buộc có số (3 điểm). Điều kiện dừng hợp lý (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R7-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ đo dùng lại được: hàm do(du_doan, X, y, lo) trả về độ chính xác, p50, p95 mỗi lô, thông lượng; hàm bang() in Markdown. Áp cho một mạng gốc và bản lượng tử int8 của trọng số, ở lô 1 và lô 64. Thêm kiểm định bootstrap ghép cặp cho chênh lệch độ chính xác: khoảng tin cậy 95% chứa 0 thì ghi 'chưa thấy khác biệt'.",
+          "hint": "Ghép cặp: lấy mẫu lại chỉ số mẫu test, tính hiệu đúng/sai của hai bản trên cùng chỉ số.",
+          "solution": "Bước 1: hàm đo bỏ các lần làm nóng. Bước 2: hai bản mô hình có cùng giao diện du_doan(X). Bước 3: đo bốn tổ hợp. Bước 4: bootstrap 2000 lần. Bước 5: in bảng và kết luận. Bản int8 ở đây chỉ mô phỏng sai số làm tròn nên không nhanh hơn; muốn đo tốc độ int8 thật thì dùng bản ONNX Runtime ở bài 5.",
+          "solution_file": "content/solutions/R7-B07/e2.py",
+          "rubric": "Bộ đo tách khỏi mô hình (3 điểm). p50, p95, thông lượng đúng (3 điểm). Bootstrap ghép cặp và kết luận (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R7-B07-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết bước ra quyết định: nhận danh sách phương án (tên, độ chính xác, p95, bộ nhớ) và ràng buộc; loại phương án vi phạm, tìm tập Pareto (không có phương án nào khác tốt hơn hoặc bằng ở mọi mặt và tốt hơn ở ít nhất một mặt), rồi xếp hạng theo công thức điểm của cuộc thi. Thử với hai công thức: chỉ tính độ chính xác; và độ chính xác trừ phạt theo thời gian. Chỉ ra quyết định đổi khi cách chấm đổi.",
+          "hint": "Phương án bị trội không bao giờ là lựa chọn tốt nhất với công thức điểm đơn điệu.",
+          "solution": "Bước 1: hàm troi(a, b). Bước 2: lọc ràng buộc rồi lọc Pareto. Bước 3: hai công thức điểm. Bước 4: in lựa chọn. Số liệu trong bài là ví dụ minh hoạ, thay bằng bảng đo của bạn. Đọc kỹ thể lệ để biết công thức chấm trước khi chọn kỹ thuật.",
+          "solution_file": "content/solutions/R7-B07/e3.py",
+          "rubric": "Pareto đúng, có ca bị trội (4 điểm). Ràng buộc áp trước (3 điểm). Hai công thức cho hai quyết định và giải thích (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Bạn đã viết ràng buộc trước khi đo chưa?",
+        "Chênh lệch độ chính xác có vượt khoảng tin cậy không?",
+        "Nếu thể lệ đổi cách chấm, lựa chọn của bạn đổi thế nào?"
+      ],
+      "prerequisite_lessons": [
+        "R7-B06"
+      ]
+    }
+  ]
+}

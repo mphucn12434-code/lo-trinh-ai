@@ -38,7 +38,7 @@ Cập nhật lần cuối: 01/01/2027, đang ở giai đoạn 4.
 | R4 | Công cụ AI và viết prompt | 10 | xong: 3 bài, 10 giờ, 9 bài tập, 4/4 lời giải có file đã chạy đúng, quiz 10 câu |
 | R5 | An ninh mạng, tấn công và phòng thủ hệ thống AI | 40 | xong: 10 bài, 40 giờ, 30 bài tập, 12/12 lời giải có file đã chạy đúng, quiz 10 câu, 2 link chưa xác minh |
 | R6 | Đóng gói bằng container | 12 | xong: 5 bài, 12.5 giờ, 15 bài tập, 10/10 lời giải có file đã chạy đúng, quiz 10 câu |
-| R7 | Tối ưu độ chính xác và tốc độ suy luận | 20 | chưa làm (dàn bài 6 bài trong index.json) |
+| R7 | Tối ưu độ chính xác và tốc độ suy luận | 20 | xong: 7 bài, 20.5 giờ, 21 bài tập, 18/18 lời giải có file đã chạy đúng, quiz 10 câu |
 
 ## Skill thiết kế
 
@@ -76,11 +76,12 @@ Cập nhật lần cuối: 01/01/2027, đang ở giai đoạn 4.
 - R4 (31/12/2026): MIT không có khoá về viết prompt nên dùng Google ML Crash Course (module LLM) và tài liệu Gemini API (quickstart, Prompt design strategies, Pricing); lời giải dùng LLM giả lập, có nhánh gọi Gemini thật khi có khoá trong biến môi trường.
 - R6 (31/12/2026, soạn trước R5 và R7): xét MIT trước: Packaging and Shipping Code của The Missing Semester 2026 làm bài mở đầu; phần còn lại theo learning path của Docker và trang Docker của FastAPI. Mười lời giải có file, trong đó 8 file .sh chạy bằng Docker 29 thật trên Linux; `run_solutions.py R6` cần Docker đang chạy. Trong workspace, image python:3.12-slim được thêm chứng chỉ của proxy để pip tải được gói; Dockerfile của lời giải không phụ thuộc việc này. Chưa thử trên Windows với Docker Desktop.
 - R5 (01/01/2027): xét MIT trước: 5 bài giảng 6.858 Fall 2014 (video nhúng); picoPrimer đọc được toàn bộ; picoGym không mở được bằng công cụ đọc web (verified false, cần tài khoản); PortSwigger lab cần tài khoản. Lời giải là mã phòng thủ và kiểm tra, không có mã khai thác; thực hành tấn công chỉ trên nền tảng cho phép. Hai cảnh báo mới của validate là hai link picoGym verified false (đã ghi lý do trong note).
+- R7 (31/12/2026): xét MIT trước: 6.5940 (Lecture 3, 5, 9, 13) cho phần tốc độ suy luận, thay cho 6.S191 Lecture 6 (chuyển thành đọc mở rộng vì đã học ở K6-B12); giữ 6.036 Week 7 và Kaggle Intermediate Machine Learning. Bảy bài thay vì sáu, 20.5 giờ. Tên video Lecture 5, 9, 13 kiểm bằng oEmbed; Lecture 3 đọc từ trang khoá nhưng oEmbed bị giới hạn lượt nên chưa kiểm chéo. Lời giải chạy trên CPU (torch, onnxruntime, scikit-learn); số mili giây trong lời giải tuỳ máy, phần kiểm tự động không dựa vào thời gian.
 - File `tools/authoring/K1/*.py` chỉ dùng để tạo K1 lần đầu. Từ nay `content/modules/K1.json` và `content/solutions/` là nguồn chính.
 
 ## Việc kế tiếp
 
-1. Giai đoạn 4: còn R7 (K1 đến K8, R1 đến R6 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
+1. Giai đoạn 4 xong: K1 đến K8 và R1 đến R7 đã soạn và push (R6, R7 do một phiên khác soạn song song đêm 31/12/2026, xem ghi chú ở trên).
 2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
 3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
 4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.

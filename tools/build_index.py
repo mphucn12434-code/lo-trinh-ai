@@ -198,14 +198,15 @@ PLAN = [
  {"id": "R7", "type": "branch", "title": "Tối ưu độ chính xác và tốc độ suy luận", "months": "sau K6", "hours": 20,
   "prerequisites": ["K6"], "final_project": "Báo cáo đo độ chính xác và tốc độ suy luận trước và sau tối ưu",
   "for_contests": ["Cuộc thi chấm theo độ chính xác hoặc tốc độ mô hình"],
-  "sources": ["MIT 6.036", "MIT 6.S191", "Kaggle Learn Intermediate Machine Learning"],
-  "outline_note": "Tên bài của Kaggle Learn Intermediate Machine Learning chưa đọc được từ trang Kaggle; dàn bài chỉ đánh số phần.",
+  "sources": ["MIT 6.5940 TinyML and Efficient Deep Learning Computing, Fall 2024 (video YouTube nhúng, slide)", "MIT 6.036 Week 7 trên Open Learning Library", "Kaggle Learn Intermediate Machine Learning (7 bài)", "ONNX Runtime: Quantize ONNX models"],
+  "outline_note": "Xét MIT trước: phần tốc độ suy luận lấy từ MIT 6.5940 (Lecture 3, 5, 9, 13), sát chủ đề hơn 6.S191 Lecture 6 trong dàn bài cũ nên bài đó chuyển thành đọc mở rộng; giữ 6.036 Week 7 và Kaggle Intermediate Machine Learning theo BRIEF. Tên bảy bài của Kaggle đọc bằng trình duyệt; trang ghi khoá là Legacy. Mọi trang đã mở ngày 31/12/2026. Lời giải chạy trên CPU với bộ chữ số có sẵn trong scikit-learn.",
   "lessons": [
-    L("Kaggle Learn Intermediate Machine Learning, phần 1", 3), L("Kaggle Learn Intermediate Machine Learning, phần 2", 3),
-    L("Kaggle Learn Intermediate Machine Learning, phần 3", 3),
-    L("6.036 Week 7: Neural Networks II, đọc lại theo hướng tối ưu huấn luyện", 3.5),
-    L("6.S191 Lecture 6: New Frontiers, đọc lại theo hướng tốc độ suy luận", 3),
-    L("Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận", 4.5)]},
+    L("Kaggle Intermediate ML, phần 1: giá trị thiếu, biến phân loại, pipeline", 2.5),
+    L("Kaggle Intermediate ML, phần 2: cross-validation, XGBoost, rò rỉ dữ liệu", 2.5),
+    L("MIT 6.036 Week 7: tối ưu huấn luyện để tăng độ chính xác", 2.5),
+    L("MIT 6.5940 Lecture 3: Pruning, cắt tỉa mạng", 3), L("MIT 6.5940 Lecture 5: Quantization, lượng tử hoá", 3),
+    L("MIT 6.5940 Lecture 9 và 13: Knowledge Distillation, triển khai LLM", 3),
+    L("Sản phẩm R7: báo cáo đo độ chính xác và tốc độ suy luận", 4)]},
 ]
 
 
