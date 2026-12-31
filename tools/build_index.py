@@ -108,8 +108,8 @@ PLAN = [
     L("Sản phẩm K6: tinh chỉnh một mô hình nhỏ trên RTX 5070", 5)]},
  {"id": "K7", "type": "core", "title": "Ứng dụng LLM và AI agent", "months": "01–02/2028", "hours": 70,
   "prerequisites": ["K6"], "final_project": "Agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử",
-  "sources": ["Hugging Face LLM Course chương 1–4", "Hugging Face Agents Course", "Gemini API quickstart"],
-  "outline_note": "Mục của chương 1 và 2 LLM Course đã thấy trên trang; mục của chương 3 và 4 chưa thấy, sẽ chốt khi soạn. Agents Course cần tài khoản Hugging Face miễn phí. Gemini API cần API key.",
+  "sources": ["MIT 6.390 course notes, chương Transformers (mở đầu)", "Hugging Face LLM Course chương 1–4", "Hugging Face Agents Course Unit 1–4", "Gemini API quickstart và Pricing"],
+  "outline_note": "Xét MIT trước: MIT không có khoá công khai miễn phí về LLM ứng dụng và agent, nên chỉ lấy chương Transformers của 6.390 notes làm bài mở đầu; phần còn lại dùng Hugging Face LLM Course (chương 1–4, mở không cần tài khoản) và Agents Course (Unit 1–4; quiz, notebook Colab và nộp Space cần tài khoản miễn phí), cuối cùng là Gemini API quickstart (cần khoá API; hạng Free dùng dữ liệu để cải thiện sản phẩm theo trang Pricing). Mọi trang nguồn đã mở ngày 31/12/2026. Lời giải chạy trên CPU với mô hình khởi tạo ngẫu nhiên hoặc máy chủ giả lập vì workspace không tải được mô hình từ Hub.",
   "lessons": [
     L("LLM Course chương 1: Transformer models, phần 1", 3.5), L("LLM Course chương 1: Transformer models, phần 2", 3.5),
     L("LLM Course chương 2: Using 🤗 Transformers, phần 1", 4), L("LLM Course chương 2: Using 🤗 Transformers, phần 2", 4),

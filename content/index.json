@@ -902,9 +902,10 @@
       ],
       "final_project": "Agent gọi ít nhất 2 công cụ, có 20 câu kiểm thử",
       "sources": [
+        "MIT 6.390 course notes, chương Transformers (mở đầu)",
         "Hugging Face LLM Course chương 1–4",
-        "Hugging Face Agents Course",
-        "Gemini API quickstart"
+        "Hugging Face Agents Course Unit 1–4",
+        "Gemini API quickstart và Pricing"
       ],
       "order": 7,
       "for_contests": [
@@ -916,96 +917,96 @@
         "LotusHacks",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Mục của chương 1 và 2 LLM Course đã thấy trên trang; mục của chương 3 và 4 chưa thấy, sẽ chốt khi soạn. Agents Course cần tài khoản Hugging Face miễn phí. Gemini API cần API key.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K7-B01",
-          "title": "LLM Course chương 1: Transformer models, phần 1",
-          "hours": 3.5,
+          "title": "6.390 Chapter 9: Transformers và mô hình ngôn ngữ",
+          "hours": 4,
           "order": 1
         },
         {
           "id": "K7-B02",
-          "title": "LLM Course chương 1: Transformer models, phần 2",
+          "title": "LLM Course chương 1, phần 1: NLP, LLM và Transformers làm được gì",
           "hours": 3.5,
           "order": 2
         },
         {
           "id": "K7-B03",
-          "title": "LLM Course chương 2: Using 🤗 Transformers, phần 1",
-          "hours": 4,
+          "title": "LLM Course chương 1, phần 2: kiến trúc, suy luận và giới hạn",
+          "hours": 3.5,
           "order": 3
         },
         {
           "id": "K7-B04",
-          "title": "LLM Course chương 2: Using 🤗 Transformers, phần 2",
+          "title": "LLM Course chương 2, phần 1: đằng sau pipeline, mô hình và tokenizer",
           "hours": 4,
           "order": 4
         },
         {
           "id": "K7-B05",
-          "title": "LLM Course chương 3: Fine-tuning a pretrained model, phần 1",
-          "hours": 4.5,
+          "title": "LLM Course chương 2, phần 2: nhiều chuỗi, ghép lại và suy luận tối ưu",
+          "hours": 4,
           "order": 5
         },
         {
           "id": "K7-B06",
-          "title": "LLM Course chương 3: Fine-tuning a pretrained model, phần 2",
+          "title": "LLM Course chương 3, phần 1: xử lý dữ liệu và Trainer API",
           "hours": 4.5,
           "order": 6
         },
         {
           "id": "K7-B07",
-          "title": "LLM Course chương 4: Sharing models and tokenizers",
-          "hours": 3.5,
+          "title": "LLM Course chương 3 phần 2 và chương 4: vòng huấn luyện đầy đủ, đường cong học, chia sẻ mô hình",
+          "hours": 4.5,
           "order": 7
         },
         {
           "id": "K7-B08",
-          "title": "Agents Course Unit 1: Introduction to Agents, phần 1",
+          "title": "Agents Course Unit 1, phần 1: agent, LLM, thông điệp và công cụ",
           "hours": 4,
           "order": 8
         },
         {
           "id": "K7-B09",
-          "title": "Agents Course Unit 1: Introduction to Agents, phần 2",
+          "title": "Agents Course Unit 1, phần 2: vòng Thought, Action, Observation và agent đầu tiên",
           "hours": 4,
           "order": 9
         },
         {
           "id": "K7-B10",
-          "title": "Agents Course Unit 2.1: The smolagents framework",
+          "title": "Agents Course Unit 2.1: smolagents",
           "hours": 4.5,
           "order": 10
         },
         {
           "id": "K7-B11",
-          "title": "Agents Course Unit 2.2: The LlamaIndex framework",
+          "title": "Agents Course Unit 2.2: LlamaIndex và nền tảng RAG",
           "hours": 4,
           "order": 11
         },
         {
           "id": "K7-B12",
-          "title": "Agents Course Unit 2.3: The LangGraph framework",
+          "title": "Agents Course Unit 2.3: LangGraph",
           "hours": 4.5,
           "order": 12
         },
         {
           "id": "K7-B13",
-          "title": "Agents Course Unit 3: Use Case for Agentic RAG",
+          "title": "Agents Course Unit 3: Agentic RAG",
           "hours": 4.5,
           "order": 13
         },
         {
           "id": "K7-B14",
-          "title": "Agents Course Unit 4: Final Project - Create, Test, and Certify Your Agent",
+          "title": "Agents Course Unit 4: dự án cuối, GAIA và bộ đánh giá agent",
           "hours": 5,
           "order": 14
         },
         {
           "id": "K7-B15",
-          "title": "Gemini API quickstart",
+          "title": "Gemini API quickstart: gọi mô hình qua API, đầu ra có cấu trúc, gọi hàm",
           "hours": 3,
           "order": 15
         },
@@ -1016,7 +1017,7 @@
           "order": 16
         }
       ],
-      "lesson_hours": 66.0
+      "lesson_hours": 66.5
     },
     {
       "id": "K8",
