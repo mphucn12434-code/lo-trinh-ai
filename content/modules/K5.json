@@ -1,0 +1,2452 @@
+{
+  "id": "K5",
+  "type": "core",
+  "title": "Học máy cơ bản",
+  "order": 5,
+  "months": "09–10/2027",
+  "hours": 110,
+  "prerequisites": [
+    "K4"
+  ],
+  "for_contests": [
+    "Swin Hackathon",
+    "Hack CX in Banking Together",
+    "RMIT Hackathon",
+    "Vietnamese Student HackAIthon, bảng C",
+    "Asian Hackathon for Green Future",
+    "Vietnam AI Innovation Challenge"
+  ],
+  "goal": "Hiểu học có giám sát như bài toán tối ưu: từ xác suất nền, bộ phân loại tuyến tính, perceptron, hồi quy logistic và tuyến tính, đặc trưng, tới mạng nơ-ron và cách huấn luyện; biết chuẩn bị dữ liệu, đánh giá đúng cách (validation, ma trận nhầm lẫn, AUC, công bằng) và đưa mô hình vào ứng dụng.",
+  "final_project": "Một mô hình học máy trên dữ liệu thật (ưu tiên bộ dữ liệu K3 hoặc dữ liệu mở có giấy phép) với quy trình đầy đủ: tách test trước, chọn siêu tham số bằng validation hoặc cross-validation, báo cáo trên test kèm baseline và chỉ số theo nhóm nếu có nhóm nhạy cảm; pipeline gồm tiền xử lý lưu bằng joblib; gắn vào app K4 qua endpoint FastAPI có kiểm dữ liệu vào và test, hoặc qua trang Streamlit; README ghi dữ liệu, giấy phép, chỉ số, giới hạn.",
+  "project_rubric": [
+    "Quy trình dữ liệu (2 điểm): tách test trước mọi lựa chọn; chia theo thời gian nếu có thời gian; tiền xử lý fit trên train và nằm trong pipeline.",
+    "Chọn mô hình (2 điểm): có baseline; thử từ đơn giản tới phức tạp; siêu tham số chọn bằng validation hoặc CV, ghi lại cấu hình và seed.",
+    "Đánh giá (2 điểm): chỉ số phù hợp bài toán (F1, AUC hoặc MAE, R²) trên test; ma trận nhầm lẫn hoặc phân tích lỗi; chỉ số theo nhóm hoặc ghi rõ vì sao không áp dụng.",
+    "Tích hợp (2 điểm): endpoint hoặc trang dự đoán nạp mô hình một lần, kiểm đầu vào, có test tự động chạy bằng pytest hoặc AppTest.",
+    "Báo cáo (1 điểm): README ghi nguồn dữ liệu, giấy phép, cách chạy lại, giới hạn và rủi ro.",
+    "Lịch sử làm việc (1 điểm): từ 8 commit có thông điệp rõ; notebook hoặc script chạy lại từ đầu không lỗi."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 27 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; các bài 6.036 có làm Exercises trên Open Learning Library.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Quy trình dữ liệu phải đủ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Một xét nghiệm có độ nhạy 95%, độ đặc hiệu 98%, bệnh hiếm 2%. Xác suất người dương tính thật sự có bệnh gần nhất với giá trị nào?",
+      "choices": [
+        "Khoảng 0,5",
+        "Khoảng 0,95",
+        "Khoảng 0,98",
+        "Khoảng 0,02"
+      ],
+      "answer": "Khoảng 0,5",
+      "explanation": "Bayes: 0,95·0,02 / (0,95·0,02 + 0,02·0,98) ≈ 0,49; số dương tính giả từ 98% người khoẻ gần bằng số dương tính thật."
+    },
+    {
+      "question": "Perceptron cập nhật θ khi nào?",
+      "choices": [
+        "Khi y(θ·x) ≤ 0, tức điểm bị phân loại sai hoặc nằm trên siêu phẳng",
+        "Sau mỗi điểm, bất kể đúng sai",
+        "Chỉ khi lỗi huấn luyện lớn hơn 50%",
+        "Khi ‖θ‖ vượt một ngưỡng"
+      ],
+      "answer": "Khi y(θ·x) ≤ 0, tức điểm bị phân loại sai hoặc nằm trên siêu phẳng",
+      "explanation": "Thuật toán chỉ sửa θ ← θ + yx tại điểm sai; điểm đúng không đổi gì."
+    },
+    {
+      "question": "Định lý hội tụ perceptron chặn số lần cập nhật bởi đại lượng nào?",
+      "choices": [
+        "(R/γ)² với R là bán kính dữ liệu và γ là lề",
+        "Số điểm dữ liệu n",
+        "Số chiều d",
+        "Không có cận, chỉ hội tụ khi may mắn"
+      ],
+      "answer": "(R/γ)² với R là bán kính dữ liệu và γ là lề",
+      "explanation": "Lề càng nhỏ so với bán kính thì càng nhiều lần sai; dữ liệu không tách được thì không áp dụng."
+    },
+    {
+      "question": "Vì sao tập XOR cần biến đổi đặc trưng trước khi dùng bộ phân loại tuyến tính?",
+      "choices": [
+        "Không có siêu phẳng nào tách đúng bốn điểm; thêm đặc trưng như x₁x₂ thì tách được",
+        "Vì dữ liệu có quá ít điểm",
+        "Vì nhãn không phải ±1",
+        "Vì perceptron chỉ chạy trên dữ liệu một chiều"
+      ],
+      "answer": "Không có siêu phẳng nào tách đúng bốn điểm; thêm đặc trưng như x₁x₂ thì tách được",
+      "explanation": "Bốn bất đẳng thức của XOR mâu thuẫn nhau; trong không gian đặc trưng mở rộng thì tuyến tính."
+    },
+    {
+      "question": "Hồi quy logistic tối ưu mất mát nào và vì sao không dùng lỗi 0-1?",
+      "choices": [
+        "NLL (log loss), vì lỗi 0-1 không có gradient hữu ích",
+        "MSE, vì NLL không lồi",
+        "Lỗi 0-1, vì đó là tiêu chí cuối cùng",
+        "Hinge loss, vì nhanh hơn"
+      ],
+      "answer": "NLL (log loss), vì lỗi 0-1 không có gradient hữu ích",
+      "explanation": "Lỗi 0-1 là hàm bậc thang, gradient bằng 0 gần khắp nơi; NLL trơn và lồi nên gradient descent hoạt động."
+    },
+    {
+      "question": "Khi XᵀX suy biến (đặc trưng phụ thuộc tuyến tính), cách nào cho nghiệm hồi quy luôn tồn tại?",
+      "choices": [
+        "Ridge regression: thêm λI vào XᵀX",
+        "Tăng learning rate",
+        "Bỏ cột 1",
+        "Nhân đôi dữ liệu"
+      ],
+      "answer": "Ridge regression: thêm λI vào XᵀX",
+      "explanation": "XᵀX + λI luôn xác định dương với λ > 0 nên khả nghịch; đồng thời thu nhỏ θ."
+    },
+    {
+      "question": "Mất mát huấn luyện tiếp tục giảm nhưng mất mát validation bắt đầu tăng. Kết luận và cách xử lý?",
+      "choices": [
+        "Overfit; dừng sớm, tăng regularization hoặc giảm độ phức tạp",
+        "Underfit; tăng số nơ-ron",
+        "Learning rate quá nhỏ; tăng η",
+        "Dữ liệu có NaN; làm sạch lại"
+      ],
+      "answer": "Overfit; dừng sớm, tăng regularization hoặc giảm độ phức tạp",
+      "explanation": "Khoảng cách giữa hai đường cong là dấu hiệu mô hình khớp nhiễu của tập huấn luyện."
+    },
+    {
+      "question": "Trong lan truyền ngược với đầu ra sigmoid và mất mát NLL, đạo hàm của mất mát theo tiền kích hoạt đầu ra là gì?",
+      "choices": [
+        "σ(z) − y",
+        "y − σ(z)²",
+        "σ'(z)",
+        "−y ln σ(z)"
+      ],
+      "answer": "σ(z) − y",
+      "explanation": "Kết hợp σ' = σ(1 − σ) với đạo hàm của NLL theo σ cho dạng gọn (σ − y)."
+    },
+    {
+      "question": "Bộ lọc gắn cờ 60 bài, 40 bài đúng là vi phạm, trong tổng 50 bài vi phạm thật. Precision và recall là bao nhiêu?",
+      "choices": [
+        "Precision 0,67; recall 0,8",
+        "Precision 0,8; recall 0,67",
+        "Precision 0,97; recall 0,97",
+        "Precision 0,4; recall 0,6"
+      ],
+      "answer": "Precision 0,67; recall 0,8",
+      "explanation": "Precision = 40/60, recall = 40/50; accuracy 97% che mất việc bỏ sót 10 bài."
+    },
+    {
+      "question": "Điều nào đúng về quy trình chọn siêu tham số?",
+      "choices": [
+        "Chọn bằng validation hoặc CV trên phần huấn luyện, chỉ báo cáo trên test một lần ở cuối",
+        "Chọn bằng lỗi huấn luyện vì nhanh",
+        "Chọn bằng test để kết quả chính xác nhất",
+        "Không cần chọn nếu dùng mạng nơ-ron"
+      ],
+      "answer": "Chọn bằng validation hoặc CV trên phần huấn luyện, chỉ báo cáo trên test một lần ở cuối",
+      "explanation": "Dùng test để chọn làm điểm số test lạc quan; lỗi huấn luyện luôn ưu ái mô hình phức tạp."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "K5-B01",
+      "order": 1,
+      "title": "Xác suất: đếm, xác suất cơ bản, xác suất có điều kiện và Bayes",
+      "hours": 3,
+      "objective": "Tính được xác suất bằng đếm, dùng xác suất có điều kiện và định lý Bayes, và nhận ra nguỵ biện tỉ lệ cơ sở khi đọc kết quả một bộ phân loại.",
+      "key_points": [
+        "Quy tắc nhân, hoán vị, tổ hợp và bù trừ",
+        "Xác suất có điều kiện và tính độc lập",
+        "Định lý Bayes và nguỵ biện tỉ lệ cơ sở",
+        "Kiểm tra kết quả bằng mô phỏng Monte Carlo"
+      ],
+      "primary_source": {
+        "title": "18.05 Class 1–3: Counting; Probability Basics; Conditional Probability, Independence, and Bayes' Theorem",
+        "provider": "MIT OpenCourseWare, 18.05 Introduction to Probability and Statistics (Spring 2022)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/",
+        "part": "Theo lịch của khoá: Class 1, 2, 3. Đọc Reading 1b: Counting and Sets và Reading 3: Conditional Probability, Independence and Bayes' Theorem (link ở phần đọc mở rộng), xem slide tương ứng trong mục Classes: Reading and In-class Materials.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang Calendar mở được và liệt kê chủ đề từng buổi; hai bài đọc 1b và 3 mở được dạng PDF. Trang Classes không mở được bằng công cụ đọc web nên bài đọc của Class 2 chưa xác minh link riêng."
+      },
+      "further_reading": [
+        {
+          "title": "18.05 Reading 1b: Counting and Sets",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class01-prep-b_pdf",
+          "part": "Toàn bộ, kể cả bài tập tự kiểm trong bài",
+          "why": "Nền cho mọi phép đếm xác suất rời rạc.",
+          "verified": true
+        },
+        {
+          "title": "18.05 Reading 3: Conditional Probability, Independence and Bayes' Theorem",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class03-prep_pdf",
+          "part": "Toàn bộ, chú ý ví dụ về xét nghiệm và tỉ lệ cơ sở",
+          "why": "Bayes là nền cho cách đọc precision, recall ở bài 19.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "18.05 Problem Set 1",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+          "part": "Problem Set 1 (có lời giải mit18_05_s22_pset01_sol_pdf trên cùng trang)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B01-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Một đội hackathon có 6 người. (a) Có bao nhiêu cách chọn một trưởng nhóm và một người thuyết trình khác nhau? (b) Có bao nhiêu cách chọn 2 người làm demo (không phân vai)? (c) Nếu chọn ngẫu nhiên 2 người, xác suất cả hai đều trong 4 người biết Python là bao nhiêu? (d) Xác suất ít nhất một trong hai biết Python?",
+          "hint": "(a) là chỉnh hợp, (b) là tổ hợp. (d) dùng phần bù: trừ xác suất cả hai đều không biết Python.",
+          "solution": "(a) 6 × 5 = 30. (b) C(6,2) = 15. (c) C(4,2)/C(6,2) = 6/15 = 2/5. (d) Cả hai không biết Python: C(2,2)/15 = 1/15, nên ít nhất một người biết là 14/15.",
+          "solution_file": "",
+          "rubric": "Mỗi ý 2,5 điểm; (d) phải dùng phần bù hoặc liệt kê đủ trường hợp.",
+          "tested": false
+        },
+        {
+          "id": "K5-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Một bộ phát hiện spam có độ nhạy 95% (spam bị bắt đúng) và độ đặc hiệu 98% (thư thường được cho qua đúng). Trong hộp thư, 2% là spam. Viết hàm bayes(prior, sens, spec) trả về xác suất một thư bị đánh dấu spam thật sự là spam. Rồi mô phỏng 200 000 thư với numpy để kiểm giá trị đó, sai số dưới 0,01. Giải thích vì sao con số nhỏ hơn 95% nhiều.",
+          "hint": "P(spam | đánh dấu) = P(đánh dấu | spam) P(spam) / P(đánh dấu), với P(đánh dấu) = sens × prior + (1 − spec)(1 − prior).",
+          "solution": "Bước 1: tử số 0,95 × 0,02 = 0,019; mẫu số 0,019 + 0,02 × 0,98 = 0,0386; kết quả gần 0,492. Bước 2: mô phỏng: sinh nhãn spam với xác suất 0,02; thư spam bị đánh dấu với xác suất 0,95, thư thường với 0,02; tính tỉ lệ spam trong số bị đánh dấu. Bước 3: con số thấp vì spam hiếm (tỉ lệ cơ sở 2%): số thư thường bị đánh dấu nhầm (2% của 98%) gần bằng số spam bị bắt (95% của 2%).",
+          "solution_file": "content/solutions/K5-B01/e2.py",
+          "rubric": "Công thức Bayes đúng (4 điểm). Mô phỏng khớp trong sai số (3 điểm). Giải thích tỉ lệ cơ sở (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Hai sự kiện A và B độc lập khi P(A và B) = P(A)P(B). Với hai xúc xắc cân đối, viết hàm kiểm tra độc lập cho các cặp sự kiện bằng cách liệt kê đủ 36 kết quả: (A: xúc xắc 1 ra 6; B: tổng là 7), (A: xúc xắc 1 ra 6; B: tổng là 8), (A: tổng chẵn; B: hai mặt bằng nhau). Trả về P(A), P(B), P(A và B) dạng Fraction và kết luận.",
+          "hint": "Dùng itertools.product để liệt kê và fractions.Fraction để không sai số. Độc lập khi tích đúng bằng xác suất giao.",
+          "solution": "Bước 1: không gian 36 cặp. Bước 2: hàm P(sự kiện) đếm số cặp thoả chia 36. Bước 3: cặp 1: P(A)=1/6, P(B)=1/6, P(AB)=1/36, độc lập. Cặp 2: P(B)=5/36, P(AB)=1/36 khác 5/216, không độc lập. Cặp 3: P(A)=1/2, P(B)=1/6, P(AB)=1/6 (hai mặt bằng nhau thì tổng chẵn) khác 1/12, không độc lập.",
+          "solution_file": "content/solutions/K5-B01/e3.py",
+          "rubric": "Liệt kê đúng không gian mẫu (2 điểm). Ba cặp kết luận đúng với số chính xác (6 điểm). Dùng Fraction, không so sánh float (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào dùng tổ hợp, khi nào dùng chỉnh hợp?",
+        "Nguỵ biện tỉ lệ cơ sở là gì và liên quan gì tới bộ phân loại?",
+        "Hai sự kiện độc lập khác hai sự kiện xung khắc thế nào?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "K5-B02",
+      "order": 2,
+      "title": "Biến ngẫu nhiên, kỳ vọng, phương sai, luật số lớn và định lý giới hạn trung tâm",
+      "hours": 3,
+      "objective": "Tính kỳ vọng và phương sai của biến rời rạc, hiểu biến liên tục qua hàm mật độ, và dùng luật số lớn, định lý giới hạn trung tâm để giải thích vì sao trung bình mẫu đáng tin.",
+      "key_points": [
+        "Kỳ vọng là trung bình có trọng số theo xác suất",
+        "Phương sai đo độ phân tán, độ lệch chuẩn cùng đơn vị với biến",
+        "Kỳ vọng của tổng bằng tổng kỳ vọng, phương sai cộng được khi độc lập",
+        "Luật số lớn: trung bình mẫu tiến về kỳ vọng",
+        "Định lý giới hạn trung tâm: trung bình mẫu gần phân phối chuẩn"
+      ],
+      "primary_source": {
+        "title": "18.05 Class 4–6: Discrete Random Variables; Variance; Continuous Random Variables; Law of Large Numbers, Central Limit Theorem",
+        "provider": "MIT OpenCourseWare, 18.05 Introduction to Probability and Statistics (Spring 2022)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/",
+        "part": "Theo lịch của khoá: Class 4, 5a, 5b, 6a, 6b. Bài đọc và slide của từng buổi nằm trong mục Classes: Reading and In-class Materials.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang Calendar mở được; trang Classes không mở được bằng công cụ đọc web nên link bài đọc riêng của Class 4 đến 6 chưa xác minh, cần tự mở từ menu của khoá."
+      },
+      "further_reading": [
+        {
+          "title": "18.05 Problem Sets",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+          "part": "Problem Set 2 và 3 kèm lời giải",
+          "why": "Có lời giải chính thức để tự chấm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "18.05 Problem Set 2 và 3",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+          "part": "Các bài về biến ngẫu nhiên rời rạc, kỳ vọng, phương sai; lời giải trên cùng trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B02-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Một bài kiểm tra trắc nghiệm 10 câu, mỗi câu đúng được 1 điểm, sai bị trừ 0,25, bỏ trống 0. Một người đoán ngẫu nhiên 4 phương án cho một câu. (a) Tính kỳ vọng điểm của một câu đoán. (b) Nếu loại được 2 phương án sai rồi mới đoán, kỳ vọng là bao nhiêu? (c) Với 10 câu đều đoán kiểu (b), kỳ vọng và phương sai của tổng điểm là bao nhiêu (các câu độc lập)?",
+          "hint": "Kỳ vọng = tổng giá trị nhân xác suất. Phương sai của tổng các biến độc lập bằng tổng phương sai.",
+          "solution": "(a) 1/4 × 1 + 3/4 × (−0,25) = 0,0625. (b) 1/2 × 1 + 1/2 × (−0,25) = 0,375. (c) Kỳ vọng tổng 3,75. Một câu: E[X²] = 1/2 × 1 + 1/2 × 0,0625 = 0,53125, phương sai = 0,53125 − 0,375² = 0,390625; tổng 10 câu: 3,90625, độ lệch chuẩn gần 1,98.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (4 điểm). Kỳ vọng tổng (2 điểm). Phương sai tổng đúng, có nêu điều kiện độc lập (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Mô phỏng định lý giới hạn trung tâm: lấy biến X là kết quả tung xúc xắc lệch với xác suất (0,4; 0,1; 0,1; 0,1; 0,1; 0,2) cho các mặt 1 đến 6. Tính kỳ vọng và phương sai lý thuyết. Với n = 1, 5, 30, 200, lấy 20 000 trung bình mẫu mỗi n; kiểm (a) trung bình của các trung bình mẫu gần kỳ vọng, (b) phương sai của trung bình mẫu gần σ²/n, (c) với n = 200, tỉ lệ trung bình mẫu nằm trong kỳ vọng ± 1,96 σ/√n gần 95%.",
+          "hint": "np.random.default_rng().choice với p. Phương sai mẫu dùng ddof=0 hoặc 1 đều chấp nhận ở cỡ 20 000.",
+          "solution": "Bước 1: μ = Σ k p_k = 3; σ² = Σ k² p_k − μ² = 13 − 9 = 4. Bước 2: với từng n, ma trận 20 000 × n, trung bình theo trục 1. Bước 3: kiểm ba điều kiện với sai số hợp lý.",
+          "solution_file": "content/solutions/K5-B02/e2.py",
+          "rubric": "Kỳ vọng và phương sai lý thuyết đúng (3 điểm). Mô phỏng đúng cấu trúc (3 điểm). Ba kiểm tra với ngưỡng hợp lý (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm kỳ vọng và phương sai cho biến liên tục có hàm mật độ f trên [a, b] bằng tích phân số (scipy.integrate.quad). Áp dụng cho phân phối tam giác f(x) = 2x trên [0, 1] (kiểm f tích phân bằng 1) và so với mô phỏng bằng phương pháp nghịch đảo hàm phân phối: F(x) = x² nên X = √U. Sai số dưới 0,01.",
+          "hint": "E[X] = ∫ x f(x) dx, E[X²] = ∫ x² f(x) dx. Nghịch đảo: U đều trên [0,1] thì F⁻¹(U) có phân phối F.",
+          "solution": "Bước 1: quad(f, 0, 1) = 1. Bước 2: E[X] = 2/3, E[X²] = 1/2, Var = 1/2 − 4/9 = 1/18. Bước 3: mô phỏng X = sqrt(U) với 200 000 mẫu, so trung bình và phương sai.",
+          "solution_file": "content/solutions/K5-B02/e3.py",
+          "rubric": "Kiểm tích phân bằng 1 (2 điểm). Kỳ vọng và phương sai bằng tích phân đúng (4 điểm). Mô phỏng nghịch đảo khớp (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao độ lệch chuẩn dễ đọc hơn phương sai?",
+        "Luật số lớn và định lý giới hạn trung tâm nói hai điều khác nhau gì?",
+        "Sai số chuẩn của trung bình mẫu giảm theo n thế nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B01"
+      ]
+    },
+    {
+      "id": "K5-B03",
+      "order": 3,
+      "title": "6.036 Week 1: Học máy là gì, bài toán học có giám sát, giả thuyết và hàm mất mát",
+      "hours": 4.5,
+      "objective": "Phát biểu một bài toán học có giám sát theo sáu thành phần của ghi chú (lớp bài toán, giả định, tiêu chí đánh giá, loại mô hình, lớp mô hình, thuật toán), tính lỗi huấn luyện và lỗi kiểm tra.",
+      "key_points": [
+        "Dữ liệu huấn luyện là cặp đặc trưng và nhãn",
+        "Giả thuyết h là hàm từ đặc trưng sang dự đoán",
+        "Hàm mất mát 0-1 cho phân loại, bình phương cho hồi quy",
+        "Lỗi huấn luyện khác lỗi trên dữ liệu mới",
+        "Lớp giả thuyết và thuật toán chọn giả thuyết"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 1: Introduction to ML",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@intro_ml",
+        "youtube_id": "kXOsRyIVAdo",
+        "part": "Toàn bộ mục Introduction to ML: 7 video bài giảng L01a đến L01g và các trang ghi chú xen giữa. Đọc kèm Chapter 1 của course notes (phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 1: Introduction",
+          "url": "https://introml.mit.edu/notes/index.html",
+          "part": "Mục 1.1 đến 1.6",
+          "why": "Bản ghi chú cập nhật của cùng khoá, cấu trúc sáu thành phần dùng cho bài tập.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 1 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
+          "part": "Week 1 Exercises và Homework 1 cần đăng nhập Open Learning Library (miễn phí)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Bài toán: dự đoán một bài nộp hackathon có vào vòng chung kết không, từ 5 đặc trưng (số commit, số dòng README, có video demo, số thành viên, điểm vòng loại). Viết rõ sáu thành phần theo ghi chú: lớp bài toán, giả định về dữ liệu, tiêu chí đánh giá, loại mô hình, lớp mô hình, thuật toán. Nêu một giả định có thể sai ngoài đời.",
+          "hint": "Lớp bài toán ở đây là phân loại nhị phân có giám sát. Lớp mô hình có thể là bộ phân loại tuyến tính. Giả định hay bị vi phạm: dữ liệu i.i.d. giữa các mùa thi.",
+          "solution": "Lớp bài toán: phân loại nhị phân có giám sát. Giả định: các cặp (x, y) lấy độc lập cùng phân phối từ các mùa thi trước. Tiêu chí: lỗi 0-1 trên dữ liệu mới, hoặc tỉ lệ đúng. Loại mô hình: hàm h từ R⁵ sang {+1, −1}. Lớp mô hình: tuyến tính sign(θ·x + θ₀). Thuật toán: perceptron hoặc hồi quy logistic (học ở tuần sau). Giả định dễ sai: ban giám khảo và tiêu chí đổi theo năm nên phân phối không còn giống.",
+          "solution_file": "",
+          "rubric": "Đủ sáu thành phần đúng chỗ (6 điểm). Giả định có thể sai nêu hợp lý (2 điểm). Tiêu chí đánh giá nói rõ trên dữ liệu mới (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm loss_01(h, X, y) và loss_binh_phuong(h, X, y) tính lỗi huấn luyện trung bình của một giả thuyết h trên tập dữ liệu, với h là hàm nhận một vector đặc trưng. Tạo tập 8 điểm 2 chiều có nhãn ±1 và hai giả thuyết tuyến tính h1, h2; so sánh lỗi 0-1. Tạo thêm tập hồi quy 6 điểm và hai giả thuyết tuyến tính; so sánh lỗi bình phương. Kiểm bằng assert giá trị đúng tính tay.",
+          "hint": "Lỗi 0-1 là tỉ lệ dự đoán khác nhãn. Với numpy: (dự đoán != y).mean().",
+          "solution": "Bước 1: X mảng 8×2, y ±1. Bước 2: h1 = sign(x1 − x2), h2 = sign(x1 − 0,5). Bước 3: tính lỗi 0-1 từng giả thuyết, assert theo tính tay: h1 sai ở (1,1) và (2,2) nên 2/8, h2 đúng cả 8. Bước 4: tập hồi quy, h3 = 2x, h4 = 2x + 1; lỗi bình phương trung bình.",
+          "solution_file": "content/solutions/K5-B03/e2.py",
+          "rubric": "Hai hàm lỗi đúng (4 điểm). Dữ liệu và giả thuyết rõ, kết quả khớp tính tay (4 điểm). Dùng numpy vector hoá (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Minh hoạ lỗi huấn luyện không phải lỗi thật: sinh 30 điểm huấn luyện và 2 000 điểm kiểm tra từ cùng phân phối (nhãn theo x1 + x2 > 1 với 10% nhãn bị lật ngẫu nhiên). Thuật toán ngây thơ: ghi nhớ toàn bộ tập huấn luyện và dự đoán nhãn của điểm huấn luyện gần nhất. Tính lỗi huấn luyện (phải là 0) và lỗi kiểm tra; so với giả thuyết tuyến tính đúng sign(x1 + x2 − 1). Kết luận một câu.",
+          "hint": "Điểm gần nhất với chính nó là nó, nên lỗi huấn luyện của bộ ghi nhớ bằng 0 khi không có điểm trùng toạ độ. Lỗi kiểm tra thì không.",
+          "solution": "Bước 1: sinh dữ liệu với rng cố định. Bước 2: bộ ghi nhớ: với mỗi điểm kiểm tra, tìm chỉ số khoảng cách nhỏ nhất trong tập huấn luyện. Bước 3: lỗi huấn luyện 0; lỗi kiểm tra cao hơn lỗi của giả thuyết tuyến tính (gần 0,1 vì nhiễu). Kết luận: lỗi huấn luyện thấp không bảo đảm tổng quát hoá.",
+          "solution_file": "content/solutions/K5-B03/e3.py",
+          "rubric": "Sinh dữ liệu có nhiễu nhãn (2 điểm). Bộ ghi nhớ đúng, lỗi huấn luyện 0 (3 điểm). So sánh lỗi kiểm tra và kết luận (5 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Giả thuyết và lớp giả thuyết khác nhau thế nào?",
+        "Vì sao lỗi huấn luyện không đủ để đánh giá?",
+        "Hàm mất mát 0-1 có nhược điểm gì khi tối ưu?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B02"
+      ]
+    },
+    {
+      "id": "K5-B04",
+      "order": 4,
+      "title": "6.036 Week 1: Bộ phân loại tuyến tính và Homework 1",
+      "hours": 4.5,
+      "objective": "Biểu diễn bộ phân loại tuyến tính bằng θ và θ₀, hiểu ý nghĩa hình học của siêu phẳng, cài thuật toán chọn ngẫu nhiên và đánh giá, rồi làm Homework 1 trên Open Learning Library.",
+      "key_points": [
+        "h(x) = sign(θ·x + θ₀) chia không gian bằng siêu phẳng",
+        "θ vuông góc với siêu phẳng, θ₀ dịch siêu phẳng",
+        "Khoảng cách có dấu từ điểm tới siêu phẳng",
+        "Thuật toán ngẫu nhiên: thử nhiều θ, giữ cái lỗi thấp nhất",
+        "Đánh giá thuật toán học khác đánh giá một giả thuyết"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 1: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
+        "part": "Làm Week 1 Exercises rồi Homework 1 trên Open Learning Library sau khi xem hết video tuần 1 (bài 3). Phần ghi chú Linear classifiers trong tuần 1 đọc cùng Chapter 4 mục 4.2 của course notes.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 4: Classification",
+          "url": "https://introml.mit.edu/notes/classification.html",
+          "part": "Mục 4.1 và 4.2 Linear classifiers",
+          "why": "Định nghĩa và ví dụ bộ phân loại tuyến tính, cùng ký hiệu với video.",
+          "verified": true
+        },
+        {
+          "title": "6.390 notes, Chapter 2: Regression",
+          "url": "https://introml.mit.edu/notes/regression.html",
+          "part": "Mục 2.4 A gloriously simple linear regression algorithm và 2.8 Evaluating learning algorithms",
+          "why": "Thuật toán chọn ngẫu nhiên và cách đánh giá thuật toán học.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Homework 1",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
+          "part": "Toàn bộ Homework 1, chấm tự động trên trang, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B04-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Cho θ = (2, −1), θ₀ = −1. (a) Viết phương trình siêu phẳng trong mặt phẳng và vẽ tay. (b) Phân loại các điểm (0, 0), (1, 0), (1, 2), (3, 1). (c) Tính khoảng cách có dấu từ (3, 1) tới siêu phẳng. (d) Nếu nhân cả θ và θ₀ với 5, bộ phân loại có đổi không, khoảng cách có dấu có đổi không?",
+          "hint": "Khoảng cách có dấu là (θ·x + θ₀)/‖θ‖. Dấu của θ·x + θ₀ quyết định nhãn.",
+          "solution": "(a) 2x₁ − x₂ − 1 = 0, tức x₂ = 2x₁ − 1. (b) (0,0): −1 → −1; (1,0): 1 → +1; (1,2): −1 → −1; (3,1): 4 → +1. (c) 4/√5 ≈ 1,79. (d) Bộ phân loại không đổi vì dấu không đổi; khoảng cách có dấu cũng không đổi vì tử và mẫu cùng nhân 5.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (5 điểm). (c) đúng (2 điểm). (d) đúng cả hai ý (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài thuật toán học đơn giản của ghi chú: sinh k bộ (θ, θ₀) ngẫu nhiên, tính lỗi huấn luyện 0-1 của từng bộ, giữ bộ tốt nhất. Dữ liệu: 60 điểm 2 chiều tách được tuyến tính (nhãn theo x₂ > 0,5x₁ + 0,2 với lề nhỏ). So lỗi huấn luyện và lỗi trên 1 000 điểm kiểm tra khi k = 1, 10, 100, 1 000. Dùng vector hoá numpy, không vòng lặp qua từng điểm.",
+          "hint": "Dự đoán cho mọi điểm cùng lúc: np.sign(X @ theta + theta0). Với θ ngẫu nhiên lấy từ phân phối chuẩn và θ₀ đều trong [−1, 1].",
+          "solution": "Bước 1: hàm sinh dữ liệu. Bước 2: hàm hoc_ngau_nhien(X, y, k, rng) trả về θ, θ₀ tốt nhất. Bước 3: lặp k, in lỗi huấn luyện và kiểm tra. Bước 4: assert lỗi huấn luyện không tăng theo k và với k = 1000 lỗi kiểm tra dưới 0,1.",
+          "solution_file": "content/solutions/K5-B04/e2.py",
+          "rubric": "Thuật toán đúng và vector hoá (4 điểm). Bốn giá trị k với hai loại lỗi (3 điểm). Nhận xét xu hướng và assert (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Đánh giá thuật toán học chứ không phải một giả thuyết: lặp 50 lần, mỗi lần sinh tập huấn luyện 60 điểm mới và tập kiểm tra 1 000 điểm, chạy thuật toán ngẫu nhiên với k = 200, ghi lỗi kiểm tra. Báo cáo trung bình và độ lệch chuẩn của lỗi kiểm tra; so với một thuật toán khác là chọn θ bằng hiệu trung bình hai lớp (θ = mean(X⁺) − mean(X⁻), θ₀ chọn để siêu phẳng đi qua trung điểm). Thuật toán nào tốt hơn trên phân phối này?",
+          "hint": "Thuật toán trọng tâm: θ₀ = −θ·(mean(X⁺) + mean(X⁻))/2. Lặp với rng khác nhau cho mỗi lần.",
+          "solution": "Bước 1: tái dùng sinh và loi của bài trước. Bước 2: hàm trong_tam(X, y). Bước 3: vòng 50 lần, hai mảng lỗi. Bước 4: in trung bình và độ lệch chuẩn, assert cả hai dưới 0,15 và in thuật toán có trung bình thấp hơn.",
+          "solution_file": "content/solutions/K5-B04/e3.py",
+          "rubric": "Lặp đúng theo nghĩa đánh giá thuật toán (3 điểm). Thuật toán trọng tâm đúng (3 điểm). Báo cáo trung bình và độ lệch chuẩn, kết luận (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "θ cho biết gì về hướng của siêu phẳng?",
+        "Vì sao nhân θ và θ₀ với cùng một số dương không đổi bộ phân loại?",
+        "Đánh giá một thuật toán học cần lặp lại điều gì?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B03"
+      ]
+    },
+    {
+      "id": "K5-B05",
+      "order": 5,
+      "title": "6.036 Week 2: Thuật toán Perceptron",
+      "hours": 4.5,
+      "objective": "Cài perceptron qua gốc và có offset, chạy tay vài bước cập nhật, hiểu lề của tập dữ liệu và định lý hội tụ.",
+      "key_points": [
+        "Cập nhật perceptron: θ ← θ + y x khi dự đoán sai",
+        "Offset xử lý bằng cách thêm toạ độ 1 vào x",
+        "Tách được tuyến tính và lề γ của tập dữ liệu",
+        "Định lý hội tụ: số lần sai không quá (R/γ)²",
+        "Validation để đánh giá bộ phân loại học được"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 2: The Perceptron",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@perceptron",
+        "youtube_id": "Rn_x12VHplM",
+        "part": "Toàn bộ mục The Perceptron: 9 video từ The perceptron algorithm đến Proof sketch of the perceptron convergence theorem và các trang ghi chú xen giữa.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 4: Classification",
+          "url": "https://introml.mit.edu/notes/classification.html",
+          "part": "Mục 4.2 Linear classifiers; perceptron xuất hiện trong phần ghi chú tuần 2 của Open Learning Library",
+          "why": "Ghi chú tuần 2 trên Open Learning Library là nguồn đầy đủ nhất về perceptron; course notes 6.390 hiện tập trung vào logistic regression.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 2 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
+          "part": "Week 2 Exercises, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B05-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Chạy tay perceptron qua gốc (θ bắt đầu bằng 0, duyệt theo thứ tự, lặp đến khi không còn sai) trên ba điểm: x¹ = (1, 2) nhãn +1; x² = (−1, 1) nhãn −1; x³ = (2, −1) nhãn +1. Ghi θ sau mỗi lần cập nhật và tổng số lần sai. Quy ước θ·x = 0 tính là sai.",
+          "hint": "Mỗi lượt duyệt kiểm θ·x > 0 với nhãn +1 hoặc < 0 với nhãn −1; sai thì θ ← θ + y x.",
+          "solution": "Lượt 1: x¹: θ·x = 0 sai, θ = (1, 2). x²: θ·x = 1 > 0 mà nhãn −1, sai, θ = (2, 1). x³: θ·x = 3 đúng. Lượt 2: x¹: 4 đúng; x²: −1 đúng; x³: 3 đúng. Dừng, θ = (2, 1), 2 lần sai.",
+          "solution_file": "",
+          "rubric": "Mỗi bước cập nhật đúng (6 điểm). Dừng đúng lúc và tổng số lần sai (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài perceptron(X, y, T) trả về θ, θ₀ và số lần cập nhật, duyệt tối đa T lượt, dừng sớm khi một lượt không sai. Cài bằng cách thêm cột 1 vào X để dùng chung một θ. Kiểm trên ví dụ bài tập 1 (phải ra θ = (2, 1) với θ₀ = 0 khi không thêm cột 1, hoặc tương đương khi có), và trên 100 điểm tách được tuyến tính sinh ngẫu nhiên: lỗi huấn luyện 0 và số lượt dưới T.",
+          "hint": "Thêm cột 1: Xb = np.hstack([X, np.ones((n,1))]). Sau khi học, θ = w[:-1], θ₀ = w[-1].",
+          "solution": "Bước 1: hàm với tham số them_offset. Bước 2: vòng ngoài T lượt, vòng trong từng điểm, đếm cập nhật, cờ sai. Bước 3: kiểm ví dụ nhỏ và dữ liệu lớn.",
+          "solution_file": "content/solutions/K5-B05/e2.py",
+          "rubric": "Thuật toán đúng với dừng sớm (4 điểm). Offset qua cột 1 (2 điểm). Hai ca kiểm (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Kiểm định lý hội tụ bằng thực nghiệm: với tập dữ liệu tách được qua gốc, tính R = max‖x‖ và lề γ = min y(θ*·x)/‖θ*‖ với θ* là bộ phân loại dùng để sinh nhãn (chuẩn hoá). Chạy perceptron qua gốc với 20 hoán vị thứ tự dữ liệu khác nhau; số lần cập nhật lớn nhất quan sát được phải không vượt (R/γ)². Lặp với lề nhỏ hơn (điểm sát siêu phẳng hơn) để thấy số lần cập nhật tăng.",
+          "hint": "Để khống chế lề, sinh điểm rồi loại những điểm có |θ*·x|/‖θ*‖ nhỏ hơn γ mong muốn. Đếm cập nhật trên toàn bộ quá trình đến khi hội tụ.",
+          "solution": "Bước 1: hàm sinh với lề tối thiểu gamma. Bước 2: perceptron qua gốc đếm cập nhật. Bước 3: với γ = 0,3 và 0,05, chạy 20 hoán vị, lấy max; assert max ≤ (R/γ)² và max ở γ nhỏ lớn hơn ở γ lớn.",
+          "solution_file": "content/solutions/K5-B05/e3.py",
+          "rubric": "Tính R và γ đúng (3 điểm). Chạy nhiều hoán vị và so với cận (4 điểm). Thí nghiệm hai mức lề và kết luận (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Perceptron cập nhật khi nào và cập nhật thế nào?",
+        "Lề γ của tập dữ liệu ảnh hưởng gì tới số lần sai?",
+        "Thêm toạ độ 1 vào x giải quyết việc gì?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B04"
+      ]
+    },
+    {
+      "id": "K5-B06",
+      "order": 6,
+      "title": "6.036 Week 2: Lab và Homework về perceptron",
+      "hours": 4,
+      "objective": "Làm Week 2 Lab và Homework trên Open Learning Library, cài thêm averaged perceptron và đánh giá bằng validation.",
+      "key_points": [
+        "Averaged perceptron ổn định hơn perceptron thường",
+        "Dữ liệu không tách được thì perceptron không dừng",
+        "Dùng tập validation để so hai thuật toán",
+        "Cross-validation khi dữ liệu ít"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 2: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
+        "part": "Week 2 Lab và Week 2 Homework trên Open Learning Library; làm sau khi xong bài 5.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 2: Regression",
+          "url": "https://introml.mit.edu/notes/regression.html",
+          "part": "Mục 2.8.2 Evaluating learning algorithms: Validation và Cross validation",
+          "why": "Quy trình validation dùng để so sánh perceptron và averaged perceptron.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 2 Lab và Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B06-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao perceptron thường có thể cho bộ phân loại kém dù vừa sửa xong điểm cuối cùng? (b) Averaged perceptron trả về gì và vì sao thường tốt hơn trên dữ liệu kiểm tra? (c) Trên dữ liệu không tách được tuyến tính, perceptron làm gì và cách dừng thực tế là gì? (d) Khi có 50 điểm dữ liệu, nên chia train và validation thế nào, hay dùng cách khác?",
+          "hint": "Averaged perceptron trả về trung bình của mọi θ xuất hiện trong quá trình chạy, tính theo số bước mỗi θ tồn tại.",
+          "solution": "(a) θ cuối chỉ phản ánh vài điểm sửa sau cùng, có thể lệch so với đa số. (b) Trả về trung bình của θ qua mọi bước; các θ tồi tồn tại ngắn nên ít ảnh hưởng, kết quả mượt hơn và thường tổng quát hoá tốt hơn. (c) Cập nhật mãi không dừng; thực tế giới hạn T lượt và giữ θ tốt nhất hoặc dùng averaged. (d) 50 điểm quá ít để tách riêng validation; dùng k-fold cross-validation (ví dụ 5 hoặc 10 fold).",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài averaged_perceptron(X, y, T) trả về trung bình của θ và θ₀ qua mọi bước (kể cả bước không cập nhật). Sinh dữ liệu 2 chiều có 8% nhãn nhiễu, 150 điểm huấn luyện, 2 000 điểm kiểm tra. So lỗi kiểm tra của perceptron thường (T = 50) và averaged (T = 50) trên 10 lần sinh dữ liệu khác nhau; averaged phải thắng ở đa số lần.",
+          "hint": "Cách tính trung bình hiệu quả: giữ tổng tích luỹ của θ sau mỗi điểm duyệt rồi chia cho n×T.",
+          "solution": "Bước 1: hàm perceptron thường giới hạn T lượt (không dừng sớm vì nhiễu). Bước 2: averaged: cộng θ vào tổng sau mỗi điểm. Bước 3: 10 lần sinh, so lỗi, đếm số lần averaged thắng ≥ 6.",
+          "solution_file": "content/solutions/K5-B06/e2.py",
+          "rubric": "Averaged đúng công thức trung bình (4 điểm). Thí nghiệm 10 lần (3 điểm). Kết luận và assert (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B06-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài k-fold cross-validation (k = 5) để chọn giữa perceptron thường và averaged perceptron trên một tập 100 điểm có nhiễu, không được dùng tập kiểm tra riêng. Hàm cross_validate(thuat_toan, X, y, k, rng) trộn dữ liệu, chia k phần, lần lượt giữ một phần làm validation, trả về lỗi trung bình. In lỗi CV của hai thuật toán và chọn thuật toán có lỗi thấp hơn; sau đó mới kiểm trên 2 000 điểm độc lập để xem lựa chọn có đúng không.",
+          "hint": "np.array_split sau khi hoán vị chỉ số. Mỗi fold huấn luyện trên phần còn lại.",
+          "solution": "Bước 1: hàm cross_validate tổng quát nhận hàm học. Bước 2: chạy cho hai thuật toán. Bước 3: chọn. Bước 4: kiểm tra độc lập: thuật toán được chọn có lỗi kiểm tra không lớn hơn thuật toán kia quá 0,02.",
+          "solution_file": "content/solutions/K5-B06/e3.py",
+          "rubric": "Chia fold đúng, không rò rỉ (4 điểm). Dùng chung hàm cho hai thuật toán (2 điểm). Chọn rồi kiểm độc lập, nhận xét (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Averaged perceptron khác perceptron thường ở đầu ra nào?",
+        "Vì sao không được dùng tập kiểm tra để chọn thuật toán?",
+        "k-fold cross-validation tốn gì và được gì?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B05"
+      ]
+    },
+    {
+      "id": "K5-B07",
+      "order": 7,
+      "title": "6.036 Week 3: Biểu diễn đặc trưng",
+      "hours": 4.5,
+      "objective": "Biến đổi đặc trưng để bộ phân loại tuyến tính giải được bài toán phi tuyến: cơ sở đa thức, đặc trưng rời rạc, văn bản và số.",
+      "key_points": [
+        "Thêm toạ độ 1 biến siêu phẳng qua gốc thành không qua gốc",
+        "XOR không tách tuyến tính, tách được sau biến đổi",
+        "Cơ sở đa thức bậc k sinh các tích toạ độ",
+        "One-hot cho đặc trưng rời rạc, bag of words cho văn bản",
+        "Chuẩn hoá đặc trưng số về cùng thang"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 3: Feature representation",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@feature_representation",
+        "youtube_id": "5TW1A1ToaXg",
+        "part": "Toàn bộ mục Feature representation: 4 video và các trang ghi chú, kể cả Linear classifiers and the XOR dataset và Hand-constructing features for real domains.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 5: Feature Representation",
+          "url": "https://introml.mit.edu/notes/feature_representation.html",
+          "part": "Mục 5.1 đến 5.3",
+          "why": "Cùng nội dung với video, có bảng và công thức để tra khi làm bài.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 3 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
+          "part": "Week 3 Exercises, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B07-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Tập XOR: (0,0) → −1, (0,1) → +1, (1,0) → +1, (1,1) → −1. (a) Chứng minh không có θ, θ₀ nào phân loại đúng cả bốn điểm (lập bốn bất đẳng thức và chỉ ra mâu thuẫn). (b) Với biến đổi φ(x) = (x₁, x₂, x₁x₂), tìm một θ và θ₀ phân loại đúng. (c) Cơ sở đa thức bậc 2 của (x₁, x₂) gồm những đặc trưng nào?",
+          "hint": "Cộng bất đẳng thức của (0,1) và (1,0) rồi so với của (0,0) và (1,1).",
+          "solution": "(a) Từ (0,0): θ₀ < 0; (0,1): θ₂ + θ₀ > 0; (1,0): θ₁ + θ₀ > 0; (1,1): θ₁ + θ₂ + θ₀ < 0. Cộng hai bất đẳng thức giữa: θ₁ + θ₂ + 2θ₀ > 0; trừ bất đẳng thức cuối: θ₀ > 0, mâu thuẫn với θ₀ < 0. (b) θ = (1, 1, −2), θ₀ = −0,5: giá trị tại bốn điểm là −0,5; 0,5; 0,5; −0,5. (c) 1, x₁, x₂, x₁², x₁x₂, x₂².",
+          "solution_file": "",
+          "rubric": "Chứng minh (a) chặt (4 điểm). (b) kiểm đủ bốn điểm (3 điểm). (c) đủ 6 đặc trưng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm co_so_da_thuc(X, bac) sinh mọi đơn thức bậc không quá bac của các toạ độ (dùng itertools.combinations_with_replacement), kể cả hằng số 1. Chạy perceptron trên XOR với bậc 1 (phải không hội tụ trong 100 lượt) và bậc 2 (phải hội tụ, lỗi 0). Rồi áp dụng cho 200 điểm có nhãn theo vòng tròn x₁² + x₂² < 0,5 với bậc 1, 2, 3 và báo lỗi huấn luyện.",
+          "hint": "Với mỗi tổ hợp lặp của chỉ số toạ độ, đặc trưng là tích các toạ độ; tổ hợp rỗng cho hằng 1.",
+          "solution": "Bước 1: hàm sinh cơ sở. Bước 2: perceptron giới hạn lượt, trả về cờ hội tụ. Bước 3: XOR: bậc 1 không hội tụ, bậc 2 hội tụ. Bước 4: vòng tròn: lỗi bậc 2 và 3 thấp hơn bậc 1 rõ rệt.",
+          "solution_file": "content/solutions/K5-B07/e2.py",
+          "rubric": "Cơ sở đa thức đúng số đặc trưng (3 điểm). XOR hai kết quả như đề (4 điểm). Thí nghiệm vòng tròn và nhận xét (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B07-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Xây bộ đặc trưng cho bảng hồ sơ đội thi gồm: trường (rời rạc, 4 giá trị), số thành viên (số nguyên 2 đến 6), mô tả ngắn (văn bản). Viết: one_hot(cot, tu_vung), chuan_hoa(cot) về trung bình 0 độ lệch chuẩn 1 (tham số học từ tập huấn luyện và áp cho tập kiểm tra), bag_of_words(van_ban, tu_vung) đếm từ. Ghép thành ma trận đặc trưng. Kiểm: kích thước đúng, one-hot mỗi hàng có đúng một số 1, chuẩn hoá trên tập huấn luyện cho trung bình gần 0, và tập kiểm tra dùng đúng tham số của tập huấn luyện.",
+          "hint": "Lỗi hay gặp: chuẩn hoá tập kiểm tra bằng trung bình của chính nó; phải dùng trung bình và độ lệch của tập huấn luyện.",
+          "solution": "Bước 1: ba hàm với từ vựng xây từ tập huấn luyện. Bước 2: hàm ghép. Bước 3: dữ liệu 6 hàng huấn luyện, 2 hàng kiểm tra. Bước 4: assert theo đề, kể cả hàng kiểm tra có từ ngoài từ vựng bị bỏ qua và trường lạ cho vector toàn 0.",
+          "solution_file": "content/solutions/K5-B07/e3.py",
+          "rubric": "Ba hàm đúng (4 điểm). Tham số chuẩn hoá học từ huấn luyện và áp cho kiểm tra (3 điểm). Xử lý giá trị ngoài từ vựng (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao XOR không tách được tuyến tính?",
+        "Cơ sở đa thức bậc cao có nguy cơ gì?",
+        "Tham số chuẩn hoá phải học từ tập nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B06"
+      ]
+    },
+    {
+      "id": "K5-B08",
+      "order": 8,
+      "title": "6.036 Week 3: Lab và Homework về đặc trưng",
+      "hours": 4,
+      "objective": "Làm Week 3 Lab và Homework, rồi tự xây quy trình chọn đặc trưng bằng validation trên một bảng dữ liệu nhỏ.",
+      "key_points": [
+        "Đặc trưng tốt làm bài toán gần tuyến tính hơn",
+        "Thêm đặc trưng làm tăng nguy cơ overfit",
+        "So sánh bộ đặc trưng bằng validation, không bằng lỗi huấn luyện",
+        "Thang đo đặc trưng ảnh hưởng tới perceptron và gradient descent"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 3: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
+        "part": "Week 3 Lab và Homework trên Open Learning Library, làm sau bài 7.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 5: Feature Representation",
+          "url": "https://introml.mit.edu/notes/feature_representation.html",
+          "part": "Mục 5.3 Hand-constructing features for real domains và 5.4 Final remarks",
+          "why": "Các lựa chọn mã hoá cho từng loại dữ liệu thật.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 3 Lab và Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B08-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho bảng dữ liệu nhà trọ với các cột: quận (rời rạc, 12 giá trị), diện tích (m²), tầng (1 đến 30), có thang máy (có/không), giá (nhãn). Với mỗi cột, chọn cách mã hoá (one-hot, số thô, chuẩn hoá, thang theo thứ tự) và giải thích. Cột nào không nên mã hoá thành số thứ tự 1 đến 12, vì sao?",
+          "hint": "Số thứ tự ngụ ý khoảng cách giữa các giá trị; quận không có khoảng cách như thế.",
+          "solution": "Quận: one-hot 12 cột, vì mã số 1 đến 12 sẽ gán quận 12 xa quận 1 gấp 11 lần một cách vô nghĩa. Diện tích: số, chuẩn hoá. Tầng: số có thứ tự thật, có thể giữ thô rồi chuẩn hoá, hoặc thêm đặc trưng bậc hai nếu giá không tuyến tính theo tầng. Thang máy: một cột 0/1. Giá: nhãn hồi quy, có thể lấy log nếu lệch phải.",
+          "solution_file": "",
+          "rubric": "Mỗi cột có cách mã hoá và lý do hợp lý (8 điểm). Giải thích vì sao quận không mã số thứ tự (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Sinh dữ liệu phân loại 2 chiều với nhãn thật phụ thuộc x₁² − x₂ (phi tuyến). Dùng perceptron từ bài 7 với ba bộ đặc trưng: thô, cơ sở đa thức bậc 2, bậc 6. Chia 300 điểm thành 200 huấn luyện và 100 validation. Báo lỗi huấn luyện và validation của ba bộ; bộ nào được chọn theo validation? Thêm 15% nhiễu nhãn rồi nhận xét bậc 6 có overfit không (không phải lúc nào cũng có với 200 điểm).",
+          "hint": "Dùng lại co_so_da_thuc; perceptron giới hạn 50 lượt (dữ liệu nhiễu không hội tụ). Chọn theo lỗi validation thấp nhất.",
+          "solution": "Bước 1: sinh dữ liệu nhiễu. Bước 2: ba bộ đặc trưng, perceptron 50 lượt. Bước 3: bảng lỗi. Bước 4: assert bậc 1 kém nhất trên validation; in bậc được chọn. Với seed trong lời giải, bậc 6 vẫn tốt nhất trên validation: overfit chưa xuất hiện vì perceptron 50 lượt là một dạng dừng sớm; đổi seed hoặc tăng T để quan sát thêm.",
+          "solution_file": "content/solutions/K5-B08/e2.py",
+          "rubric": "Quy trình tách train và validation đúng (3 điểm). Ba bộ đặc trưng (3 điểm). Bảng lỗi và kết luận chọn (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B08-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chứng minh bằng thực nghiệm rằng thang đo đặc trưng ảnh hưởng tới perceptron: tập dữ liệu tách được với x₁ trong [0, 1] và x₂ trong [0, 1000] (nhãn phụ thuộc cả hai). Đếm số lần cập nhật của perceptron (a) trên dữ liệu thô, (b) sau khi chuẩn hoá từng cột. Lặp 10 lần sinh dữ liệu và báo trung vị số cập nhật; giải thích bằng tỉ số R/γ.",
+          "hint": "Chuẩn hoá làm R và γ cùng thang nên R/γ thường giảm. Dùng perceptron có offset qua cột 1.",
+          "solution": "Bước 1: sinh dữ liệu với lề bảo đảm (loại điểm sát biên theo bộ phân loại đã chuẩn hoá). Bước 2: hàm đếm cập nhật với T lớn. Bước 3: so trung vị hai trường hợp; assert trường hợp chuẩn hoá ít cập nhật hơn.",
+          "solution_file": "content/solutions/K5-B08/e3.py",
+          "rubric": "Hai điều kiện thí nghiệm rõ ràng (3 điểm). Lặp và lấy trung vị (3 điểm). Giải thích bằng R/γ (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao không mã hoá biến rời rạc bằng số thứ tự?",
+        "Dấu hiệu nào cho thấy bộ đặc trưng quá phức tạp?",
+        "Chuẩn hoá đặc trưng giúp perceptron thế nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B07"
+      ]
+    },
+    {
+      "id": "K5-B09",
+      "order": 9,
+      "title": "6.036 Week 4: Hồi quy logistic và gradient descent",
+      "hours": 4.5,
+      "objective": "Xem học máy như bài toán tối ưu: hàm sigmoid, mất mát negative log-likelihood, gradient descent một chiều và nhiều chiều, cài hồi quy logistic bằng gradient descent.",
+      "key_points": [
+        "Mất mát 0-1 không có gradient hữu ích, thay bằng NLL",
+        "Sigmoid biến điểm số thành xác suất",
+        "Gradient descent: đi ngược gradient với bước η",
+        "NLL của logistic là lồi nên GD hội tụ về cực tiểu toàn cục",
+        "Regularization thêm λ‖θ‖² để tránh θ lớn vô hạn"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 4: Logistic Regression và Gradient Descent",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@logistic_regression",
+        "youtube_id": "ajjRNuYS_aM",
+        "part": "Toàn bộ mục Logistic Regression (9 video từ Machine learning as optimization đến a few comments about regularization) và mục Gradient Descent cùng tuần.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 4: Classification",
+          "url": "https://introml.mit.edu/notes/classification.html",
+          "part": "Mục 4.3 Linear logistic classifiers và 4.4 Gradient descent for logistic regression",
+          "why": "Công thức gradient của NLL để đối chiếu với mã.",
+          "verified": true
+        },
+        {
+          "title": "6.390 notes, Chapter 3: Gradient Descent",
+          "url": "https://introml.mit.edu/notes/gradient_descent.html",
+          "part": "Mục 3.1 và 3.2",
+          "why": "Thuật toán gradient descent một và nhiều chiều với điều kiện dừng.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 4 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
+          "part": "Week 4 Exercises, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B09-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "(a) Tính σ(0), σ(2), σ(−2) với σ(z) = 1/(1 + e^(−z)), làm tròn 3 chữ số. (b) Chứng minh σ'(z) = σ(z)(1 − σ(z)). (c) Với một điểm x có nhãn y = 1 và θ·x + θ₀ = 2, tính NLL = −ln σ(2); nếu nhãn là 0 thì NLL = −ln(1 − σ(2)); so sánh. (d) Vì sao nhân θ với số lớn làm NLL giảm trên dữ liệu tách được, và regularization chặn điều đó thế nào?",
+          "hint": "Đạo hàm: viết σ = (1 + e^(−z))⁻¹ rồi lấy đạo hàm hợp. Khi θ lớn, σ tiến về 0 hoặc 1 nên NLL tiến về 0.",
+          "solution": "(a) 0,5; 0,881; 0,119. (b) σ' = e^(−z)/(1 + e^(−z))² = σ · (e^(−z)/(1 + e^(−z))) = σ(1 − σ). (c) y=1: −ln 0,881 ≈ 0,127; y=0: −ln 0,119 ≈ 2,127, lớn hơn nhiều vì dự đoán sai hướng. (d) Trên dữ liệu tách được, phóng to θ đẩy mọi σ về đúng 0 hoặc 1 nên NLL giảm mãi, θ không hội tụ; thêm λ‖θ‖² làm mục tiêu tăng khi θ lớn nên có cực tiểu hữu hạn.",
+          "solution_file": "",
+          "rubric": "(a) đúng (2 điểm). (b) chứng minh đủ (3 điểm). (c) đúng (2 điểm). (d) đúng cả hai vế (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B09-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài gradient descent tổng quát gd(f, grad, x0, eta, eps, max_iter) dừng khi |f(xₜ) − f(xₜ₋₁)| < eps. Thử trên f(x) = (x − 3)² + 1 với eta = 0,1 (hội tụ về 3) và eta = 1,1 (phân kỳ, giá trị tăng; bắt bằng giới hạn lần lặp và kiểm f tăng). Rồi trên hàm hai biến f(x, y) = x² + 10y² với eta = 0,05: hội tụ về (0, 0) nhưng chậm theo trục nào?",
+          "hint": "Phân kỳ khi eta lớn hơn 2 chia hệ số bậc hai lớn nhất. Trục y có độ cong 10 nên eta phải nhỏ, trục x vì thế đi chậm.",
+          "solution": "Bước 1: hàm gd trả về điểm cuối và số lần lặp. Bước 2: eta 0,1 hội tụ gần 3; eta 1,1 giá trị f sau 20 bước lớn hơn ban đầu. Bước 3: hàm hai biến hội tụ; so số lần lặp cần để mỗi toạ độ nhỏ hơn 1e-3: trục x cần nhiều lần hơn.",
+          "solution_file": "content/solutions/K5-B09/e2.py",
+          "rubric": "gd đúng với điều kiện dừng (4 điểm). Ca hội tụ và phân kỳ (3 điểm). Nhận xét về trục chậm có số liệu (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B09-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài hồi quy logistic bằng gradient descent trên NLL trung bình có regularization λ‖θ‖² (không phạt θ₀). Viết hàm nll(θ, θ₀, X, y, lam) và gradient giải tích; kiểm gradient bằng sai phân hữu hạn (sai số tương đối dưới 1e-5). Huấn luyện trên dữ liệu 2 chiều nhãn 0/1 với λ = 0 và λ = 0,1; so ‖θ‖ và độ chính xác validation.",
+          "hint": "Gradient theo θ: (1/n) Σ (σ(zᵢ) − yᵢ) xᵢ + 2λθ; theo θ₀: (1/n) Σ (σ(zᵢ) − yᵢ). Sai phân hữu hạn: (f(θ + h eⱼ) − f(θ − h eⱼ)) / 2h.",
+          "solution": "Bước 1: sigmoid ổn định số. Bước 2: nll và grad. Bước 3: kiểm gradient tại điểm ngẫu nhiên. Bước 4: GD 2 000 bước, eta 0,5; so sánh ‖θ‖ của hai λ: λ = 0,1 nhỏ hơn; độ chính xác cả hai trên 0,85.",
+          "solution_file": "content/solutions/K5-B09/e3.py",
+          "rubric": "NLL và gradient đúng, qua kiểm sai phân (5 điểm). Huấn luyện hội tụ, độ chính xác (3 điểm). So sánh ‖θ‖ hai mức λ (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao không tối ưu trực tiếp lỗi 0-1?",
+        "Bước η quá lớn thì gradient descent gặp gì?",
+        "Regularization sửa vấn đề gì của hồi quy logistic trên dữ liệu tách được?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B08"
+      ]
+    },
+    {
+      "id": "K5-B10",
+      "order": 10,
+      "title": "6.036 Week 4: Lab và Homework về hồi quy logistic",
+      "hours": 4,
+      "objective": "Làm Week 4 Lab và Homework, thực nghiệm ảnh hưởng của bước học, số lần lặp và λ, đọc đường cong mất mát.",
+      "key_points": [
+        "Đường cong mất mát theo số lần lặp cho biết η phù hợp chưa",
+        "λ lớn làm underfit, λ nhỏ hoặc bằng 0 dễ overfit",
+        "Chọn λ bằng validation, không bằng lỗi huấn luyện",
+        "Ngưỡng 0,5 không bắt buộc, thay đổi được theo mục tiêu"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 4: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
+        "part": "Week 4 Lab và Homework trên Open Learning Library, làm sau bài 9.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 4: Classification",
+          "url": "https://introml.mit.edu/notes/classification.html",
+          "part": "Mục 4.4.1 Convexity of the NLL Loss Function và 4.6 Prediction accuracy and validation",
+          "why": "Lý do GD tìm được cực tiểu toàn cục và cách đánh giá.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 4 Lab và Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B10-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Ba đường cong NLL theo số lần lặp: (A) giảm đều rồi phẳng; (B) tăng dần hoặc dao động mạnh; (C) giảm rất chậm, sau 2 000 bước vẫn dốc. Với mỗi đường, chẩn đoán η và nêu cách sửa. Thêm: nếu NLL huấn luyện giảm đều nhưng NLL validation bắt đầu tăng sau bước 500 thì kết luận gì?",
+          "hint": "Dao động hay tăng là η quá lớn; chậm là η quá nhỏ. NLL validation tăng khi huấn luyện vẫn giảm là dấu hiệu overfit.",
+          "solution": "(A) η hợp lý. (B) η quá lớn, giảm η (chia 10) hoặc chuẩn hoá đặc trưng. (C) η quá nhỏ hoặc đặc trưng chưa chuẩn hoá, tăng η hoặc chuẩn hoá. Validation tăng từ bước 500: overfit; dừng sớm quanh bước 500 hoặc tăng λ.",
+          "solution_file": "",
+          "rubric": "Ba chẩn đoán đúng kèm cách sửa (6 điểm). Kết luận overfit và hai cách xử lý (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B10-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dùng hồi quy logistic của bài 9 trên dữ liệu có đặc trưng đa thức bậc 5 (dễ overfit) với 80 điểm huấn luyện và 400 điểm validation. Quét λ trong {0, 1e-4, 1e-3, 1e-2, 1e-1, 1}; với mỗi λ ghi NLL huấn luyện, NLL validation và độ chính xác validation. Chọn λ theo NLL validation nhỏ nhất. Kiểm: NLL huấn luyện tăng theo λ (đơn điệu không giảm) và λ được chọn không phải 0 cũng không phải 1.",
+          "hint": "Chuẩn hoá các cột đặc trưng đa thức trước khi GD để η dùng chung được. Gradient và NLL như bài 9 nhưng với d chiều.",
+          "solution": "Bước 1: sinh dữ liệu phi tuyến có nhiễu; cơ sở đa thức bậc 5; chuẩn hoá theo tập huấn luyện. Bước 2: vòng quét λ, GD 1 500 bước. Bước 3: bảng và chọn. Bước 4: assert hai điều kiện.",
+          "solution_file": "content/solutions/K5-B10/e2.py",
+          "rubric": "Quy trình quét λ đúng với validation (4 điểm). Chuẩn hoá đặc trưng theo huấn luyện (2 điểm). Hai kiểm tra và bảng kết quả (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B10-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Minh hoạ chọn ngưỡng khác 0,5: huấn luyện hồi quy logistic cho bài toán phát hiện bài nộp đạo văn (lớp dương hiếm 10%). Với ngưỡng 0,5; 0,3; 0,1 tính precision, recall và số bài bị gắn nhầm. Nếu ban tổ chức muốn bỏ sót không quá 10% bài đạo văn (recall ≥ 0,9), ngưỡng nào đạt và phải trả giá bằng bao nhiêu bài gắn nhầm trên 1 000 bài?",
+          "hint": "Precision = TP/(TP+FP), recall = TP/(TP+FN). Ngưỡng giảm thì recall tăng, precision giảm.",
+          "solution": "Bước 1: sinh dữ liệu lệch lớp với đặc trưng tách một phần. Bước 2: GD như bài 9. Bước 3: với mỗi ngưỡng tính ma trận nhầm lẫn trên 1 000 điểm kiểm tra. Bước 4: tìm ngưỡng lớn nhất trong danh sách đạt recall ≥ 0,9 và in số FP tương ứng; assert recall tăng khi ngưỡng giảm.",
+          "solution_file": "content/solutions/K5-B10/e3.py",
+          "rubric": "Tính precision và recall đúng (3 điểm). Bảng theo ba ngưỡng (3 điểm). Trả lời câu hỏi nghiệp vụ với số liệu (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Đọc đường cong mất mát để chẩn đoán η thế nào?",
+        "λ được chọn bằng tiêu chí nào?",
+        "Khi nào nên dùng ngưỡng khác 0,5?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B09"
+      ]
+    },
+    {
+      "id": "K5-B11",
+      "order": 11,
+      "title": "6.036 Week 5: Hồi quy tuyến tính, OLS và ridge",
+      "hours": 4.5,
+      "objective": "Giải hồi quy tuyến tính bằng công thức đóng OLS, hiểu vì sao cần ridge khi XᵀX suy biến, và tối ưu cùng mục tiêu bằng gradient descent.",
+      "key_points": [
+        "Mục tiêu bình phương trung bình và nghiệm đóng θ = (XᵀX)⁻¹Xᵀy",
+        "XᵀX không khả nghịch khi đặc trưng phụ thuộc tuyến tính hoặc n < d",
+        "Ridge: thêm λI làm nghiệm luôn tồn tại và nhỏ hơn",
+        "Gradient descent cho cùng kết quả khi hội tụ",
+        "Lỗi cấu trúc và lỗi ước lượng"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 5: Regression",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@regression",
+        "youtube_id": "GYY_VzamnaY",
+        "part": "Toàn bộ mục Regression: 11 video từ Regression and the ordinary least squares problem đến structural error and estimation error, và các trang ghi chú.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 2: Regression",
+          "url": "https://introml.mit.edu/notes/regression.html",
+          "part": "Mục 2.3 đến 2.7",
+          "why": "Công thức OLS, centering và ridge regression để đối chiếu với mã.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 5 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
+          "part": "Week 5 Exercises, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B11-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Cho ba điểm (x, y): (0, 1), (1, 3), (2, 5) và mô hình y = θx + θ₀. (a) Viết ma trận X (có cột 1) và vector y. (b) Tính XᵀX, Xᵀy và nghiệm OLS bằng tay. (c) Thêm điểm (1, 3) trùng; nghiệm đổi không? (d) Nếu hai đặc trưng là x và 2x thì XᵀX có khả nghịch không, vì sao?",
+          "hint": "XᵀX là ma trận 2×2 gồm Σx², Σx, n. Nghiệm hệ 2×2 giải tay được.",
+          "solution": "(a) X = [[0,1],[1,1],[2,1]], y = (1, 3, 5). (b) XᵀX = [[5, 3],[3, 3]], Xᵀy = (13, 9); giải: θ = 2, θ₀ = 1, khớp hoàn toàn. (c) Không đổi vì điểm thêm nằm đúng trên đường (lỗi 0 vẫn đạt). (d) Không: cột 2x bằng 2 lần cột x nên các cột phụ thuộc tuyến tính, XᵀX suy biến; cần ridge hoặc bỏ một cột.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (6 điểm). (c) đúng có lý do (2 điểm). (d) đúng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B11-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài ols(X, y) bằng np.linalg.solve (không dùng inv), ridge(X, y, lam) với λI không phạt cột 1, và gd_hoi_quy(X, y, eta, buoc). Trên dữ liệu 200 điểm 3 đặc trưng có nhiễu: (a) OLS và GD cho cùng θ (sai khác dưới 1e-3); (b) tạo cột thứ tư bằng tổng hai cột đầu, OLS bằng solve phải báo lỗi hoặc cho nghiệm bất ổn, còn ridge λ = 0,01 vẫn cho nghiệm hữu hạn; (c) ‖θ‖ của ridge giảm khi λ tăng.",
+          "hint": "Bắt np.linalg.LinAlgError cho trường hợp suy biến; với float có thể không ném lỗi mà cho số rất lớn, kiểm bằng cond(XᵀX).",
+          "solution": "Bước 1: ba hàm. Bước 2: dữ liệu và so OLS với GD. Bước 3: cột phụ thuộc: kiểm điều kiện số của XᵀX lớn hơn 1e10 hoặc bắt LinAlgError; ridge hữu hạn. Bước 4: quét λ và assert ‖θ‖ không tăng.",
+          "solution_file": "content/solutions/K5-B11/e2.py",
+          "rubric": "Ba hàm đúng (4 điểm). OLS khớp GD (2 điểm). Xử lý suy biến và ridge (2 điểm). ‖θ‖ theo λ (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B11-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tách lỗi cấu trúc và lỗi ước lượng: dữ liệu thật y = sin(2πx) + nhiễu chuẩn σ = 0,1 trên [0, 1]. Lớp mô hình: đa thức bậc 1 và bậc 5 (OLS). Với mỗi bậc: (a) lỗi cấu trúc: MSE nhỏ nhất đạt được trên 100 000 điểm (khớp với rất nhiều dữ liệu, gần bằng khớp tốt nhất trong lớp); (b) lỗi ước lượng: MSE kiểm tra của mô hình học từ 20 điểm, trừ đi lỗi cấu trúc, trung bình qua 200 lần lấy mẫu. Bậc nào có lỗi cấu trúc lớn, bậc nào có lỗi ước lượng lớn?",
+          "hint": "Lỗi cấu trúc do lớp mô hình quá đơn giản; lỗi ước lượng do ít dữ liệu. MSE không thể dưới σ² = 0,01.",
+          "solution": "Bước 1: hàm sinh và cơ sở đa thức một biến. Bước 2: khớp trên 100 000 điểm, đo MSE trên 100 000 điểm khác: lỗi cấu trúc. Bước 3: lặp 200 lần với 20 điểm, đo MSE kiểm tra, trừ lỗi cấu trúc. Bước 4: bậc 1 lỗi cấu trúc lớn, bậc 5 lỗi ước lượng lớn hơn bậc 1; assert.",
+          "solution_file": "content/solutions/K5-B11/e3.py",
+          "rubric": "Quy trình đo lỗi cấu trúc (3 điểm). Lỗi ước lượng qua lặp (4 điểm). Kết luận đúng hai chiều (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào XᵀX không khả nghịch?",
+        "Ridge đổi nghiệm OLS theo hướng nào?",
+        "Lỗi cấu trúc giảm bằng cách nào, lỗi ước lượng giảm bằng cách nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B10"
+      ]
+    },
+    {
+      "id": "K5-B12",
+      "order": 12,
+      "title": "6.036 Week 5: Lab và Homework về hồi quy",
+      "hours": 4,
+      "objective": "Làm Week 5 Lab và Homework, cài stochastic gradient descent, chọn λ của ridge bằng cross-validation và dùng mô hình hồi quy trên dữ liệu thật của K3.",
+      "key_points": [
+        "SGD cập nhật theo từng điểm hoặc mini-batch",
+        "Bước học giảm dần giúp SGD hội tụ",
+        "Chọn λ bằng cross-validation trên tập huấn luyện",
+        "Báo cáo MSE và R² trên tập kiểm tra chưa dùng"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 5: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
+        "part": "Week 5 Lab và Homework trên Open Learning Library, làm sau bài 11.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 3: Gradient Descent",
+          "url": "https://introml.mit.edu/notes/gradient_descent.html",
+          "part": "Mục 3.3 Application to ridge regression và 3.4 Stochastic gradient descent",
+          "why": "SGD và điều kiện về bước học giảm dần.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 5 Lab và Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B12-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Một bước SGD dùng bao nhiêu điểm dữ liệu, so với một bước GD? (b) Vì sao SGD với bước học cố định không hội tụ hẳn mà dao động quanh nghiệm? (c) Điều kiện về dãy bước học ηₜ mà ghi chú nêu để SGD hội tụ là gì (nêu ý, không cần chứng minh)? (d) Với 10 triệu điểm, vì sao SGD hay mini-batch thực tế hơn GD?",
+          "hint": "Gradient của một điểm là ước lượng không chệch nhưng có nhiễu của gradient toàn tập.",
+          "solution": "(a) SGD một điểm (mini-batch vài chục), GD toàn bộ n điểm. (b) Gradient từng điểm có nhiễu; bước cố định làm nghiệm nhảy quanh cực tiểu theo nhiễu đó. (c) Σηₜ phân kỳ nhưng Σηₜ² hội tụ, ví dụ ηₜ = c/t. (d) Mỗi bước GD phải quét 10 triệu điểm; SGD cập nhật ngay sau vài điểm, tiến bộ nhanh hơn nhiều trên cùng thời gian tính.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B12-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài sgd_ridge(X, y, lam, eta0, epoch, batch) với bước học ηₜ = η₀/(1 + t/100) và mini-batch trộn lại mỗi epoch. So với nghiệm đóng của ridge trên 2 000 điểm: sai khác ‖θ_sgd − θ_đóng‖ dưới 0,05 sau 30 epoch với batch 32. Vẽ không cần, nhưng in mục tiêu sau mỗi 10 epoch để thấy giảm.",
+          "hint": "Gradient của mục tiêu trung bình trên batch: 2 Xᵦᵀ(Xᵦθ − yᵦ)/|B| + 2λθ (không phạt cột 1).",
+          "solution": "Bước 1: nghiệm đóng để đối chiếu. Bước 2: vòng epoch, hoán vị, cắt batch, cập nhật với ηₜ giảm. Bước 3: in mục tiêu; assert sai khác và mục tiêu cuối nhỏ hơn mục tiêu đầu.",
+          "solution_file": "content/solutions/K5-B12/e2.py",
+          "rubric": "SGD mini-batch đúng (4 điểm). Bước học giảm dần (2 điểm). Khớp nghiệm đóng trong sai số (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B12-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Áp dụng toàn bộ quy trình cho một bảng dữ liệu nhỏ sinh giả lập theo kiểu dữ liệu K3 (nhiệt độ bất thường theo năm, có xu hướng và nhiễu): chia 80/20 train/test; trên train, chọn λ của ridge với đặc trưng đa thức bậc 3 bằng 5-fold cross-validation từ {0, 1e-3, 1e-2, 1e-1, 1}; huấn luyện lại trên toàn bộ train với λ đã chọn; báo cáo MSE và R² trên test. Kiểm: R² test trên 0,8 và λ chọn ra bằng CV cho MSE test không tệ hơn λ xấu nhất.",
+          "hint": "R² = 1 − SSE/SST với SST tính quanh trung bình của y test. Chuẩn hoá năm về [0,1] trước khi lấy luỹ thừa.",
+          "solution": "Bước 1: sinh 100 năm dữ liệu với xu hướng bậc hai nhẹ và nhiễu. Bước 2: hàm cv_chon_lambda. Bước 3: huấn luyện lại và đo. Bước 4: assert.",
+          "solution_file": "content/solutions/K5-B12/e3.py",
+          "rubric": "Tách test trước mọi lựa chọn (3 điểm). CV chọn λ đúng (4 điểm). Báo MSE và R² test (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "SGD đổi gì so với GD và được lợi gì?",
+        "Vì sao phải tách tập kiểm tra trước khi cross-validation?",
+        "R² cho biết gì mà MSE không cho biết?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B11"
+      ]
+    },
+    {
+      "id": "K5-B13",
+      "order": 13,
+      "title": "6.036 Week 6: Mạng nơ-ron, phần 1",
+      "hours": 4.5,
+      "objective": "Dựng mạng nơ-ron từ phần tử cơ bản, chọn hàm kích hoạt và hàm mất mát phù hợp đầu ra, và tính gradient bằng lan truyền ngược trên mạng nhỏ.",
+      "key_points": [
+        "Một nơ-ron là hàm tuyến tính rồi qua kích hoạt phi tuyến",
+        "Nhiều lớp xếp chồng cho hàm phi tuyến phức tạp",
+        "ReLU, sigmoid, tanh, softmax và khi nào dùng",
+        "Lan truyền ngược là quy tắc dây chuyền áp dụng từ cuối về đầu",
+        "Khởi tạo trọng số ngẫu nhiên nhỏ, không bằng 0"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 6: Neural Networks",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks",
+        "youtube_id": "jUcdIVQyXow",
+        "part": "Toàn bộ mục Neural Networks: 8 video từ basic element đến output layer activation functions và các trang ghi chú.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 6: Neural Networks",
+          "url": "https://introml.mit.edu/notes/neural_networks.html",
+          "part": "Mục 6.1 đến 6.5",
+          "why": "Ký hiệu và công thức lan truyền ngược đầy đủ để đối chiếu khi cài.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 6 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
+          "part": "Week 6 Exercises, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B13-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Mạng có 2 đầu vào, một lớp ẩn 2 nơ-ron ReLU, một đầu ra sigmoid. Trọng số lớp ẩn W¹ = [[1, −1], [0, 2]] (cột là nơ-ron), b¹ = (0, −1); lớp ra w² = (1, 1), b² = −0,5. Với x = (1, 1): (a) tính tiền kích hoạt và kích hoạt lớp ẩn; (b) tính đầu ra; (c) với nhãn y = 1 và mất mát NLL, tính đạo hàm của mất mát theo b² (dùng σ' = σ(1 − σ) và dạng gọn (σ − y)).",
+          "hint": "ReLU(z) = max(0, z). Với NLL và sigmoid, dL/dz² = σ(z²) − y.",
+          "solution": "(a) z¹ = Wᵀx + b = (1·1 + 0·1 + 0, −1·1 + 2·1 − 1) = (1, 0); a¹ = (1, 0). (b) z² = 1·1 + 1·0 − 0,5 = 0,5; σ(0,5) ≈ 0,622. (c) dL/db² = σ(z²) − y ≈ −0,378.",
+          "solution_file": "",
+          "rubric": "(a) đúng (4 điểm). (b) đúng (3 điểm). (c) đúng dạng gọn (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B13-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài lớp tuyến tính và kích hoạt ReLU, sigmoid, tanh, softmax dưới dạng hàm forward; kiểm: softmax của mỗi hàng cộng bằng 1 và ổn định số với đầu vào lớn (1000); ReLU và sigmoid cho giá trị đúng tại vài điểm; mạng 2 lớp với ma trận đã cho ở bài tập 1 cho đúng 0,622 tại x = (1, 1). Viết thêm forward cho một batch 100 điểm bằng phép nhân ma trận (không vòng lặp).",
+          "hint": "Softmax ổn định: trừ max theo hàng trước khi exp. Batch: Z = X @ W + b với X kích thước n×d.",
+          "solution": "Bước 1: các hàm kích hoạt. Bước 2: forward(X, cac_lop) với list (W, b, kich_hoat). Bước 3: assert theo đề.",
+          "solution_file": "content/solutions/K5-B13/e2.py",
+          "rubric": "Kích hoạt đúng và softmax ổn định (4 điểm). Forward theo batch bằng ma trận (3 điểm). Khớp số của bài tập 1 (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B13-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài lan truyền ngược cho mạng một lớp ẩn (ReLU) và đầu ra sigmoid với mất mát NLL trung bình trên batch. Trả về gradient theo W¹, b¹, W², b². Kiểm bằng sai phân hữu hạn trên từng phần tử với sai số tương đối dưới 1e-5 (tránh điểm đúng tại gãy của ReLU bằng cách chọn dữ liệu ngẫu nhiên liên tục). Khởi tạo trọng số ngẫu nhiên nhỏ.",
+          "hint": "Đầu ra: δ² = (σ − y)/n. dW² = A¹ᵀ δ², db² = Σδ². δ¹ = (δ² W²ᵀ) ⊙ 1[z¹ > 0]. dW¹ = Xᵀ δ¹, db¹ = Σδ¹.",
+          "solution": "Bước 1: forward lưu z¹, a¹, z², a². Bước 2: backward theo công thức. Bước 3: hàm mất mát để kiểm sai phân. Bước 4: lặp qua từng phần tử của 4 tham số, so sánh.",
+          "solution_file": "content/solutions/K5-B13/e3.py",
+          "rubric": "Backward đúng công thức (5 điểm). Kiểm sai phân từng phần tử (4 điểm). Khởi tạo đúng (1 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao cần hàm kích hoạt phi tuyến giữa các lớp?",
+        "Lớp đầu ra dùng kích hoạt nào cho phân loại nhiều lớp?",
+        "Lan truyền ngược dựa trên quy tắc nào của giải tích?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B12"
+      ]
+    },
+    {
+      "id": "K5-B14",
+      "order": 14,
+      "title": "6.036 Week 6: Lab và Homework về mạng nơ-ron",
+      "hours": 4,
+      "objective": "Làm Week 6 Lab và Homework, huấn luyện mạng một lớp ẩn bằng gradient descent trên XOR và trên dữ liệu vòng tròn, quan sát ảnh hưởng của số nơ-ron ẩn và khởi tạo.",
+      "key_points": [
+        "Mạng một lớp ẩn giải được XOR mà không cần đặc trưng tay",
+        "Khởi tạo toàn 0 làm các nơ-ron ẩn giống hệt nhau",
+        "Số nơ-ron ẩn tăng thì khớp tốt hơn nhưng dễ overfit",
+        "Theo dõi mất mát huấn luyện và validation mỗi epoch"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 6: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
+        "part": "Week 6 Lab và Homework trên Open Learning Library, làm sau bài 13.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 6: Neural Networks",
+          "url": "https://introml.mit.edu/notes/neural_networks.html",
+          "part": "Mục 6.6 Training",
+          "why": "Vòng lặp huấn luyện và cách theo dõi.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 6 Lab và Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B14-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao khởi tạo mọi trọng số bằng 0 khiến mạng một lớp ẩn không học được gì hơn một nơ-ron? (b) Mạng có 1 nơ-ron ẩn có giải được XOR không? 2 nơ-ron thì sao? (c) Mất mát huấn luyện giảm về gần 0 nhưng validation tăng: nên đổi gì trong ba thứ: số nơ-ron ẩn, số epoch, λ? (d) Vì sao dùng NLL với sigmoid thay vì MSE cho phân loại?",
+          "hint": "Đối xứng: các nơ-ron ẩn nhận cùng gradient nên luôn bằng nhau. XOR cần ít nhất 2 nơ-ron ẩn.",
+          "solution": "(a) Mọi nơ-ron ẩn tính cùng giá trị và nhận cùng gradient, nên mãi giống nhau; mạng tương đương một nơ-ron. (b) 1 nơ-ron ẩn: không, vì đầu ra là hàm đơn điệu của một tổ hợp tuyến tính; 2 nơ-ron ReLU: được. (c) Giảm số nơ-ron ẩn, dừng sớm, hoặc tăng λ; cả ba đều hợp lệ. (d) NLL cho gradient (σ − y) không bị triệt tiêu khi σ bão hoà, và là mất mát đúng với mô hình xác suất Bernoulli.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B14-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Huấn luyện mạng một lớp ẩn ReLU (dùng backward của bài 13) trên XOR với 2, 4 nơ-ron ẩn, GD toàn tập, η = 0,5, 3 000 bước, khởi tạo ngẫu nhiên nhỏ; chạy 5 seed. Báo số seed đạt độ chính xác 100% cho mỗi kích thước. Rồi chứng minh khởi tạo 0 thất bại: độ chính xác dừng ở 50% hoặc 75% với mọi seed.",
+          "hint": "XOR chỉ 4 điểm nên đôi khi mắc kẹt ở cực tiểu cục bộ với 2 nơ-ron; 4 nơ-ron ổn hơn. Khởi tạo 0 cho W¹ bằng 0 và b¹ bằng 0.",
+          "solution": "Bước 1: hàm huan_luyen(X, y, h, seed, khoi_tao_0). Bước 2: vòng seed và h. Bước 3: assert 4 nơ-ron đạt ≥ 4/5 seed; khởi tạo 0 không seed nào đạt 100%.",
+          "solution_file": "content/solutions/K5-B14/e2.py",
+          "rubric": "Vòng huấn luyện đúng (4 điểm). Thí nghiệm theo kích thước và seed (3 điểm). Thí nghiệm khởi tạo 0 (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B14-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Trên dữ liệu vòng tròn có 10% nhiễu nhãn (300 huấn luyện, 1 000 validation), huấn luyện mạng một lớp ẩn với h = 2, 8, 64 nơ-ron trong 2 000 bước, ghi NLL huấn luyện và validation mỗi 200 bước. Báo h nào có NLL validation thấp nhất, và với h = 64 cho biết bước nào NLL validation nhỏ nhất (điểm dừng sớm). Kiểm: NLL huấn luyện của h = 64 thấp nhất trong ba; điểm dừng sớm của h = 64 nhỏ hơn 2 000 hoặc bằng nếu chưa overfit, in rõ.",
+          "hint": "Dùng cùng mã huấn luyện, thêm ghi nhận NLL ở các mốc. NLL dùng clip để tránh log 0.",
+          "solution": "Bước 1: sinh dữ liệu. Bước 2: hàm huấn luyện trả về lịch sử (bước, NLL tr, NLL va). Bước 3: so sánh và in. Bước 4: assert theo đề.",
+          "solution_file": "content/solutions/K5-B14/e3.py",
+          "rubric": "Ghi lịch sử hai mất mát (3 điểm). So ba kích thước (3 điểm). Xác định điểm dừng sớm và nhận xét (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao khởi tạo trọng số bằng 0 là sai?",
+        "Dừng sớm dựa vào đường cong nào?",
+        "Số nơ-ron ẩn ảnh hưởng gì tới hai loại lỗi?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B13"
+      ]
+    },
+    {
+      "id": "K5-B15",
+      "order": 15,
+      "title": "6.036 Week 7: Làm cho mạng nơ-ron chạy được",
+      "hours": 4.5,
+      "objective": "Huấn luyện mạng ổn định hơn bằng mini-batch, bước học thích nghi (momentum, Adadelta, Adam), và regularization (weight decay, dừng sớm, dropout, batch normalization).",
+      "key_points": [
+        "Mini-batch cân bằng giữa nhiễu của SGD và chi phí của GD",
+        "Momentum và running average làm mượt hướng đi",
+        "Adam kết hợp momentum và tỉ lệ theo độ lớn gradient",
+        "Weight decay tương đương ridge cho mạng",
+        "Dropout và batch normalization là regularization theo cấu trúc"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 7: Making NN's Work",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
+        "youtube_id": "S4l7XuMVxwA",
+        "part": "Toàn bộ mục Making NN's Work: 10 video từ brief review of layers and backprop đến regularization by batch normalization.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và phần ghi chú. Mục Exercises, Lab, Homework chỉ mở khi đăng nhập tài khoản miễn phí và enroll; khoá đã lưu trữ, vẫn xem và làm được. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter Appendix B: Optimizing Neural Networks",
+          "url": "https://introml.mit.edu/notes/neural_network_appendix.html",
+          "part": "Mục B.1 Momentum and adaptive learning rates (running averages, momentum, Adadelta, Adam)",
+          "why": "Công thức đầy đủ của các bộ tối ưu để cài.",
+          "verified": true
+        },
+        {
+          "title": "6.390 notes, Chapter 6: Neural Networks",
+          "url": "https://introml.mit.edu/notes/neural_networks.html",
+          "part": "Mục 6.7 và 6.8",
+          "why": "Batches, adaptive learning rates và ba kiểu regularization.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 7 Exercises",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
+          "part": "Week 7 Exercises, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B15-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Momentum với hệ số 0,9 nhớ gradient của khoảng bao nhiêu bước gần nhất (giải thích bằng running average)? (b) Adam dùng hai running average của gì, và vì sao cần hiệu chỉnh chệch ở các bước đầu? (c) Weight decay λ‖W‖² ảnh hưởng gradient thế nào? (d) Dropout tắt nơ-ron lúc huấn luyện; lúc dự đoán làm gì để kết quả nhất quán?",
+          "hint": "Running average với hệ số γ có thời gian nhớ hiệu dụng khoảng 1/(1 − γ) bước.",
+          "solution": "(a) Khoảng 10 bước, vì 1/(1 − 0,9) = 10. (b) Trung bình của gradient (momentum) và của bình phương gradient (tỉ lệ bước); các trung bình khởi tạo 0 nên bị kéo về 0 ở đầu, chia cho (1 − βᵗ) để sửa. (c) Thêm 2λW vào gradient, mỗi bước kéo W về 0 một tỉ lệ nhỏ. (d) Không tắt nơ-ron nữa và nhân đầu ra với xác suất giữ (hoặc chia trong lúc huấn luyện, inverted dropout).",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B15-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài ba bộ tối ưu dưới dạng hàm cập nhật cùng giao diện: sgd, momentum (γ = 0,9), adam (β₁ = 0,9, β₂ = 0,999, ε = 1e-8, có hiệu chỉnh chệch). Thử trên hàm bậc hai lệch f(x, y) = x² + 50y² từ (5, 5) với 300 bước: so khoảng cách tới nghiệm sau 300 bước với η = 0,01 cho sgd và momentum, η = 0,1 cho adam. Adam và momentum phải tới gần hơn sgd.",
+          "hint": "Momentum: v ← γv + g; θ ← θ − ηv. Adam: m ← β₁m + (1−β₁)g; v ← β₂v + (1−β₂)g²; m̂ = m/(1−β₁ᵗ); v̂ = v/(1−β₂ᵗ); θ ← θ − η m̂/(√v̂ + ε).",
+          "solution": "Bước 1: ba lớp hoặc closure giữ trạng thái. Bước 2: vòng 300 bước cho mỗi bộ. Bước 3: in khoảng cách, assert.",
+          "solution_file": "content/solutions/K5-B15/e2.py",
+          "rubric": "Ba bộ tối ưu đúng công thức (5 điểm). Hiệu chỉnh chệch của Adam (2 điểm). Thí nghiệm và kết luận (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B15-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Thêm weight decay và inverted dropout vào mạng một lớp ẩn của bài 14 (dữ liệu vòng tròn nhiễu, h = 64). So ba cấu hình sau 2 000 bước Adam (η = 0,01): không regularization; weight decay λ = 1e-3; dropout p_giữ = 0,8 ở lớp ẩn. Báo NLL validation cuối của mỗi cấu hình; ít nhất một cấu hình regularization phải không tệ hơn cấu hình không regularization quá 0,01, và khoảng cách NLL huấn luyện với validation của nó phải nhỏ hơn.",
+          "hint": "Inverted dropout: mặt nạ Bernoulli(p_giữ) nhân với a¹ rồi chia p_giữ lúc huấn luyện; lúc đánh giá không dùng mặt nạ. Weight decay cộng 2λW vào gradient của W¹ và W².",
+          "solution": "Bước 1: hàm huấn luyện với tham số lam và p_giu, Adam cho từng tham số. Bước 2: ba cấu hình. Bước 3: in và assert.",
+          "solution_file": "content/solutions/K5-B15/e3.py",
+          "rubric": "Weight decay đúng (3 điểm). Inverted dropout đúng cả hai pha (4 điểm). So sánh và kết luận (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Adam khác SGD thường ở hai điểm nào?",
+        "Weight decay liên hệ với ridge thế nào?",
+        "Dropout lúc dự đoán khác lúc huấn luyện ra sao?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B14"
+      ]
+    },
+    {
+      "id": "K5-B16",
+      "order": 16,
+      "title": "6.036 Week 7: Homework và tổng kết phần 6.036",
+      "hours": 4,
+      "objective": "Làm Week 7 Homework, so sánh toàn bộ các mô hình đã học trên cùng một bộ dữ liệu, viết bản tóm tắt một trang các công thức chính.",
+      "key_points": [
+        "Cùng dữ liệu, so perceptron, logistic, mạng nơ-ron bằng validation",
+        "Mô hình đơn giản trước, phức tạp sau",
+        "Ghi lại siêu tham số và seed để lặp lại được",
+        "Bản tóm tắt công thức là tài liệu ôn thi"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 7: Exercises, Lab và Homework",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning (bản 2019, cũng là tài liệu của 6.036 Fall 2020 trên OCW)",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
+        "part": "Week 7 Homework trên Open Learning Library, làm sau bài 15.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang báo chỉ người đã đăng nhập và enroll mới xem được bài; tài khoản Open Learning Library miễn phí. Nguồn chấm tự động, không công bố lời giải riêng."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter Appendix C: Supervised learning in a nutshell",
+          "url": "https://introml.mit.edu/notes/nutshell.html",
+          "part": "Toàn bộ phụ lục",
+          "why": "Bản tóm tắt chính thức để đối chiếu với bản tóm tắt tự viết.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 7 Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B16-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết bản tóm tắt một trang (bằng lời của bạn) gồm: với mỗi mô hình perceptron, hồi quy logistic, hồi quy tuyến tính (OLS, ridge), mạng một lớp ẩn: giả thuyết, hàm mất mát, thuật toán học, siêu tham số, khi nào dùng. Thêm một bảng ba cột: vấn đề (overfit, không hội tụ, lỗi cấu trúc cao) và cách xử lý.",
+          "hint": "Mỗi mô hình 4 đến 5 dòng. Bảng vấn đề lấy từ các bài 8, 10, 11, 14, 15.",
+          "solution": "Mẫu dòng: Hồi quy logistic: h = σ(θ·x + θ₀); mất mát NLL + λ‖θ‖²; GD hoặc SGD; siêu tham số η, λ, số bước; dùng khi cần xác suất và biên tuyến tính. Bảng: overfit → thêm dữ liệu, tăng λ, giảm bậc hoặc số nơ-ron, dừng sớm, dropout; không hội tụ → giảm η, chuẩn hoá đặc trưng, đổi sang Adam; lỗi cấu trúc cao → thêm đặc trưng, tăng bậc, thêm lớp ẩn.",
+          "solution_file": "",
+          "rubric": "Bốn mô hình đủ 5 mục (6 điểm). Bảng vấn đề đúng và đủ ba hàng (3 điểm). Viết bằng lời mình, không chép (1 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B16-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Trên một bộ dữ liệu phân loại 2 chiều phi tuyến có nhiễu (600 điểm, chia 400/200), chạy bốn mô hình đã cài: perceptron với đặc trưng bậc 3, hồi quy logistic với đặc trưng bậc 3 và λ chọn từ {1e-3, 1e-2, 1e-1}, mạng một lớp ẩn h = 16 với Adam, và baseline đoán lớp đa số. In bảng độ chính xác validation; mọi mô hình học phải thắng baseline; ghi rõ seed và siêu tham số đã dùng trong một dict in ra.",
+          "hint": "Dùng lại mã các bài trước; logistic chọn λ trên một phần của tập huấn luyện (tách 300/100) rồi huấn luyện lại trên 400.",
+          "solution": "Bước 1: dữ liệu. Bước 2: bốn mô hình. Bước 3: bảng và dict cấu hình. Bước 4: assert thắng baseline.",
+          "solution_file": "content/solutions/K5-B16/e2.py",
+          "rubric": "Bốn mô hình chạy đúng quy trình (5 điểm). Chọn λ không dùng validation cuối (2 điểm). Bảng, cấu hình và assert (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B16-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Đọc Appendix C của course notes và đối chiếu với bản tóm tắt bạn viết ở bài tập 1: liệt kê ba điểm bản của bạn thiếu hoặc sai, sửa lại. Sau đó trả lời: trong hackathon 48 giờ với bộ dữ liệu bảng 5 000 dòng, bạn thử mô hình theo thứ tự nào và dành bao nhiêu thời gian cho mỗi bước (đặc trưng, mô hình, đánh giá, demo)?",
+          "hint": "Thứ tự hợp lý: baseline, mô hình tuyến tính có regularization, rồi mới mạng; dành nhiều thời gian cho đặc trưng và đánh giá hơn là chỉnh mạng.",
+          "solution": "Mẫu: thiếu phần phân biệt lỗi cấu trúc và ước lượng; sai công thức gradient ridge; thiếu điều kiện dừng. Kế hoạch: 4 giờ làm sạch và đặc trưng, 2 giờ baseline và logistic với CV, 4 giờ thử mạng hoặc cây (K6, R7), 2 giờ đánh giá và viết lại, phần còn lại cho app K4 và demo K8.",
+          "solution_file": "",
+          "rubric": "Ba điểm đối chiếu cụ thể (5 điểm). Kế hoạch có thứ tự và thời lượng hợp lý, ưu tiên mô hình đơn giản trước (5 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Vì sao thử mô hình đơn giản trước?",
+        "Siêu tham số nào xuất hiện ở hầu hết mô hình?",
+        "Bản tóm tắt cần những mục gì cho mỗi mô hình?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B15"
+      ]
+    },
+    {
+      "id": "K5-B17",
+      "order": 17,
+      "title": "ML Crash Course: Linear Regression",
+      "hours": 4,
+      "objective": "Ôn hồi quy tuyến tính theo cách trình bày của Google: mất mát L1, L2, gradient descent, siêu tham số learning rate, batch size, epoch; làm bài tập lập trình của module.",
+      "key_points": [
+        "Mất mát MAE và MSE khác nhau ở cách phạt điểm ngoại lai",
+        "Learning rate, batch size và epoch là siêu tham số",
+        "Đường cong mất mát hội tụ khi phẳng dần",
+        "Bài tập lập trình dùng notebook Colab với Keras"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Linear regression",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+        "part": "Toàn bộ module 80 phút: Linear regression, Loss, hai Interactive exercise, Gradient descent, Hyperparameters, Programming exercise, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. Programming exercise mở bằng Google Colab (cần tài khoản Google để lưu, chạy được không cần lưu). Phần toán đã học ở bài 11, 12; bài này tập trung vào thuật ngữ và thực hành."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 2: Regression",
+          "url": "https://introml.mit.edu/notes/regression.html",
+          "part": "Mục 2.2 và 2.3",
+          "why": "Đối chiếu thuật ngữ của Google với ký hiệu 6.036.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Linear regression, Programming exercise",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise",
+          "part": "Notebook Colab của module; có đáp án gợi ý trong notebook"
+        },
+        {
+          "title": "ML Crash Course: Linear regression, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B17-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Dự đoán và nhãn của 5 chuyến xe: dự đoán (10, 12, 8, 15, 20), nhãn (11, 12, 9, 10, 40). (a) Tính MAE và MSE. (b) Bỏ chuyến cuối (ngoại lai), tính lại; mất mát nào đổi nhiều hơn và vì sao? (c) Nếu đơn vị nhãn là nghìn đồng, đơn vị của MSE và RMSE là gì?",
+          "hint": "MSE bình phương sai số nên điểm lệch 20 đóng góp 400.",
+          "solution": "(a) Sai số: 1, 0, 1, 5, 20. MAE = 27/5 = 5,4; MSE = (1 + 0 + 1 + 25 + 400)/5 = 85,4. (b) MAE = 7/4 = 1,75; MSE = 27/4 = 6,75; MSE đổi nhiều hơn (giảm gần 13 lần) vì bình phương khuếch đại ngoại lai. (c) MSE: nghìn đồng bình phương; RMSE: nghìn đồng.",
+          "solution_file": "",
+          "rubric": "(a) đúng (4 điểm). (b) đúng và giải thích (4 điểm). (c) đúng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B17-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm huấn luyện hồi quy tuyến tính bằng mini-batch gradient descent nhận learning_rate, batch_size, epochs và trả về lịch sử MSE theo epoch. Trên 1 000 điểm có nhiễu, chạy ba cấu hình: (lr 0,01; batch 32; 30 epoch), (lr 0,3; batch 32; 30 epoch), (lr 0,01; batch 1000; 30 epoch). Nhận xét cấu hình nào hội tụ, cấu hình nào phân kỳ hoặc chậm, bằng số liệu từ lịch sử.",
+          "hint": "Phân kỳ: MSE epoch cuối lớn hơn epoch đầu hoặc là inf. Chậm: MSE cuối còn lớn hơn nhiều so với nhiễu σ².",
+          "solution": "Bước 1: hàm huấn luyện trả lịch sử. Bước 2: ba cấu hình. Bước 3: assert cấu hình 1 hội tụ gần σ²; cấu hình 2 phân kỳ hoặc tệ hơn cấu hình 1; cấu hình 3 chậm hơn cấu hình 1 (MSE cuối lớn hơn).",
+          "solution_file": "content/solutions/K5-B17/e2.py",
+          "rubric": "Hàm với ba siêu tham số (4 điểm). Lịch sử MSE theo epoch (2 điểm). Ba nhận xét có số liệu (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B17-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "So sánh MAE và MSE khi dữ liệu có ngoại lai: 500 điểm hồi quy một biến, thêm 10 điểm ngoại lai với nhãn cộng 50. Khớp đường thẳng bằng (a) OLS (tối ưu MSE) và (b) gradient descent trên MAE (gradient là dấu của sai số). So hệ số góc của hai đường với hệ số thật; đường MAE phải gần hệ số thật hơn.",
+          "hint": "Gradient của MAE theo θ: (1/n) Σ sign(θ·x + θ₀ − y) x. Dùng η nhỏ và nhiều bước, hoặc giảm dần.",
+          "solution": "Bước 1: dữ liệu và ngoại lai. Bước 2: OLS bằng lstsq. Bước 3: GD trên MAE 5 000 bước. Bước 4: so |góc − góc thật|.",
+          "solution_file": "content/solutions/K5-B17/e3.py",
+          "rubric": "Hai cách khớp đúng (5 điểm). Ngoại lai được đưa vào đúng cách (2 điểm). So sánh và kết luận về tính bền (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "MAE và MSE phản ứng với ngoại lai khác nhau thế nào?",
+        "Ba siêu tham số của gradient descent trong module là gì?",
+        "Dấu hiệu learning rate quá lớn trên đường cong mất mát?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B16"
+      ]
+    },
+    {
+      "id": "K5-B18",
+      "order": 18,
+      "title": "ML Crash Course: Logistic Regression",
+      "hours": 3.5,
+      "objective": "Ôn hồi quy logistic theo cách trình bày của Google: sigmoid, log loss, regularization và dừng sớm, rồi làm bài kiểm tra của module.",
+      "key_points": [
+        "Sigmoid đưa đầu ra tuyến tính về khoảng (0, 1)",
+        "Log loss là tên khác của NLL",
+        "Regularization L2 và dừng sớm chống trọng số lớn vô hạn",
+        "Đầu ra là xác suất, cần ngưỡng để thành nhãn"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Logistic regression",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+        "part": "Toàn bộ module 35 phút: Calculating a probability, Loss and regularization, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 4: Classification",
+          "url": "https://introml.mit.edu/notes/classification.html",
+          "part": "Mục 4.3",
+          "why": "Đối chiếu với trình bày của 6.036.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Logistic regression, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B18-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Mô hình có z = 0,8·x₁ − 1,2·x₂ + 0,3. (a) Với x = (2, 1) tính xác suất lớp dương. (b) Tìm x₂ để xác suất đúng 0,5 khi x₁ = 2. (c) Log loss của dự đoán 0,9 khi nhãn 1 và khi nhãn 0; dự đoán 0,5 khi nhãn 1. (d) Vì sao log loss của dự đoán 1,0 khi nhãn 0 là vô hạn, và cách thư viện xử lý?",
+          "hint": "Xác suất 0,5 khi z = 0. Log loss = −[y ln p + (1 − y) ln(1 − p)].",
+          "solution": "(a) z = 1,6 − 1,2 + 0,3 = 0,7; σ(0,7) ≈ 0,668. (b) 0,8·2 − 1,2x₂ + 0,3 = 0 → x₂ = 1,9/1,2 ≈ 1,583. (c) −ln 0,9 ≈ 0,105; −ln 0,1 ≈ 2,303; −ln 0,5 ≈ 0,693. (d) ln 0 = −∞; thư viện kẹp p vào [ε, 1 − ε].",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (4 điểm). (c) ba giá trị (3 điểm). (d) đúng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B18-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dùng sklearn.linear_model.LogisticRegression trên dữ liệu 2 chiều: (a) với C rất lớn (ít regularization) và C = 0,01, so norm của coef_; (b) chứng minh trên dữ liệu tách được hoàn toàn, norm hệ số tăng khi C tăng (thử C = 1, 100, 10 000); (c) so predict_proba với sigmoid(coef·x + intercept) tự tính, khớp đến 1e-9.",
+          "hint": "sklearn dùng C = 1/λ. predict_proba trả về cột thứ hai là xác suất lớp 1.",
+          "solution": "Bước 1: dữ liệu có nhiễu cho (a), dữ liệu tách được cho (b). Bước 2: khớp và so norm. Bước 3: tự tính sigmoid và so.",
+          "solution_file": "content/solutions/K5-B18/e2.py",
+          "rubric": "Hiểu C ngược với λ qua thí nghiệm (4 điểm). Norm tăng trên dữ liệu tách được (3 điểm). Khớp predict_proba với công thức (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B18-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài dừng sớm cho hồi quy logistic bằng GD tự viết trên dữ liệu tách được: theo dõi log loss validation mỗi 50 bước, dừng khi không cải thiện 5 lần liên tiếp, trả về θ tại bước tốt nhất. So với chạy đủ 10 000 bước không dừng: norm θ nhỏ hơn và log loss validation không tệ hơn.",
+          "hint": "Giữ bản sao θ tốt nhất. Dữ liệu tách được làm log loss huấn luyện giảm mãi nhưng validation có nhiễu sẽ chạm đáy.",
+          "solution": "Bước 1: dữ liệu tách được ở huấn luyện, validation có 5% nhãn lật. Bước 2: vòng GD với kiểm tra mỗi 50 bước và bộ đếm kiên nhẫn. Bước 3: so hai cách.",
+          "solution_file": "content/solutions/K5-B18/e3.py",
+          "rubric": "Dừng sớm đúng logic kiên nhẫn (5 điểm). Trả về θ tốt nhất, không phải θ cuối (2 điểm). So sánh hai tiêu chí (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Log loss và NLL liên hệ thế nào?",
+        "Trong sklearn, C lớn nghĩa là gì?",
+        "Dừng sớm dựa vào tập nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B17"
+      ]
+    },
+    {
+      "id": "K5-B19",
+      "order": 19,
+      "title": "ML Crash Course: Classification, ma trận nhầm lẫn, ROC và AUC",
+      "hours": 4,
+      "objective": "Chọn ngưỡng và đọc các chỉ số phân loại: accuracy, precision, recall, F1, ROC, AUC, prediction bias; mở rộng sang nhiều lớp.",
+      "key_points": [
+        "Ma trận nhầm lẫn: TP, FP, FN, TN theo một ngưỡng",
+        "Accuracy gây hiểu nhầm khi lớp lệch",
+        "Precision và recall đánh đổi theo ngưỡng",
+        "ROC vẽ TPR theo FPR, AUC không phụ thuộc ngưỡng",
+        "Prediction bias so trung bình dự đoán với tỉ lệ nhãn"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Classification",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification",
+        "part": "Toàn bộ module 70 phút: Thresholds and the confusion matrix, Accuracy recall precision, ROC and AUC, Prediction bias, Multi-class classification, Programming exercise, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "scikit-learn docs: Metrics and scoring, Classification metrics",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+          "part": "Mục Confusion matrix, Precision recall and F-measures, Receiver operating characteristic",
+          "why": "Hàm có sẵn để đối chiếu với kết quả tự tính.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Classification, Programming exercise",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/programming-exercise",
+          "part": "Notebook Colab của module"
+        },
+        {
+          "title": "ML Crash Course: Classification, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B19-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Bộ lọc bài nộp vi phạm trên 1 000 bài, trong đó 50 bài vi phạm thật. Mô hình gắn cờ 60 bài, trong đó 40 bài vi phạm thật. (a) Lập ma trận nhầm lẫn. (b) Tính accuracy, precision, recall, F1. (c) Mô hình luôn trả không vi phạm có accuracy bao nhiêu; kết luận gì về accuracy? (d) Nếu hạ ngưỡng để gắn cờ 120 bài trong đó 48 vi phạm thật, precision và recall đổi thế nào?",
+          "hint": "TP = 40, FP = 20, FN = 10, TN = 930. F1 là trung bình điều hoà của precision và recall.",
+          "solution": "(a) TP 40, FP 20, FN 10, TN 930. (b) Accuracy 970/1000 = 0,97; precision 40/60 ≈ 0,667; recall 40/50 = 0,8; F1 = 2·0,667·0,8/(1,467) ≈ 0,727. (c) 950/1000 = 0,95, gần bằng mô hình thật; accuracy vô dụng khi lớp lệch. (d) Precision 48/120 = 0,4 giảm, recall 48/50 = 0,96 tăng.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (5 điểm). (c) kết luận đúng (2 điểm). (d) đúng chiều và số (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B19-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết ma_tran_nham_lan(y, p, nguong), precision_recall_f1(y, p, nguong) và roc_auc(y, p) bằng numpy (ROC bằng cách quét mọi ngưỡng là các điểm số duy nhất; AUC bằng quy tắc hình thang). So với sklearn.metrics trên dữ liệu ngẫu nhiên 2 000 điểm: khớp đến 1e-9. Thêm hàm prediction_bias(y, p) = mean(p) − mean(y).",
+          "hint": "FPR = FP/(FP+TN), TPR = TP/(TP+FN). Sắp điểm số giảm dần, thêm điểm (0,0) và (1,1).",
+          "solution": "Bước 1: ba hàm. Bước 2: điểm số ngẫu nhiên tương quan với nhãn. Bước 3: so với confusion_matrix, precision_score, recall_score, f1_score, roc_auc_score.",
+          "solution_file": "content/solutions/K5-B19/e2.py",
+          "rubric": "Ma trận và ba chỉ số đúng (3 điểm). ROC và AUC hình thang đúng (5 điểm). Prediction bias (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B19-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Phân loại nhiều lớp theo kiểu one-vs-rest: với 3 lớp, huấn luyện 3 bộ logistic (sklearn) mỗi bộ phân biệt một lớp với phần còn lại, dự đoán lớp có điểm số cao nhất. So độ chính xác với LogisticRegression đa lớp của sklearn trên cùng dữ liệu; tính ma trận nhầm lẫn 3×3 và chỉ ra cặp lớp hay nhầm nhất.",
+          "hint": "decision_function của mỗi bộ cho điểm số; argmax theo cột. Cặp nhầm nhất là ô ngoài đường chéo lớn nhất.",
+          "solution": "Bước 1: dữ liệu 3 cụm chồng lấn. Bước 2: ba bộ OvR tự ghép. Bước 3: so với mô hình đa lớp. Bước 4: ma trận và cặp nhầm.",
+          "solution_file": "content/solutions/K5-B19/e3.py",
+          "rubric": "OvR tự ghép đúng (4 điểm). So sánh với đa lớp sklearn, chênh dưới 0,03 (3 điểm). Ma trận 3×3 và cặp nhầm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào accuracy gây hiểu nhầm?",
+        "AUC đo điều gì mà không cần ngưỡng?",
+        "One-vs-rest dự đoán lớp bằng cách nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B18"
+      ]
+    },
+    {
+      "id": "K5-B20",
+      "order": 20,
+      "title": "ML Crash Course: Làm việc với dữ liệu số",
+      "hours": 4,
+      "objective": "Chuẩn bị đặc trưng số: vector đặc trưng, chuẩn hoá (linear scaling, Z-score, log, clipping), binning, làm sạch dữ liệu, và đánh giá chất lượng đặc trưng.",
+      "key_points": [
+        "Mô hình chỉ nhìn thấy vector đặc trưng, không nhìn dữ liệu thô",
+        "Bốn cách chuẩn hoá: scaling tuyến tính, Z-score, log, clipping",
+        "Binning biến số thành nhóm khi quan hệ không tuyến tính",
+        "Làm sạch: thiếu, trùng, sai nhãn, ngoại lai",
+        "Đặc trưng tốt: có nghĩa, xuất hiện đủ, ổn định theo thời gian"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Working with numerical data",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/numerical-data",
+        "part": "Toàn bộ module 85 phút: feature vectors, First steps, Programming exercises, Normalization, Binning, Scrubbing, Qualities of good numerical features, Polynomial transforms, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "pandas docs: Working with missing data",
+          "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+          "part": "Mục Calculations with missing data và Filling missing values",
+          "why": "Công cụ cho bước làm sạch trong bài tập.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Working with numerical data, Programming exercises",
+          "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises",
+          "part": "Hai notebook Colab của module"
+        },
+        {
+          "title": "ML Crash Course: Working with numerical data, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B20-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Với mỗi đặc trưng, chọn cách chuẩn hoá và giải thích: (a) tuổi sinh viên 17 đến 30, phân bố gần đều; (b) số lượt xem video, từ 0 tới hàng triệu, đa số dưới 1 000; (c) điểm thi 0 đến 10 với vài giá trị nhập sai 100; (d) nhiệt độ ngày, phân bố gần chuẩn. Nêu một trường hợp binning hợp hơn chuẩn hoá.",
+          "hint": "Phân bố lệch mạnh (power law) thì log; có vài giá trị sai cực lớn thì clipping; gần chuẩn thì Z-score; đều trong khoảng rõ thì scaling tuyến tính.",
+          "solution": "(a) Scaling tuyến tính về [0, 1] hoặc [−1, 1]. (b) Log scaling vì phân bố đuôi dài. (c) Clipping về 10 (hoặc coi là lỗi nhập và sửa) rồi scaling. (d) Z-score. Binning: vĩ độ của nhà khi dự đoán giá, vì quan hệ với giá không tuyến tính theo vĩ độ.",
+          "solution_file": "",
+          "rubric": "Bốn lựa chọn đúng kèm lý do (8 điểm). Ví dụ binning hợp lý (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B20-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bốn hàm chuẩn hoá: scaling_tuyen_tinh(x, lo, hi), z_score(x, mu, sigma), log_scaling(x), clipping(x, lo, hi), mỗi hàm học tham số từ tập huấn luyện khi cần. Tạo DataFrame 1 000 hàng với các cột tuổi, lượt xem (lognormal), điểm (có 1% giá trị 100), nhiệt độ; áp đúng cách của bài tập 1; kiểm: lượt xem sau log có độ lệch (skew) nhỏ hơn trước rõ rệt; điểm sau clipping tối đa 10; Z-score của nhiệt độ huấn luyện có trung bình 0.",
+          "hint": "Skew tính bằng pandas Series.skew(). log1p để tránh log 0.",
+          "solution": "Bước 1: bốn hàm. Bước 2: DataFrame giả lập. Bước 3: áp và assert.",
+          "solution_file": "content/solutions/K5-B20/e2.py",
+          "rubric": "Bốn hàm đúng (4 điểm). Tham số học từ huấn luyện (2 điểm). Ba kiểm tra (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B20-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm lam_sach(df) cho bảng điểm thi: xoá hàng trùng hoàn toàn, đánh dấu và loại hàng có điểm ngoài [0, 10], điền điểm thiếu bằng trung vị của cùng môn (học từ tập huấn luyện), báo cáo số hàng bị loại theo từng lý do. Rồi viết hàm binning_diem chia điểm thành các bin 2 điểm một và trả về one-hot. Kiểm trên bảng có 3 hàng trùng, 2 hàng điểm 15, 5 hàng thiếu.",
+          "hint": "groupby('mon')['diem'].median() trên tập huấn luyện rồi map. pd.cut với bins [0,2,4,6,8,10] và include_lowest.",
+          "solution": "Bước 1: tạo bảng có lỗi. Bước 2: lam_sach trả về (df_sach, bao_cao). Bước 3: binning_diem. Bước 4: assert số hàng và báo cáo.",
+          "solution_file": "content/solutions/K5-B20/e3.py",
+          "rubric": "Ba bước làm sạch đúng thứ tự (4 điểm). Trung vị học từ huấn luyện (2 điểm). Báo cáo số loại theo lý do và binning one-hot (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Log scaling hợp với phân bố nào?",
+        "Khi nào binning tốt hơn giữ số thô?",
+        "Ba loại lỗi dữ liệu cần làm sạch là gì?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B19"
+      ]
+    },
+    {
+      "id": "K5-B21",
+      "order": 21,
+      "title": "ML Crash Course: Làm việc với dữ liệu phân loại",
+      "hours": 3.5,
+      "objective": "Mã hoá đặc trưng phân loại: từ vựng và one-hot, xử lý từ ngoài từ vựng và từ vựng lớn, feature cross, và làm bài tập feature cross.",
+      "key_points": [
+        "Từ vựng ánh xạ giá trị sang chỉ số, one-hot sang vector thưa",
+        "Giá trị hiếm gom vào OOV",
+        "Từ vựng lớn thì dùng embedding thay one-hot",
+        "Feature cross tạo đặc trưng tích để mô hình tuyến tính học phi tuyến",
+        "Một hàng có thể thuộc nhiều nhãn: multi-hot"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Working with categorical data",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/categorical-data",
+        "part": "Toàn bộ module 50 phút: Vocabulary and one-hot encoding, Common issues, Feature crosses, Feature cross exercises, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "pandas docs: get_dummies",
+          "url": "https://pandas.pydata.org/docs/reference/api/pandas.get_dummies.html",
+          "part": "Tham số columns, dummy_na, dtype",
+          "why": "Hàm one-hot sẵn có để đối chiếu với bản tự viết.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Working with categorical data, Feature cross exercises",
+          "url": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-cross-exercises",
+          "part": "Bài tập trên trang"
+        },
+        {
+          "title": "ML Crash Course: Working with categorical data, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/categorical-data/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B21-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Cột quận có 12 giá trị trong huấn luyện; khi dự đoán gặp quận mới thì vector one-hot là gì và cần làm gì lúc xây từ vựng? (b) Cột tên trường có 2 000 giá trị, 1 800 giá trị chỉ xuất hiện 1 lần; nên làm gì? (c) Feature cross giữa quận (12) và loại nhà (4) tạo bao nhiêu đặc trưng, và vì sao hữu ích cho mô hình tuyến tính? (d) Một bài nộp có thể gắn nhiều thẻ (AI, web, mobile); mã hoá thế nào?",
+          "hint": "OOV là chỉ số dành riêng cho giá trị ngoài từ vựng. Cross cho phép trọng số riêng cho từng cặp.",
+          "solution": "(a) Toàn 0 nếu không có OOV; nên dành một chỉ số OOV và huấn luyện có vài ví dụ OOV. (b) Gom giá trị hiếm vào OOV hoặc dùng embedding; one-hot 2 000 chiều thưa và không học được gì từ giá trị xuất hiện một lần. (c) 48 đặc trưng; mô hình tuyến tính có thể gán trọng số riêng cho tổ hợp quận và loại nhà, tức học tương tác. (d) Multi-hot: vector độ dài bằng số thẻ, có nhiều số 1.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B21-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết lớp TuVung với fit(gia_tri, toi_thieu) giữ các giá trị xuất hiện từ toi_thieu lần trở lên, dành chỉ số 0 cho OOV; transform trả về chỉ số; one_hot trả về ma trận. Kiểm: giá trị hiếm và giá trị mới đều về OOV; ma trận one-hot khớp pd.get_dummies trên các giá trị trong từ vựng; multi_hot cho list thẻ.",
+          "hint": "Đếm bằng collections.Counter. Khi so với get_dummies, so trên cột của các giá trị có trong từ vựng.",
+          "solution": "Bước 1: lớp TuVung. Bước 2: dữ liệu với vài giá trị hiếm. Bước 3: kiểm ba điều kiện. Bước 4: multi_hot.",
+          "solution_file": "content/solutions/K5-B21/e2.py",
+          "rubric": "Từ vựng với ngưỡng và OOV (4 điểm). One-hot khớp pandas (3 điểm). Multi-hot (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B21-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chứng minh lợi ích của feature cross: dữ liệu giá nhà giả lập với quận (3 giá trị) và loại nhà (2 giá trị), trong đó hiệu ứng của loại nhà khác nhau theo quận (tương tác). Khớp hồi quy tuyến tính với (a) one-hot hai cột riêng, (b) thêm one-hot của cross quận×loại. So MSE validation; (b) phải thấp hơn rõ. Sau đó in trọng số cross để chỉ ra cặp nào được cộng thêm nhiều nhất.",
+          "hint": "Cross bằng cách ghép chuỗi quận + '|' + loại rồi one-hot. Dùng lstsq.",
+          "solution": "Bước 1: bảng tương tác 3×2 với giá trị khác nhau, cộng nhiễu. Bước 2: hai ma trận đặc trưng. Bước 3: lstsq và MSE validation. Bước 4: assert và in cặp lớn nhất.",
+          "solution_file": "content/solutions/K5-B21/e3.py",
+          "rubric": "Dữ liệu có tương tác thật (2 điểm). Hai mô hình đúng (4 điểm). So sánh và đọc trọng số (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "OOV dùng để làm gì?",
+        "Khi nào one-hot không còn phù hợp?",
+        "Feature cross giúp mô hình tuyến tính học được gì?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B20"
+      ]
+    },
+    {
+      "id": "K5-B22",
+      "order": 22,
+      "title": "ML Crash Course: Bộ dữ liệu, tổng quát hoá và overfitting",
+      "hours": 4,
+      "objective": "Đánh giá chất lượng bộ dữ liệu và nhãn, xử lý lớp lệch, chia train/validation/test đúng cách, đọc đường cong mất mát và dùng L2 regularization.",
+      "key_points": [
+        "Nhãn trực tiếp và nhãn gián tiếp, nhãn do người gán",
+        "Lớp lệch: downsampling và upweighting",
+        "Chia tập theo thời gian khi dữ liệu có thứ tự thời gian",
+        "Overfit: mất mát huấn luyện giảm, validation tăng",
+        "L2 regularization và learning rate ảnh hưởng đường cong"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Datasets, generalization, and overfitting",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting",
+        "part": "Toàn bộ module 105 phút: Data characteristics, Labels, Imbalanced datasets, Dividing the original dataset, Transforming data, Generalization, Overfitting, Model complexity, L2 regularization, Interpreting loss curves, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 2: Regression",
+          "url": "https://introml.mit.edu/notes/regression.html",
+          "part": "Mục 2.8 Evaluating learning algorithms",
+          "why": "Đối chiếu với cách 6.036 trình bày validation và cross-validation.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Datasets, generalization, and overfitting, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B22-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Dữ liệu là log truy cập web theo ngày trong 2 năm; vì sao chia ngẫu nhiên train/test là sai và nên chia thế nào? (b) Lớp dương 0,5%; nếu downsample lớp âm còn 10% thì phải làm gì với trọng số để xác suất dự đoán không lệch? (c) Mô tả bốn hình dạng đường cong mất mát trong module và chẩn đoán từng hình. (d) Dữ liệu test bị rò vào train qua bước chuẩn hoá; hậu quả gì?",
+          "hint": "Chia theo thời gian: train là quá khứ, test là tương lai. Upweight lớp âm bằng hệ số 10.",
+          "solution": "(a) Các ngày gần nhau tương quan, chia ngẫu nhiên cho test quá lạc quan; chia theo mốc thời gian. (b) Upweight các ví dụ âm còn lại với hệ số 10 để tổng trọng số như ban đầu. (c) Dao động mạnh: learning rate lớn hoặc batch quá nhỏ; nhảy đột ngột: dữ liệu lỗi hoặc NaN; test tách khỏi train và tăng: overfit; cả hai cao và phẳng: underfit hoặc learning rate quá nhỏ. (d) Điểm số test quá lạc quan vì tham số chuẩn hoá đã nhìn thấy test; phải fit trên train rồi transform test.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm; (c) cần ít nhất ba hình dạng.",
+          "tested": false
+        },
+        {
+          "id": "K5-B22-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết chia_theo_thoi_gian(df, cot_thoi_gian, ti_le) trả về train, validation, test theo thứ tự thời gian, và kiểm rằng mọi mốc thời gian của train nhỏ hơn validation nhỏ hơn test. Rồi cài downsample_upweight(X, y, ti_le_giu_am) trả về X, y, trọng số; kiểm tổng trọng số lớp âm sau bằng số lớp âm trước, và tỉ lệ lớp dương trong tập mới cao hơn.",
+          "hint": "Sắp theo thời gian rồi cắt theo tỉ lệ. Trọng số của ví dụ âm giữ lại là số âm ban đầu chia số âm giữ lại (xấp xỉ 1/ti_le_giu_am, nhưng khớp đúng tổng khi làm tròn).",
+          "solution": "Bước 1: hàm chia. Bước 2: hàm downsample với rng. Bước 3: dữ liệu 10 000 hàng, 0,5% dương. Bước 4: assert.",
+          "solution_file": "content/solutions/K5-B22/e2.py",
+          "rubric": "Chia theo thời gian đúng (4 điểm). Downsample và upweight đúng tổng trọng số (4 điểm). Kiểm tỉ lệ (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B22-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tái hiện bốn đường cong mất mát của module bằng hồi quy logistic GD tự viết trên đặc trưng đa thức bậc 8: (1) learning rate quá lớn gây dao động; (2) một batch chứa NaN gây nhảy đột ngột (mô phỏng bằng cách chèn NaN và xem mất mát thành NaN); (3) overfit với λ = 0: validation tăng trong khi train giảm; (4) cùng cấu hình với λ = 0,01 thì khoảng cách train với validation nhỏ hơn. Kiểm từng hiện tượng bằng số liệu.",
+          "hint": "Dao động: đếm số lần mất mát tăng so với bước trước lớn hơn 30% số bước. NaN lan truyền ra mọi tham số.",
+          "solution": "Bước 1: dữ liệu nhỏ (60 điểm) nhiễu, cơ sở bậc 8 chuẩn hoá. Bước 2: hàm huấn luyện ghi lịch sử train và validation. Bước 3: bốn cấu hình và assert.",
+          "solution_file": "content/solutions/K5-B22/e3.py",
+          "rubric": "Bốn hiện tượng tái hiện được (6 điểm). Tiêu chí kiểm định lượng (3 điểm). Mã gọn, dùng chung một hàm (1 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào phải chia tập theo thời gian?",
+        "Downsample xong vì sao phải upweight?",
+        "Đường cong validation tách khỏi train nói lên điều gì?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B21"
+      ]
+    },
+    {
+      "id": "K5-B23",
+      "order": 23,
+      "title": "ML Crash Course: Neural Networks và phân loại nhiều lớp",
+      "hours": 4.5,
+      "objective": "Ôn mạng nơ-ron theo cách trình bày của Google, làm bài tập tương tác, dùng softmax cho nhiều lớp, và huấn luyện bằng sklearn MLPClassifier để so với mạng tự viết.",
+      "key_points": [
+        "Lớp ẩn và hàm kích hoạt tạo phi tuyến",
+        "Backpropagation: gradient biến mất, bùng nổ, ReLU chết",
+        "Softmax cho một nhãn trong nhiều lớp, sigmoid cho multi-label",
+        "MLPClassifier của sklearn và các siêu tham số chính"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Neural networks",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+        "part": "Toàn bộ module 75 phút: Nodes and hidden layers, Activation functions, Training using backpropagation, Interactive exercises, Multi-class classification, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "scikit-learn docs: Neural network models (supervised)",
+          "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
+          "part": "Mục Classification và Tips on Practical Use",
+          "why": "MLPClassifier dùng trong bài tập; mục Tips nói về chuẩn hoá đầu vào và chọn alpha.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Neural networks, Interactive exercises",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises",
+          "part": "Bài tập tương tác trên trang"
+        },
+        {
+          "title": "ML Crash Course: Neural networks, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B23-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao gradient có thể biến mất ở mạng sâu dùng sigmoid và ReLU giúp gì? (b) ReLU chết là gì và cách giảm? (c) Bài toán gán một bài nộp vào đúng một trong 5 hạng mục dùng softmax hay 5 sigmoid? Bài toán gắn nhiều thẻ thì sao? (d) Trong softmax, nếu cộng cùng một hằng số vào mọi logit thì xác suất đổi không? Hệ quả cho ổn định số?",
+          "hint": "Đạo hàm sigmoid tối đa 0,25; nhân nhiều lớp thì tiến về 0. Softmax bất biến với dịch chuyển.",
+          "solution": "(a) Đạo hàm sigmoid ≤ 0,25, qua nhiều lớp tích nhỏ dần; ReLU có đạo hàm 1 khi dương nên không co. (b) Nơ-ron có tiền kích hoạt luôn âm nên gradient 0 mãi; giảm learning rate, dùng leaky ReLU, khởi tạo tốt. (c) Một trong 5: softmax; nhiều thẻ: 5 sigmoid độc lập. (d) Không đổi; nên trừ max logit trước khi exp để tránh tràn số.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B23-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài softmax và cross-entropy nhiều lớp với gradient (logits − one_hot)/n, kiểm gradient bằng sai phân hữu hạn trên một lớp tuyến tính softmax (multinomial logistic regression) cho 3 lớp. Huấn luyện bằng GD trên dữ liệu 3 cụm, độ chính xác trên 0,85; so với LogisticRegression đa lớp của sklearn chênh dưới 0,03.",
+          "hint": "Cross-entropy trung bình: −mean(log p[đúng]). Gradient theo W: Xᵀ(P − Y)/n, theo b: mean(P − Y).",
+          "solution": "Bước 1: softmax ổn định, loss, grad. Bước 2: kiểm sai phân vài phần tử. Bước 3: GD 1 000 bước. Bước 4: so sánh.",
+          "solution_file": "content/solutions/K5-B23/e2.py",
+          "rubric": "Softmax và cross-entropy đúng (3 điểm). Gradient qua kiểm sai phân (4 điểm). Huấn luyện và so sánh (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B23-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Dùng sklearn MLPClassifier trên dữ liệu hình xoắn ốc 3 lớp (sinh bằng công thức). So (a) không chuẩn hoá đầu vào với có chuẩn hoá (StandardScaler fit trên train); (b) hidden_layer_sizes (8,), (32,), (32, 32); (c) alpha 1e-4 và 1e-1. Báo độ chính xác test từng cấu hình; cấu hình tốt nhất phải trên 0,9; giải thích một dòng vì sao mô hình tuyến tính không làm được bài này.",
+          "hint": "Xoắn ốc: r = t, góc = 4t + 2πk/3, thêm nhiễu nhỏ. max_iter đủ lớn (2000) và random_state cố định.",
+          "solution": "Bước 1: sinh xoắn ốc. Bước 2: pipeline scaler và MLP. Bước 3: vòng cấu hình. Bước 4: assert và in.",
+          "solution_file": "content/solutions/K5-B23/e3.py",
+          "rubric": "Dữ liệu xoắn ốc đúng (2 điểm). Lưới cấu hình với pipeline chuẩn hoá đúng cách (5 điểm). Báo cáo và giải thích (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao ReLU phổ biến hơn sigmoid ở lớp ẩn?",
+        "Softmax và nhiều sigmoid dùng cho hai kiểu bài toán nào?",
+        "Vì sao phải chuẩn hoá đầu vào cho MLP?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B22"
+      ]
+    },
+    {
+      "id": "K5-B24",
+      "order": 24,
+      "title": "ML Crash Course: Embeddings",
+      "hours": 3.5,
+      "objective": "Hiểu embedding là biểu diễn dày đặc học được của dữ liệu phân loại, đo khoảng cách trong không gian embedding, và học một embedding nhỏ bằng phân rã ma trận.",
+      "key_points": [
+        "One-hot thưa và không mang nghĩa, embedding dày và có khoảng cách",
+        "Khoảng cách cosine và Euclid giữa embedding",
+        "Embedding học cùng mạng hoặc từ phân rã ma trận",
+        "Số chiều embedding là siêu tham số"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Embeddings",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/embeddings",
+        "part": "Toàn bộ module 45 phút: Embedding space and static embeddings, Interactive exercises, Obtaining embeddings, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 8: Representation Learning",
+          "url": "https://introml.mit.edu/notes/representation.html",
+          "part": "Phần mở đầu chương",
+          "why": "Cách 6.390 đặt embedding trong bức tranh học biểu diễn.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Embeddings, Interactive exercises",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings/interactive-exercises",
+          "part": "Bài tập tương tác trên trang"
+        },
+        {
+          "title": "ML Crash Course: Embeddings, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B24-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Ba embedding 3 chiều: phở (0,9; 0,1; 0,2), bún chả (0,8; 0,2; 0,3), ô tô (0,1; 0,9; 0,7). (a) Tính độ tương tự cosine giữa phở và bún chả, phở và ô tô. (b) Tính khoảng cách Euclid tương ứng. (c) Nếu nhân vector phở với 3, cosine với bún chả đổi không, Euclid đổi không? (d) Vì sao embedding 50 chiều cho 100 000 từ gọn hơn one-hot nhưng vẫn giữ được thông tin?",
+          "hint": "Cosine = a·b/(‖a‖‖b‖). Cosine bất biến theo độ dài vector.",
+          "solution": "(a) phở·bún chả = 0,72 + 0,02 + 0,06 = 0,80; ‖phở‖ ≈ 0,927, ‖bún chả‖ ≈ 0,877; cosine ≈ 0,984. phở·ô tô = 0,09 + 0,09 + 0,14 = 0,32; ‖ô tô‖ ≈ 1,158; cosine ≈ 0,298. (b) Euclid phở–bún chả = √(0,01 + 0,01 + 0,01) ≈ 0,173; phở–ô tô = √(0,64 + 0,64 + 0,25) ≈ 1,237. (c) Cosine không đổi, Euclid đổi. (d) 100 000 × 50 = 5 triệu số thay vì ma trận 100 000 chiều thưa; các chiều học được mã hoá quan hệ nên từ gần nghĩa gần nhau.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (6 điểm). (c) đúng (2 điểm). (d) đúng ý (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B24-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài cosine_similarity(A, B) vector hoá và hàm lang_gieng(ten, E, k) trả về k mục gần nhất. Tạo embedding giả cho 8 môn học bằng cách đặt tay 3 chiều có nghĩa (toán, lập trình, vật lý), kiểm: 3 láng giềng gần nhất của Giải tích gồm Đại số tuyến tính; vector Giải tích nhân 10 không đổi kết quả; so với sklearn.metrics.pairwise.cosine_similarity khớp 1e-9.",
+          "hint": "Chuẩn hoá từng hàng về độ dài 1 rồi nhân ma trận. Loại chính mục đó khỏi láng giềng.",
+          "solution": "Bước 1: hàm cosine theo ma trận. Bước 2: bảng embedding 8 môn. Bước 3: láng giềng. Bước 4: ba kiểm tra.",
+          "solution_file": "content/solutions/K5-B24/e2.py",
+          "rubric": "Cosine vector hoá đúng (4 điểm). Láng giềng loại chính nó (2 điểm). Ba kiểm tra (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B24-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Học embedding từ dữ liệu: ma trận sinh viên × môn (40 × 12) ghi điểm, thiếu 40% ô. Học embedding d = 3 cho sinh viên (U) và môn (V) bằng gradient descent trên MSE của các ô đã biết với regularization nhỏ. Kiểm: MSE trên ô ẩn (giữ lại 10% ô biết làm validation) nhỏ hơn MSE của dự đoán bằng trung bình toàn cục; và embedding môn gom đúng hai nhóm môn (toán và lập trình) theo cosine.",
+          "hint": "Dự đoán = U[i]·V[j] + b. Gradient: với ô (i, j) sai số e = dự đoán − điểm: dU[i] += e V[j] + λU[i], dV[j] += e U[i] + λV[j]. Sinh dữ liệu từ hai nhóm năng lực.",
+          "solution": "Bước 1: sinh điểm từ năng lực ẩn 2 chiều của sinh viên và nhóm môn. Bước 2: che ô. Bước 3: SGD 60 epoch. Bước 4: so MSE và kiểm nhóm bằng cosine trung bình trong nhóm lớn hơn giữa nhóm.",
+          "solution_file": "content/solutions/K5-B24/e3.py",
+          "rubric": "Mô hình phân rã và SGD đúng (5 điểm). Validation trên ô ẩn (2 điểm). Kiểm cấu trúc nhóm bằng cosine (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Embedding khác one-hot ở hai điểm nào?",
+        "Vì sao cosine hay dùng hơn Euclid cho embedding?",
+        "Embedding học được từ đâu?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B23"
+      ]
+    },
+    {
+      "id": "K5-B25",
+      "order": 25,
+      "title": "ML Crash Course: Hệ thống ML trong sản xuất",
+      "hours": 3,
+      "objective": "Phân biệt huấn luyện tĩnh và động, suy luận tĩnh và động, quyết định biến đổi dữ liệu ở đâu, kiểm thử trước khi triển khai và giám sát pipeline.",
+      "key_points": [
+        "Huấn luyện tĩnh một lần và động theo dữ liệu mới",
+        "Suy luận tĩnh (tính trước) và động (theo yêu cầu)",
+        "Biến đổi dữ liệu lúc huấn luyện phải giống lúc suy luận",
+        "Kiểm thử dữ liệu, mô hình và hạ tầng trước triển khai",
+        "Giám sát lệch phân phối và chất lượng dự đoán"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Production ML systems",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+        "part": "Toàn bộ module: Static vs. dynamic training, Static vs. dynamic inference, When to transform data, Deployment testing, Monitoring pipelines, Questions to ask, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. Trang ghi hai con số thời lượng khác nhau (70 và 80 phút) ở hai chỗ."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Testing",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "part": "Mục Using TestClient",
+          "why": "Mô hình K5 sẽ gắn vào API K4; kiểm thử endpoint dự đoán bằng cách này.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Production ML systems, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B25-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho ba hệ thống: (1) gợi ý bài học tiếp theo trên web khoá học này; (2) phát hiện gian lận thẻ theo từng giao dịch; (3) dự báo số đăng ký hackathon theo tuần. Với mỗi hệ: chọn huấn luyện tĩnh hay động, suy luận tĩnh hay động, và nêu một chỉ số cần giám sát sau triển khai. Giải thích ngắn.",
+          "hint": "Gian lận đổi nhanh và cần quyết định tức thời. Dự báo tuần có thể tính trước.",
+          "solution": "(1) Huấn luyện tĩnh (cập nhật hàng tuần), suy luận có thể tĩnh (tính trước cho mỗi người) vì số người ít; giám sát tỉ lệ bấm vào gợi ý. (2) Huấn luyện động hoặc rất thường xuyên, suy luận động theo giao dịch; giám sát tỉ lệ cảnh báo và độ trễ. (3) Huấn luyện tĩnh, suy luận tĩnh (bảng tính trước mỗi tuần); giám sát sai số dự báo so với thực tế.",
+          "solution_file": "",
+          "rubric": "Mỗi hệ thống 3 điểm cho ba lựa chọn có lý do; 1 điểm cho giám sát phù hợp.",
+          "tested": false
+        },
+        {
+          "id": "K5-B25-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm kiem_lech_phan_phoi(tham_chieu, hien_tai) cho một đặc trưng số: dùng kiểm định Kolmogorov–Smirnov hai mẫu (scipy.stats.ks_2samp) và trả về thống kê, p-value và cờ cảnh báo khi p < 0,01. Mô phỏng: tuần 1 đến 4 cùng phân phối với tham chiếu (không cảnh báo), tuần 5 lệch trung bình 0,5 độ lệch chuẩn (cảnh báo). Thêm kiểm tra schema: cột thiếu hoặc kiểu đổi phải báo lỗi trước khi dự đoán.",
+          "hint": "ks_2samp(a, b).pvalue. Schema: so tập cột và dtype của DataFrame với mẫu đã lưu.",
+          "solution": "Bước 1: hàm lệch phân phối. Bước 2: hàm kiem_schema(df, schema). Bước 3: mô phỏng 5 tuần. Bước 4: assert.",
+          "solution_file": "content/solutions/K5-B25/e2.py",
+          "rubric": "KS test đúng và cờ cảnh báo (4 điểm). Kiểm schema (3 điểm). Mô phỏng đúng hành vi (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B25-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Minh hoạ lỗi lệch huấn luyện và suy luận (training-serving skew): huấn luyện hồi quy logistic trên đặc trưng đã chuẩn hoá bằng StandardScaler; lúc suy luận (a) quên chuẩn hoá, (b) chuẩn hoá bằng scaler fit lại trên dữ liệu suy luận có phân phối khác, (c) dùng đúng scaler đã lưu. So độ chính xác ba cách. Đóng gói đúng cách bằng sklearn Pipeline và lưu bằng joblib, nạp lại và kiểm dự đoán giống hệt.",
+          "hint": "Pipeline(StandardScaler, LogisticRegression) lưu cả hai bước; joblib.dump và joblib.load.",
+          "solution": "Bước 1: dữ liệu với thang đo lớn. Bước 2: ba cách suy luận. Bước 3: Pipeline, dump vào thư mục tạm, load, so predict.",
+          "solution_file": "content/solutions/K5-B25/e3.py",
+          "rubric": "Ba cách và kết quả đúng chiều (5 điểm). Pipeline và joblib (3 điểm). Kiểm dự đoán giống hệt sau nạp (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Suy luận tĩnh hợp với bài toán nào?",
+        "Training-serving skew sinh ra từ đâu?",
+        "Cần giám sát gì sau khi triển khai mô hình?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B24"
+      ]
+    },
+    {
+      "id": "K5-B26",
+      "order": 26,
+      "title": "ML Crash Course: ML Fairness",
+      "hours": 2.5,
+      "objective": "Nhận ra các loại thiên lệch trong dữ liệu và mô hình, đo demographic parity và equality of opportunity, và nêu cách giảm thiên lệch.",
+      "key_points": [
+        "Thiên lệch từ dữ liệu: lịch sử, chọn mẫu, báo cáo, tự động hoá",
+        "Đánh giá theo từng nhóm thay vì chỉ số gộp",
+        "Demographic parity so tỉ lệ dự đoán dương giữa nhóm",
+        "Equality of opportunity so recall giữa nhóm",
+        "Hai tiêu chí thường không đồng thời thoả"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Fairness",
+        "provider": "Google for Developers, Machine Learning Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course/fairness",
+        "part": "Toàn bộ module 110 phút: Types of bias, Identifying bias, Mitigating bias, Evaluating for bias, Demographic parity, Equality of opportunity, Counterfactual fairness, Programming exercise, Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module đọc được toàn bộ không cần tài khoản; có bài kiểm tra Test your knowledge chấm ngay trên trang. "
+      },
+      "further_reading": [
+        {
+          "title": "scikit-learn docs: Metrics and scoring",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+          "part": "Mục Classification metrics",
+          "why": "Các hàm tính recall theo nhóm dùng trong bài tập.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Fairness, Programming exercise",
+          "url": "https://developers.google.com/machine-learning/crash-course/fairness/programming-exercise",
+          "part": "Notebook Colab của module"
+        },
+        {
+          "title": "ML Crash Course: Fairness, Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/fairness/test-your-knowledge",
+          "part": "Bài kiểm tra chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B26-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Mô hình xét duyệt hồ sơ học bổng được huấn luyện trên quyết định 10 năm qua. (a) Nêu hai loại thiên lệch có thể có trong dữ liệu này theo module. (b) Mô hình có accuracy 90% chung nhưng recall 95% ở nhóm thành phố và 70% ở nhóm nông thôn; tiêu chí nào bị vi phạm? (c) Nếu ép tỉ lệ được duyệt bằng nhau giữa hai nhóm thì đạt tiêu chí nào và có thể vi phạm tiêu chí nào? (d) Nêu hai cách giảm thiên lệch ở bước dữ liệu.",
+          "hint": "Dữ liệu lịch sử phản ánh quyết định cũ của con người. Demographic parity và equality of opportunity thường xung đột khi tỉ lệ đủ điều kiện khác nhau giữa nhóm.",
+          "solution": "(a) Historical bias (quyết định cũ có thành kiến) và selection bias (chỉ có hồ sơ từng nộp). (b) Equality of opportunity: recall khác nhau giữa nhóm. (c) Đạt demographic parity; có thể vi phạm equality of opportunity nếu tỉ lệ đủ điều kiện thật khác nhau. (d) Thu thêm dữ liệu nhóm thiếu đại diện; cân lại trọng số hoặc lấy mẫu lại; kiểm nhãn do người gán theo nhóm.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K5-B26-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm bao_cao_cong_bang(y, du_doan, nhom) trả về theo từng nhóm: tỉ lệ dự đoán dương, recall, FPR; và hai chênh lệch: demographic parity gap (hiệu tỉ lệ dương lớn nhất) và equal opportunity gap (hiệu recall lớn nhất). Mô phỏng một mô hình có ngưỡng chung trên hai nhóm có phân phối điểm số khác nhau; báo cáo và kiểm gap > 0,1. Sau đó chọn ngưỡng riêng từng nhóm để recall bằng nhau (sai khác < 0,02) và báo lại.",
+          "hint": "Chọn ngưỡng riêng: với mỗi nhóm, ngưỡng là phân vị của điểm số các mẫu dương sao cho recall đạt mục tiêu 0,8.",
+          "solution": "Bước 1: hàm báo cáo dùng pandas groupby hoặc numpy. Bước 2: mô phỏng hai nhóm, nhóm B điểm số thấp hơn. Bước 3: ngưỡng chung, gap lớn. Bước 4: ngưỡng theo nhóm, recall gần nhau.",
+          "solution_file": "content/solutions/K5-B26/e2.py",
+          "rubric": "Báo cáo theo nhóm đúng ba chỉ số (4 điểm). Hai gap đúng (2 điểm). Cân recall bằng ngưỡng riêng (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B26-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết đoạn đánh giá công bằng (khoảng 300 từ) cho sản phẩm K5 của bạn: nhóm nào có thể bị ảnh hưởng, dữ liệu thiếu đại diện ở đâu, tiêu chí công bằng bạn chọn và vì sao, chỉ số sẽ báo trong README theo từng nhóm, và một quyết định bạn sẵn sàng đánh đổi độ chính xác để lấy công bằng.",
+          "hint": "Chọn tiêu chí theo hậu quả của sai sót: bỏ sót người đủ điều kiện nặng hơn hay duyệt nhầm nặng hơn.",
+          "solution": "Mẫu: sản phẩm dự đoán nguy cơ rớt môn; nhóm theo giới, trường cấp ba, khu vực; dữ liệu ít sinh viên quốc tế; chọn equality of opportunity vì bỏ sót sinh viên cần hỗ trợ là lỗi nặng hơn; báo recall và FPR theo nhóm; chấp nhận giảm accuracy 2 điểm để cân recall.",
+          "solution_file": "",
+          "rubric": "Xác định nhóm và dữ liệu thiếu (3 điểm). Chọn tiêu chí có lý do gắn với hậu quả (4 điểm). Chỉ số theo nhóm và một đánh đổi cụ thể (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Vì sao phải đánh giá theo từng nhóm?",
+        "Demographic parity và equality of opportunity khác nhau thế nào?",
+        "Thiên lệch lịch sử đi vào mô hình bằng đường nào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B25"
+      ]
+    },
+    {
+      "id": "K5-B27",
+      "order": 27,
+      "title": "Sản phẩm K5: mô hình có tập validation, gắn vào app K4",
+      "hours": 5,
+      "objective": "Hoàn thành một mô hình học máy trên dữ liệu thật với quy trình đúng (tách tập, chọn siêu tham số bằng validation, báo cáo trên test), lưu bằng joblib và phục vụ qua API hoặc trang Streamlit của K4.",
+      "key_points": [
+        "Tách test trước mọi lựa chọn, chọn siêu tham số bằng validation",
+        "Báo baseline, chỉ số theo nhóm, và giới hạn",
+        "Pipeline gồm cả tiền xử lý để tránh skew",
+        "Endpoint dự đoán có kiểm dữ liệu vào và test"
+      ],
+      "primary_source": {
+        "title": "Tổng hợp từ 6.036 và ML Crash Course",
+        "provider": "Tài liệu của chính module này",
+        "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+        "part": "Đọc lại mục Dividing the original dataset trước khi bắt đầu; dùng các bài 4, 10, 12, 19, 22, 25, 26 làm danh sách kiểm.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Trang mở ngày 31/12/2026."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Testing",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "part": "Mục Using TestClient",
+          "why": "Kiểm endpoint dự đoán.",
+          "verified": true
+        },
+        {
+          "title": "Streamlit docs: Advanced concepts",
+          "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts",
+          "part": "Mục Caching",
+          "why": "Nạp mô hình một lần bằng st.cache_resource.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Dividing the original dataset",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+          "part": "Đọc lại và tự kiểm quy trình chia tập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K5-B27-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết kế hoạch một trang cho sản phẩm K5: (1) bài toán và nhãn lấy từ đâu (ưu tiên bộ dữ liệu K3 hoặc dữ liệu mở có giấy phép); (2) baseline; (3) các mô hình sẽ thử theo thứ tự; (4) cách chia tập và lý do; (5) chỉ số chính và chỉ số theo nhóm; (6) cách gắn vào app K4 (endpoint hay trang); (7) rủi ro và giới hạn.",
+          "hint": "Nếu dữ liệu có thời gian thì chia theo thời gian. Baseline cho phân loại là lớp đa số, cho hồi quy là trung bình.",
+          "solution": "Mẫu: dự đoán nhiệt độ bất thường năm sau từ chuỗi GISTEMP (hồi quy), baseline là giá trị năm trước, thử ridge rồi MLP nhỏ, chia theo thời gian 70/15/15, chỉ số MAE kèm khoảng, không có nhóm nhạy cảm nên bỏ qua chỉ số nhóm và ghi rõ, gắn thành trang Streamlit với slider năm, rủi ro là ngoại suy ngoài miền dữ liệu.",
+          "solution_file": "",
+          "rubric": "Bảy mục đủ (5 điểm). Chia tập và baseline hợp lý (3 điểm). Rủi ro nêu cụ thể (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K5-B27-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết pipeline đầy đủ trên dữ liệu phân loại giả lập có cột số, cột phân loại và cột thời gian: chia theo thời gian 70/15/15; ColumnTransformer với StandardScaler cho số và OneHotEncoder(handle_unknown=\"ignore\") cho phân loại; so LogisticRegression và MLPClassifier bằng validation (F1); chọn, huấn luyện lại trên train+validation, báo F1 và AUC trên test cùng baseline đa số; lưu joblib. Kiểm: mọi bước chỉ fit trên dữ liệu được phép; mô hình chọn thắng baseline.",
+          "hint": "Pipeline(ColumnTransformer, model). Baseline F1 của lớp đa số thường là 0 nếu lớp đa số là 0; dùng accuracy baseline và AUC 0,5 để so.",
+          "solution": "Bước 1: dữ liệu 3 000 hàng. Bước 2: chia theo thời gian. Bước 3: hai pipeline, F1 validation. Bước 4: huấn luyện lại, báo test, dump.",
+          "solution_file": "content/solutions/K5-B27/e2.py",
+          "rubric": "Tiền xử lý trong Pipeline (3 điểm). Chọn bằng validation rồi báo test (4 điểm). Baseline và lưu mô hình (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K5-B27-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Gắn mô hình vào API K4: endpoint POST /du-doan nhận mô hình Pydantic với các cột đầu vào (có ràng buộc), nạp pipeline joblib một lần lúc khởi động (lifespan), trả về xác suất và nhãn theo ngưỡng cấu hình được qua tham số truy vấn; GET /mo-hinh trả về metadata (tên, ngày huấn luyện, chỉ số test). Kiểm bằng TestClient: dự đoán hợp lệ; giá trị ngoài ràng buộc 422; trường phân loại lạ vẫn chạy nhờ handle_unknown; ngưỡng 0,9 cho ít nhãn dương hơn ngưỡng 0,3.",
+          "hint": "Huấn luyện nhanh một pipeline nhỏ trong cùng tệp để có joblib; app.state giữ mô hình. DataFrame một hàng từ body.",
+          "solution": "Bước 1: huấn luyện và dump. Bước 2: app với lifespan nạp mô hình. Bước 3: hai endpoint. Bước 4: bốn ca kiểm.",
+          "solution_file": "content/solutions/K5-B27/e3.py",
+          "rubric": "Nạp mô hình qua lifespan (2 điểm). Mô hình đầu vào có ràng buộc (2 điểm). Ngưỡng cấu hình được và metadata (3 điểm). Bốn ca kiểm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao huấn luyện lại trên train+validation sau khi chọn siêu tham số?",
+        "Những gì phải nằm trong pipeline đã lưu?",
+        "Endpoint dự đoán cần kiểm gì ở đầu vào?"
+      ],
+      "prerequisite_lessons": [
+        "K5-B26"
+      ]
+    }
+  ]
+}

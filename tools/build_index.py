@@ -72,8 +72,8 @@ PLAN = [
     L("Sản phẩm K4: web app có link công khai", 5)]},
  {"id": "K5", "type": "core", "title": "Học máy cơ bản", "months": "09–10/2027", "hours": 110,
   "prerequisites": ["K4"], "final_project": "Mô hình có tập validation, gắn vào app K4",
-  "sources": ["Google ML Crash Course", "MIT 6.036 Fall 2020, tuần 1–7", "MIT OCW 18.05 Spring 2022, Unit 1"],
-  "outline_note": "Tên module của ML Crash Course và tên tuần của 6.036 lấy từ trang nguồn. Hai module AutoML và Intro to Large Language Models không nằm trong K5 (phần LLM học ở R4 và K7). Nội dung 6.036 nằm trên MIT Open Learning Library, xem được không cần đăng nhập; làm bài chấm điểm thì cần tài khoản miễn phí.",
+  "sources": ["MIT OCW 18.05 Spring 2022, Class 1–6", "MIT 6.036 trên Open Learning Library, tuần 1–7 (video YouTube nhúng)", "MIT 6.390 course notes", "Google ML Crash Course"],
+  "outline_note": "Xét nguồn MIT trước: hai bài đầu là 18.05 (xác suất), 14 bài tiếp là 6.036 tuần 1–7 với video bài giảng trên Open Learning Library và course notes 6.390; 10 bài sau là ML Crash Course của Google để ôn theo cách trình bày thực hành; hai module AutoML và Intro to Large Language Models không nằm trong K5 (LLM học ở R4 và K7). Exercises, Lab, Homework của 6.036 cần tài khoản Open Learning Library miễn phí; trang Classes của 18.05 không mở được bằng công cụ đọc web ngày 31/12/2026 nên bài đọc Class 4–6 chưa xác minh link riêng.",
   "lessons": [
     L("ML Crash Course: Linear Regression", 4), L("ML Crash Course: Logistic Regression", 3.5),
     L("ML Crash Course: Classification", 4), L("ML Crash Course: Working with Numerical Data", 4),

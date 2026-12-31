@@ -28,7 +28,7 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 | K2 | Dòng lệnh, Git, GitHub | 25 | xong: 9 bài, 25 giờ, 27 bài tập, 26/26 lời giải có file đã chạy đúng, quiz 10 câu |
 | K3 | Dữ liệu và tư duy tính toán | 60 | xong: 15 bài, 58 giờ, 45 bài tập, 44/44 lời giải có file đã chạy đúng, quiz 10 câu |
 | K4 | Dựng ứng dụng và triển khai | 70 | xong: 20 bài, 72 giờ, 60 bài tập, 38/38 lời giải có file đã chạy đúng, quiz 10 câu |
-| K5 | Học máy cơ bản | 110 | chưa làm (dàn bài 27 bài trong index.json) |
+| K5 | Học máy cơ bản | 110 | xong: 27 bài, 107.5 giờ, 81 bài tập, 52/52 lời giải có file đã chạy đúng, quiz 10 câu |
 | K6 | Học sâu cơ bản | 60 | chưa làm (dàn bài 14 bài trong index.json) |
 | K7 | Ứng dụng LLM và AI agent | 70 | chưa làm (dàn bài 16 bài trong index.json) |
 | K8 | Demo, thuyết trình, an toàn cho ứng dụng AI | 40 | chưa làm (dàn bài 11 bài trong index.json) |
@@ -66,11 +66,12 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 - K2: lời giải shell và git chạy bằng bash trên Linux (git 2.43); trên Windows 11 phải chạy trong WSL. Bài K2-B03 cần Vim và pyflakes. Trang Learn Git Branching mở được nhưng không đọc được danh sách bài nên không đưa vào.
 - BUILD_BRIEF.md được ghi ra file sau khi mã site đã viết; nội dung là các quyết định đã chốt trước khi viết mã.
 - K4 (31/12/2026): xét nguồn MIT trước theo yêu cầu người dùng; 6.102 Reading 2, 4, 13 (công khai, CC BY-SA) làm nguồn chính cho bài 1, 17, 18; video Missing Semester về debugging ở đọc mở rộng; 6.1040 bỏ vì PDF không mở được. Lời giải FastAPI kiểm bằng TestClient, Streamlit kiểm bằng AppTest, không cần trình duyệt; cần cài fastapi, httpx, python-multipart, sqlmodel, pyjwt, pwdlib[argon2], streamlit, pytest. Bài 20 đánh dấu requires_account vì Community Cloud cần tài khoản miễn phí.
+- K5 (31/12/2026): nguồn MIT trước: 18.05 Class 1–6 (Calendar và hai bài đọc PDF mở được; trang Classes không mở được nên bài đọc Class 4–6 chưa có link riêng), 6.036 tuần 1–7 trên Open Learning Library (video YouTube nhúng, mã đọc từ trang; Exercises, Lab, Homework cần tài khoản miễn phí), course notes 6.390; 10 bài ML Crash Course của Google. Lời giải dùng numpy, scipy, pandas, scikit-learn; không dùng Keras hay TensorFlow nên Programming exercise của Google chỉ dẫn link Colab.
 - File `tools/authoring/K1/*.py` chỉ dùng để tạo K1 lần đầu. Từ nay `content/modules/K1.json` và `content/solutions/` là nguồn chính.
 
 ## Việc kế tiếp
 
-1. Giai đoạn 4, theo thứ tự: K5, K6, K7, K8, rồi R1 đến R7 (K3, K4 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
+1. Giai đoạn 4, theo thứ tự: K6, K7, K8, rồi R1 đến R7 (K3, K4, K5 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
 2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
 3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
 4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.

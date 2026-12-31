@@ -598,9 +598,10 @@
       ],
       "final_project": "Mô hình có tập validation, gắn vào app K4",
       "sources": [
-        "Google ML Crash Course",
-        "MIT 6.036 Fall 2020, tuần 1–7",
-        "MIT OCW 18.05 Spring 2022, Unit 1"
+        "MIT OCW 18.05 Spring 2022, Class 1–6",
+        "MIT 6.036 trên Open Learning Library, tuần 1–7 (video YouTube nhúng)",
+        "MIT 6.390 course notes",
+        "Google ML Crash Course"
       ],
       "order": 5,
       "for_contests": [
@@ -611,163 +612,163 @@
         "Asian Hackathon for Green Future",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Tên module của ML Crash Course và tên tuần của 6.036 lấy từ trang nguồn. Hai module AutoML và Intro to Large Language Models không nằm trong K5 (phần LLM học ở R4 và K7). Nội dung 6.036 nằm trên MIT Open Learning Library, xem được không cần đăng nhập; làm bài chấm điểm thì cần tài khoản miễn phí.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K5-B01",
-          "title": "ML Crash Course: Linear Regression",
-          "hours": 4,
+          "title": "Xác suất: đếm, xác suất cơ bản, xác suất có điều kiện và Bayes",
+          "hours": 3,
           "order": 1
         },
         {
           "id": "K5-B02",
-          "title": "ML Crash Course: Logistic Regression",
-          "hours": 3.5,
+          "title": "Biến ngẫu nhiên, kỳ vọng, phương sai, luật số lớn và định lý giới hạn trung tâm",
+          "hours": 3,
           "order": 2
         },
         {
           "id": "K5-B03",
-          "title": "ML Crash Course: Classification",
-          "hours": 4,
+          "title": "6.036 Week 1: Học máy là gì, bài toán học có giám sát, giả thuyết và hàm mất mát",
+          "hours": 4.5,
           "order": 3
         },
         {
           "id": "K5-B04",
-          "title": "ML Crash Course: Working with Numerical Data",
-          "hours": 4,
+          "title": "6.036 Week 1: Bộ phân loại tuyến tính và Homework 1",
+          "hours": 4.5,
           "order": 4
         },
         {
           "id": "K5-B05",
-          "title": "ML Crash Course: Working with Categorical Data",
-          "hours": 3.5,
+          "title": "6.036 Week 2: Thuật toán Perceptron",
+          "hours": 4.5,
           "order": 5
         },
         {
           "id": "K5-B06",
-          "title": "ML Crash Course: Datasets, Generalization, and Overfitting",
+          "title": "6.036 Week 2: Lab và Homework về perceptron",
           "hours": 4,
           "order": 6
         },
         {
           "id": "K5-B07",
-          "title": "ML Crash Course: Neural Networks",
+          "title": "6.036 Week 3: Biểu diễn đặc trưng",
           "hours": 4.5,
           "order": 7
         },
         {
           "id": "K5-B08",
-          "title": "ML Crash Course: Embeddings",
-          "hours": 3.5,
+          "title": "6.036 Week 3: Lab và Homework về đặc trưng",
+          "hours": 4,
           "order": 8
         },
         {
           "id": "K5-B09",
-          "title": "ML Crash Course: Production ML Systems",
-          "hours": 3,
+          "title": "6.036 Week 4: Hồi quy logistic và gradient descent",
+          "hours": 4.5,
           "order": 9
         },
         {
           "id": "K5-B10",
-          "title": "ML Crash Course: ML Fairness",
-          "hours": 2.5,
+          "title": "6.036 Week 4: Lab và Homework về hồi quy logistic",
+          "hours": 4,
           "order": 10
         },
         {
           "id": "K5-B11",
-          "title": "18.05 Unit 1, Class 1–3: đếm, xác suất có điều kiện, Bayes",
-          "hours": 3,
+          "title": "6.036 Week 5: Hồi quy tuyến tính, OLS và ridge",
+          "hours": 4.5,
           "order": 11
         },
         {
           "id": "K5-B12",
-          "title": "18.05 Unit 1, Class 4–6: biến ngẫu nhiên, kỳ vọng, phương sai",
-          "hours": 3,
+          "title": "6.036 Week 5: Lab và Homework về hồi quy",
+          "hours": 4,
           "order": 12
         },
         {
           "id": "K5-B13",
-          "title": "6.036 Week 1: Basics (bài đọc và exercises)",
+          "title": "6.036 Week 6: Mạng nơ-ron, phần 1",
           "hours": 4.5,
           "order": 13
         },
         {
           "id": "K5-B14",
-          "title": "6.036 Week 1: Homework 1",
-          "hours": 4.5,
+          "title": "6.036 Week 6: Lab và Homework về mạng nơ-ron",
+          "hours": 4,
           "order": 14
         },
         {
           "id": "K5-B15",
-          "title": "6.036 Week 2: Perceptrons (bài đọc và exercises)",
+          "title": "6.036 Week 7: Làm cho mạng nơ-ron chạy được",
           "hours": 4.5,
           "order": 15
         },
         {
           "id": "K5-B16",
-          "title": "6.036 Week 2: lab và homework",
-          "hours": 4.5,
+          "title": "6.036 Week 7: Homework và tổng kết phần 6.036",
+          "hours": 4,
           "order": 16
         },
         {
           "id": "K5-B17",
-          "title": "6.036 Week 3: Features (bài đọc và exercises)",
-          "hours": 4.5,
+          "title": "ML Crash Course: Linear Regression",
+          "hours": 4,
           "order": 17
         },
         {
           "id": "K5-B18",
-          "title": "6.036 Week 3: lab và homework",
-          "hours": 4.5,
+          "title": "ML Crash Course: Logistic Regression",
+          "hours": 3.5,
           "order": 18
         },
         {
           "id": "K5-B19",
-          "title": "6.036 Week 4: Margin Maximization (bài đọc và exercises)",
-          "hours": 4.5,
+          "title": "ML Crash Course: Classification, ma trận nhầm lẫn, ROC và AUC",
+          "hours": 4,
           "order": 19
         },
         {
           "id": "K5-B20",
-          "title": "6.036 Week 4: lab và homework",
-          "hours": 4.5,
+          "title": "ML Crash Course: Làm việc với dữ liệu số",
+          "hours": 4,
           "order": 20
         },
         {
           "id": "K5-B21",
-          "title": "6.036 Week 5: Regression (bài đọc và exercises)",
-          "hours": 4.5,
+          "title": "ML Crash Course: Làm việc với dữ liệu phân loại",
+          "hours": 3.5,
           "order": 21
         },
         {
           "id": "K5-B22",
-          "title": "6.036 Week 5: lab và homework",
-          "hours": 4.5,
+          "title": "ML Crash Course: Bộ dữ liệu, tổng quát hoá và overfitting",
+          "hours": 4,
           "order": 22
         },
         {
           "id": "K5-B23",
-          "title": "6.036 Week 6: Neural Networks I (bài đọc và exercises)",
+          "title": "ML Crash Course: Neural Networks và phân loại nhiều lớp",
           "hours": 4.5,
           "order": 23
         },
         {
           "id": "K5-B24",
-          "title": "6.036 Week 6: lab và homework",
-          "hours": 4.5,
+          "title": "ML Crash Course: Embeddings",
+          "hours": 3.5,
           "order": 24
         },
         {
           "id": "K5-B25",
-          "title": "6.036 Week 7: Neural Networks II (bài đọc và exercises)",
-          "hours": 4.5,
+          "title": "ML Crash Course: Hệ thống ML trong sản xuất",
+          "hours": 3,
           "order": 25
         },
         {
           "id": "K5-B26",
-          "title": "6.036 Week 7: homework",
-          "hours": 4,
+          "title": "ML Crash Course: ML Fairness",
+          "hours": 2.5,
           "order": 26
         },
         {
@@ -777,7 +778,7 @@
           "order": 27
         }
       ],
-      "lesson_hours": 110.0
+      "lesson_hours": 107.5
     },
     {
       "id": "K6",
