@@ -1,0 +1,585 @@
+{
+  "id": "R1",
+  "type": "branch",
+  "title": "Dữ liệu Trái đất và khí hậu",
+  "order": 9,
+  "months": "sau K3",
+  "hours": 15,
+  "prerequisites": [
+    "K3"
+  ],
+  "for_contests": [
+    "NASA Space Apps Challenge",
+    "Asian Hackathon for Green Future",
+    "ActInSpace Việt Nam"
+  ],
+  "goal": "Biết tìm, tải và đọc dữ liệu quan sát Trái đất của NASA bằng earthaccess và xarray, hiểu nền khoa học khí hậu theo MIT Climate Primer để đặt câu hỏi dữ liệu đúng, và làm được một phân tích ngắn có nguồn, hình và giới hạn cho NASA Space Apps.",
+  "final_project": "Một phân tích ngắn từ một bộ dữ liệu Earthdata cho một câu hỏi hẹp: pipeline tái chạy được (tải tách khỏi xử lý, chạy offline được với tệp mô phỏng), một hình đúng nguyên tắc, báo cáo Markdown một trang với siêu dữ liệu (short name, phiên bản, DOI, mức xử lý), kết luận có số và giới hạn.",
+  "project_rubric": [
+    "Câu hỏi và dữ liệu (2 điểm): câu hỏi có biến, vùng, thời gian; bộ dữ liệu phù hợp về độ phân giải và mức xử lý; siêu dữ liệu đủ.",
+    "Pipeline (3 điểm): earthaccess tải được (hoặc hướng dẫn rõ khi không có tài khoản), xarray cắt và tính đúng với ô thiếu, chạy lại từ cấu hình JSON.",
+    "Hình (2 điểm): tiêu đề là thông điệp, nguồn ghi dưới hình, qua hàm kiểm hình của K8.",
+    "Báo cáo (2 điểm): kết luận có số khớp mã, giới hạn nêu rõ, kịch bản (nếu dùng) ghi giả định.",
+    "Trình bày cho cuộc thi (1 điểm): đoạn 'dùng dữ liệu NASA như thế nào' có short name và DOI."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 5 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; đọc hết 4 phần của MIT Climate Primer.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric."
+  ],
+  "quiz": [
+    {
+      "question": "Vệ tinh địa tĩnh phù hợp với việc nào?",
+      "choices": [
+        "Theo dõi liên tục một vùng với độ phân giải thời gian cao",
+        "Phủ toàn cầu với độ phân giải không gian vài chục mét",
+        "Đo địa hình đáy biển",
+        "Chụp ảnh ban đêm xuyên mây"
+      ],
+      "answer": "Theo dõi liên tục một vùng với độ phân giải thời gian cao",
+      "explanation": "Địa tĩnh đứng yên so với mặt đất nên quan sát một vùng liên tục; quỹ đạo cực phủ toàn cầu."
+    },
+    {
+      "question": "Sản phẩm mức L3 khác L2 ở điểm nào?",
+      "choices": [
+        "L3 đã đưa lên lưới đều theo không gian và thời gian",
+        "L3 là dữ liệu thô của cảm biến",
+        "L3 là kết quả mô hình kết hợp nhiều nguồn",
+        "L3 chỉ có ở radar"
+      ],
+      "answer": "L3 đã đưa lên lưới đều theo không gian và thời gian",
+      "explanation": "L2 là đại lượng địa vật lý ở độ phân giải gốc; L4 là sản phẩm mô hình."
+    },
+    {
+      "question": "Radar nhìn được qua mây vì sao?",
+      "choices": [
+        "Bước sóng dài hơn hạt mây nên không bị tán xạ",
+        "Radar dùng ánh sáng nhìn thấy mạnh hơn",
+        "Mây trong suốt với mọi bước sóng",
+        "Radar chỉ chụp khi trời quang"
+      ],
+      "answer": "Bước sóng dài hơn hạt mây nên không bị tán xạ",
+      "explanation": "Radar là cảm biến chủ động, tự phát sóng vi ba và đo phản hồi."
+    },
+    {
+      "question": "Trong earthaccess, hàm nào tìm dữ liệu theo short_name, vùng và thời gian?",
+      "choices": [
+        "search_data",
+        "login",
+        "download",
+        "open"
+      ],
+      "answer": "search_data",
+      "explanation": "login xác thực, download tải về, open đọc trực tiếp."
+    },
+    {
+      "question": "Thuộc tính _FillValue trong tệp NetCDF nghĩa là gì?",
+      "choices": [
+        "Giá trị đánh dấu ô thiếu dữ liệu",
+        "Hệ số nhân để giải nén",
+        "Đơn vị đo",
+        "Số chiều của mảng"
+      ],
+      "answer": "Giá trị đánh dấu ô thiếu dữ liệu",
+      "explanation": "xarray mặc định đổi _FillValue thành NaN và áp dụng scale_factor."
+    },
+    {
+      "question": "Dòng bằng chứng nào cho thấy CO2 tăng thêm là từ nhiên liệu hoá thạch?",
+      "choices": [
+        "Tỉ lệ đồng vị cacbon trong khí quyển thay đổi đúng dấu vết hoá thạch",
+        "Nhiệt độ tăng vào mùa hè",
+        "Số lượng vệ tinh tăng",
+        "Mực nước biển không đổi"
+      ],
+      "answer": "Tỉ lệ đồng vị cacbon trong khí quyển thay đổi đúng dấu vết hoá thạch",
+      "explanation": "Cùng với cân bằng phát thải: lượng thải ra lớn hơn lượng tăng trong khí quyển."
+    },
+    {
+      "question": "Theo MIT Climate Primer, vì sao phải chú ý đuôi phân bố khi đánh giá rủi ro?",
+      "choices": [
+        "Sự kiện hiếm nhưng hậu quả lớn chi phối thiệt hại kỳ vọng",
+        "Vì giá trị trung bình không tính được",
+        "Vì mô hình không có phân bố",
+        "Vì đuôi phân bố luôn bằng 0"
+      ],
+      "answer": "Sự kiện hiếm nhưng hậu quả lớn chi phối thiệt hại kỳ vọng",
+      "explanation": "Thiệt hại tăng phi tuyến theo mức vượt ngưỡng."
+    },
+    {
+      "question": "Kịch bản khí hậu RCP và SSP là gì?",
+      "choices": [
+        "Các giả định 'nếu thì' về phát thải và xã hội để chạy mô hình, không phải dự báo",
+        "Dự báo thời tiết 10 ngày",
+        "Số liệu đo của vệ tinh",
+        "Tên hai vệ tinh của NASA"
+      ],
+      "answer": "Các giả định 'nếu thì' về phát thải và xã hội để chạy mô hình, không phải dự báo",
+      "explanation": "SSP thêm câu chuyện kinh tế xã hội vào các mức nồng độ của RCP."
+    },
+    {
+      "question": "Tính dị thường (anomaly) để làm gì?",
+      "choices": [
+        "Loại chu kỳ mùa để thấy xu hướng và biến động",
+        "Tăng độ phân giải không gian",
+        "Thay giá trị thiếu bằng 0",
+        "Đổi đơn vị sang Kelvin"
+      ],
+      "answer": "Loại chu kỳ mùa để thấy xu hướng và biến động",
+      "explanation": "Trừ trung bình nhiều năm của từng tháng."
+    },
+    {
+      "question": "Báo cáo phân tích dữ liệu Trái đất cần ghi gì về dữ liệu?",
+      "choices": [
+        "Short name, phiên bản, DOI, mức xử lý, thời gian tải, tỉ lệ thiếu",
+        "Chỉ tên vệ tinh",
+        "Chỉ link tải",
+        "Không cần, hình là đủ"
+      ],
+      "answer": "Short name, phiên bản, DOI, mức xử lý, thời gian tải, tỉ lệ thiếu",
+      "explanation": "Để người khác tái tạo và để ban giám khảo thấy dữ liệu NASA được dùng cụ thể."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R1-B01",
+      "order": 1,
+      "title": "NASA Earthdata: viễn thám cơ bản và tìm dữ liệu theo chủ đề",
+      "hours": 3,
+      "objective": "Hiểu dữ liệu quan sát Trái đất đến từ đâu (quỹ đạo, phổ điện từ, cảm biến chủ động và thụ động, bốn loại độ phân giải, mức xử lý 0 đến 4) và biết tìm bộ dữ liệu phù hợp cho một câu hỏi bằng trang chủ đề và Earthdata Search.",
+      "key_points": [
+        "Quỹ đạo cực đồng bộ Mặt trời và quỹ đạo địa tĩnh",
+        "Bốn độ phân giải: không gian, thời gian, phổ, bức xạ",
+        "Mức xử lý L0 đến L4: thô, hiệu chuẩn, đại lượng, lưới, mô hình",
+        "Chọn dữ liệu theo câu hỏi: biến, vùng, thời gian, độ phân giải",
+        "Tìm bằng trang chủ đề và Earthdata Search; tải cần Earthdata Login"
+      ],
+      "primary_source": {
+        "title": "What is Remote Sensing?",
+        "provider": "NASA Earthdata (Earth Science Data Systems Program), dữ liệu và tài liệu mở; tải dữ liệu cần tài khoản Earthdata Login miễn phí",
+        "url": "https://earthdata.nasa.gov/learn/earth-observation-data-basics/remote-sensing",
+        "part": "Toàn bộ bài: Orbits, Observing with the Electromagnetic Spectrum, Passive and Active Instruments, Resolution, Data Processing Interpretation and Analysis, Data Pathfinders by Topic.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: bài mở được không cần tài khoản (địa chỉ không có www; bản có www không mở được bằng công cụ đọc web khi soạn). Trang Earth Observation Data Basics còn các bài về mức xử lý, định dạng dữ liệu, độ trễ."
+      },
+      "further_reading": [
+        {
+          "title": "Earthdata: Data Processing Levels",
+          "url": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels",
+          "part": "Toàn bộ trang ngắn",
+          "why": "Định nghĩa mức 0 đến 4 mà bài tập dùng để chọn dữ liệu.",
+          "verified": true
+        },
+        {
+          "title": "Earthdata Search",
+          "url": "https://www.earthdata.nasa.gov/data/tools/earthdata-search",
+          "part": "Mô tả công cụ và các liên kết hướng dẫn",
+          "why": "Công cụ tìm kiếm dùng ở bài tập 2; tìm không cần đăng nhập, tải cần Earthdata Login miễn phí.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Earthdata: Topics (Data Pathfinders)",
+          "url": "https://www.earthdata.nasa.gov/topics",
+          "part": "Chọn một chủ đề: Atmosphere, Biosphere, Cryosphere, Human Dimensions, Land Surface, Ocean, Terrestrial Hydrosphere"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R1-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Với ba câu hỏi: theo dõi mưa lớn ở miền Trung theo giờ; ước lượng diện tích đô thị Hà Nội thay đổi 20 năm; so sánh nhiệt độ mặt biển toàn cầu theo tháng — chọn loại quỹ đạo, độ phân giải không gian và thời gian cần có, và mức xử lý nên dùng; giải thích. (b) Cảm biến chủ động khác thụ động ở gì và vì sao radar nhìn được qua mây? (c) Vì sao sản phẩm L3 dễ dùng hơn L2 với người mới nhưng có thể mất thông tin?",
+          "hint": "Địa tĩnh cho theo dõi liên tục một vùng; cực cho phủ toàn cầu. L3 đã nội suy lên lưới đều.",
+          "solution": "(a) Mưa theo giờ: địa tĩnh, độ phân giải thời gian cao, L3 hoặc L4 gộp nhiều vệ tinh; đô thị 20 năm: quỹ đạo cực, độ phân giải không gian vài chục mét, L2 phản xạ bề mặt rồi tự phân loại; nhiệt độ biển tháng: quỹ đạo cực, lưới thô vài km đến 1 độ, L3 hoặc L4. (b) Chủ động tự phát năng lượng và đo phản hồi, không cần ánh sáng Mặt trời; bước sóng radar dài hơn hạt mây nên xuyên qua. (c) L3 đều lưới nên dễ vẽ và tính trung bình, nhưng bước lưới hoá làm mờ chi tiết và che ô thiếu dữ liệu.",
+          "solution_file": "",
+          "rubric": "(a) ba câu đủ ba yếu tố (6 điểm). (b) đúng ý (2 điểm). (c) đúng ý (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R1-B01-E2",
+          "level": "van_dung",
+          "type": "ly_thuyet",
+          "prompt": "Mở trang Topics, chọn một chủ đề và một câu hỏi của riêng bạn (ví dụ chất lượng không khí ở Hà Nội). Dùng Earthdata Search (không cần đăng nhập để tìm) tìm 3 bộ dữ liệu ứng viên; với mỗi bộ ghi: short name, biến chính, độ phân giải không gian và thời gian, mức xử lý, định dạng tệp, khoảng thời gian có dữ liệu, trung tâm lưu trữ (DAAC), link trang bộ dữ liệu. Chọn một bộ và nêu lý do.",
+          "hint": "Trang bộ dữ liệu trên Earthdata có mục Understanding Metadata chỉ vị trí từng thông tin (short name, DOI, định dạng, độ phân giải).",
+          "solution": "Bảng 3 hàng × 8 cột; lý do chọn nêu khớp giữa câu hỏi và độ phân giải, thời gian, định dạng dễ đọc bằng Python.",
+          "solution_file": "",
+          "rubric": "Ba bộ dữ liệu đủ 8 thông tin (6 điểm). Lý do chọn (2 điểm). Link đúng trang bộ dữ liệu (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R1-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm chon_do_phan_giai(cau_hoi) dạng bảng luật: nhận dict {kich_thuoc_hien_tuong_km, thoi_gian_bien_doi_gio, can_phu_toan_cau, can_nhin_qua_may} và trả về đề xuất {quy_dao, do_phan_giai_khong_gian_m, do_phan_giai_thoi_gian_gio, loai_cam_bien, muc_xu_ly} theo quy tắc lấy mẫu Nyquist (độ phân giải phải nhỏ hơn một nửa kích thước hoặc chu kỳ hiện tượng). Kiểm với 5 hiện tượng: bão, cháy rừng, lũ dưới mây, đô thị hoá, băng biển.",
+          "hint": "Độ phân giải không gian ≤ kích thước/2; thời gian ≤ chu kỳ/2. Qua mây → radar (chủ động). Toàn cầu và thời gian ≥ 12 giờ → quỹ đạo cực; cần dưới 1 giờ → địa tĩnh.",
+          "solution": "Bước 1: hàm luật. Bước 2: 5 hiện tượng. Bước 3: assert từng đề xuất hợp lý.",
+          "solution_file": "content/solutions/R1-B01/e3.py",
+          "rubric": "Luật Nyquist (3 điểm). Chọn quỹ đạo và cảm biến (4 điểm). Năm ca kiểm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Bốn loại độ phân giải là gì?",
+        "Mức xử lý L2 và L3 khác nhau thế nào?",
+        "Tìm dữ liệu Earthdata có cần đăng nhập không, tải thì sao?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R1-B02",
+      "order": 2,
+      "title": "NASA Earthdata: tải và đọc một bộ dữ liệu bằng earthaccess và xarray",
+      "hours": 3.5,
+      "objective": "Dùng thư viện earthaccess (mã nguồn mở, giấy phép MIT, do cộng đồng NASA phát triển) để đăng nhập, tìm theo short name, vùng và thời gian, tải hoặc mở trực tiếp; đọc tệp NetCDF bằng xarray, chọn vùng và thời gian, tính thống kê và vẽ.",
+      "key_points": [
+        "earthaccess.login dùng tài khoản Earthdata miễn phí",
+        "search_data theo short_name, bounding_box, temporal, count",
+        "download về đĩa hoặc open để đọc trực tiếp",
+        "xarray: Dataset, DataArray, toạ độ, thuộc tính, sel và mean",
+        "Kiểm giá trị thiếu, đơn vị và scale factor trước khi tính"
+      ],
+      "primary_source": {
+        "title": "earthaccess: Quick start",
+        "provider": "earthaccess (NASA Openscapes, NSIDC và cộng đồng), tài liệu trên Read the Docs, giấy phép MIT",
+        "url": "https://earthaccess.readthedocs.io/en/latest/user/quick-start/",
+        "part": "Toàn bộ trang: cài đặt, login, search_data, download, open.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được. Chạy thật cần tài khoản Earthdata Login miễn phí và mạng; lời giải trong module dùng tệp NetCDF tự sinh để luyện phần đọc dữ liệu."
+      },
+      "further_reading": [
+        {
+          "title": "xarray: Quick overview",
+          "url": "https://docs.xarray.dev/en/stable/getting-started-guide/quick-overview.html",
+          "part": "Mục Create a DataArray, Indexing, Computation, GroupBy, Plotting, Datasets, Read & write netCDF files",
+          "why": "Thao tác xarray mà bài tập dùng.",
+          "verified": true
+        },
+        {
+          "title": "Earthdata: Data Processing, Interpretation, and Analysis",
+          "url": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-interpretation-analysis",
+          "part": "Toàn bộ trang",
+          "why": "Định dạng HDF và NetCDF, công cụ cắt và chuyển đổi dữ liệu.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "earthaccess: Download to a local machine và Authenticate",
+          "url": "https://earthaccess.readthedocs.io/en/latest/user/howto/download-to-local-machine/",
+          "part": "Hai how-to; làm với bộ dữ liệu bạn chọn ở bài 1"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R1-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Viết đoạn mã (không cần chạy ở đây) dùng earthaccess tìm bộ dữ liệu bạn chọn ở bài 1 cho vùng Việt Nam (bounding box kinh độ 102 đến 110, vĩ độ 8 đến 24) trong một tháng và tải 3 tệp đầu; giải thích từng tham số. (b) Khoá Earthdata đọc từ đâu để không ghi vào mã? (c) Khi nào dùng open thay vì download? (d) Một tệp NetCDF gồm những thành phần nào (dimensions, variables, attributes) và scale_factor, _FillValue nghĩa là gì?",
+          "hint": "Tài khoản đọc từ .netrc hoặc biến môi trường EARTHDATA_USERNAME và EARTHDATA_PASSWORD.",
+          "solution": "(a) earthaccess.login(); results = earthaccess.search_data(short_name=..., bounding_box=(102, 8, 110, 24), temporal=('2026-06-01', '2026-06-30'), count=3); earthaccess.download(results, 'data'). (b) .netrc hoặc biến môi trường. (c) Khi tệp lớn và chỉ cần một phần, hoặc chạy trên đám mây cùng vùng với dữ liệu. (d) dimensions là trục (time, lat, lon); variables là mảng theo trục; attributes là siêu dữ liệu; scale_factor và add_offset giải nén số nguyên về giá trị vật lý; _FillValue đánh dấu ô thiếu.",
+          "solution_file": "",
+          "rubric": "(a) mã và giải thích (4 điểm). (b), (c) mỗi 1,5 điểm. (d) đủ thành phần và hai thuộc tính (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R1-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Tự sinh một tệp NetCDF mô phỏng sản phẩm L3 nhiệt độ bề mặt tháng (12 tháng × lưới 0,5 độ phủ Việt Nam và lân cận) có thuộc tính units, scale_factor, _FillValue và một dải ô thiếu do mây; sau đó viết hàm doc_va_tom_tat(duong_dan, bbox) dùng xarray: mở, giải nén tự động, cắt theo bbox, tính trung bình năm theo ô và chuỗi trung bình vùng theo tháng, đếm tỉ lệ ô thiếu, vẽ bản đồ trung bình năm. Kiểm: ô thiếu không làm lệch trung bình (so với giá trị đã biết), chuỗi tháng có đỉnh vào tháng nóng đã cài, tỉ lệ thiếu đúng.",
+          "hint": "xarray tự áp dụng scale_factor và _FillValue khi mask_and_scale=True (mặc định). Dùng ds.sel(lat=slice(a, b), lon=slice(c, d)).",
+          "solution": "Bước 1: sinh tệp với encoding. Bước 2: hàm đọc và tóm tắt. Bước 3: vẽ. Bước 4: assert ba điều.",
+          "solution_file": "content/solutions/R1-B02/e2.py",
+          "rubric": "Sinh tệp đúng quy ước (3 điểm). Đọc, cắt, thống kê với ô thiếu (4 điểm). Vẽ và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R1-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Từ tệp của bài tập 2, tính dị thường (anomaly): trừ trung bình nhiều năm của từng tháng (mô phỏng 5 năm với xu hướng tăng 0,03 °C/năm và nhiễu), rồi ước lượng xu hướng tuyến tính theo năm cho từng ô bằng xarray.polyfit và cho cả vùng; vẽ bản đồ xu hướng và chuỗi dị thường vùng. Kiểm: xu hướng vùng ước lượng nằm trong 0,03 ± 0,01 °C/năm; ô thiếu hoàn toàn trả NaN chứ không phải 0.",
+          "hint": "Dùng groupby('time.month') với toạ độ thời gian datetime; polyfit theo trục time đã đổi sang năm thập phân.",
+          "solution": "Bước 1: sinh 60 tháng với xu hướng. Bước 2: climatology và anomaly. Bước 3: polyfit. Bước 4: vẽ và assert.",
+          "solution_file": "content/solutions/R1-B02/e3.py",
+          "rubric": "Anomaly đúng cách (3 điểm). Xu hướng theo ô và vùng (4 điểm). Xử lý NaN và kiểm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "earthaccess cần gì để tải dữ liệu?",
+        "scale_factor và _FillValue ảnh hưởng gì khi đọc?",
+        "Anomaly được tính thế nào và để làm gì?"
+      ],
+      "prerequisite_lessons": [
+        "R1-B01"
+      ]
+    },
+    {
+      "id": "R1-B03",
+      "order": 3,
+      "title": "MIT Climate Primer: Climate Science và Climate Change",
+      "hours": 3,
+      "objective": "Nắm các dòng bằng chứng về biến đổi khí hậu do con người theo Phần 1 và 2 của MIT Climate Primer: lịch sử khoa học khí hậu, hiệu ứng nhà kính, cách đo nhiệt độ quá khứ, nguồn gốc CO2 tăng, mô hình khí hậu và độ bất định.",
+      "key_points": [
+        "Hiệu ứng nhà kính và vai trò của CO2, hơi nước, mây",
+        "Nhiệt độ quá khứ: nhiệt kế, vòng cây, lõi băng, trầm tích",
+        "Khí hậu luôn đổi; tốc độ và nguyên nhân hiện nay khác",
+        "CO2 tăng là do con người: cân bằng cacbon và đồng vị",
+        "Mô hình khí hậu và cách nói về độ bất định"
+      ],
+      "primary_source": {
+        "title": "MIT Climate Primer, Part 1 Climate Science",
+        "provider": "MIT Climate Portal, Climate Science, Risk & Solutions (MIT Climate Primer) của GS Kerry Emanuel, MIT Environmental Solutions Initiative",
+        "url": "https://climateprimer.mit.edu/climate-science",
+        "part": "Phần 1 (Chapter 01 A brief history of climate science; 02 The greenhouse effect and us; 03 Measuring past temperatures) và Phần 2 Climate Change tại https://climateprimer.mit.edu/climate-change (Chapter 04 The climate is always changing; 05 How much of the CO2 increase is natural?; 06 Predicting climate).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang tương tác mở được, có đồ hoạ, câu đố và tường thuật; bản cập nhật 2024 theo IPCC AR6. Có bản PDF và bản OCW RES.ENV-005."
+      },
+      "further_reading": [
+        {
+          "title": "MIT Climate Primer, Part 2 Climate Change",
+          "url": "https://climateprimer.mit.edu/climate-change",
+          "part": "Chapter 04 đến 06",
+          "why": "Phần 2 là nguồn chính thứ hai của bài, gồm mục về mô hình và độ bất định.",
+          "verified": true
+        },
+        {
+          "title": "MIT Climate Portal Explainer: Climate Change Attribution",
+          "url": "https://climate.mit.edu/explainers/climate-change-attribution",
+          "part": "Toàn bộ bài",
+          "why": "Cách gán một sự kiện cực đoan cho biến đổi khí hậu, nối với dữ liệu bài 2.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "MIT Climate Primer, câu đố tương tác trong Chapter 02 và 05",
+          "url": "https://climateprimer.mit.edu/climate-science",
+          "part": "Làm các câu đố và ô kéo dự đoán trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R1-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sau khi đọc Phần 1 và 2: (a) nêu bốn dòng bằng chứng độc lập cho thấy Trái đất ấm lên và CO2 tăng là do con người; (b) giải thích vì sao \"khí hậu luôn thay đổi\" không bác bỏ nguyên nhân con người hiện nay; (c) phân biệt bất định trong mô hình (độ nhạy khí hậu) với bất định về kịch bản phát thải; (d) chọn một đồ hoạ tương tác trên trang và mô tả nó cho người chưa học bằng 3 câu.",
+          "hint": "Dòng bằng chứng: đo trực tiếp, lõi băng, đồng vị cacbon, cân bằng phát thải so với tích luỹ trong khí quyển.",
+          "solution": "(a) Nhiệt kế và vệ tinh; đại diện quá khứ (lõi băng, vòng cây); tỉ lệ đồng vị 13C/14C giảm đúng dấu vết nhiên liệu hoá thạch; lượng phát thải lớn hơn lượng tăng trong khí quyển nên đại dương và đất hấp thụ phần còn lại. (b) Thay đổi tự nhiên có tác nhân đo được (quỹ đạo, núi lửa, Mặt trời) và các tác nhân này không giải thích được mức tăng hiện nay. (c) Độ nhạy khí hậu là vật lý chưa chắc; kịch bản là lựa chọn của con người. (d) Ba câu tự viết.",
+          "solution_file": "",
+          "rubric": "(a) bốn dòng (4 điểm). (b) và (c) mỗi 2 điểm. (d) mô tả rõ (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R1-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Mô hình cân bằng năng lượng một lớp đơn giản để minh hoạ hiệu ứng nhà kính (bài tập học, không phải mô hình khí hậu thật): bề mặt nhận S(1−α)/4, khí quyển hấp thụ phần ε bức xạ hồng ngoại; giải nhiệt độ bề mặt theo ε; vẽ T_s theo ε từ 0 đến 1; kiểm: ε = 0 cho khoảng 255 K, ε ≈ 0,78 cho khoảng 288 K; tính dT_s/dε tại đó để thấy một thay đổi nhỏ của hấp thụ làm nhiệt độ đổi bao nhiêu.",
+          "hint": "Cân bằng: T_s⁴ = T_e⁴ / (1 − ε/2) với T_e = (S(1−α)/(4σ))^(1/4), S = 1361 W/m², α = 0,3, σ = 5,67e-8.",
+          "solution": "Bước 1: hàm T_s(ε). Bước 2: quét và vẽ. Bước 3: tìm ε cho 288 K bằng brentq. Bước 4: đạo hàm số.",
+          "solution_file": "content/solutions/R1-B03/e2.py",
+          "rubric": "Công thức đúng (3 điểm). Hai mốc kiểm (3 điểm). Đạo hàm và nhận xét (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R1-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mô phỏng vì sao đồng vị và cân bằng cacbon chỉ ra nguồn gốc CO2: xây mô hình hộp đơn giản với kho khí quyển, phát thải hoá thạch hằng năm (không có 14C, nghèo 13C), hấp thụ bởi đại dương và đất tỉ lệ với mức dư; chạy 1960 đến 2020 với phát thải tăng tuyến tính; in nồng độ CO2 và tỉ lệ 13C; kiểm: nồng độ tăng, tỉ lệ 13C giảm, lượng tích luỹ trong khí quyển nhỏ hơn tổng phát thải (airborne fraction trong khoảng 0,4 đến 0,6 với tham số chọn). Nêu rõ đây là mô hình minh hoạ, không phải số liệu đo.",
+          "hint": "Một ppm ≈ 2,12 GtC. Hấp thụ = k × (C − C0). Tỉ lệ 13C của kho: trung bình trọng số giữa cũ và mới.",
+          "solution": "Bước 1: tham số. Bước 2: vòng lặp năm. Bước 3: ba kiểm. Bước 4: ghi rõ giới hạn.",
+          "solution_file": "content/solutions/R1-B03/e3.py",
+          "rubric": "Mô hình hộp đúng cơ chế (4 điểm). Đồng vị giảm đúng hướng (3 điểm). Airborne fraction và ghi giới hạn (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Bốn dòng bằng chứng chính là gì?",
+        "Vì sao biết CO2 tăng là do nhiên liệu hoá thạch?",
+        "Hai loại bất định trong dự báo khí hậu là gì?"
+      ],
+      "prerequisite_lessons": [
+        "R1-B02"
+      ]
+    },
+    {
+      "id": "R1-B04",
+      "order": 4,
+      "title": "MIT Climate Primer: Risks và Solutions; Explainers chọn lọc",
+      "hours": 2.5,
+      "objective": "Hiểu cách nghĩ về rủi ro khí hậu (xác suất và hậu quả, đuôi phân bố), các giải pháp theo Phần 3 và 4 của Primer, và cách đọc kịch bản khí hậu qua Explainer để chọn kịch bản đúng khi làm dự án dữ liệu.",
+      "key_points": [
+        "Rủi ro = xác suất × hậu quả; chú ý đuôi phân bố",
+        "Thời gian hành động và tính trễ của hệ thống",
+        "Giải pháp: giảm phát thải, thích ứng, loại bỏ cacbon",
+        "Kịch bản RCP và SSP là 'nếu thì', không phải dự báo",
+        "Chọn kịch bản và ghi rõ giả định trong báo cáo"
+      ],
+      "primary_source": {
+        "title": "MIT Climate Primer, Part 3 Risks",
+        "provider": "MIT Climate Portal, Climate Science, Risk & Solutions (MIT Climate Primer) của GS Kerry Emanuel, MIT Environmental Solutions Initiative",
+        "url": "https://climateprimer.mit.edu/risks",
+        "part": "Phần 3 (Chapter 07 Understanding risk; 08 What are the risks?; 09 How long can we wait to act?) và Phần 4 Solutions tại https://climateprimer.mit.edu/solutions (Chapter 10 What can we do?; 11 The Bottom Line).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được."
+      },
+      "further_reading": [
+        {
+          "title": "MIT Climate Portal Explainer: Climate Scenarios",
+          "url": "https://climate.mit.edu/explainers/climate-scenarios",
+          "part": "Toàn bộ bài (tác giả Jennifer Morris cùng Aaron Krol, 24/06/2026)",
+          "why": "Giải thích RCP, SSP và vì sao RCP8.5 không còn được coi là 'business as usual'; cần khi chọn kịch bản cho dự án.",
+          "verified": true
+        },
+        {
+          "title": "MIT Climate Primer, Part 4 Solutions",
+          "url": "https://climateprimer.mit.edu/solutions",
+          "part": "Chapter 10 và 11",
+          "why": "Nguồn chính thứ hai của bài.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "MIT Climate Portal Explainers",
+          "url": "https://climate.mit.edu/explainers/",
+          "part": "Chọn thêm 2 explainer liên quan tới đề tài dự án của bạn trong 67 bài"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R1-B04-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Chapter 07, vì sao người ra quyết định phải quan tâm tới đuôi phân bố chứ không chỉ giá trị trung bình; cho một ví dụ ngoài khí hậu. (b) Theo Chapter 09, tính trễ nào khiến việc chờ thêm dữ liệu rồi mới hành động là tốn kém? (c) Theo Explainer Climate Scenarios, khác biệt giữa RCP và SSP là gì, và vì sao gọi RCP8.5 là 'business as usual' là sai lệch? (d) Nếu dự án NASA Space Apps của bạn cần kịch bản, bạn chọn gì và ghi giả định thế nào?",
+          "hint": "Trễ: CO2 tồn tại lâu, đại dương hấp nhiệt chậm, hạ tầng năng lượng dùng hàng chục năm.",
+          "solution": "(a) Thiệt hại phi tuyến: xác suất nhỏ nhưng hậu quả lớn chi phối kỳ vọng thiệt hại; ví dụ bảo hiểm cháy nhà. (b) Khí quyển và đại dương phản ứng chậm, phát thải hôm nay khoá ấm lên nhiều thập kỷ; hạ tầng xây hôm nay phát thải 30 đến 50 năm. (c) RCP chỉ định nồng độ khí nhà kính; SSP thêm câu chuyện kinh tế xã hội; RCP8.5 giả định than tăng mạnh, không khớp xu hướng năng lượng sạch rẻ. (d) Dùng hai kịch bản (một trung bình, một cao) và ghi rõ là 'nếu thì'.",
+          "solution_file": "",
+          "rubric": "(a) và (b) mỗi 2,5 điểm. (c) đúng hai ý (3 điểm). (d) có hai kịch bản và giả định (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R1-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Minh hoạ 'đuôi phân bố' bằng mô phỏng: nhiệt độ cực đại mùa hè của một thành phố theo phân bố chuẩn với trung bình μ và độ lệch 1,5 °C; ngưỡng gây hại 38 °C; tính xác suất vượt ngưỡng khi μ tăng từ 33 lên 36 °C từng 0,5; cho thấy xác suất tăng nhanh hơn nhiều so với tuyến tính; vẽ. Thêm hàm kỳ vọng thiệt hại với hàm thiệt hại tăng theo bình phương phần vượt ngưỡng; kiểm: tăng μ thêm 1 °C từ 34 lên 35 làm xác suất vượt ngưỡng tăng hơn gấp đôi.",
+          "hint": "scipy.stats.norm.sf cho xác suất vượt. Kỳ vọng thiệt hại tính bằng tích phân số hoặc lấy mẫu.",
+          "solution": "Bước 1: hàm xác suất. Bước 2: quét μ và vẽ. Bước 3: kỳ vọng thiệt hại. Bước 4: assert.",
+          "solution_file": "content/solutions/R1-B04/e2.py",
+          "rubric": "Xác suất vượt ngưỡng (3 điểm). Kỳ vọng thiệt hại phi tuyến (4 điểm). Vẽ và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R1-B04-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Chọn 2 explainer trong thư viện liên quan tới đề tài bạn định làm ở NASA Space Apps (ví dụ Batteries, Transmission, Direct Air Capture, Fossil Fuels). Với mỗi bài: tóm tắt 5 câu bằng lời của bạn, ghi tác giả và ngày, một con số bạn sẽ dùng và cách kiểm chéo nó với một nguồn khác, và một câu hỏi dữ liệu mà Earthdata có thể trả lời liên quan tới chủ đề.",
+          "hint": "Câu hỏi dữ liệu phải có biến, vùng, thời gian đo được từ vệ tinh.",
+          "solution": "Hai bài × (tóm tắt 5 câu, tác giả và ngày, con số và nguồn kiểm chéo, câu hỏi dữ liệu).",
+          "solution_file": "",
+          "rubric": "Tóm tắt đúng bằng lời riêng (4 điểm). Kiểm chéo con số (3 điểm). Câu hỏi dữ liệu khả thi (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Vì sao đuôi phân bố quan trọng với rủi ro khí hậu?",
+        "RCP và SSP khác nhau thế nào?",
+        "Ba nhóm giải pháp là gì?"
+      ],
+      "prerequisite_lessons": [
+        "R1-B03"
+      ]
+    },
+    {
+      "id": "R1-B05",
+      "order": 5,
+      "title": "Sản phẩm R1: phân tích ngắn một bộ dữ liệu Trái đất",
+      "hours": 3,
+      "objective": "Hoàn thành một phân tích ngắn từ dữ liệu Earthdata thật cho một câu hỏi cụ thể: tải bằng earthaccess, xử lý bằng xarray, một hình đúng nguyên tắc, một trang báo cáo có kịch bản và giới hạn; đóng gói theo cách NASA Space Apps chấm.",
+      "key_points": [
+        "Một câu hỏi, một bộ dữ liệu, một kết luận có số",
+        "Ghi short name, phiên bản, DOI, mức xử lý, thời gian tải",
+        "Kiểm dữ liệu thiếu, đơn vị, hệ toạ độ trước khi kết luận",
+        "Hình có tiêu đề là thông điệp, nguồn dữ liệu ghi dưới hình",
+        "Nêu giới hạn và điều chưa kết luận được"
+      ],
+      "primary_source": {
+        "title": "earthaccess: Download to a local machine",
+        "provider": "earthaccess (NASA Openscapes, NSIDC và cộng đồng), tài liệu trên Read the Docs",
+        "url": "https://earthaccess.readthedocs.io/en/latest/user/howto/download-to-local-machine/",
+        "part": "How-to tải dữ liệu; kết hợp với trang bộ dữ liệu bạn chọn ở bài 1 để lấy short name và DOI.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được; cần tài khoản Earthdata Login miễn phí để tải."
+      },
+      "further_reading": [
+        {
+          "title": "Earthdata: Data Recipes",
+          "url": "https://www.earthdata.nasa.gov/learn/data-recipes",
+          "part": "Chọn một recipe cùng định dạng dữ liệu của bạn",
+          "why": "Các bước xử lý mẫu do NASA viết cho từng loại dữ liệu.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Earthdata Search",
+          "url": "https://www.earthdata.nasa.gov/data/tools/earthdata-search",
+          "part": "Tìm và tải bộ dữ liệu cho sản phẩm"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R1-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết đề cương một trang: câu hỏi (có biến, vùng, thời gian); bộ dữ liệu (short name, phiên bản, DOI, mức xử lý, độ phân giải, định dạng, DAAC, giấy phép hoặc điều khoản sử dụng); các bước xử lý; hình dự kiến; kết luận có thể và không thể rút ra; thời gian cho từng bước trong 3 giờ.",
+          "hint": "Câu hỏi hẹp mới xong trong 3 giờ: một vùng, một biến, một so sánh.",
+          "solution": "Mẫu: câu hỏi: nhiệt độ bề mặt đất ban ngày tháng 6 ở Hà Nội thay đổi thế nào 2016 so với 2026; dữ liệu L3 nhiệt độ bề mặt tháng; bước: tải 2 tệp, cắt bbox, trung bình, hiệu; hình: bản đồ hiệu; kết luận có: hiệu trung bình và độ lan; không: nguyên nhân.",
+          "solution_file": "",
+          "rubric": "Câu hỏi hẹp và đo được (3 điểm). Siêu dữ liệu đủ (4 điểm). Kế hoạch thời gian và giới hạn (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R1-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết pipeline tái chạy được phan_tich.py với các hàm: tai(cau_hinh) (gọi earthaccess khi có mạng và tài khoản; nếu không, dùng tệp mô phỏng của bài 2 và ghi rõ trong báo cáo), doc_va_cat, tinh_thong_ke, ve_hinh, viet_bao_cao (Markdown có bảng siêu dữ liệu, hình, kết luận, giới hạn, ngày chạy). Cấu hình đọc từ JSON. Kiểm với tệp mô phỏng: báo cáo có đủ 5 mục, hình tồn tại, số trong báo cáo khớp số tính ra.",
+          "hint": "Tách phần tải khỏi phần xử lý để xử lý chạy được offline. Dùng cờ nguon='mo_phong' hoặc 'earthdata'.",
+          "solution": "Bước 1: cấu hình JSON. Bước 2: năm hàm. Bước 3: chạy với mô phỏng. Bước 4: assert báo cáo.",
+          "solution_file": "content/solutions/R1-B05/e2.py",
+          "rubric": "Pipeline tách lớp và chạy offline (4 điểm). Báo cáo đủ mục và số khớp (4 điểm). Đường tải thật có hướng dẫn (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R1-B05-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Tự chấm sản phẩm theo tiêu chí kiểu NASA Space Apps (tác động, sáng tạo, tính hợp lệ, liên quan tới dữ liệu NASA, trình bày) và theo rubric của module; với mỗi tiêu chí ghi điểm, bằng chứng, và một việc cải thiện trong 30 phút. Viết phần 'dùng dữ liệu NASA như thế nào' 5 câu cho hồ sơ dự thi, nêu rõ short name và DOI.",
+          "hint": "Tiêu chí 'liên quan dữ liệu NASA' cần tên bộ dữ liệu cụ thể, không chỉ 'dùng dữ liệu vệ tinh'.",
+          "solution": "Bảng 5 tiêu chí × 3 cột; đoạn 5 câu có short name, DOI, mức xử lý, cách xử lý, kết quả.",
+          "solution_file": "",
+          "rubric": "Tự chấm có bằng chứng (5 điểm). Việc cải thiện cụ thể (2 điểm). Đoạn 5 câu đủ thông tin (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Báo cáo phân tích dữ liệu Trái đất cần siêu dữ liệu gì?",
+        "Vì sao tách phần tải khỏi phần xử lý?",
+        "Giới hạn nào phải ghi khi so sánh hai thời điểm?"
+      ],
+      "prerequisite_lessons": [
+        "R1-B04"
+      ]
+    }
+  ]
+}

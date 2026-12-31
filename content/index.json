@@ -1121,8 +1121,9 @@
       ],
       "final_project": "Phân tích ngắn một bộ dữ liệu Trái đất",
       "sources": [
-        "NASA Earthdata",
-        "MIT Climate Portal"
+        "MIT Climate Portal: MIT Climate Primer (4 phần, 11 chương) và Explainers",
+        "NASA Earthdata: Earth Observation Data Basics, Topics, Earthdata Search, Data Recipes",
+        "earthaccess (thư viện mở của cộng đồng NASA, giấy phép MIT) và xarray"
       ],
       "order": 9,
       "for_contests": [
@@ -1130,30 +1131,30 @@
         "Asian Hackathon for Green Future",
         "ActInSpace Việt Nam"
       ],
-      "status": "du_kien",
-      "outline_note": "Trang chủ Earthdata đọc được không kèm link tới từng mục; dàn bài phần Earthdata là dự kiến và phải mở lại từng trang khi soạn.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R1-B01",
-          "title": "NASA Earthdata: tìm dữ liệu theo chủ đề",
+          "title": "NASA Earthdata: viễn thám cơ bản và tìm dữ liệu theo chủ đề",
           "hours": 3,
           "order": 1
         },
         {
           "id": "R1-B02",
-          "title": "NASA Earthdata: tải và đọc một bộ dữ liệu",
+          "title": "NASA Earthdata: tải và đọc một bộ dữ liệu bằng earthaccess và xarray",
           "hours": 3.5,
           "order": 2
         },
         {
           "id": "R1-B03",
-          "title": "MIT Climate Portal: Climate Primer",
+          "title": "MIT Climate Primer: Climate Science và Climate Change",
           "hours": 3,
           "order": 3
         },
         {
           "id": "R1-B04",
-          "title": "MIT Climate Portal: Explainers chọn lọc",
+          "title": "MIT Climate Primer: Risks và Solutions; Explainers chọn lọc",
           "hours": 2.5,
           "order": 4
         },

@@ -137,8 +137,8 @@ PLAN = [
  {"id": "R1", "type": "branch", "title": "Dữ liệu Trái đất và khí hậu", "months": "sau K3", "hours": 15,
   "prerequisites": ["K3"], "final_project": "Phân tích ngắn một bộ dữ liệu Trái đất",
   "for_contests": ["NASA Space Apps"],
-  "sources": ["NASA Earthdata", "MIT Climate Portal"],
-  "outline_note": "Trang chủ Earthdata đọc được không kèm link tới từng mục; dàn bài phần Earthdata là dự kiến và phải mở lại từng trang khi soạn.",
+  "sources": ["MIT Climate Portal: MIT Climate Primer (4 phần, 11 chương) và Explainers", "NASA Earthdata: Earth Observation Data Basics, Topics, Earthdata Search, Data Recipes", "earthaccess (thư viện mở của cộng đồng NASA, giấy phép MIT) và xarray"],
+  "outline_note": "Xét MIT trước: nền khoa học khí hậu lấy từ MIT Climate Primer (climateprimer.mit.edu, bản cập nhật 2024) và hai Explainer của MIT Climate Portal; phần dữ liệu dùng NASA Earthdata (bài What is Remote Sensing mở được ở địa chỉ không có www) và earthaccess. Tải dữ liệu thật cần tài khoản Earthdata Login miễn phí; lời giải dùng tệp NetCDF tự sinh để luyện xarray và pipeline chạy offline. Mọi trang đã mở ngày 31/12/2026.",
   "lessons": [
     L("NASA Earthdata: tìm dữ liệu theo chủ đề", 3), L("NASA Earthdata: tải và đọc một bộ dữ liệu", 3.5),
     L("MIT Climate Portal: Climate Primer", 3), L("MIT Climate Portal: Explainers chọn lọc", 2.5),

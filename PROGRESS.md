@@ -32,7 +32,7 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 | K6 | Học sâu cơ bản | 60 | xong: 14 bài, 58.5 giờ, 42 bài tập, 27/27 lời giải có file đã chạy đúng, quiz 10 câu |
 | K7 | Ứng dụng LLM và AI agent | 70 | xong: 16 bài, 66.5 giờ, 48 bài tập, 30/30 lời giải có file đã chạy đúng, quiz 10 câu |
 | K8 | Demo, thuyết trình, an toàn cho ứng dụng AI | 40 | xong: 11 bài, 39 giờ, 33 bài tập, 16/16 lời giải có file đã chạy đúng, quiz 10 câu |
-| R1 | Dữ liệu Trái đất và khí hậu | 15 | chưa làm (dàn bài 5 bài trong index.json) |
+| R1 | Dữ liệu Trái đất và khí hậu | 15 | xong: 5 bài, 15 giờ, 15 bài tập, 7/7 lời giải có file đã chạy đúng, quiz 10 câu |
 | R2 | Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất | 25 | chưa làm (dàn bài 7 bài trong index.json) |
 | R3 | Fintech và trải nghiệm khách hàng ngân hàng | 20 | chưa làm (dàn bài 8 bài trong index.json) |
 | R4 | Công cụ AI và viết prompt | 10 | chưa làm (dàn bài 3 bài trong index.json) |
@@ -70,11 +70,12 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 - K6 (31/12/2026): toàn bộ nguồn MIT: 6.S191 bản 2026 (6 video bài giảng nhúng, slide PDF; bản 2027 chưa có video), 3 Software Lab từ repo GitHub (đọc bằng git clone vì trang web chặn công cụ đọc; không chạy gì trong repo), 6.036 tuần 8–11 trên Open Learning Library. Thứ tự bài xếp theo kiến thức (CNN trước thị giác, RNN trước attention). Lời giải chạy PyTorch 2.16 CPU trong workspace (cài từ PyPI); không có torchvision, không tải bộ dữ liệu ngoài nên dữ liệu ảnh và văn bản đều sinh giả lập.
 - K7 (31/12/2026): xét MIT trước: MIT không có khoá công khai miễn phí về LLM ứng dụng và agent nên chỉ lấy chương Transformers của 6.390 notes làm bài 1; 7 bài theo Hugging Face LLM Course chương 1–4 (mở không cần tài khoản), 7 bài theo Agents Course Unit 1–4 (quiz, notebook Colab và nộp Space cần tài khoản miễn phí, ghi requires_account), 1 bài Gemini API quickstart (cần khoá API; hạng Free dùng dữ liệu để cải thiện sản phẩm theo trang Pricing). Workspace không tải được mô hình từ Hugging Face Hub nên lời giải dùng mô hình khởi tạo ngẫu nhiên cỡ nhỏ (transformers 5.27, torch CPU), TF-IDF thay embedding, và máy chủ giả lập bằng httpx.MockTransport thay API thật; người học chạy phần mô hình thật trên máy mình.
 - K8 (31/12/2026): xét MIT trước: 3 trang của RES.16-9960 (địa chỉ đúng là …/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/; video YouTube nhúng, mã kiểm bằng oEmbed; phiếu hoạt động PDF và DOCX). MIT không có khoá công khai về an toàn ứng dụng LLM nên dùng OWASP Top 10 for LLM 2025 (10 trang, gộp thành 5 bài) và PortSwigger Web LLM attacks (lý thuyết mở; 3 lab đánh dấu requires_account). Lời giải là mô phỏng cục bộ bằng FastAPI TestClient, LLM giả theo luật, sklearn, matplotlib; không có mã tấn công hệ thống thật.
+- R1 (31/12/2026): xét MIT trước: MIT Climate Primer (climateprimer.mit.edu, 4 phần) và 2 Explainer của MIT Climate Portal làm nền khoa học; dữ liệu dùng NASA Earthdata (trang climate.mit.edu/climate-primer và bản www của bài Remote Sensing không mở được bằng công cụ đọc web, đã thay bằng địa chỉ mở được) và earthaccess (MIT license). Tải dữ liệu thật cần Earthdata Login; lời giải dùng NetCDF tự sinh (đã cài xarray, netCDF4, h5py, earthaccess).
 - File `tools/authoring/K1/*.py` chỉ dùng để tạo K1 lần đầu. Từ nay `content/modules/K1.json` và `content/solutions/` là nguồn chính.
 
 ## Việc kế tiếp
 
-1. Giai đoạn 4, theo thứ tự: R1 đến R7 (K1 đến K8 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
+1. Giai đoạn 4, theo thứ tự: R2 đến R7 (K1 đến K8 và R1 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
 2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
 3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
 4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.
