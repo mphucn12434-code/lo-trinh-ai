@@ -1,0 +1,1935 @@
+{
+  "id": "K4",
+  "type": "core",
+  "title": "Dựng ứng dụng và triển khai",
+  "order": 4,
+  "months": "07–08/2027",
+  "hours": 70,
+  "prerequisites": [
+    "K3"
+  ],
+  "for_contests": [
+    "NASA Space Apps Challenge",
+    "GDGoC Hackathon Vietnam",
+    "Swin Hackathon",
+    "Hack CX in Banking Together",
+    "RMIT Hackathon",
+    "Vietnamese Student HackAIthon, bảng B",
+    "Asian Hackathon for Green Future",
+    "LotusHacks",
+    "Vietnam AI Innovation Challenge"
+  ],
+  "goal": "Viết được đặc tả rồi dựng một API bằng FastAPI có kiểm dữ liệu, xác thực bằng JWT, lưu SQLite qua SQLModel, có test tự động; dựng giao diện bằng Streamlit và đưa lên Streamlit Community Cloud thành link công khai.",
+  "final_project": "Một web app Streamlit có link công khai trên Streamlit Community Cloud, mã nguồn trong repo GitHub đã lập ở K2. App có ít nhất hai trang, đọc dữ liệu từ tệp trong repo hoặc từ notebook K3, có ít nhất một widget lọc và một biểu đồ, có session_state. Nếu nhóm cần máy khác gọi dữ liệu thì kèm một API FastAPI có tài liệu /docs, xác thực token và test pytest; nếu không cần thì ghi rõ lý do trong README.",
+  "project_rubric": [
+    "Link công khai (2 điểm): mở được trên máy khác và điện thoại; README ghi link và cách chạy local.",
+    "Giao diện (2 điểm): từ hai trang bằng st.navigation; widget lọc hoạt động; biểu đồ có tiêu đề và nhãn; không lỗi đỏ trên màn hình.",
+    "Dữ liệu và trạng thái (1,5 điểm): dữ liệu đọc bằng đường dẫn tương đối từ gốc repo, có cache_data; session_state giữ được thao tác người dùng.",
+    "Đặc tả và kiểm thử (2 điểm): README hoặc docstring ghi đặc tả các hàm chính; có test tự động bằng AppTest hoặc pytest với TestClient, chạy được bằng lệnh pytest.",
+    "Bảo mật cấu hình (1,5 điểm): không có khoá hay mật khẩu trong repo; secrets đặt trong giao diện Community Cloud; .gitignore loại trừ secrets.toml.",
+    "Lịch sử làm việc (1 điểm): từ 8 commit có thông điệp rõ; requirements.txt khớp thư viện dùng."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 20 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Link công khai phải đủ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Đặc tả A yêu cầu danh sách đã sắp xếp; đặc tả B không yêu cầu gì về danh sách và hứa cùng kết quả. Phát biểu nào đúng?",
+      "choices": [
+        "B mạnh hơn A vì tiền điều kiện yếu hơn",
+        "A mạnh hơn B vì đòi hỏi nhiều hơn",
+        "Hai đặc tả tương đương",
+        "Không so sánh được nếu không có mã"
+      ],
+      "answer": "B mạnh hơn A vì tiền điều kiện yếu hơn",
+      "explanation": "Đặc tả mạnh hơn đòi hỏi ít hơn ở người gọi (tiền điều kiện yếu hơn) và hứa không ít hơn ở kết quả."
+    },
+    {
+      "question": "Phương thức HTTP nào vừa không safe vừa không idempotent?",
+      "choices": [
+        "POST",
+        "GET",
+        "PUT",
+        "DELETE"
+      ],
+      "answer": "POST",
+      "explanation": "POST tạo mới nên gửi lặp cho ra nhiều bản ghi; PUT và DELETE lặp lại không đổi thêm trạng thái; GET là safe."
+    },
+    {
+      "question": "Gọi GET /muc/abc khi endpoint khai báo ma: int. Client nhận gì?",
+      "choices": [
+        "422 kèm detail mô tả lỗi kiểu",
+        "404 Not Found",
+        "500 Internal Server Error",
+        "200 với ma là chuỗi \"abc\""
+      ],
+      "answer": "422 kèm detail mô tả lỗi kiểu",
+      "explanation": "FastAPI kiểm kiểu theo chú thích; chuyển đổi thất bại cho 422 với danh sách lỗi có loc, msg, type."
+    },
+    {
+      "question": "Trong một hàm xử lý có hai tham số kiểu mô hình Pydantic, body JSON phải có dạng gì?",
+      "choices": [
+        "Một đối tượng với hai khoá là tên hai tham số",
+        "Hai đối tượng nối tiếp nhau",
+        "Một mảng hai phần tử",
+        "Các trường của cả hai mô hình trộn ở tầng ngoài cùng"
+      ],
+      "answer": "Một đối tượng với hai khoá là tên hai tham số",
+      "explanation": "Khi có nhiều tham số body, FastAPI dùng tên tham số làm khoá để biết phần nào thuộc mô hình nào."
+    },
+    {
+      "question": "Vì sao khai báo kiểu trả về (hoặc response_model) là NguoiDungOut không có trường mật khẩu lại quan trọng?",
+      "choices": [
+        "FastAPI lọc dữ liệu theo mô hình đó nên mật khẩu không được gửi đi",
+        "Nó làm response nhanh hơn",
+        "Nó mã hoá mật khẩu trước khi gửi",
+        "Nó chỉ ảnh hưởng tới trang /docs"
+      ],
+      "answer": "FastAPI lọc dữ liệu theo mô hình đó nên mật khẩu không được gửi đi",
+      "explanation": "Mô hình trả về vừa ghi tài liệu vừa lọc và kiểm dữ liệu đầu ra; trường không có trong mô hình bị bỏ."
+    },
+    {
+      "question": "Mã sau yield trong một dependency chạy khi nào?",
+      "choices": [
+        "Sau khi response đã được tạo, dùng để dọn dẹp như đóng session",
+        "Trước khi path operation chạy",
+        "Chỉ khi có lỗi",
+        "Không bao giờ chạy nếu hàm xử lý là async"
+      ],
+      "answer": "Sau khi response đã được tạo, dùng để dọn dẹp như đóng session",
+      "explanation": "Phần trước yield chuẩn bị tài nguyên và truyền vào hàm; phần sau yield chạy khi request đã xử lý xong."
+    },
+    {
+      "question": "JWT được ký bằng khoá bí mật. Điều nào đúng?",
+      "choices": [
+        "Ai có token cũng đọc được payload, chữ ký chỉ chống sửa",
+        "Payload được mã hoá nên chỉ máy chủ đọc được",
+        "Token không bao giờ hết hạn trừ khi bị thu hồi",
+        "Khoá bí mật có thể ghi vào mã nguồn nếu repo riêng tư"
+      ],
+      "answer": "Ai có token cũng đọc được payload, chữ ký chỉ chống sửa",
+      "explanation": "JWT theo mẫu của trang nguồn chỉ ký (HS256), payload là base64; vì thế không để dữ liệu mật trong payload và khoá bí mật phải lấy từ biến môi trường."
+    },
+    {
+      "question": "Trang web ở http://localhost:5500 gọi API ở http://localhost:8000 bị lỗi CORS. Nguyên nhân là gì?",
+      "choices": [
+        "Khác cổng nên khác origin, API chưa cho phép origin đó",
+        "HTTP không hỗ trợ gọi giữa hai cổng",
+        "Thiếu HTTPS",
+        "TestClient không được dùng trong trình duyệt"
+      ],
+      "answer": "Khác cổng nên khác origin, API chưa cho phép origin đó",
+      "explanation": "Origin là bộ ba giao thức, tên miền và cổng; CORSMiddleware với allow_origins liệt kê origin đó mới cho trình duyệt đọc response."
+    },
+    {
+      "question": "Vì sao trang nguồn tách Hero (table=True), HeroCreate, HeroPublic và HeroUpdate?",
+      "choices": [
+        "Mỗi mô hình có mục đích khác: tạo không có id, xem bỏ trường mật, cập nhật mọi trường tuỳ chọn",
+        "SQLModel bắt buộc bốn lớp cho mỗi bảng",
+        "Để tăng tốc truy vấn",
+        "Vì SQLite không hỗ trợ khoá chính tự tăng"
+      ],
+      "answer": "Mỗi mô hình có mục đích khác: tạo không có id, xem bỏ trường mật, cập nhật mọi trường tuỳ chọn",
+      "explanation": "Một lớp không thể vừa bắt buộc trường khi tạo vừa tuỳ chọn khi cập nhật, vừa giấu trường mật khi trả về."
+    },
+    {
+      "question": "Trong Streamlit, biến dem = 0 ở đầu script được tăng khi bấm nút nhưng không bao giờ quá 1. Vì sao?",
+      "choices": [
+        "Mỗi tương tác chạy lại toàn bộ script nên biến bị gán lại; cần st.session_state",
+        "Nút chỉ bấm được một lần",
+        "Streamlit không cho phép biến toàn cục",
+        "Thiếu st.cache_data cho biến dem"
+      ],
+      "answer": "Mỗi tương tác chạy lại toàn bộ script nên biến bị gán lại; cần st.session_state",
+      "explanation": "Luồng chạy của Streamlit là chạy lại từ đầu sau mỗi tương tác; session_state là nơi giữ giá trị giữa các lần chạy."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "K4-B01",
+      "order": 1,
+      "title": "Đặc tả hàm và đặc tả API: tiền điều kiện, hậu điều kiện",
+      "hours": 3,
+      "objective": "Viết được đặc tả cho một hàm hoặc một endpoint gồm tiền điều kiện, hậu điều kiện và các trường hợp lỗi, rồi kiểm hàm theo đúng đặc tả đó.",
+      "key_points": [
+        "Phân biệt tiền điều kiện và hậu điều kiện",
+        "Đặc tả nói về đầu vào, đầu ra, không nói cách cài",
+        "Đặc tả mạnh hơn: đòi hỏi ít hơn, hứa nhiều hơn",
+        "Tránh trả về null, nói rõ trường hợp rỗng",
+        "Ngoại lệ là một phần của đặc tả"
+      ],
+      "primary_source": {
+        "title": "Reading 4: Specifications",
+        "provider": "MIT 6.102 Software Construction (Spring 2025), bài đọc công khai, giấy phép CC BY-SA 4.0",
+        "url": "https://web.mit.edu/6.102/www/sp25/classes/04-specifications/",
+        "part": "Toàn bộ bài đọc: từ Behavioral equivalence đến Modules. Ví dụ viết bằng TypeScript; khi làm bài tập chuyển sang Python với docstring.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang công khai, không cần tài khoản, có các câu hỏi tự kiểm xen giữa bài đọc. Mã ví dụ viết bằng TypeScript, không phải Python."
+      },
+      "further_reading": [
+        {
+          "title": "Python Docs: PEP 257 Docstring Conventions",
+          "url": "https://peps.python.org/pep-0257/",
+          "part": "Mục What is a Docstring? và Multi-line Docstrings",
+          "why": "Quy ước đặt đặc tả của hàm Python vào docstring, để sang bài FastAPI docstring hiện luôn trên trang /docs.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Reading 4: Specifications",
+          "url": "https://web.mit.edu/6.102/www/sp25/classes/04-specifications/",
+          "part": "Các ô reading exercises xen trong bài; nguồn chấm ngay trên trang, không công bố đáp án riêng"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho hai đặc tả của hàm tim_vi_tri(ds, x) trả về chỉ số của x trong list ds. Đặc tả A: yêu cầu ds đã sắp tăng và x có mặt trong ds; trả về một chỉ số i sao cho ds[i] == x. Đặc tả B: không yêu cầu gì về ds; nếu x có mặt thì trả về chỉ số nhỏ nhất i sao cho ds[i] == x, nếu không thì trả về -1. (a) Đặc tả nào mạnh hơn, vì sao? (b) Một hàm cài theo tìm kiếm nhị phân thoả đặc tả nào? (c) Chương trình đang gọi hàm theo đặc tả A, nếu thay bằng hàm thoả đặc tả B thì có an toàn không?",
+          "hint": "Mạnh hơn nghĩa là tiền điều kiện yếu hơn hoặc bằng và hậu điều kiện mạnh hơn hoặc bằng. Tìm kiếm nhị phân cần gì ở dữ liệu?",
+          "solution": "Bước 1: B đòi hỏi ít hơn A (không cần ds sắp xếp, không cần x có mặt) và hứa nhiều hơn A (chỉ số nhỏ nhất, có cả trường hợp không tìm thấy), nên B mạnh hơn. Bước 2: tìm kiếm nhị phân chỉ đúng khi ds đã sắp, nên chỉ thoả A; với ds chưa sắp nó có thể trả sai, vi phạm B. Bước 3: thay hàm thoả A bằng hàm thoả B là an toàn, vì mọi lời gọi hợp lệ theo A cũng hợp lệ theo B và kết quả B trả về vẫn thoả hậu điều kiện A. Chiều ngược lại thì không an toàn.",
+          "solution_file": "",
+          "rubric": "Nêu đúng B mạnh hơn kèm hai lý do (4 điểm). Nhị phân chỉ thoả A và giải thích (3 điểm). Kết luận đúng về việc thay thế và chiều ngược lại (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm chia_nhom(ten, kich_thuoc) chia list tên thành các nhóm liên tiếp có kich_thuoc người, nhóm cuối có thể ít hơn. Viết đặc tả trong docstring theo ba phần: yêu cầu (tiền điều kiện), hiệu ứng (hậu điều kiện), ném lỗi gì khi nào. Quy định: kich_thuoc phải là số nguyên dương, nếu không thì ném ValueError; list rỗng cho kết quả là list rỗng; không được sửa list đầu vào. Viết ít nhất 5 ca thử bám theo từng mệnh đề của đặc tả.",
+          "hint": "Mỗi câu trong đặc tả nên có ít nhất một ca thử: trường hợp rỗng, kich_thuoc bằng 1, kich_thuoc lớn hơn độ dài, chia hết, không chia hết, và ca ném lỗi.",
+          "solution": "Bước 1: docstring ghi rõ: yêu cầu kich_thuoc là int dương; hiệu ứng: trả về list các list, ghép lại theo thứ tự thì bằng ten, mọi nhóm trừ nhóm cuối có đúng kich_thuoc phần tử; ném ValueError nếu kich_thuoc không phải int dương. Bước 2: cài bằng lát cắt ten[i:i+k] để không sửa đầu vào. Bước 3: ca thử bao phủ: rỗng, k=1, k lớn hơn len, chia hết, dư, và k=0 hoặc k=-2 ném lỗi. Bước 4: kiểm thêm đầu vào không bị sửa bằng cách so với bản sao.",
+          "solution_file": "content/solutions/K4-B01/e2.py",
+          "rubric": "Docstring có đủ ba phần và đúng với mã (3 điểm). Hàm đúng và không sửa đầu vào (3 điểm). Từ 5 ca thử, mỗi ca gắn với một mệnh đề đặc tả, có ca ném lỗi (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B01-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết đặc tả cho endpoint GET /doi/{ma_doi} của một API quản lý đội thi hackathon, theo mẫu của bài đọc nhưng dành cho HTTP: đầu vào (tham số đường dẫn, kiểu, ràng buộc), đầu ra khi thành công (mã trạng thái, các trường trong JSON), các trường hợp lỗi (mã trạng thái và khi nào). Sau đó chỉ ra một chi tiết cài đặt mà đặc tả không được nhắc tới, và giải thích vì sao.",
+          "hint": "Trong HTTP, mã trạng thái 404 và 422 đóng vai trò như ngoại lệ trong đặc tả hàm. Chi tiết cài đặt là thứ có thể đổi mà người gọi không cần biết.",
+          "solution": "Mẫu trả lời: đầu vào: ma_doi là chuỗi 4 đến 12 ký tự chữ và số; đầu ra 200 với JSON gồm ma_doi, ten, thanh_vien (list tên, có thể rỗng), diem (số nguyên không âm); lỗi: 404 khi không có đội, 422 khi ma_doi sai định dạng. Chi tiết không nhắc: dữ liệu lưu ở SQLite hay dict trong bộ nhớ, tên bảng, cách sắp thanh_vien trong bộ nhớ. Lý do: người gọi chỉ dựa vào hợp đồng; giấu cài đặt cho phép đổi cơ sở dữ liệu ở bài 15 mà client không phải sửa.",
+          "solution_file": "",
+          "rubric": "Đủ ba phần, có kiểu và ràng buộc cho tham số (4 điểm). Trường hợp rỗng của thanh_vien được nói rõ (2 điểm). Nêu đúng một chi tiết cài đặt và lý do giấu (4 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Đặc tả mạnh hơn thì đòi hỏi gì ở tiền điều kiện và hậu điều kiện?",
+        "Vì sao bài đọc khuyên tránh trả về null và phải nói rõ trường hợp rỗng?",
+        "Trong HTTP, thứ gì đóng vai trò của ngoại lệ trong đặc tả hàm?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "K4-B02",
+      "order": 2,
+      "title": "HTTP: phương thức, mã trạng thái, thông điệp",
+      "hours": 3,
+      "objective": "Đọc được một trao đổi HTTP (request và response), chọn đúng phương thức và mã trạng thái cho từng thao tác của một API.",
+      "key_points": [
+        "Cấu trúc request: dòng đầu, header, body",
+        "Phân biệt phương thức safe và idempotent",
+        "Năm lớp mã trạng thái và các mã hay dùng",
+        "Chọn GET, POST, PUT, PATCH, DELETE theo nghĩa của thao tác",
+        "Dùng curl hoặc httpx để gửi request từ dòng lệnh"
+      ],
+      "primary_source": {
+        "title": "Overview of HTTP",
+        "provider": "MDN Web Docs (Mozilla)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+        "part": "Toàn bộ trang: Components of HTTP-based systems, Basic aspects of HTTP, HTTP flow, HTTP Messages.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, không cần tài khoản. MDN là tài liệu web do Mozilla duy trì; MIT 6.102 Reading 18 có nói về mạng nhưng bằng TypeScript và sâu về message-passing nên để ở phần đọc mở rộng."
+      },
+      "further_reading": [
+        {
+          "title": "MDN: HTTP request methods",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+          "part": "Bảng đầu trang đánh dấu phương thức nào safe, idempotent, cacheable",
+          "why": "Bảng này là căn cứ để chọn phương thức cho từng endpoint ở các bài sau.",
+          "verified": true
+        },
+        {
+          "title": "MDN: HTTP response status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "part": "Năm lớp mã trạng thái; đọc kỹ 200, 201, 204, 400, 401, 403, 404, 422, 429, 500, 503",
+          "why": "Danh sách đầy đủ để tra khi FastAPI trả về một mã lạ.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "MDN: Overview of HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "part": "Trang không có bài tập; tự làm theo mục Bài tập tự soạn"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Một API quản lý sách của câu lạc bộ có các thao tác: (1) xem danh sách sách; (2) thêm một cuốn mới; (3) sửa riêng số lượng của một cuốn; (4) thay toàn bộ thông tin một cuốn; (5) xoá một cuốn; (6) kiểm tra một cuốn có tồn tại không mà không cần tải nội dung. Với mỗi thao tác, chọn phương thức HTTP, cho biết nó safe không, idempotent không, và mã trạng thái nên trả khi thành công.",
+          "hint": "Idempotent: gửi lặp nhiều lần cho cùng kết quả trên máy chủ như gửi một lần. Thêm mới lặp lại thì tạo thêm bản ghi, còn xoá lặp lại thì sao?",
+          "solution": "(1) GET, safe, idempotent, 200. (2) POST, không safe, không idempotent, 201 Created. (3) PATCH, không safe, nói chung không idempotent, 200. (4) PUT, không safe, idempotent, 200 hoặc 204. (5) DELETE, không safe, idempotent (xoá lần hai không đổi thêm gì trên máy chủ, dù mã trả về có thể là 404), 204 hoặc 200. (6) HEAD, safe, idempotent, 200 không kèm body.",
+          "solution_file": "",
+          "rubric": "Đúng phương thức cho 6 thao tác (3 điểm). Đúng safe và idempotent, có giải thích cho DELETE và POST (4 điểm). Mã trạng thái hợp lý, có 201 cho tạo mới (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết hàm phan_tich_request(van_ban) nhận một request HTTP thô dạng chuỗi (dòng đầu, các header, một dòng trống, rồi body) và trả về dict gồm method, path, version, headers (dict, tên header viết thường) và body (chuỗi, có thể rỗng). Thử với một request GET không body và một request POST có header Content-Type và body JSON.",
+          "hint": "Tách phần đầu và body tại chuỗi hai lần xuống dòng đầu tiên. Dòng đầu có đúng ba phần cách nhau bởi dấu cách.",
+          "solution": "Bước 1: dùng partition với dấu phân cách dòng trống để tách đầu và body. Bước 2: dòng đầu split thành method, path, version. Bước 3: các dòng còn lại partition theo dấu hai chấm, strip hai bên, tên header lower. Bước 4: thử với request GET (body rỗng) và POST (body là JSON, Content-Length khớp độ dài body).",
+          "solution_file": "content/solutions/K4-B02/e2.py",
+          "rubric": "Tách đúng dòng đầu (3 điểm). Header về dict, tên viết thường, giữ nguyên giá trị (3 điểm). Body đúng kể cả khi rỗng và khi có dấu hai chấm bên trong (2 điểm). Có hai ca thử theo đề (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Dùng thư viện httpx (cài bằng pip install httpx) với MockTransport để dựng một máy chủ giả trả về: 200 kèm JSON cho GET /sach, 201 cho POST /sach, 404 cho mọi đường dẫn khác. Viết hàm goi(client, method, path) trả về (mã trạng thái, JSON hoặc None) và thử đủ ba trường hợp. Mục đích: quen cách đọc status_code, headers và json() của một response trước khi sang FastAPI.",
+          "hint": "httpx.MockTransport nhận một hàm handler(request) trả về httpx.Response. Client tạo bằng httpx.Client(transport=..., base_url=...).",
+          "solution": "Bước 1: viết handler đọc request.method và request.url.path, trả Response(200, json=...) hoặc Response(201, json=...) hoặc Response(404, json={'detail': 'không có'}). Bước 2: tạo Client với transport đó. Bước 3: goi() gọi client.request và trả về cặp. Bước 4: assert mã và nội dung từng trường hợp, kiểm thêm header content-type của response JSON.",
+          "solution_file": "content/solutions/K4-B02/e3.py",
+          "rubric": "Dựng được transport giả có ba nhánh (4 điểm). Hàm goi trả đúng cặp (3 điểm). Ba ca thử và kiểm content-type (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Một request HTTP gồm những phần nào, phần nào có thể rỗng?",
+        "Vì sao DELETE được coi là idempotent dù lần gọi thứ hai có thể trả 404?",
+        "Khác nhau giữa 401 và 403 là gì?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B01"
+      ]
+    },
+    {
+      "id": "K4-B03",
+      "order": 3,
+      "title": "FastAPI: First Steps",
+      "hours": 3,
+      "objective": "Chạy được một ứng dụng FastAPI nhỏ bằng lệnh fastapi dev, mở được trang tài liệu tự sinh và giải thích từng dòng của chương trình đầu tiên.",
+      "key_points": [
+        "Cài fastapi và chạy bằng lệnh fastapi dev",
+        "Path operation gồm path, operation và hàm xử lý",
+        "Trang /docs và /redoc sinh từ OpenAPI ở /openapi.json",
+        "Hàm trả về dict, list, kiểu cơ bản đều thành JSON",
+        "Dùng TestClient để gọi app không cần bật máy chủ"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: First Steps",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+        "part": "Toàn bộ trang: từ Check it đến Recap. Hai mục về pyproject.toml và tuỳ chọn --entrypoint đọc lướt.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Trang hướng dẫn chạy bằng lệnh fastapi dev; cài fastapi bằng pip install \"fastapi[standard]\" cũng đủ."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Testing",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "part": "Mục Using TestClient",
+          "why": "Mọi lời giải của module này kiểm bằng TestClient nên cần biết sớm; bài 17 học kỹ hơn.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI: Deployments Concepts",
+          "url": "https://fastapi.tiangolo.com/deployment/concepts/",
+          "part": "Mục Program and Process và Running on Startup",
+          "why": "Hiểu máy chủ dev khác máy chủ thật ở đâu trước khi tới bài triển khai.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: First Steps",
+          "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+          "part": "Trang không có bài tập riêng; làm lại ví dụ rồi mở /docs, /redoc, /openapi.json"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Giải thích từng dòng trong chương trình FastAPI nhỏ nhất (import, tạo app, decorator, hàm, return). Sau đó trả lời: (a) muốn thêm endpoint GET /xin-chao/ten trả về lời chào thì sửa ở đâu; (b) đổi tên biến app thành ung_dung thì lệnh chạy có cần đổi không; (c) /docs và /redoc lấy dữ liệu từ đâu.",
+          "hint": "Decorator gắn một đường dẫn và một phương thức với hàm ngay bên dưới. Lệnh fastapi dev tìm biến tên app.",
+          "solution": "Import lớp FastAPI; app = FastAPI() tạo ứng dụng; @app.get(\"/\") khai báo path operation GET cho đường dẫn gốc; hàm bên dưới chạy khi có request; giá trị trả về được chuyển thành JSON. (a) Thêm một hàm mới với @app.get(\"/xin-chao/ten\"). (b) fastapi dev tự tìm biến app; đổi tên thì phải chỉ rõ bằng --entrypoint hoặc đặt lại tên theo hướng dẫn trong trang. (c) Cả hai đọc tài liệu OpenAPI tại /openapi.json do FastAPI sinh từ các path operation.",
+          "solution_file": "",
+          "rubric": "Giải thích đúng 5 thành phần (5 điểm). Ba câu hỏi phụ đúng (5 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết ứng dụng FastAPI có ba endpoint: GET / trả về {\"ten_app\": \"bang-diem\", \"phien_ban\": \"0.1\"}; GET /mon-hoc trả về list ba môn (mỗi môn là dict có ma và ten); GET /suc-khoe trả về {\"ok\": true}. Dùng TestClient kiểm cả ba, và kiểm rằng /openapi.json liệt kê đủ ba đường dẫn.",
+          "hint": "TestClient(app).get(path) trả về response có status_code và json(). Tài liệu OpenAPI là JSON có khoá paths.",
+          "solution": "Bước 1: tạo app và ba hàm với decorator get. Bước 2: tạo TestClient. Bước 3: assert mã 200 và nội dung từng endpoint. Bước 4: lấy /openapi.json, kiểm set(paths) chứa ba đường dẫn.",
+          "solution_file": "content/solutions/K4-B03/e2.py",
+          "rubric": "Ba endpoint đúng nội dung (4 điểm). Kiểm bằng TestClient (3 điểm). Kiểm /openapi.json có đủ ba đường dẫn (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết một script kiểm tra tài liệu: nhận một app FastAPI, đọc /openapi.json và trả về danh sách các cặp (phương thức, đường dẫn) chưa có summary hoặc description. Áp dụng cho app có 4 endpoint, trong đó 2 endpoint có docstring. Mục đích: thấy docstring của hàm trở thành description trong OpenAPI.",
+          "hint": "Trong openapi.json, paths[đường dẫn][phương thức] là một dict; description lấy từ docstring, summary sinh từ tên hàm.",
+          "solution": "Bước 1: lấy JSON tài liệu qua TestClient. Bước 2: duyệt hai tầng paths và phương thức. Bước 3: thiếu khoá description thì ghi nhận. Bước 4: với app thử, hai hàm có docstring sẽ không bị báo, hai hàm còn lại bị báo.",
+          "solution_file": "content/solutions/K4-B03/e3.py",
+          "rubric": "Đọc đúng cấu trúc paths (4 điểm). Phân biệt được endpoint có và không có docstring (3 điểm). Kết quả đúng với app thử 4 endpoint (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Lệnh fastapi dev khác gì chạy máy chủ thật?",
+        "Trang /docs lấy thông tin từ đâu?",
+        "Vì sao kiểm app bằng TestClient mà không cần bật máy chủ?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B02"
+      ]
+    },
+    {
+      "id": "K4-B04",
+      "order": 4,
+      "title": "Path Parameters và Query Parameters",
+      "hours": 3.5,
+      "objective": "Khai báo tham số đường dẫn và tham số truy vấn có kiểu, hiểu cách FastAPI chuyển đổi, kiểm tra và báo lỗi 422.",
+      "key_points": [
+        "Tham số đường dẫn khai báo trong ngoặc nhọn và trong hàm",
+        "Kiểu chú thích quyết định chuyển đổi và kiểm tra",
+        "Thứ tự khai báo đường dẫn cố định trước đường dẫn có tham số",
+        "Enum giới hạn giá trị cho phép",
+        "Tham số truy vấn có mặc định là tuỳ chọn, không có là bắt buộc"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Path Parameters",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+        "part": "Toàn bộ trang Path Parameters, rồi trang Query Parameters (link ở phần đọc mở rộng) từ Defaults đến Required query parameters.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Mục Path parameters containing paths chỉ cần biết có tồn tại."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Query Parameters",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+          "part": "Toàn bộ trang, 5 mục",
+          "why": "Nửa sau của bài này; đọc ngay sau Path Parameters.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Path Parameters",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+          "part": "Làm lại ví dụ Enum và ví dụ Order matters, mở /docs xem dropdown"
+        },
+        {
+          "title": "FastAPI Tutorial: Query Parameters",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+          "part": "Làm lại ví dụ skip và limit, thử bỏ tham số bắt buộc để thấy lỗi 422"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B04-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho endpoint GET /sinh-vien/{ma_sv} với ma_sv: int và endpoint GET /sinh-vien/toi khai báo sau nó. (a) Gọi /sinh-vien/toi thì nhận gì, vì sao? (b) Sửa thế nào? (c) Gọi /sinh-vien/12a thì mã trạng thái là bao nhiêu và body có khoá gì?",
+          "hint": "FastAPI khớp đường dẫn theo thứ tự khai báo. Lỗi kiểm tra dữ liệu trả về 422 với khoá detail.",
+          "solution": "(a) Nhận 422 vì đường dẫn khớp với /sinh-vien/{ma_sv} trước, và \"toi\" không chuyển được thành int. (b) Khai báo /sinh-vien/toi trước /sinh-vien/{ma_sv}. (c) 422 Unprocessable Entity (một số phiên bản ghi Unprocessable Content), body có khoá detail là list các lỗi, mỗi lỗi có loc, msg, type.",
+          "solution_file": "",
+          "rubric": "Giải thích đúng nguyên nhân thứ tự (4 điểm). Cách sửa (2 điểm). Mã 422 và cấu trúc detail (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết API tra cứu bảng điểm: GET /diem/{ma_sv} trả về điểm của sinh viên (ma_sv: int), 404 nếu không có; GET /diem nhận hai tham số truy vấn tuỳ chọn mon (chuỗi) và toi_thieu (float, mặc định 0) để lọc danh sách; GET /xep-loai/{loai} chỉ nhận một trong ba giá trị gioi, kha, trung_binh qua Enum. Kiểm bằng TestClient: lọc đúng, Enum sai trả 422, ma_sv không phải số trả 422.",
+          "hint": "Dùng class XepLoai(str, Enum). Tham số truy vấn có giá trị mặc định thì không bắt buộc. Trả 404 bằng HTTPException(status_code=404).",
+          "solution": "Bước 1: dữ liệu mẫu là list dict có ma_sv, mon, diem. Bước 2: /diem/{ma_sv} lọc theo ma_sv, rỗng thì ném HTTPException 404. Bước 3: /diem lọc theo mon nếu có và theo diem >= toi_thieu. Bước 4: Enum ba giá trị, endpoint trả ngưỡng điểm của loại. Bước 5: thử các ca theo đề.",
+          "solution_file": "content/solutions/K4-B04/e2.py",
+          "rubric": "Ba endpoint đúng (4 điểm). Lọc tuỳ chọn hoạt động khi thiếu tham số (2 điểm). Enum và kiểu int gây 422 đúng chỗ (2 điểm). 404 khi không có sinh viên (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết endpoint GET /tim nhận tham số truy vấn bắt buộc q (chuỗi) và hai tham số tuỳ chọn trang (int, mặc định 1) và moi_trang (int, mặc định 5). Trả về dict gồm tong (số kết quả khớp), trang, và ket_qua là lát cắt tương ứng từ danh sách 23 tên môn giả lập chứa q (không phân biệt hoa thường). Kiểm: thiếu q thì 422; trang vượt quá thì ket_qua rỗng nhưng vẫn 200; moi_trang là chuỗi thì 422.",
+          "hint": "Tham số không có mặc định là bắt buộc. Lát cắt trang: bắt đầu tại (trang - 1) * moi_trang.",
+          "solution": "Bước 1: tạo 23 tên dạng Môn 01 đến Môn 23, xen vài tên có chữ AI. Bước 2: lọc theo q.lower() in ten.lower(). Bước 3: tính lát cắt và trả về. Bước 4: thử bốn ca theo đề, kiểm tổng số và nội dung trang 2.",
+          "solution_file": "content/solutions/K4-B04/e3.py",
+          "rubric": "q bắt buộc (2 điểm). Phân trang đúng cả trang vượt quá (4 điểm). 422 đúng ca (2 điểm). Lọc không phân biệt hoa thường (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào một tham số truy vấn là bắt buộc?",
+        "Vì sao phải khai báo đường dẫn cố định trước đường dẫn có tham số?",
+        "Enum giúp gì cho trang /docs?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B03"
+      ]
+    },
+    {
+      "id": "K4-B05",
+      "order": 5,
+      "title": "Request Body với Pydantic",
+      "hours": 3.5,
+      "objective": "Nhận dữ liệu JSON gửi lên bằng mô hình Pydantic, phân biệt tham số đường dẫn, truy vấn và body trong cùng một hàm.",
+      "key_points": [
+        "Khai báo mô hình kế thừa BaseModel với kiểu từng trường",
+        "Tham số kiểu mô hình được đọc từ body JSON",
+        "Trường có mặc định là tuỳ chọn, trường không có là bắt buộc",
+        "Dùng model_dump để lấy dict từ mô hình",
+        "Trộn path, query và body trong một hàm theo quy tắc của FastAPI"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Request Body",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/body/",
+        "part": "Toàn bộ trang: từ Import Pydantic's BaseModel đến Request body + path + query parameters. Mục Without Pydantic đọc lướt.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "Pydantic docs: Models",
+          "url": "https://docs.pydantic.dev/latest/concepts/models/",
+          "part": "Mục Basic model usage và Model methods and properties",
+          "why": "Pydantic là thư viện FastAPI dùng để kiểm dữ liệu; biết model_dump, model_validate để dùng ở các bài sau.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Request Body",
+          "url": "https://fastapi.tiangolo.com/tutorial/body/",
+          "part": "Làm lại ví dụ Item và thử gửi JSON thiếu trường bắt buộc trên /docs"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho mô hình Doi(BaseModel) với ten: str, so_thanh_vien: int, truong_nhom: str | None = None, co_mentor: bool = False. Với mỗi body JSON sau, cho biết FastAPI chấp nhận hay trả 422 và giá trị mô hình nhận được: (a) {\"ten\": \"Rồng\", \"so_thanh_vien\": \"4\"}; (b) {\"ten\": \"Rồng\"}; (c) {\"ten\": \"Rồng\", \"so_thanh_vien\": 4, \"co_mentor\": \"yes\"}; (d) {\"ten\": \"Rồng\", \"so_thanh_vien\": 4, \"mau_ao\": \"xanh\"}.",
+          "hint": "Pydantic ở chế độ mặc định chuyển \"4\" thành 4 nhưng không chuyển \"yes\" thành bool. Trường thừa mặc định bị bỏ qua.",
+          "solution": "(a) Chấp nhận, so_thanh_vien = 4, truong_nhom = None, co_mentor = False. (b) 422 vì thiếu so_thanh_vien. (c) 422 vì \"yes\" không phải bool hợp lệ (Pydantic chỉ nhận true/false, 1/0 và vài chuỗi như \"true\", \"yes\" không nằm trong đó ở bản 2; nếu không chắc, chạy thử). (d) Chấp nhận, trường mau_ao bị bỏ qua.",
+          "solution_file": "",
+          "rubric": "Đúng 4 kết luận (6 điểm). Giải thích chuyển kiểu của Pydantic và trường thừa (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết API đăng ký đội thi: POST /doi nhận body theo mô hình DoiTao (ten: str, so_thanh_vien: int, truong_nhom: str | None = None), lưu vào dict trong bộ nhớ với id tự tăng, trả về 201 và bản ghi kèm id. PUT /doi/{id} nhận body cùng mô hình và tham số truy vấn tuỳ chọn ghi_chu, trả về bản ghi đã thay kèm ghi_chu. Kiểm: tạo hai đội có id 1 và 2; thiếu trường trả 422; PUT đội không có trả 404.",
+          "hint": "Mã trạng thái mặc định đổi bằng tham số status_code của decorator. Dùng model_dump() để lấy dict rồi thêm id.",
+          "solution": "Bước 1: mô hình DoiTao. Bước 2: POST với status_code=201, id = len(kho) + 1. Bước 3: PUT kiểm id có trong kho, thay toàn bộ, gắn ghi_chu nếu có. Bước 4: thử theo đề.",
+          "solution_file": "content/solutions/K4-B05/e2.py",
+          "rubric": "Mô hình đúng với trường tuỳ chọn (2 điểm). POST trả 201 và id tự tăng (3 điểm). PUT trộn path, body, query đúng (3 điểm). 422 và 404 đúng ca (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết endpoint POST /diem/tinh nhận body là mô hình BangDiem gồm ten: str và cac_diem: list[float]; trả về trung bình làm tròn 2 chữ số và xếp loại theo ngưỡng 8,0 / 6,5 / 5,0. Thêm kiểm tra bằng field_validator của Pydantic: mọi điểm phải trong đoạn 0 đến 10, list không rỗng; vi phạm thì trả 422 với thông điệp của bạn. Kiểm: body hợp lệ; list rỗng; có điểm 11.",
+          "hint": "Trong Pydantic 2 dùng @field_validator(\"cac_diem\") trên một classmethod; ném ValueError với thông điệp riêng thì FastAPI đưa thông điệp vào detail của 422.",
+          "solution": "Bước 1: mô hình với validator kiểm rỗng và khoảng điểm. Bước 2: endpoint tính trung bình bằng sum/len, làm tròn, xếp loại. Bước 3: thử ba ca và kiểm thông điệp lỗi xuất hiện trong detail.",
+          "solution_file": "content/solutions/K4-B05/e3.py",
+          "rubric": "Mô hình với list[float] (2 điểm). Validator ném ValueError đúng hai luật (4 điểm). Tính và xếp loại đúng (2 điểm). Kiểm thông điệp lỗi trong 422 (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "FastAPI dựa vào đâu để biết một tham số của hàm đọc từ body?",
+        "Trường nào của mô hình là bắt buộc?",
+        "Khi body sai kiểu, client nhận mã gì và thông tin gì?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B04"
+      ]
+    },
+    {
+      "id": "K4-B06",
+      "order": 6,
+      "title": "Kiểm tra dữ liệu với Annotated: Query và Path",
+      "hours": 3.5,
+      "objective": "Thêm ràng buộc độ dài, biểu thức chính quy, giới hạn số và siêu dữ liệu cho tham số truy vấn và đường dẫn bằng Annotated, Query và Path.",
+      "key_points": [
+        "Annotated gắn ràng buộc vào kiểu mà không đổi mặc định",
+        "Query: min_length, max_length, pattern, alias, description",
+        "Path: ge, gt, le, lt cho số",
+        "Tham số dạng list nhận nhiều giá trị cùng tên",
+        "Ràng buộc hiện trên /docs và sinh lỗi 422 có loc rõ"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Query Parameters and String Validations",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+        "part": "Từ Additional validation đến Query parameter list / multiple values with defaults, rồi Alias parameters. Mục Custom Validation đọc lướt. Sau đó đọc trang Path Parameters and Numeric Validations (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Trang ghi cách viết Annotated được khuyên dùng và được hỗ trợ từ FastAPI 0.95.0; cách cũ đặt Query làm giá trị mặc định chỉ cần nhận ra khi đọc mã người khác."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Path Parameters and Numeric Validations",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/",
+          "part": "Mục Better with Annotated và ba mục Number validations",
+          "why": "Nửa sau của bài: ràng buộc số cho tham số đường dẫn.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Query Parameters and String Validations",
+          "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+          "part": "Làm lại ví dụ q với min_length và pattern, xem lỗi 422 trả về khi vi phạm"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B06-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho khai báo q: Annotated[str | None, Query(min_length=3, max_length=20, pattern=\"^[a-z0-9-]+$\")] = None và ma: Annotated[int, Path(ge=1, le=9999)]. Với mỗi request, nói kết quả là 200 hay 422 và vì sao: (a) /muc/0?q=abc; (b) /muc/15; (c) /muc/15?q=AB; (d) /muc/15?q=giai-tich-1; (e) /muc/15?q=giải-tích.",
+          "hint": "Xét từng ràng buộc theo thứ tự: tham số có bắt buộc không, độ dài, mẫu. Mẫu chỉ cho chữ thường không dấu, số và gạch nối.",
+          "solution": "(a) 422 vì ma = 0 vi phạm ge=1. (b) 200, q là None vì tuỳ chọn. (c) 422: AB ngắn hơn 3 và có chữ hoa, hai lỗi cùng lúc. (d) 200. (e) 422 vì chữ có dấu không khớp mẫu.",
+          "solution_file": "",
+          "rubric": "Đúng 5 kết luận (5 điểm). Nêu đúng ràng buộc bị vi phạm ở mỗi ca 422 (5 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết endpoint GET /doi/{ma}/thanh-vien với ma: int trong đoạn 1 đến 999 (Path), tham số truy vấn tuỳ chọn ten có độ dài 2 đến 30 và chỉ gồm chữ cái, dấu cách và dấu tiếng Việt (dùng pattern với \\p nếu re hỗ trợ, nếu không thì kiểm bằng hàm riêng), và tham số vai_tro là list chuỗi (có thể truyền nhiều lần). Trả về dict echo lại ba giá trị đã chuẩn hoá. Kiểm: ma = 0 gây 422; vai_tro truyền hai lần thành list hai phần tử; ten dài 1 ký tự gây 422.",
+          "hint": "Pattern của Pydantic dùng bộ máy regex của Rust, không hỗ trợ \\p{L}; thay bằng kiểm tra bằng str.isalpha trong một field_validator hoặc một hàm phụ thuộc. Với list dùng Annotated[list[str], Query()] = [].",
+          "solution": "Bước 1: Path(ge=1, le=999) cho ma. Bước 2: Query(min_length=2, max_length=30) cho ten; kiểm ký tự bằng hàm riêng và ném HTTPException 422 nếu có ký tự không phải chữ hoặc dấu cách. Bước 3: vai_tro là list với mặc định rỗng. Bước 4: thử các ca.",
+          "solution_file": "content/solutions/K4-B06/e2.py",
+          "rubric": "Path có ràng buộc số (2 điểm). Query độ dài đúng (2 điểm). List nhận nhiều giá trị (3 điểm). Kiểm ký tự chữ tiếng Việt hoạt động (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B06-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết endpoint GET /bao-cao nhận tham số truy vấn tu_ngay và den_ngay kiểu date (bắt buộc), alias trên URL là from và to, kèm description hiện trên /docs. Trả 422 với thông điệp riêng nếu den_ngay trước tu_ngay, và trả về số ngày trong khoảng (tính cả hai đầu). Kiểm: khoảng 01/03 đến 03/03/2027 cho 3 ngày; ngược thứ tự trả 422; thiếu to trả 422; kiểm /openapi.json có tên tham số from và to.",
+          "hint": "Alias đặt trong Query(alias=\"from\") vì from là từ khoá Python. Kiểu date của datetime được FastAPI đọc từ chuỗi ISO yyyy-mm-dd.",
+          "solution": "Bước 1: hai tham số Annotated[date, Query(alias=..., description=...)] không có mặc định. Bước 2: so sánh hai ngày, ném HTTPException 422 nếu ngược. Bước 3: số ngày = (den - tu).days + 1. Bước 4: thử bốn ca; đọc openapi.json, lấy danh sách name của parameters.",
+          "solution_file": "content/solutions/K4-B06/e3.py",
+          "rubric": "Alias đúng cho hai tham số (3 điểm). Kiểu date và tính số ngày đúng (3 điểm). Lỗi ngược thứ tự có thông điệp riêng (2 điểm). Kiểm openapi có from và to (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Annotated thay đổi gì so với đặt Query làm giá trị mặc định?",
+        "Làm sao để một tham số truy vấn nhận nhiều giá trị?",
+        "Vì sao cần alias cho tham số tên from?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B05"
+      ]
+    },
+    {
+      "id": "K4-B07",
+      "order": 7,
+      "title": "Body: nhiều tham số, Field và mô hình lồng nhau",
+      "hours": 3.5,
+      "objective": "Nhận nhiều mô hình trong một body, thêm ràng buộc cho từng trường bằng Field, và khai báo mô hình lồng nhau với list và set.",
+      "key_points": [
+        "Nhiều tham số mô hình: body có khoá theo tên tham số",
+        "Body() cho giá trị đơn và embed=True cho mô hình duy nhất",
+        "Field ràng buộc và mô tả từng trường trong mô hình",
+        "list[Model] và set[str] làm trường của mô hình",
+        "Mô hình lồng nhiều tầng vẫn được kiểm từng tầng"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Body - Multiple Parameters",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
+        "part": "Toàn bộ trang Body - Multiple Parameters, rồi hai trang Body - Fields và Body - Nested Models (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Body - Fields",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-fields/",
+          "part": "Toàn bộ trang, 3 mục chính",
+          "why": "Field là cách đặt ràng buộc bên trong mô hình, tương ứng với Query và Path ở bài trước.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Body - Nested Models",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+          "part": "Từ List fields đến Attributes with lists of submodels; mục Bodies of arbitrary dicts đọc lướt",
+          "why": "Mô hình lồng nhau là dạng dữ liệu thật của một bài nộp hackathon: đội có nhiều thành viên, mỗi thành viên có nhiều kỹ năng.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Body - Multiple Parameters",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
+          "part": "Làm lại ví dụ item và user cùng body, xem JSON mẫu trên /docs"
+        },
+        {
+          "title": "FastAPI Tutorial: Body - Nested Models",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+          "part": "Làm lại ví dụ Image lồng trong Item"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B07-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Hàm xử lý khai báo (doi: DoiTao, mentor: NguoiTao, uu_tien: Annotated[int, Body()]). (a) Viết JSON body mà client phải gửi. (b) Nếu hàm chỉ còn (doi: DoiTao) thì body đổi thế nào, và làm sao để giữ nguyên dạng có khoá doi? (c) Vì sao uu_tien không được đọc từ query string dù là số nguyên?",
+          "hint": "Khi có từ hai tham số body, FastAPI dùng tên tham số làm khoá. Body() ép một giá trị đơn vào body. embed=True giữ khoá cho mô hình duy nhất.",
+          "solution": "(a) {\"doi\": {...các trường của DoiTao}, \"mentor\": {...}, \"uu_tien\": 2}. (b) Body chỉ còn các trường của DoiTao ở tầng ngoài cùng; muốn giữ khoá doi thì khai báo doi: Annotated[DoiTao, Body(embed=True)]. (c) Vì đã bọc bằng Body(), FastAPI đọc nó trong JSON thay vì mặc định coi số nguyên đơn là tham số truy vấn.",
+          "solution_file": "",
+          "rubric": "JSON đúng cấu trúc ba khoá (4 điểm). Giải thích embed (3 điểm). Giải thích Body() cho giá trị đơn (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết API nộp bài hackathon: POST /nop nhận body gồm doi (mô hình Doi: ten có 2 đến 40 ký tự; thanh_vien là list từ 2 đến 5 mô hình ThanhVien gồm ten và ky_nang là set[str]) và san_pham (mô hình SanPham: ten; link_demo kiểu HttpUrl của Pydantic; mo_ta tối đa 300 ký tự). Dùng Field cho mọi ràng buộc. Trả về tổng số kỹ năng khác nhau của cả đội và số thành viên. Kiểm: body hợp lệ; đội 1 người gây 422; link_demo không phải URL gây 422; kỹ năng trùng giữa thành viên chỉ đếm một lần.",
+          "hint": "Field(min_length=2, max_length=5) áp dụng được cho list. HttpUrl import từ pydantic. Hợp các set bằng set().union(*...).",
+          "solution": "Bước 1: ba mô hình với Field. Bước 2: endpoint nhận hai tham số mô hình nên body có khoá doi và san_pham. Bước 3: tính tập hợp kỹ năng bằng union. Bước 4: thử bốn ca.",
+          "solution_file": "content/solutions/K4-B07/e2.py",
+          "rubric": "Ba mô hình với Field đúng ràng buộc (4 điểm). Body hai khoá (2 điểm). Đếm kỹ năng bằng set (2 điểm). Các ca 422 đúng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B07-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết endpoint PATCH /doi/{ma}/uu-tien nhận một giá trị đơn uu_tien (int từ 1 đến 5) trong body dạng {\"uu_tien\": 3} (một giá trị đơn duy nhất cũng cần embed=True để có khoá bao ngoài), và endpoint POST /doi/{ma}/ghi-chu nhận mô hình GhiChu duy nhất nhưng body phải có khoá ghi_chu bao ngoài. Kiểm cả hai dạng body, và kiểm rằng gửi mô hình GhiChu không bao khoá thì bị 422.",
+          "hint": "Giá trị đơn có khoá: Annotated[int, Body(ge=1, le=5, embed=True)]; không có embed thì body chỉ là số 3 trần. Mô hình duy nhất có khoá: Annotated[GhiChu, Body(embed=True)].",
+          "solution": "Bước 1: endpoint PATCH với Body(ge, le, embed=True). Bước 2: mô hình GhiChu(noi_dung: str, cong_khai: bool = False) với embed=True. Bước 3: thử: uu_tien = 3 được; uu_tien = 9 bị 422; body {\"ghi_chu\": {...}} được; body {...} trần bị 422.",
+          "solution_file": "content/solutions/K4-B07/e3.py",
+          "rubric": "Body() cho giá trị đơn kèm ràng buộc (4 điểm). embed=True (3 điểm). Bốn ca thử (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi hàm có hai tham số mô hình, body JSON có dạng gì?",
+        "Field khác Query ở chỗ nào?",
+        "Vì sao dùng set[str] cho danh sách kỹ năng?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B06"
+      ]
+    },
+    {
+      "id": "K4-B08",
+      "order": 8,
+      "title": "Dữ liệu ví dụ, kiểu dữ liệu thêm, Cookie và Header",
+      "hours": 3,
+      "objective": "Khai báo ví dụ cho mô hình để hiện trên /docs, dùng các kiểu UUID, datetime, Decimal, và đọc cookie, header từ request.",
+      "key_points": [
+        "json_schema_extra hoặc Field(examples=...) đưa ví dụ vào tài liệu",
+        "UUID, datetime, date, timedelta, Decimal được kiểm và chuyển tự động",
+        "Cookie() và Header() đọc giá trị theo tên tham số",
+        "Header đổi gạch dưới thành gạch nối",
+        "Header trùng tên đọc thành list"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Declare Request Example Data",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/schema-extra-example/",
+        "part": "Toàn bộ trang Declare Request Example Data; rồi ba trang Extra Data Types, Cookie Parameters, Header Parameters (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Trang ví dụ còn mục Technical Details về OpenAPI 3.1, chỉ cần đọc lướt."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Extra Data Types",
+          "url": "https://fastapi.tiangolo.com/tutorial/extra-data-types/",
+          "part": "Danh sách kiểu ở mục Other data types và ví dụ",
+          "why": "Dùng datetime và UUID đúng kiểu thay vì chuỗi tự phân tích.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Header Parameters",
+          "url": "https://fastapi.tiangolo.com/tutorial/header-params/",
+          "part": "Mục Automatic conversion và Duplicate headers; đọc thêm trang Cookie Parameters cùng mục",
+          "why": "Header là nơi đặt token ở bài 13 và cookie là nơi đặt phiên đăng nhập.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Declare Request Example Data",
+          "url": "https://fastapi.tiangolo.com/tutorial/schema-extra-example/",
+          "part": "Làm lại ví dụ và nhìn mục Example Value trên /docs"
+        },
+        {
+          "title": "FastAPI Tutorial: Header Parameters",
+          "url": "https://fastapi.tiangolo.com/tutorial/header-params/",
+          "part": "Làm lại ví dụ user_agent và thử gửi header X-Token hai lần"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B08-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Hàm khai báo (user_agent: Annotated[str | None, Header()] = None, x_token: Annotated[list[str] | None, Header()] = None, phien: Annotated[str | None, Cookie()] = None). (a) Client phải đặt tên header gì để x_token nhận giá trị? (b) Gửi X-Token hai lần thì x_token là gì? (c) phien đọc từ đâu, nếu client không gửi thì sao? (d) Muốn header giữ gạch dưới nguyên dạng thì làm gì và vì sao trang nguồn không khuyên?",
+          "hint": "Mặc định Header đổi gạch dưới thành gạch nối khi tìm header. Tham số có mặc định None là tuỳ chọn.",
+          "solution": "(a) X-Token (không phân biệt hoa thường). (b) List hai chuỗi theo thứ tự gửi. (c) Từ header Cookie với tên phien; không gửi thì bằng None. (d) Đặt convert_underscores=False; trang nguồn nói một số proxy và máy chủ không chấp nhận header có gạch dưới.",
+          "solution_file": "",
+          "rubric": "Đúng 4 câu (8 điểm). Nêu lý do về proxy (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết API đặt lịch mentor: POST /lich nhận mô hình Lich gồm ma: UUID, bat_dau: datetime, keo_dai: timedelta, chi_phi: Decimal (hai chữ số thập phân). Khai báo một ví dụ hiện trên /docs bằng model_config json_schema_extra. Trả về thời điểm kết thúc và chi phí dạng chuỗi. Kiểm: body hợp lệ; ma không phải UUID gây 422; kiểm /openapi.json có mục examples hoặc example cho mô hình Lich.",
+          "hint": "timedelta nhận số giây hoặc chuỗi ISO 8601 như PT1H30M. Decimal trả về JSON dạng chuỗi hoặc số tuỳ cấu hình; so sánh bằng str().",
+          "solution": "Bước 1: mô hình với 4 kiểu và model_config = {\"json_schema_extra\": {\"examples\": [{...}]}}. Bước 2: endpoint tính ket_thuc = bat_dau + keo_dai. Bước 3: thử ba ca; đọc components.schemas.Lich trong openapi.json.",
+          "solution_file": "content/solutions/K4-B08/e2.py",
+          "rubric": "Bốn kiểu dữ liệu đúng (4 điểm). Ví dụ xuất hiện trong schema (3 điểm). Tính kết thúc đúng và 422 cho UUID sai (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B08-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết endpoint GET /toi đọc header X-Api-Key (bắt buộc; thiếu thì 422) và cookie ngon_ngu (mặc định \"vi\"); trả về 401 nếu khoá không nằm trong tập hợp lệ, còn hợp lệ thì trả về lời chào theo ngôn ngữ vi hoặc en và user agent đã gửi. Kiểm: thiếu header 422; sai khoá 401; đúng khoá và cookie en trả lời chào tiếng Anh.",
+          "hint": "TestClient nhận headers=... và cookies=... trong lời gọi get. Header bắt buộc là tham số Header() không có mặc định.",
+          "solution": "Bước 1: x_api_key: Annotated[str, Header()]; ngon_ngu: Annotated[str, Cookie()] = \"vi\"; user_agent tuỳ chọn. Bước 2: so với tập KHOA; sai thì HTTPException 401. Bước 3: trả lời chào theo ngôn ngữ. Bước 4: ba ca thử.",
+          "solution_file": "content/solutions/K4-B08/e3.py",
+          "rubric": "Header bắt buộc gây 422 khi thiếu (3 điểm). 401 cho khoá sai (2 điểm). Cookie với mặc định (3 điểm). Lời chào đúng ngôn ngữ (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Ví dụ khai báo trong mô hình hiện ở đâu trên /docs?",
+        "Vì sao tham số user_agent đọc được header User-Agent?",
+        "Khác nhau giữa header thiếu và header sai giá trị về mã trạng thái?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B07"
+      ]
+    },
+    {
+      "id": "K4-B09",
+      "order": 9,
+      "title": "Response Model, nhiều mô hình và mã trạng thái trả về",
+      "hours": 4,
+      "objective": "Khai báo kiểu trả về để FastAPI lọc, kiểm và ghi tài liệu cho response; tách mô hình vào, ra và lưu trữ; đặt mã trạng thái cho từng path operation.",
+      "key_points": [
+        "Kiểu trả về của hàm hoặc response_model quyết định dữ liệu gửi đi",
+        "Dữ liệu ngoài mô hình trả về bị lọc bỏ, ví dụ mật khẩu",
+        "Tách mô hình In, Out, InDB và kế thừa từ mô hình gốc",
+        "response_model_exclude_unset bỏ trường không được đặt",
+        "status_code trên decorator và module status của FastAPI"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Response Model - Return Type",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+        "part": "Toàn bộ trang Response Model, rồi hai trang Extra Models và Response Status Code (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Extra Models",
+          "url": "https://fastapi.tiangolo.com/tutorial/extra-models/",
+          "part": "Mục Multiple models và Reduce duplication",
+          "why": "Cách tránh lặp trường giữa mô hình nhập, xuất và lưu.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Response Status Code",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/",
+          "part": "Toàn bộ trang, ngắn",
+          "why": "Đặt đúng 201 cho tạo mới, 204 cho xoá không nội dung.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Response Model - Return Type",
+          "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+          "part": "Làm lại ví dụ UserIn và UserOut, xác nhận mật khẩu không xuất hiện trong response"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B09-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Endpoint POST /nguoi-dung khai báo kiểu trả về là NguoiDungOut (không có trường mat_khau) nhưng trong thân hàm return một đối tượng NguoiDungIn có mat_khau. (a) Client có nhận được mat_khau không, vì sao? (b) Nếu bỏ khai báo kiểu trả về thì sao? (c) Khi nào cần dùng response_model thay vì chú thích kiểu trả về? (d) Mã trạng thái phù hợp cho endpoint này và cách đặt.",
+          "hint": "FastAPI dùng mô hình trả về để lọc dữ liệu trước khi gửi. Chú thích kiểu trả về còn được trình soạn thảo kiểm; response_model dùng khi hai thứ đó phải khác nhau.",
+          "solution": "(a) Không, FastAPI lọc theo NguoiDungOut nên mat_khau bị bỏ. (b) Toàn bộ đối tượng được chuyển thành JSON, kể cả mat_khau, nên lộ mật khẩu. (c) Khi hàm trả về kiểu khác với kiểu muốn ghi tài liệu, ví dụ trả về dict hoặc đối tượng ORM nhưng muốn lọc theo mô hình, hoặc khi muốn tắt kiểm bằng response_model=None. (d) 201, đặt bằng status_code=status.HTTP_201_CREATED trên decorator.",
+          "solution_file": "",
+          "rubric": "Đúng (a) và (b) với lý do lọc (4 điểm). (c) hợp lý (3 điểm). (d) đúng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B09-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Thiết kế ba mô hình cho tài khoản thành viên: TaiKhoanGoc (email: EmailStr nếu có email-validator, nếu không thì str; ho_ten: str), TaiKhoanTao kế thừa thêm mat_khau, TaiKhoanLuu kế thừa thêm mat_khau_bam, TaiKhoanXem kế thừa gốc thêm id. POST /tai-khoan nhận TaiKhoanTao, băm mật khẩu bằng hashlib.sha256 (chỉ để minh hoạ, bài 13 dùng thư viện đúng), lưu TaiKhoanLuu, trả về TaiKhoanXem với 201. GET /tai-khoan/{id} trả về TaiKhoanXem, 404 nếu không có. Kiểm: response không chứa mat_khau hay mat_khau_bam; mã 201; 404.",
+          "hint": "Mỗi mô hình kế thừa TaiKhoanGoc. Tạo TaiKhoanLuu bằng TaiKhoanLuu(**tao.model_dump(exclude={\"mat_khau\"}), mat_khau_bam=..., id=...).",
+          "solution": "Bước 1: bốn mô hình kế thừa. Bước 2: POST với status_code=201 và kiểu trả về TaiKhoanXem; băm rồi lưu. Bước 3: GET tìm theo id. Bước 4: kiểm tập khoá của response đúng bằng {id, email, ho_ten}.",
+          "solution_file": "content/solutions/K4-B09/e2.py",
+          "rubric": "Kế thừa đúng, không lặp trường (3 điểm). Lọc response, không lộ mật khẩu (4 điểm). 201 và 404 đúng (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B09-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết GET /cau-hinh/{ten} trả về mô hình CauHinh có nhiều trường mặc định (mau: str = \"xanh\", kich_thuoc: int = 10, ghi_chu: str | None = None). Dữ liệu lưu là dict chỉ chứa các trường người dùng đã đặt. Dùng response_model_exclude_unset để response chỉ chứa trường đã đặt, và một endpoint thứ hai /cau-hinh-day-du/{ten} trả về đầy đủ. Thêm DELETE /cau-hinh/{ten} trả 204 không body. Kiểm cả ba.",
+          "hint": "Tạo mô hình từ dict bằng CauHinh(**du_lieu); exclude_unset dựa vào trường nào đã được truyền khi tạo. 204 thì return None và TestClient thấy content rỗng.",
+          "solution": "Bước 1: mô hình và dict dữ liệu hai mục, một mục chỉ có mau, một mục có cả ba. Bước 2: endpoint với response_model=CauHinh, response_model_exclude_unset=True. Bước 3: endpoint đầy đủ không có tuỳ chọn đó. Bước 4: DELETE với status_code=204. Bước 5: kiểm tập khoá và body rỗng.",
+          "solution_file": "content/solutions/K4-B09/e3.py",
+          "rubric": "exclude_unset đúng (4 điểm). Endpoint đầy đủ trả đủ trường mặc định (2 điểm). 204 không body (2 điểm). 404 cho tên không có (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao khai báo kiểu trả về giúp tránh lộ dữ liệu?",
+        "Khi nào tách mô hình In, Out và lưu trữ?",
+        "Mã nào dùng cho tạo mới và cho xoá không trả nội dung?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B08"
+      ]
+    },
+    {
+      "id": "K4-B10",
+      "order": 10,
+      "title": "Form Data và Request Files",
+      "hours": 3,
+      "objective": "Nhận dữ liệu từ biểu mẫu HTML và tệp tải lên, phân biệt bytes với UploadFile, xử lý nhiều tệp.",
+      "key_points": [
+        "Form() đọc trường từ body dạng form thay vì JSON",
+        "Cần cài python-multipart cho Form và File",
+        "UploadFile đọc dần, không giữ toàn bộ tệp trong bộ nhớ",
+        "UploadFile có filename, content_type và phương thức read",
+        "Không trộn Form và body JSON trong cùng một request"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Form Data",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/request-forms/",
+        "part": "Toàn bộ trang Form Data rồi trang Request Files (link ở phần đọc mở rộng), đến mục Multiple File Uploads.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Trang ghi phải cài python-multipart; với fastapi[standard] gói này đã có sẵn."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Request Files",
+          "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
+          "part": "Mục File Parameters with UploadFile, Optional File Upload và Multiple File Uploads",
+          "why": "Trang nói UploadFile dùng tệp tạm trong bộ nhớ tới một ngưỡng rồi chuyển ra đĩa, nên hợp với tệp lớn.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Request Files",
+          "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
+          "part": "Làm lại ví dụ hai endpoint bytes và UploadFile, so sánh kích thước nhận được"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B10-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Một endpoint khai báo cả tham số Form và một tham số mô hình Pydantic đọc từ JSON; điều gì xảy ra và vì sao? (b) Tệp 2 GB nên nhận bằng bytes hay UploadFile? (c) Trình duyệt gửi form có tệp với Content-Type gì, và khác gì form không có tệp? (d) Nếu quên cài python-multipart thì FastAPI báo khi nào?",
+          "hint": "Một request chỉ có một body với một kiểu mã hoá. Hai kiểu form: application/x-www-form-urlencoded và multipart/form-data.",
+          "solution": "(a) Không được: body chỉ có một kiểu mã hoá, hoặc là form hoặc là JSON; FastAPI báo lỗi khi khởi tạo hoặc dữ liệu không đọc được. (b) UploadFile, vì bytes đọc hết vào bộ nhớ. (c) multipart/form-data; form không tệp dùng application/x-www-form-urlencoded. (d) Khi khởi động ứng dụng có khai báo Form hoặc File, FastAPI báo thiếu gói và chỉ cách cài.",
+          "solution_file": "",
+          "rubric": "Đúng (a) với lý do một body (3 điểm). (b) và (c) đúng (4 điểm). (d) đúng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B10-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết POST /nop-bao-cao nhận Form: ma_doi (str) và tieu_de (str, 5 đến 80 ký tự), cùng một tệp bao_cao (UploadFile) chỉ chấp nhận content_type text/markdown hoặc text/plain, kích thước tối đa 50 KB. Trả về tên tệp, số dòng và số từ. Kiểm bằng TestClient: tệp hợp lệ; tệp PDF giả bị 415; tiêu đề quá ngắn bị 422; tệp lớn hơn 50 KB bị 413.",
+          "hint": "TestClient gửi form bằng data={...} và tệp bằng files={\"bao_cao\": (tên, nội dung bytes, content_type)}. Đọc nội dung bằng await bao_cao.read() trong hàm async.",
+          "solution": "Bước 1: khai báo Form và UploadFile. Bước 2: kiểm content_type, ném 415 Unsupported Media Type. Bước 3: đọc bytes, kiểm độ dài, ném 413. Bước 4: giải mã utf-8, đếm dòng và từ. Bước 5: bốn ca thử.",
+          "solution_file": "content/solutions/K4-B10/e2.py",
+          "rubric": "Form và File cùng endpoint (3 điểm). Kiểm loại tệp 415 và kích thước 413 (4 điểm). Đếm đúng (1 điểm). Ràng buộc tiêu đề 422 (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B10-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết POST /anh-demo nhận nhiều tệp (list[UploadFile]) với tên trường anh, tối đa 3 tệp, mỗi tệp phải là PNG hoặc JPEG kiểm bằng chữ ký byte đầu tệp (PNG bắt đầu bằng 89 50 4E 47, JPEG bằng FF D8 FF) chứ không tin content_type. Trả về list gồm tên và định dạng nhận ra. Kiểm: hai tệp hợp lệ; tệp khai PNG nhưng nội dung là văn bản bị 415; bốn tệp bị 422.",
+          "hint": "Đọc 8 byte đầu bằng await f.read(8). Số lượng kiểm bằng len(anh) rồi ném HTTPException 422.",
+          "solution": "Bước 1: tham số anh: list[UploadFile]. Bước 2: kiểm số lượng. Bước 3: đọc đầu tệp, so khớp chữ ký, sai thì 415. Bước 4: ba ca thử với files là list các tuple cùng tên trường.",
+          "solution_file": "content/solutions/K4-B10/e3.py",
+          "rubric": "Nhận list tệp (3 điểm). Kiểm chữ ký byte, không tin content_type (4 điểm). Giới hạn số lượng (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao không khai báo Form và body JSON trong cùng một hàm?",
+        "UploadFile khác bytes ở điểm nào khi tệp lớn?",
+        "Vì sao không nên tin content_type do client gửi?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B09"
+      ]
+    },
+    {
+      "id": "K4-B11",
+      "order": 11,
+      "title": "Xử lý lỗi, cấu hình path operation, jsonable_encoder và cập nhật từng phần",
+      "hours": 3.5,
+      "objective": "Trả lỗi có cấu trúc bằng HTTPException và handler tuỳ chỉnh, gắn tags, summary, deprecated cho endpoint, và cập nhật một phần bản ghi bằng PATCH.",
+      "key_points": [
+        "HTTPException trả mã và detail, có thể kèm header",
+        "exception_handler bắt lớp lỗi riêng và lỗi 422 mặc định",
+        "tags, summary, description, deprecated hiện trên /docs",
+        "jsonable_encoder chuyển datetime và mô hình về kiểu JSON",
+        "PATCH: model_dump(exclude_unset=True) rồi model_copy(update=...)"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Handling Errors",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+        "part": "Toàn bộ trang Handling Errors, rồi ba trang Path Operation Configuration, JSON Compatible Encoder, Body - Updates (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Body - Updates",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
+          "part": "Mục Partial updates with PATCH và hai mục con về exclude_unset và update",
+          "why": "Cách cập nhật một phần mà không ghi đè trường client không gửi.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Path Operation Configuration",
+          "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/",
+          "part": "Toàn bộ trang; đọc kèm trang JSON Compatible Encoder cùng mục",
+          "why": "Tags và summary làm /docs dễ đọc khi app có nhiều endpoint ở bài 16.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Handling Errors",
+          "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+          "part": "Làm lại ví dụ UnicornException và handler ghi đè RequestValidationError"
+        },
+        {
+          "title": "FastAPI Tutorial: Body - Updates",
+          "url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
+          "part": "Làm lại ví dụ PATCH và thử gửi body thiếu trường"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B11-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Một endpoint PUT /muc/{id} nhận mô hình Muc có ba trường, trong đó gia có mặc định 0. Client chỉ muốn đổi ten nên gửi {\"ten\": \"mới\"}. (a) Với PUT thay toàn bộ, gia của bản ghi sau khi cập nhật là bao nhiêu và vì sao đó là vấn đề? (b) Với PATCH dùng exclude_unset thì gia ra sao? (c) Vì sao phải dùng jsonable_encoder trước khi lưu một mô hình có datetime vào dict giả lập cơ sở dữ liệu JSON?",
+          "hint": "PUT thay toàn bộ nên trường thiếu nhận giá trị mặc định của mô hình. exclude_unset chỉ giữ trường client gửi. JSON không có kiểu datetime.",
+          "solution": "(a) gia về 0 vì PUT thay toàn bộ và trường thiếu lấy mặc định; dữ liệu cũ mất. (b) exclude_unset trả về dict chỉ có ten, rồi model_copy(update=...) giữ nguyên gia cũ. (c) datetime không phải kiểu JSON; jsonable_encoder đổi thành chuỗi ISO để json.dumps hoặc kho JSON chấp nhận.",
+          "solution_file": "",
+          "rubric": "Đúng (a) với lý do mặc định (4 điểm). (b) đúng cơ chế (3 điểm). (c) đúng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B11-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết API kho sản phẩm demo với tags và summary cho từng endpoint: GET /san-pham/{id} (404 nếu không có, kèm header X-Error: not-found), PATCH /san-pham/{id} cập nhật một phần theo mô hình SanPhamCapNhat (mọi trường tuỳ chọn) bằng exclude_unset và model_copy, và một lớp lỗi riêng HetHangError được handler riêng trả 409 với JSON {\"loi\": \"het_hang\", \"san_pham\": id}. Mô hình có trường cap_nhat_luc kiểu datetime; lưu vào dict bằng jsonable_encoder. Kiểm: PATCH chỉ đổi gia giữ nguyên ten; 404 có header; mua sản phẩm hết hàng trả 409.",
+          "hint": "@app.exception_handler(HetHangError) nhận (request, exc) và trả JSONResponse. Lưu: KHO[id] = jsonable_encoder(mo_hinh) rồi khi đọc tạo lại mô hình bằng SanPham(**KHO[id]).",
+          "solution": "Bước 1: mô hình SanPham đầy đủ và SanPhamCapNhat toàn trường tuỳ chọn. Bước 2: GET ném HTTPException(404, headers=...). Bước 3: PATCH: lấy bản cũ, update = body.model_dump(exclude_unset=True), model_copy, đặt cap_nhat_luc mới, lưu qua jsonable_encoder. Bước 4: POST /san-pham/{id}/mua ném HetHangError khi so_luong = 0; handler trả 409. Bước 5: kiểm ba ca và kiểm openapi có tags.",
+          "solution_file": "content/solutions/K4-B11/e2.py",
+          "rubric": "Handler lỗi riêng trả 409 đúng JSON (3 điểm). PATCH giữ trường không gửi (3 điểm). 404 kèm header (2 điểm). jsonable_encoder và datetime lưu được dạng chuỗi (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B11-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Ghi đè handler mặc định cho RequestValidationError để lỗi 422 trả về JSON gọn: {\"loi\": \"du_lieu_khong_hop_le\", \"truong\": [danh sách tên trường bị lỗi, nối từ loc bằng dấu chấm, bỏ phần body], \"so_loi\": n}. Đánh dấu một endpoint cũ là deprecated=True và kiểm trên openapi.json. Kiểm handler với body thiếu hai trường.",
+          "hint": "Import RequestValidationError từ fastapi.exceptions; exc.errors() là list dict có loc. Lọc phần tử loc khác \"body\".",
+          "solution": "Bước 1: mô hình hai trường bắt buộc. Bước 2: handler tạo JSONResponse 422 với cấu trúc theo đề. Bước 3: endpoint cũ với deprecated=True. Bước 4: gửi body rỗng, kiểm truong gồm hai tên và so_loi = 2; kiểm openapi có deprecated true.",
+          "solution_file": "content/solutions/K4-B11/e3.py",
+          "rubric": "Handler ghi đè đúng cấu trúc (5 điểm). Lọc loc đúng (2 điểm). deprecated hiện trên openapi (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Khi nào viết exception_handler thay vì ném HTTPException?",
+        "exclude_unset khác gì exclude_none?",
+        "jsonable_encoder giải quyết việc gì?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B10"
+      ]
+    },
+    {
+      "id": "K4-B12",
+      "order": 12,
+      "title": "Dependencies: tiêm phụ thuộc",
+      "hours": 4,
+      "objective": "Tách logic dùng chung (phân trang, xác thực, kết nối dữ liệu) thành dependency, dùng lớp làm dependency, dependency lồng nhau và dependency có yield để dọn dẹp.",
+      "key_points": [
+        "Depends gọi hàm phụ thuộc và truyền kết quả vào tham số",
+        "Dependency có tham số riêng được đọc như của path operation",
+        "Lớp làm dependency gom nhiều tham số",
+        "Dependency trong decorator chạy mà không trả giá trị",
+        "yield cho phép chạy mã sau khi response gửi xong"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Dependencies",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+        "part": "Trang Dependencies từ What is Dependency Injection đến Share Annotated dependencies; rồi các trang con Classes as Dependencies, Sub-dependencies, Dependencies in path operation decorators, Dependencies with yield (link ở phần đọc mở rộng và trên menu trái của trang).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Dependencies with yield",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+          "part": "Mục A database dependency with yield, A dependency with yield and try, và Execution of dependencies with yield",
+          "why": "Mẫu mở và đóng session cơ sở dữ liệu dùng ở bài 15.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Classes as Dependencies",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/",
+          "part": "Toàn bộ trang; đọc thêm Sub-dependencies và Dependencies in path operation decorators cùng mục Dependencies",
+          "why": "Gom tham số phân trang thành một lớp dùng lại ở nhiều endpoint.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Dependencies",
+          "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+          "part": "Làm lại ví dụ common_parameters và tạo kiểu CommonsDep bằng Annotated"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B12-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Dependency phan_trang(trang: int = 1, moi_trang: int = 20) được dùng ở ba endpoint qua Annotated[dict, Depends(phan_trang)]. (a) Client truyền trang và moi_trang ở đâu? (b) Nếu hai dependency khác nhau cùng phụ thuộc vào một dependency thứ ba trong một request, hàm thứ ba chạy mấy lần, và làm sao đổi hành vi đó? (c) Dependency đặt trong dependencies=[...] của decorator khác dependency đặt ở tham số thế nào? (d) Trong dependency có yield, mã sau yield chạy khi nào?",
+          "hint": "Tham số của dependency được khai báo như của path operation. FastAPI lưu kết quả dependency trong một request (cache) trừ khi use_cache=False.",
+          "solution": "(a) Trong query string, như tham số truy vấn thường, và hiện trên /docs. (b) Một lần, vì FastAPI lưu kết quả trong phạm vi request; muốn chạy lại thì Depends(ham, use_cache=False). (c) Dependency trong decorator vẫn chạy và có thể ném lỗi nhưng giá trị trả về không được truyền vào hàm; dùng cho kiểm quyền. (d) Sau khi response đã được tạo; theo trang nguồn, với bản mới mã sau yield chạy sau khi response gửi xong, dùng để đóng session, giải phóng tài nguyên.",
+          "solution_file": "",
+          "rubric": "Đúng (a) và (b) kèm use_cache (5 điểm). (c) đúng (2 điểm). (d) đúng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B12-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết API danh sách bài nộp với: lớp PhanTrang(trang >= 1, moi_trang 1 đến 50) làm dependency dùng ở GET /bai-nop và GET /doi; dependency kiem_khoa đọc header X-Api-Key và ném 401 nếu sai, đặt trong dependencies của decorator cho POST /bai-nop; dependency nguoi_hien_tai phụ thuộc vào kiem_khoa và trả về tên đội tương ứng khoá, dùng ở GET /toi. Kiểm: phân trang đúng; moi_trang = 0 gây 422; POST thiếu khoá 401; /toi trả tên đội.",
+          "hint": "Lớp dependency: khai báo __init__ với tham số có Annotated và Query. Dependency lồng: nguoi_hien_tai(khoa: Annotated[str, Depends(kiem_khoa)]).",
+          "solution": "Bước 1: lớp PhanTrang với __init__ nhận trang, moi_trang có ràng buộc Query. Bước 2: kiem_khoa đọc Header, so với dict KHOA, trả về khoá. Bước 3: nguoi_hien_tai trả KHOA[khoa]. Bước 4: ba endpoint như đề, POST có dependencies=[Depends(kiem_khoa)]. Bước 5: kiểm bốn ca.",
+          "solution_file": "content/solutions/K4-B12/e2.py",
+          "rubric": "Lớp dependency dùng ở hai endpoint (3 điểm). Dependency trong decorator chặn 401 (3 điểm). Dependency lồng nhau (2 điểm). Các ca thử (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B12-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết dependency ghi_nhat_ky có yield: trước yield ghi thời điểm bắt đầu vào một list toàn cục, sau yield (trong finally) ghi dòng kết thúc kèm nhãn thành công hay lỗi. Dùng ở GET /tinh/{n} tính tổng 1 đến n, ném HTTPException 400 khi n < 0. Kiểm: sau hai lời gọi (một thành công, một lỗi 400) nhật ký có 4 dòng theo đúng thứ tự và dòng kết thúc của lời gọi lỗi mang nhãn lỗi.",
+          "hint": "Trong dependency có yield, bắt ngoại lệ bằng try/except/finally quanh yield; muốn FastAPI vẫn trả lỗi thì raise lại trong except.",
+          "solution": "Bước 1: NHAT_KY = []; dependency ghi 'bat_dau', yield, except ghi lỗi và raise, else ghi thành công. Bước 2: endpoint dùng dependency trong decorator. Bước 3: gọi /tinh/10 và /tinh/-1, kiểm nhật ký.",
+          "solution_file": "content/solutions/K4-B12/e3.py",
+          "rubric": "Dependency có yield với try/except (4 điểm). Lỗi vẫn truyền ra thành 400 (3 điểm). Nhật ký đúng thứ tự và nhãn (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Depends giúp tránh lặp mã ở đâu trong một API?",
+        "Vì sao tham số của dependency hiện trên /docs?",
+        "Mã sau yield trong dependency dùng để làm gì?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B11"
+      ]
+    },
+    {
+      "id": "K4-B13",
+      "order": 13,
+      "title": "Security: OAuth2 với Password, Bearer và JWT",
+      "hours": 4.5,
+      "objective": "Dựng luồng đăng nhập lấy token: băm mật khẩu bằng Argon2, phát JWT có hạn, đọc token từ header Authorization và lấy người dùng hiện tại bằng dependency.",
+      "key_points": [
+        "OAuth2PasswordBearer đọc Bearer token từ header Authorization",
+        "Không lưu mật khẩu thô, chỉ lưu băm Argon2 qua pwdlib",
+        "JWT gồm payload có sub và exp, ký bằng khoá bí mật",
+        "Token sai hoặc hết hạn trả 401 kèm WWW-Authenticate",
+        "Khoá bí mật đọc từ biến môi trường, không ghi vào mã"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: OAuth2 with Password (and hashing), Bearer with JWT tokens",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+        "part": "Đọc trước ba trang Security - First Steps, Get Current User, Simple OAuth2 (menu trái mục Security), rồi toàn bộ trang này từ About JWT đến Check it. Mục Advanced usage with scopes đọc lướt.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Trang cài PyJWT để ký token và pwdlib với Argon2 để băm mật khẩu."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Security - First Steps",
+          "url": "https://fastapi.tiangolo.com/tutorial/security/first-steps/",
+          "part": "Mục The password flow và OAuth2PasswordBearer",
+          "why": "Hiểu luồng trước khi thêm JWT.",
+          "verified": true
+        },
+        {
+          "title": "PyJWT docs: Usage Examples",
+          "url": "https://pyjwt.readthedocs.io/en/stable/usage.html",
+          "part": "Mục Encoding & Decoding Tokens with HS256 và Expiration Time Claim",
+          "why": "Tham chiếu các tham số encode, decode và lỗi ExpiredSignatureError.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: OAuth2 with Password (and hashing), Bearer with JWT tokens",
+          "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+          "part": "Làm lại toàn bộ ví dụ, đăng nhập trên /docs bằng nút Authorize"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B13-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao băm mật khẩu bằng Argon2 thay vì SHA-256 như minh hoạ ở bài 9? (b) JWT có được mã hoá không, ai đọc được payload? (c) Điều gì xảy ra khi khoá bí mật bị lộ? (d) Vì sao đặt exp cho token và hậu quả của exp quá dài? (e) Header của response 401 nên có gì theo trang nguồn?",
+          "hint": "Băm mật khẩu cần chậm và có salt. JWT ký chứ không mã hoá. Ký được thì giả mạo được.",
+          "solution": "(a) Argon2 chậm có chủ đích và có salt nên khó dò bằng brute force và bảng tra; SHA-256 nhanh nên dễ dò. (b) Không mã hoá; payload chỉ base64, ai có token đều đọc được, chữ ký chỉ chống sửa. (c) Kẻ tấn công tự tạo token hợp lệ cho bất kỳ người dùng nào; phải đổi khoá và mọi token cũ mất hiệu lực. (d) Giới hạn thời gian token bị đánh cắp còn dùng được; exp quá dài thì rủi ro kéo dài. (e) WWW-Authenticate: Bearer.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2 điểm, (a) phải nêu chậm và salt, (b) phải nêu ký khác mã hoá.",
+          "tested": false
+        },
+        {
+          "id": "K4-B13-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng luồng đăng nhập đầy đủ: bảng người dùng giả với mật khẩu đã băm bằng pwdlib (Argon2); POST /token nhận OAuth2PasswordRequestForm, kiểm mật khẩu, trả access_token kiểu bearer có hạn 30 phút; dependency nguoi_hien_tai giải mã JWT bằng PyJWT, ném 401 kèm WWW-Authenticate nếu token sai; GET /toi trả về tên người dùng. Khoá bí mật đọc từ biến môi trường BI_MAT, nếu thiếu thì dùng khoá sinh ngẫu nhiên khi khởi động (chỉ để chạy thử). Kiểm: sai mật khẩu 401; không token 401; token hợp lệ trả tên; token bị sửa một ký tự 401.",
+          "hint": "pwdlib: PasswordHash.recommended() có hash và verify. jwt.encode(payload, khoa, algorithm=\"HS256\"); jwt.decode(token, khoa, algorithms=[\"HS256\"]) ném jwt.InvalidTokenError khi sai.",
+          "solution": "Bước 1: băm mật khẩu mẫu lúc khởi động. Bước 2: /token dùng OAuth2PasswordRequestForm (form username và password), verify, tạo JWT với sub và exp. Bước 3: nguoi_hien_tai dùng OAuth2PasswordBearer(tokenUrl=\"token\"), decode, tra người dùng. Bước 4: /toi. Bước 5: kiểm bốn ca; form gửi bằng data=.",
+          "solution_file": "content/solutions/K4-B13/e2.py",
+          "rubric": "Băm bằng Argon2, không lưu mật khẩu thô (2 điểm). /token đúng form và trả bearer (3 điểm). Giải mã token và 401 có header (3 điểm). Khoá từ biến môi trường (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B13-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Thêm vào luồng trên: token hết hạn phải bị từ chối với detail \"token hết hạn\" (phân biệt với token sai), và endpoint POST /doi-mat-khau yêu cầu người dùng hiện tại, nhận mật khẩu cũ và mới qua body JSON, kiểm mật khẩu cũ rồi băm lại mật khẩu mới; sau đó mật khẩu cũ không đăng nhập được nữa. Kiểm bằng cách tạo token với exp trong quá khứ.",
+          "hint": "jwt.ExpiredSignatureError là lớp con của InvalidTokenError nên phải bắt trước. Tạo token hết hạn bằng exp = now - 1 phút.",
+          "solution": "Bước 1: tách except ExpiredSignatureError trước. Bước 2: mô hình DoiMatKhau(cu, moi) và endpoint dùng dependency nguoi_hien_tai. Bước 3: verify cũ, sai thì 400, đúng thì ghi băm mới. Bước 4: kiểm token hết hạn, đổi mật khẩu, đăng nhập lại bằng cũ thất bại và bằng mới thành công.",
+          "solution_file": "content/solutions/K4-B13/e3.py",
+          "rubric": "Phân biệt token hết hạn và sai (4 điểm). Đổi mật khẩu băm lại (3 điểm). Kiểm đăng nhập sau đổi (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Token được gửi ở header nào và theo định dạng gì?",
+        "Vì sao không được ghi khoá bí mật vào mã nguồn?",
+        "Khác nhau giữa 401 và 403 trong luồng này?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B12"
+      ]
+    },
+    {
+      "id": "K4-B14",
+      "order": 14,
+      "title": "Middleware và CORS",
+      "hours": 2.5,
+      "objective": "Viết middleware đo thời gian xử lý và thêm header cho mọi response; cấu hình CORSMiddleware để trang web ở origin khác gọi được API.",
+      "key_points": [
+        "Middleware bọc mọi request trước và sau path operation",
+        "Thứ tự nhiều middleware: cái thêm sau chạy ngoài cùng",
+        "Origin là bộ ba giao thức, tên miền và cổng",
+        "CORSMiddleware với allow_origins, allow_methods, allow_headers",
+        "Preflight OPTIONS do trình duyệt gửi trước request thật"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Middleware",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/middleware/",
+        "part": "Toàn bộ trang Middleware rồi trang CORS (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: CORS (Cross-Origin Resource Sharing)",
+          "url": "https://fastapi.tiangolo.com/tutorial/cors/",
+          "part": "Mục Origin, Steps, Wildcards và Use CORSMiddleware",
+          "why": "Trang định nghĩa origin là bộ ba giao thức, tên miền và cổng; đây là lý do localhost:3000 và localhost:8000 là hai origin.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Middleware",
+          "url": "https://fastapi.tiangolo.com/tutorial/middleware/",
+          "part": "Làm lại ví dụ X-Process-Time và xem header trong tab Network của trình duyệt"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B14-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Trang web tĩnh của bạn chạy ở http://localhost:5500, API FastAPI ở http://localhost:8000. (a) Hai địa chỉ có cùng origin không? (b) Khi trang gọi fetch POST với JSON tới API chưa cấu hình CORS, trình duyệt chặn ở bước nào và máy chủ có nhận request không? (c) Cấu hình allow_origins=[\"*\"] kèm allow_credentials=True có được không? (d) Khi đưa web lên GitHub Pages, origin cần thêm là gì?",
+          "hint": "Origin khác nhau khi khác cổng. POST JSON là request không đơn giản nên có preflight OPTIONS.",
+          "solution": "(a) Không, khác cổng là khác origin. (b) Trình duyệt gửi OPTIONS preflight; máy chủ không trả header cho phép nên trình duyệt không gửi request thật và báo lỗi CORS; với request đơn giản máy chủ vẫn nhận nhưng trình duyệt chặn đọc response. (c) Không: trang nguồn ghi khi cho phép credentials thì phải liệt kê origin rõ ràng, không dùng dấu sao. (d) https://<tên-tài-khoản>.github.io, không kèm đường dẫn.",
+          "solution_file": "",
+          "rubric": "(a) và (d) đúng (4 điểm). (b) nêu được preflight (3 điểm). (c) đúng với lý do (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B14-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết middleware đếm số request và thêm hai header X-Request-Id (số thứ tự) và X-Process-Time cho mọi response; thêm CORSMiddleware cho phép origin http://localhost:5500 và https://doi-rong.github.io, phương thức GET và POST, header Content-Type. Kiểm bằng TestClient: hai lời gọi liên tiếp có X-Request-Id 1 và 2; request OPTIONS preflight từ origin được phép trả về header access-control-allow-origin; từ origin lạ thì không có header đó.",
+          "hint": "Preflight giả lập: client.options(path, headers={\"Origin\": ..., \"Access-Control-Request-Method\": \"POST\"}). Middleware viết bằng @app.middleware(\"http\") với hàm async nhận request và call_next.",
+          "solution": "Bước 1: biến đếm trong closure hoặc toàn cục. Bước 2: middleware đo time.perf_counter, gọi call_next, gắn header. Bước 3: add_middleware(CORSMiddleware, ...). Bước 4: ba ca thử.",
+          "solution_file": "content/solutions/K4-B14/e2.py",
+          "rubric": "Middleware gắn hai header (4 điểm). CORS cấu hình đúng danh sách (3 điểm). Kiểm preflight hai trường hợp (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B14-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hai middleware: một chặn request có header X-Block: 1 bằng cách trả 403 ngay không gọi call_next; một ghi thứ tự vào list để chứng minh middleware thêm sau chạy trước (ngoài cùng). Kiểm: request bình thường ghi nhật ký theo thứ tự ngoài vào trong rồi trong ra ngoài; request bị chặn không chạy path operation.",
+          "hint": "Thêm middleware A rồi B thì B bọc ngoài A: B trước, A, hàm, A sau, B sau. Trả Response trực tiếp từ middleware để chặn.",
+          "solution": "Bước 1: NHAT_KY list. Bước 2: middleware trong (thêm trước) ghi 'trong:vao' và 'trong:ra'. Bước 3: middleware ngoài (thêm sau) ghi 'ngoai:vao', kiểm X-Block, ghi 'ngoai:ra'. Bước 4: path operation ghi 'ham'. Bước 5: kiểm thứ tự và ca bị chặn.",
+          "solution_file": "content/solutions/K4-B14/e3.py",
+          "rubric": "Chặn bằng Response trực tiếp (3 điểm). Chứng minh thứ tự bằng nhật ký (5 điểm). Path operation không chạy khi bị chặn (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Middleware chạy ở đâu so với dependency và path operation?",
+        "Vì sao localhost:5500 và localhost:8000 là hai origin?",
+        "Preflight là gì và khi nào trình duyệt gửi?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B13"
+      ]
+    },
+    {
+      "id": "K4-B15",
+      "order": 15,
+      "title": "Cơ sở dữ liệu SQL với SQLModel",
+      "hours": 4.5,
+      "objective": "Lưu dữ liệu vào SQLite qua SQLModel: định nghĩa bảng, tạo engine, session làm dependency, CRUD với mô hình tách riêng cho tạo, xem và cập nhật.",
+      "key_points": [
+        "SQLModel vừa là mô hình Pydantic vừa là bảng SQLAlchemy",
+        "Engine tạo một lần, session tạo mỗi request qua dependency có yield",
+        "Tạo bảng khi khởi động bằng lifespan",
+        "Tách HeroBase, Hero, HeroPublic, HeroCreate, HeroUpdate theo mẫu nguồn",
+        "select, session.get, add, commit, refresh, delete"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: SQL (Relational) Databases",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+        "part": "Toàn bộ trang: Create the App with a Single Model rồi Update the App with Multiple Models.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. Trang dùng SQLite trong tệp database.db; cài bằng pip install sqlmodel. Lời giải dùng SQLite trong bộ nhớ để chạy thử không để lại tệp."
+      },
+      "further_reading": [
+        {
+          "title": "SQLModel docs: Tutorial - User Guide",
+          "url": "https://sqlmodel.tiangolo.com/tutorial/",
+          "part": "Mục Create a Table with SQLModel và Read Data; đọc thêm Filter Data khi cần where",
+          "why": "Tài liệu gốc của SQLModel, cùng tác giả với FastAPI, cho các truy vấn ngoài phạm vi trang FastAPI.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: SQL (Relational) Databases",
+          "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+          "part": "Làm lại toàn bộ ví dụ Hero, mở /docs tạo vài bản ghi rồi mở tệp database.db bằng một trình xem SQLite"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B15-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao trang nguồn tách Hero (table=True) khỏi HeroPublic, HeroCreate, HeroUpdate thay vì dùng một lớp? (b) Vì sao engine tạo một lần còn session tạo mỗi request? (c) SQLite với connect_args check_same_thread=False để làm gì và vì sao chỉ cần với SQLite? (d) Sau session.add và session.commit, vì sao cần session.refresh trước khi trả về?",
+          "hint": "Mỗi mô hình có mục đích: nhập (không có id), xem (có id, không lộ trường mật), cập nhật (mọi trường tuỳ chọn). Sau commit, SQLModel làm hết hạn thuộc tính để tránh dữ liệu cũ.",
+          "solution": "(a) Mô hình tạo không có id và có thể có trường mật; mô hình xem có id và bỏ trường mật; mô hình cập nhật mọi trường tuỳ chọn; một lớp không thể vừa bắt buộc vừa tuỳ chọn. (b) Engine giữ kết nối và cấu hình dùng chung; session là đơn vị công việc ngắn, mỗi request một session để cô lập và dọn dẹp. (c) FastAPI có thể xử lý một request trên nhiều thread; SQLite mặc định chỉ cho một thread dùng kết nối; tuỳ chọn này nới lỏng; các hệ khác không có giới hạn đó. (d) Sau commit các thuộc tính hết hạn, refresh nạp lại từ cơ sở dữ liệu để có id tự sinh và giá trị mặc định.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm; (a) phải nêu được ba mục đích khác nhau.",
+          "tested": false
+        },
+        {
+          "id": "K4-B15-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng API đội thi lưu bằng SQLModel trên SQLite trong bộ nhớ: bảng Doi (id, ten, truong, so_thanh_vien, ghi_chu_noi_bo), tách DoiBase, DoiTao, DoiXem (không có ghi_chu_noi_bo), DoiCapNhat; session là dependency có yield; tạo bảng trong lifespan. Endpoint: POST /doi 201, GET /doi với offset và limit (limit tối đa 100), GET /doi/{id}, PATCH /doi/{id}, DELETE /doi/{id} 204. Kiểm: tạo ba đội, phân trang, PATCH giữ trường không gửi, response không lộ ghi_chu_noi_bo, xoá rồi GET 404.",
+          "hint": "SQLite trong bộ nhớ dùng chung giữa các session: create_engine(\"sqlite://\", connect_args={\"check_same_thread\": False}, poolclass=StaticPool). Cập nhật: doi.sqlmodel_update(body.model_dump(exclude_unset=True)).",
+          "solution": "Bước 1: các mô hình theo mẫu nguồn. Bước 2: engine StaticPool, hàm get_session có yield, lifespan gọi SQLModel.metadata.create_all. Bước 3: năm endpoint. Bước 4: kiểm năm ca. TestClient dùng dạng with để lifespan chạy.",
+          "solution_file": "content/solutions/K4-B15/e2.py",
+          "rubric": "Mô hình tách đúng và DoiXem không lộ trường nội bộ (3 điểm). Session dependency và lifespan (2 điểm). CRUD đủ năm endpoint (3 điểm). Kiểm phân trang và PATCH (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B15-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Thêm bảng BaiNop (id, doi_id khoá ngoại tới Doi, tieu_de, diem có thể None) với quan hệ Relationship hai chiều; endpoint POST /doi/{id}/bai-nop, GET /doi/{id}/bai-nop, và GET /bang-xep-hang trả về các đội kèm điểm cao nhất, sắp giảm dần, đội chưa có điểm xếp cuối. Kiểm: bài nộp cho đội không có trả 404; bảng xếp hạng đúng thứ tự với ba đội.",
+          "hint": "Field(foreign_key=\"doi.id\"); Relationship(back_populates=...). Tính điểm cao nhất bằng Python sau khi nạp doi.bai_nop để đơn giản; sắp bằng key với None xếp cuối.",
+          "solution": "Bước 1: hai bảng với Relationship. Bước 2: POST kiểm đội tồn tại rồi thêm bài. Bước 3: GET liệt kê. Bước 4: bảng xếp hạng duyệt mọi đội, điểm cao nhất của list điểm không None, sắp xếp giảm dần với None cuối. Bước 5: kiểm.",
+          "solution_file": "content/solutions/K4-B15/e3.py",
+          "rubric": "Khoá ngoại và Relationship (3 điểm). 404 khi đội không có (2 điểm). Bảng xếp hạng đúng, None xếp cuối (5 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao session tạo mỗi request bằng dependency có yield?",
+        "Mô hình nào không được có trường mật?",
+        "Khi đưa lên máy chủ thật, trang nguồn khuyên đổi SQLite sang gì?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B14"
+      ]
+    },
+    {
+      "id": "K4-B16",
+      "order": 16,
+      "title": "Ứng dụng nhiều file, Background Tasks, Static Files và Metadata",
+      "hours": 3.5,
+      "objective": "Chia API thành nhiều module bằng APIRouter, chạy việc nền sau khi trả response, phục vụ tệp tĩnh và đặt thông tin mô tả cho tài liệu.",
+      "key_points": [
+        "APIRouter với prefix, tags và dependencies chung",
+        "include_router gắn router vào app chính",
+        "BackgroundTasks chạy hàm sau khi response gửi",
+        "StaticFiles mount một thư mục tĩnh",
+        "title, version, openapi_tags và docs_url của FastAPI()"
+      ],
+      "primary_source": {
+        "title": "FastAPI Tutorial: Bigger Applications - Multiple Files",
+        "provider": "FastAPI, Tutorial - User Guide (tài liệu chính thức)",
+        "url": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+        "part": "Toàn bộ trang Bigger Applications, rồi ba trang Background Tasks, Metadata and Docs URLs, Static Files (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, mã ví dụ chạy được với FastAPI 0.170. "
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Background Tasks",
+          "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+          "part": "Mục Using BackgroundTasks, Dependency Injection và Caveat",
+          "why": "Trang nói việc nền nặng không cần chung bộ nhớ thì nên dùng công cụ như Celery; BackgroundTasks hợp với việc nhỏ như gửi thông báo.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Metadata and Docs URLs",
+          "url": "https://fastapi.tiangolo.com/tutorial/metadata/",
+          "part": "Mục Metadata for API và Metadata for tags; đọc thêm trang Static Files cùng mục",
+          "why": "Đặt tên và mô tả cho API trước khi công bố.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "FastAPI Tutorial: Bigger Applications - Multiple Files",
+          "url": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+          "part": "Làm lại cấu trúc thư mục app/routers và chạy bằng fastapi dev"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B16-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Router doi có prefix /doi và router bai_nop có prefix /bai-nop, cả hai được include với dependencies=[Depends(kiem_khoa)]; endpoint nào phải gửi khoá? (b) Một endpoint gửi email xác nhận mất 3 giây; nên dùng BackgroundTasks hay gọi trực tiếp, và client thấy gì khác nhau? (c) Khi nào trang nguồn khuyên dùng Celery thay BackgroundTasks? (d) Mount StaticFiles tại /static với thư mục static, tệp static/logo.png truy cập ở URL nào?",
+          "hint": "Dependencies ở include_router áp cho mọi endpoint của router. BackgroundTasks chạy sau khi response đã gửi.",
+          "solution": "(a) Mọi endpoint của cả hai router. (b) BackgroundTasks: client nhận response ngay, email gửi sau; gọi trực tiếp thì client chờ 3 giây. (c) Khi việc nặng, cần chạy trên nhiều tiến trình hay máy khác và không cần chung biến với app. (d) /static/logo.png.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K4-B16-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Tổ chức API thành ba phần trong một file để chạy thử (ghi chú cách tách ra thư mục app/routers): router doi (prefix /doi, tags doi) có GET / và GET /{ma}; router bai_nop (prefix /bai-nop) có POST / nhận bài và dùng BackgroundTasks ghi một dòng vào list NHAT_KY sau khi trả 202; app chính có title, version, openapi_tags, và include cả hai router với dependency kiểm header X-Api-Key. Kiểm: thiếu khoá 401 ở cả hai router; POST trả 202 và sau đó NHAT_KY có dòng; openapi.json có title và tags.",
+          "hint": "TestClient chạy background task trước khi trả về response cho mã kiểm thử nên có thể assert ngay sau lời gọi. include_router(router, dependencies=[Depends(...)]).",
+          "solution": "Bước 1: hai APIRouter. Bước 2: hàm nền ghi_nhat_ky(ma_doi) append vào NHAT_KY; endpoint nhận background_tasks: BackgroundTasks và add_task. Bước 3: FastAPI(title=..., version=..., openapi_tags=[...]). Bước 4: include hai router với dependencies. Bước 5: kiểm.",
+          "solution_file": "content/solutions/K4-B16/e2.py",
+          "rubric": "Hai router có prefix và tags (3 điểm). BackgroundTasks ghi nhật ký sau 202 (3 điểm). Dependency chung qua include_router (2 điểm). Metadata trong openapi (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B16-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tạo thư mục tĩnh tạm chứa index.html và style.css, mount vào /static, và đặt docs_url=\"/tai-lieu\", redoc_url=None. Kiểm: GET /static/index.html trả 200 với content-type text/html; GET /static/khong-co.css trả 404; /tai-lieu trả 200 còn /docs và /redoc trả 404.",
+          "hint": "Dùng tempfile.mkdtemp để tạo thư mục, ghi hai tệp, rồi app.mount(\"/static\", StaticFiles(directory=thu_muc), name=\"static\").",
+          "solution": "Bước 1: tạo thư mục tạm và hai tệp. Bước 2: FastAPI(docs_url=\"/tai-lieu\", redoc_url=None) và mount. Bước 3: bốn ca kiểm.",
+          "solution_file": "content/solutions/K4-B16/e3.py",
+          "rubric": "Mount và phục vụ tệp đúng content-type (4 điểm). 404 cho tệp không có (2 điểm). Đổi docs_url, tắt redoc (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "APIRouter giúp gì khi app có hàng chục endpoint?",
+        "BackgroundTasks hợp với việc nào, không hợp với việc nào?",
+        "Tệp tĩnh phục vụ qua StaticFiles có đi qua path operation không?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B15"
+      ]
+    },
+    {
+      "id": "K4-B17",
+      "order": 17,
+      "title": "Kiểm thử: chọn ca thử có hệ thống và TestClient",
+      "hours": 4,
+      "objective": "Chọn ca thử bằng cách chia miền đầu vào thành các phân hoạch, viết test tự động cho API bằng pytest và TestClient, tách test khỏi mã app.",
+      "key_points": [
+        "Test-first: viết đặc tả, viết test, rồi mới cài",
+        "Chia miền đầu vào và đầu ra thành phân hoạch, lấy biên",
+        "Test đơn vị và test tích hợp khác nhau ở phạm vi",
+        "Regression test giữ lỗi cũ không quay lại",
+        "pytest tìm hàm test_ và chạy TestClient không cần máy chủ"
+      ],
+      "primary_source": {
+        "title": "Reading 2: Testing",
+        "provider": "MIT 6.102 Software Construction (Spring 2025), bài đọc công khai, giấy phép CC BY-SA 4.0",
+        "url": "https://web.mit.edu/6.102/www/sp25/classes/02-testing/",
+        "part": "Toàn bộ bài đọc, chú ý các mục Choosing test cases by partitioning, Black box and glass box testing, Coverage và Automated regression testing. Ví dụ viết bằng TypeScript.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang công khai, không cần tài khoản, có câu hỏi tự kiểm xen trong bài. Dùng làm nguồn chính vì phương pháp chọn ca thử không phụ thuộc ngôn ngữ; cách chạy test cho FastAPI ở phần đọc mở rộng."
+      },
+      "further_reading": [
+        {
+          "title": "FastAPI Tutorial: Testing",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "part": "Toàn bộ trang: Using TestClient, Separating tests, Testing: extended example, Run it",
+          "why": "Cách viết test cho FastAPI bằng pytest và httpx; đọc ngay sau bài đọc của MIT.",
+          "verified": true
+        },
+        {
+          "title": "pytest docs: Get Started",
+          "url": "https://docs.pytest.org/en/stable/getting-started.html",
+          "part": "Mục Create your first test và Run multiple tests",
+          "why": "Lệnh pytest và cách đặt tên tệp, hàm để pytest tìm thấy.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Reading 2: Testing",
+          "url": "https://web.mit.edu/6.102/www/sp25/classes/02-testing/",
+          "part": "Các ô reading exercises trong bài, chấm ngay trên trang"
+        },
+        {
+          "title": "FastAPI Tutorial: Testing",
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "part": "Làm lại ví dụ tách test_main.py và chạy pytest"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B17-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Endpoint GET /xep-loai nhận tham số diem (float) và trả về xếp loại: yếu dưới 5, trung bình từ 5 đến dưới 6,5, khá từ 6,5 đến dưới 8, giỏi từ 8 đến 10; ngoài đoạn 0 đến 10 trả 422. Chia miền đầu vào thành các phân hoạch và liệt kê bộ ca thử nhỏ nhất bao phủ mọi phân hoạch và mọi biên. Ghi rõ ca nào là biên.",
+          "hint": "Mỗi khoảng xếp loại là một phân hoạch; hai khoảng ngoài đoạn là hai phân hoạch nữa. Biên là các điểm 0, 5, 6,5, 8, 10 và giá trị sát ngoài.",
+          "solution": "Phân hoạch: âm; 0 đến dưới 5; 5 đến dưới 6,5; 6,5 đến dưới 8; 8 đến 10; trên 10. Ca thử: -0,1 (biên ngoài, 422); 0 (biên, yếu); 4,9 (biên trong, yếu); 5 (biên, trung bình); 6,4 (trung bình); 6,5 (biên, khá); 7,9 (khá); 8 (biên, giỏi); 10 (biên, giỏi); 10,1 (biên ngoài, 422). Có thể thêm một giá trị giữa mỗi khoảng, nhưng bộ trên đã bao phủ mọi phân hoạch và biên.",
+          "solution_file": "",
+          "rubric": "Liệt kê đủ 6 phân hoạch (4 điểm). Đủ biên hai phía của mỗi ngưỡng (4 điểm). Ghi rõ kết quả mong đợi của từng ca (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B17-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết endpoint /xep-loai theo đặc tả ở bài tập 1 và bộ test pytest trong cùng tệp (các hàm test_...) dùng TestClient, gồm một hàm test tham số hoá bằng pytest.mark.parametrize chạy toàn bộ bộ ca thử biên. Tệp phải chạy được cả bằng pytest lẫn python trực tiếp (khi chạy trực tiếp, tự gọi các hàm test và in OK).",
+          "hint": "pytest.mark.parametrize(\"diem,mong_doi\", [...]). Khi chạy trực tiếp, lặp qua danh sách ca và gọi hàm test với từng bộ tham số.",
+          "solution": "Bước 1: endpoint với Query(ge=0, le=10). Bước 2: danh sách CA gồm (điểm, xếp loại) và CA_LOI gồm điểm ngoài đoạn. Bước 3: hai hàm test tham số hoá. Bước 4: khối main gọi lại các hàm test cho từng ca.",
+          "solution_file": "content/solutions/K4-B17/e2.py",
+          "rubric": "Endpoint đúng ngưỡng (3 điểm). Test tham số hoá bao phủ biên (4 điểm). Chạy được bằng cả pytest và python (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B17-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết một regression test cho lỗi sau: endpoint POST /trung-binh nhận list điểm và từng trả 500 khi list rỗng (ZeroDivisionError). Sửa để trả 422 với thông điệp rõ, rồi viết test ghi rõ trong tên và docstring rằng đây là regression test cho lỗi list rỗng. Thêm test glass box cho nhánh làm tròn: trung bình 7,345 phải trả 7,35 (hai chữ số, làm tròn kiểu ngân hàng của Python có thể cho 7,34; chọn một quy ước và test đúng quy ước đó).",
+          "hint": "Python round(7.345, 2) có thể cho 7.34 vì biểu diễn nhị phân; dùng Decimal với quantize và ROUND_HALF_UP nếu muốn 7,35. Test phải ghi quy ước đã chọn.",
+          "solution": "Bước 1: endpoint kiểm list rỗng và ném HTTPException 422. Bước 2: làm tròn bằng Decimal ROUND_HALF_UP. Bước 3: test_regression_list_rong và test_lam_tron_half_up. Bước 4: khối main chạy cả hai.",
+          "solution_file": "content/solutions/K4-B17/e3.py",
+          "rubric": "Sửa lỗi và trả 422 (3 điểm). Regression test đặt tên rõ (3 điểm). Làm tròn có quy ước và test đúng (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Phân hoạch miền đầu vào giúp chọn ca thử thế nào?",
+        "Black box và glass box khác nhau ở đâu?",
+        "Vì sao regression test phải giữ lại sau khi lỗi đã sửa?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B16"
+      ]
+    },
+    {
+      "id": "K4-B18",
+      "order": 18,
+      "title": "Gỡ lỗi và đo hiệu năng",
+      "hours": 3.5,
+      "objective": "Tái hiện lỗi, khoanh vùng bằng phương pháp khoa học, dùng logging thay print, chạy debugger với FastAPI, và đo thời gian từng phần bằng profiler.",
+      "key_points": [
+        "Làm lỗi không thể xảy ra trước, rồi mới làm lỗi dễ tìm",
+        "Tái hiện lỗi bằng một ca thử nhỏ nhất trước khi sửa",
+        "logging có mức, định dạng và nơi ghi; print thì không",
+        "Chạy uvicorn từ mã để đặt breakpoint trong IDE",
+        "cProfile và timeit đo trước khi tối ưu"
+      ],
+      "primary_source": {
+        "title": "Reading 13: (Avoiding) Debugging",
+        "provider": "MIT 6.102 Software Construction (Spring 2025), bài đọc công khai, giấy phép CC BY-SA 4.0",
+        "url": "https://web.mit.edu/6.102/www/sp25/classes/13-debugging/",
+        "part": "Toàn bộ bài đọc: từ First defense: make bugs impossible đến Fix the bug.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang công khai, không cần tài khoản. Video Missing Semester về debugging và profiling ở phần đọc mở rộng là bài giảng MIT, có nhúng YouTube."
+      },
+      "further_reading": [
+        {
+          "title": "Missing Semester: Debugging and Profiling",
+          "url": "https://missing.csail.mit.edu/2020/debugging-profiling/",
+          "part": "Video bài giảng và các mục Printf debugging and Logging, Debuggers, Profilers; mục Exercises cuối trang",
+          "why": "Bài giảng MIT CSAIL có video YouTube (mã l812pUnKxME ghi trên trang) về logging, pdb, cProfile và các công cụ đo.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI Tutorial: Debugging",
+          "url": "https://fastapi.tiangolo.com/tutorial/debugging/",
+          "part": "Mục Call uvicorn và Run your code with your debugger",
+          "why": "Cách chạy app bằng uvicorn.run trong khối main để đặt breakpoint trong VS Code hoặc PyCharm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Reading 13: (Avoiding) Debugging",
+          "url": "https://web.mit.edu/6.102/www/sp25/classes/13-debugging/",
+          "part": "Các ô reading exercises trong bài"
+        },
+        {
+          "title": "Missing Semester: Debugging and Profiling",
+          "url": "https://missing.csail.mit.edu/2020/debugging-profiling/",
+          "part": "Mục Exercises: phần Debugging và Profiling; nguồn không công bố lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B18-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Người dùng báo: API đôi khi trả 500 khi lọc bài nộp theo ngày. (a) Theo bài đọc, bước đầu tiên là gì và vì sao không sửa ngay? (b) Nêu ba giả thuyết có thể và cách kiểm từng giả thuyết bằng một ca thử hay một dòng log. (c) Sau khi sửa, cần làm gì để lỗi không quay lại? (d) Vì sao bài đọc xếp assert và kiểu tĩnh vào hàng phòng thủ thứ nhất?",
+          "hint": "Tái hiện trước, giả thuyết, thí nghiệm, kết luận. Phòng thủ thứ nhất là làm cho lỗi không thể viết ra được.",
+          "solution": "(a) Tái hiện lỗi bằng một ca nhỏ nhất, vì chưa tái hiện được thì không biết sửa có trúng không. (b) Ví dụ: ngày gửi sai định dạng không được kiểm (test gửi 31/02); múi giờ None so với có múi giờ (log kiểu của hai giá trị trước phép so sánh); bản ghi có ngày None (test thêm bản ghi thiếu ngày). (c) Thêm regression test cho đúng ca đã tái hiện. (d) Vì chúng chặn lỗi ngay lúc viết hoặc lúc chạy sớm, trước khi lan ra xa nơi gây ra.",
+          "solution_file": "",
+          "rubric": "(a) đúng (2 điểm). Ba giả thuyết có cách kiểm (4 điểm). (c) regression test (2 điểm). (d) đúng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B18-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Endpoint GET /loc nhận tham số ngay (chuỗi) và lọc list bài nộp có trường ngay_nop (một số là None). Mã hiện tại so sánh chuỗi trực tiếp và gây lỗi khi gặp None. Hãy: (1) viết một ca thử tái hiện lỗi 500 trên bản cũ (giữ bản cũ trong hàm loc_cu để test chứng minh), (2) sửa bằng kiểu date và bỏ qua bản ghi None, (3) thay print bằng logging với logger tên theo module, ghi mức DEBUG số bản ghi bị bỏ qua, (4) kiểm rằng log có dòng đó bằng logging handler bắt vào bộ nhớ.",
+          "hint": "Dùng logging.getLogger(__name__) và một Handler tuỳ chỉnh có emit lưu record vào list. Bản cũ ném TypeError khi so None với chuỗi bằng >=? Thực ra so sánh == với None không ném; bản cũ nên dùng .startswith để tái hiện AttributeError.",
+          "solution": "Bước 1: dữ liệu có một ngay_nop None. Bước 2: loc_cu dùng b[\"ngay_nop\"].startswith(ngay) nên None gây AttributeError; test gọi hàm và bắt AttributeError (hoặc qua TestClient với raise_server_exceptions=False để thấy 500). Bước 3: endpoint mới parse date, bỏ qua None, logger.debug số bỏ qua. Bước 4: handler bộ nhớ, đặt mức DEBUG, kiểm có dòng chứa 'bỏ qua 1'.",
+          "solution_file": "content/solutions/K4-B18/e2.py",
+          "rubric": "Tái hiện lỗi bằng test (3 điểm). Sửa đúng với kiểu date (3 điểm). logging thay print với mức và tên logger (2 điểm). Kiểm log bằng handler (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B18-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Có hàm tim_trung(ds) trả về các phần tử xuất hiện từ hai lần, cài bằng hai vòng lặp lồng nhau. Dùng cProfile hoặc time.perf_counter đo thời gian với 20 000 phần tử, viết bản dùng Counter, đo lại, và in tỉ lệ tăng tốc. Test khẳng định hai bản cho cùng kết quả trên nhiều đầu vào (kể cả rỗng và toàn trùng) và bản mới nhanh hơn ít nhất 10 lần trên đầu vào lớn.",
+          "hint": "collections.Counter đếm một lượt. Đo bằng perf_counter quanh lời gọi; so sánh kết quả dưới dạng set hoặc sorted list.",
+          "solution": "Bước 1: bản chậm O(n²). Bước 2: bản Counter O(n). Bước 3: random với seed cố định tạo 20 000 số trong khoảng nhỏ để có trùng. Bước 4: đo, assert bằng nhau và tỉ lệ >= 10.",
+          "solution_file": "content/solutions/K4-B18/e3.py",
+          "rubric": "Hai bản cùng kết quả trên 4 đầu vào (3 điểm). Đo thời gian đúng cách (3 điểm). Tỉ lệ tăng tốc được kiểm (2 điểm). Có dùng cProfile hoặc nêu cách đọc kết quả của nó trong chú thích (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao phải tái hiện lỗi trước khi sửa?",
+        "logging hơn print ở điểm nào khi app chạy trên máy chủ?",
+        "Vì sao phải đo trước khi tối ưu?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B17"
+      ]
+    },
+    {
+      "id": "K4-B19",
+      "order": 19,
+      "title": "Streamlit: khái niệm cơ bản và ứng dụng đầu tiên",
+      "hours": 4,
+      "objective": "Dựng giao diện dữ liệu bằng Streamlit: luồng chạy lại từ đầu mỗi tương tác, widget, bố cục, caching, session state, và một ứng dụng nhiều trang.",
+      "key_points": [
+        "Streamlit chạy lại toàn bộ script sau mỗi tương tác",
+        "Widget trả về giá trị hiện tại, không cần callback",
+        "st.cache_data cho dữ liệu, st.cache_resource cho kết nối",
+        "st.session_state giữ giá trị qua các lần chạy lại",
+        "st.navigation và st.Page cho ứng dụng nhiều trang"
+      ],
+      "primary_source": {
+        "title": "Basic concepts of Streamlit",
+        "provider": "Streamlit docs (tài liệu chính thức của Streamlit)",
+        "url": "https://docs.streamlit.io/get-started/fundamentals/main-concepts",
+        "part": "Toàn bộ trang Basic concepts (Development flow, Data flow, Display and style data, Widgets, Layout), rồi trang Advanced concepts (Caching, Session State, Connections) và hai tutorial Create an app, Create a multipage app (link ở phần đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ, không cần tài khoản. Cài bằng pip install streamlit, chạy bằng streamlit run ten_tep.py. MIT không có khoá công khai về Streamlit nên dùng tài liệu chính thức."
+      },
+      "further_reading": [
+        {
+          "title": "Streamlit docs: Create an app",
+          "url": "https://docs.streamlit.io/get-started/tutorials/create-an-app",
+          "part": "Toàn bộ tutorial, từ Fetch some data đến Use a button to toggle data",
+          "why": "Tutorial dựng app với dữ liệu Uber NYC, có caching, histogram, bản đồ và slider.",
+          "verified": true
+        },
+        {
+          "title": "Streamlit docs: Create a multipage app",
+          "url": "https://docs.streamlit.io/get-started/tutorials/create-a-multipage-app",
+          "part": "Mục Create multiple pages và Create the entrypoint file",
+          "why": "Trang dùng st.navigation với st.Page trong tệp đầu vào streamlit_app.py.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Streamlit docs: Create an app",
+          "url": "https://docs.streamlit.io/get-started/tutorials/create-an-app",
+          "part": "Làm lại toàn bộ tutorial rồi đổi bộ dữ liệu sang notebook của K3"
+        },
+        {
+          "title": "Streamlit docs: Advanced concepts",
+          "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts",
+          "part": "Làm lại ví dụ counter với session_state"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B19-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Trong Streamlit, biến dem = 0 khai báo ở đầu script rồi tăng khi bấm nút; vì sao dem không bao giờ vượt quá 1 và sửa thế nào? (b) Hàm đọc CSV 200 MB nên bọc bằng st.cache_data hay st.cache_resource, còn kết nối cơ sở dữ liệu thì sao? (c) Vì sao Streamlit hợp với demo hackathon hơn FastAPI kèm HTML tự viết, và khi nào vẫn cần FastAPI?",
+          "hint": "Mỗi tương tác chạy lại script từ đầu. cache_data cho giá trị có thể sao chép, cache_resource cho đối tượng dùng chung.",
+          "solution": "(a) Mỗi lần bấm nút script chạy lại từ đầu và dem được gán lại 0; dùng st.session_state để giữ giá trị giữa các lần chạy. (b) CSV: cache_data vì kết quả là dữ liệu sao chép được; kết nối: cache_resource vì là tài nguyên dùng chung không nên sao chép. (c) Streamlit dựng giao diện bằng vài dòng Python, hợp để trình bày nhanh; vẫn cần FastAPI khi có client khác gọi (app di động, trang web riêng), cần xác thực token hay cần API cho máy gọi.",
+          "solution_file": "",
+          "rubric": "(a) đúng cơ chế chạy lại và session_state (4 điểm). (b) đúng hai loại cache (3 điểm). (c) có hai vế (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K4-B19-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết app Streamlit bảng điểm: tạo DataFrame mẫu bằng hàm có st.cache_data, một selectbox chọn môn, một slider ngưỡng điểm, hiển thị số sinh viên đạt bằng st.metric và bảng lọc bằng st.dataframe, một nút Thêm lượt xem tăng bộ đếm trong session_state. Kiểm bằng streamlit.testing.v1.AppTest (chạy không cần trình duyệt): đổi slider thì metric đổi; bấm nút hai lần thì bộ đếm bằng 2.",
+          "hint": "AppTest.from_string(ma_nguon).run(); at.slider[0].set_value(x).run(); at.button[0].click().run(); at.metric[0].value; at.session_state[\"khoa\"].",
+          "solution": "Bước 1: viết mã app thành chuỗi APP. Bước 2: hàm tai_du_lieu có cache_data trả DataFrame 6 dòng. Bước 3: selectbox môn, slider ngưỡng, lọc, metric, dataframe, nút với session_state. Bước 4: AppTest: run, kiểm metric; set slider; click nút hai lần.",
+          "solution_file": "content/solutions/K4-B19/e2.py",
+          "rubric": "App có cache_data, widget, metric, dataframe (4 điểm). session_state giữ bộ đếm (2 điểm). Kiểm bằng AppTest hai hành vi (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B19-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết app nhiều trang bằng st.navigation và st.Page với hai trang là hai hàm Python: Tổng quan (hiện tổng số bài nộp từ session_state) và Nộp bài (form có text_input tiêu đề và number_input điểm, nút Nộp thêm vào list trong session_state; tiêu đề rỗng thì st.error). Kiểm bằng AppTest: trang Nộp bài chạy khi switch_page; nộp hợp lệ tăng list; tiêu đề rỗng hiện error.",
+          "hint": "AppTest.from_string với mã gọi st.navigation([...]).run(). Chuyển trang trong AppTest bằng at.switch_page(đường dẫn) hoặc bằng cách khởi tạo trang mặc định; nếu switch_page không nhận hàm, viết mỗi trang ra tệp tạm và dùng AppTest.from_file.",
+          "solution": "Bước 1: ghi hai tệp trang và một tệp đầu vào vào thư mục tạm. Bước 2: tệp đầu vào tạo st.navigation với default là trang Nộp bài để AppTest chạy thẳng trang đó. Bước 3: trong trang Nộp bài, form với text_input, number_input, nút; kiểm rỗng. Bước 4: AppTest.from_file(tệp đầu vào): nộp hợp lệ, kiểm session_state; nộp rỗng, kiểm at.error.",
+          "solution_file": "content/solutions/K4-B19/e3.py",
+          "rubric": "Cấu trúc st.navigation với st.Page (3 điểm). Form với kiểm rỗng (3 điểm). AppTest kiểm hai hành vi qua session_state (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Điều gì xảy ra với biến thường khi người dùng bấm một nút?",
+        "Khi nào dùng cache_data, khi nào cache_resource?",
+        "st.Page nhận gì làm nội dung trang?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B18"
+      ]
+    },
+    {
+      "id": "K4-B20",
+      "order": 20,
+      "title": "Triển khai lên Streamlit Community Cloud và sản phẩm K4",
+      "hours": 5,
+      "objective": "Đưa app Streamlit lên Streamlit Community Cloud từ repo GitHub với requirements.txt và secrets, kiểm tra app chạy từ link công khai, hoàn thành sản phẩm K4.",
+      "key_points": [
+        "Community Cloud miễn phí, triển khai từ repo GitHub",
+        "requirements.txt liệt kê đúng thư viện app dùng",
+        "Secrets đặt trong giao diện, không commit secrets.toml",
+        "Đường dẫn tệp tính từ gốc repo khi chạy trên cloud",
+        "Kiểm app từ link công khai trên máy khác và điện thoại"
+      ],
+      "primary_source": {
+        "title": "Prep and deploy your app on Community Cloud",
+        "provider": "Streamlit docs (tài liệu chính thức của Streamlit)",
+        "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app",
+        "part": "Toàn bộ trang và bốn trang con: File organization, App dependencies, Secrets management, Deploy!. Đọc trước trang Streamlit Community Cloud (link ở phần đọc mở rộng) để biết giới hạn.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026 (bản lưu cùng ngày): trang đọc được toàn bộ. Dịch vụ miễn phí theo trang nguồn; cần tài khoản Streamlit Community Cloud miễn phí và repo GitHub (K2 đã có). Phần triển khai FastAPI riêng không bắt buộc trong K4; nếu cần API công khai xem R6 về container."
+      },
+      "further_reading": [
+        {
+          "title": "Streamlit docs: Streamlit Community Cloud",
+          "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud",
+          "part": "Mục Get started và Status and limitations",
+          "why": "Trang tổng quan ghi dịch vụ miễn phí và kết nối với repo GitHub công khai hoặc riêng tư; mục giới hạn cho biết tài nguyên được cấp.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI: Deployments Concepts",
+          "url": "https://fastapi.tiangolo.com/deployment/concepts/",
+          "part": "Mục Security - HTTPS, Restarts, Replication",
+          "why": "Những khái niệm cần biết nếu sau này triển khai API riêng thay vì chỉ Streamlit.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Streamlit docs: Prep and deploy your app on Community Cloud",
+          "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app",
+          "part": "Làm theo bốn trang con để đưa app của bài 19 lên; nguồn không có bài tập, kết quả là link công khai"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K4-B20-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Trước khi bấm Deploy, kiểm danh sách sau và giải thích từng mục: (a) tệp đầu vào ở đâu và Community Cloud chạy lệnh gì; (b) vì sao thiếu requirements.txt thì app lỗi ImportError dù máy mình chạy được; (c) khoá API đặt ở đâu và vì sao không được commit .streamlit/secrets.toml; (d) đọc tệp dữ liệu bằng đường dẫn tương đối thì tính từ đâu; (e) app vào trạng thái ngủ khi nào theo mục Status and limitations.",
+          "hint": "Mỗi mục tương ứng một trang con của nguồn. Với (e), đọc đúng con số trên trang nguồn ngày bạn đọc; nếu không thấy thì ghi không tìm thấy.",
+          "solution": "(a) Tệp đầu vào do bạn chọn khi tạo app, Community Cloud chạy streamlit run tệp đó từ gốc repo. (b) Môi trường cloud là máy mới, chỉ cài thư viện liệt kê trong requirements.txt (hoặc tệp phụ thuộc khác); máy mình có sẵn nên không lỗi. (c) Trong mục Secrets của giao diện quản lý app, đọc bằng st.secrets; secrets.toml commit lên repo là lộ khoá cho mọi người thấy repo. (d) Từ gốc repo, theo trang File organization. (e) Trang nguồn mô tả app công khai không có người dùng trong một khoảng thời gian sẽ được đưa vào trạng thái ngủ và khởi động lại khi có người mở; con số cụ thể lấy từ trang vào ngày đọc.",
+          "solution_file": "",
+          "rubric": "Mỗi mục 2 điểm; (c) phải nêu rủi ro lộ khoá; (e) chấp nhận ghi không tìm thấy nếu trang không nêu số.",
+          "tested": false
+        },
+        {
+          "id": "K4-B20-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết script kiem_tra_repo(thu_muc) kiểm tra một repo trước khi triển khai: có streamlit_app.py ở gốc; có requirements.txt chứa dòng streamlit; không có .streamlit/secrets.toml được theo dõi (kiểm bằng sự tồn tại tệp và .gitignore có dòng loại trừ nó); mọi tệp .py không chứa chuỗi giống khoá (sk-, AIza, ghp_); mọi đường dẫn mở tệp trong mã dùng đường dẫn tương đối không bắt đầu bằng / hay C:. Trả về list lỗi; test với một repo tạm tốt và một repo tạm có ba lỗi.",
+          "hint": "Tạo repo tạm bằng tempfile và ghi tệp. Tìm chuỗi khoá bằng re.search. Tìm đường dẫn tuyệt đối trong lời gọi open( hoặc read_csv( bằng regex đơn giản.",
+          "solution": "Bước 1: hàm nhận Path, gom lỗi vào list. Bước 2: năm kiểm tra theo đề. Bước 3: repo tốt: streamlit_app.py đọc data/diem.csv, requirements có streamlit và pandas, .gitignore có secrets.toml. Bước 4: repo xấu: thiếu requirements, có secrets.toml không bị ignore, mã có 'AIza...' và open('/home/an/du_lieu.csv'). Bước 5: assert số lỗi.",
+          "solution_file": "content/solutions/K4-B20/e2.py",
+          "rubric": "Năm kiểm tra đủ (5 điểm). Repo tốt không lỗi (2 điểm). Repo xấu bắt đúng ba lỗi trở lên (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K4-B20-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Sản phẩm K4: hoàn thiện web app có link công khai. Viết bản kế hoạch một trang gồm: (1) app làm gì trong một câu và người dùng là ai; (2) sơ đồ các trang Streamlit và dữ liệu mỗi trang dùng; (3) nếu có API FastAPI riêng thì liệt kê endpoint với phương thức, mã trạng thái, và lý do cần API thay vì chỉ Streamlit; (4) danh sách kiểm trước khi deploy lấy từ bài tập 2; (5) ba ca thử thủ công bạn sẽ làm trên điện thoại sau khi có link; (6) link công khai và commit tương ứng trên repo.",
+          "hint": "Nếu app không cần máy khác gọi thì không cần FastAPI riêng; ghi rõ lý do bỏ qua cũng được điểm. Ca thử trên điện thoại chú ý bảng rộng và slider.",
+          "solution": "Mẫu: (1) App xem bảng điểm và nộp bài của đội, cho thành viên và mentor. (2) Tổng quan (DataFrame điểm từ CSV trong repo), Nộp bài (session_state), Bảng xếp hạng (tính từ bài nộp). (3) Không có API riêng vì chỉ có một giao diện; sẽ thêm ở K5 khi cần phục vụ mô hình. (4) Danh sách năm mục. (5) Mở trang trên điện thoại ở mạng di động; kéo slider; nộp bài với tiêu đề rỗng. (6) Link dạng https://<tên>.streamlit.app và mã commit.",
+          "solution_file": "",
+          "rubric": "Đủ sáu mục (3 điểm). Sơ đồ trang và dữ liệu rõ (2 điểm). Quyết định có hay không API được giải thích (2 điểm). Link công khai mở được (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Community Cloud lấy mã từ đâu và cài thư viện theo tệp nào?",
+        "Vì sao khoá API không được nằm trong repo?",
+        "Sau khi deploy, cần kiểm những gì trên một máy khác?"
+      ],
+      "prerequisite_lessons": [
+        "K4-B19"
+      ]
+    }
+  ]
+}

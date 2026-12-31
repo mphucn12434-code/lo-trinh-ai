@@ -443,6 +443,9 @@
       ],
       "final_project": "Web app có link công khai",
       "sources": [
+        "MIT 6.102 Software Construction Spring 2025 (Reading 2, 4, 13)",
+        "MIT Missing Semester: Debugging and Profiling",
+        "MDN HTTP",
         "FastAPI Tutorial",
         "Streamlit docs"
       ],
@@ -458,131 +461,131 @@
         "LotusHacks",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Gom các trang của FastAPI Tutorial - User Guide theo thứ tự trên trang mục lục; phần Streamlit theo mục Get started và Deploy.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K4-B01",
-          "title": "FastAPI: First Steps",
+          "title": "Đặc tả hàm và đặc tả API: tiền điều kiện, hậu điều kiện",
           "hours": 3,
           "order": 1
         },
         {
           "id": "K4-B02",
-          "title": "Path Parameters và Query Parameters",
-          "hours": 3.5,
+          "title": "HTTP: phương thức, mã trạng thái, thông điệp",
+          "hours": 3,
           "order": 2
         },
         {
           "id": "K4-B03",
-          "title": "Request Body",
-          "hours": 3.5,
+          "title": "FastAPI: First Steps",
+          "hours": 3,
           "order": 3
         },
         {
           "id": "K4-B04",
-          "title": "Validation cho query parameter và path parameter",
-          "hours": 4,
+          "title": "Path Parameters và Query Parameters",
+          "hours": 3.5,
           "order": 4
         },
         {
           "id": "K4-B05",
-          "title": "Body: Multiple Parameters, Fields, Nested Models",
+          "title": "Request Body với Pydantic",
           "hours": 3.5,
           "order": 5
         },
         {
           "id": "K4-B06",
-          "title": "Example data, Extra Data Types, Cookie và Header Parameters",
-          "hours": 3,
+          "title": "Kiểm tra dữ liệu với Annotated: Query và Path",
+          "hours": 3.5,
           "order": 6
         },
         {
           "id": "K4-B07",
-          "title": "Response Model, Extra Models, Response Status Code",
-          "hours": 4,
+          "title": "Body: nhiều tham số, Field và mô hình lồng nhau",
+          "hours": 3.5,
           "order": 7
         },
         {
           "id": "K4-B08",
-          "title": "Form Data và Request Files",
+          "title": "Dữ liệu ví dụ, kiểu dữ liệu thêm, Cookie và Header",
           "hours": 3,
           "order": 8
         },
         {
           "id": "K4-B09",
-          "title": "Handling Errors, Path Operation Configuration, JSON Compatible Encoder, Body - Updates",
-          "hours": 3.5,
+          "title": "Response Model, nhiều mô hình và mã trạng thái trả về",
+          "hours": 4,
           "order": 9
         },
         {
           "id": "K4-B10",
-          "title": "Dependencies",
-          "hours": 4.5,
+          "title": "Form Data và Request Files",
+          "hours": 3,
           "order": 10
         },
         {
           "id": "K4-B11",
-          "title": "Security: OAuth2 với Password, Bearer và JWT",
-          "hours": 4.5,
+          "title": "Xử lý lỗi, cấu hình path operation, jsonable_encoder và cập nhật từng phần",
+          "hours": 3.5,
           "order": 11
         },
         {
           "id": "K4-B12",
-          "title": "Middleware và CORS",
-          "hours": 2.5,
+          "title": "Dependencies: tiêm phụ thuộc",
+          "hours": 4,
           "order": 12
         },
         {
           "id": "K4-B13",
-          "title": "SQL (Relational) Databases",
+          "title": "Security: OAuth2 với Password, Bearer và JWT",
           "hours": 4.5,
           "order": 13
         },
         {
           "id": "K4-B14",
-          "title": "Bigger Applications - Multiple Files",
-          "hours": 3.5,
+          "title": "Middleware và CORS",
+          "hours": 2.5,
           "order": 14
         },
         {
           "id": "K4-B15",
-          "title": "Background Tasks, Metadata and Docs URLs, Static Files",
-          "hours": 3,
+          "title": "Cơ sở dữ liệu SQL với SQLModel",
+          "hours": 4.5,
           "order": 15
         },
         {
           "id": "K4-B16",
-          "title": "Testing và Debugging",
+          "title": "Ứng dụng nhiều file, Background Tasks, Static Files và Metadata",
           "hours": 3.5,
           "order": 16
         },
         {
           "id": "K4-B17",
-          "title": "Streamlit: Installation và Fundamentals",
-          "hours": 3.5,
+          "title": "Kiểm thử: chọn ca thử có hệ thống và TestClient",
+          "hours": 4,
           "order": 17
         },
         {
           "id": "K4-B18",
-          "title": "Streamlit: First steps",
-          "hours": 4,
+          "title": "Gỡ lỗi và đo hiệu năng",
+          "hours": 3.5,
           "order": 18
         },
         {
           "id": "K4-B19",
-          "title": "Streamlit: triển khai lên Streamlit Community Cloud",
-          "hours": 3,
+          "title": "Streamlit: khái niệm cơ bản và ứng dụng đầu tiên",
+          "hours": 4,
           "order": 19
         },
         {
           "id": "K4-B20",
-          "title": "Sản phẩm K4: web app có link công khai",
+          "title": "Triển khai lên Streamlit Community Cloud và sản phẩm K4",
           "hours": 5,
           "order": 20
         }
       ],
-      "lesson_hours": 72.5
+      "lesson_hours": 72.0
     },
     {
       "id": "K5",

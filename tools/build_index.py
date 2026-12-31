@@ -54,8 +54,8 @@ PLAN = [
     L("Sản phẩm K3: notebook phân tích một bộ dữ liệu mở của NASA", 5)]},
  {"id": "K4", "type": "core", "title": "Dựng ứng dụng và triển khai", "months": "07–08/2027", "hours": 70,
   "prerequisites": ["K3"], "final_project": "Web app có link công khai",
-  "sources": ["FastAPI Tutorial", "Streamlit docs"],
-  "outline_note": "Gom các trang của FastAPI Tutorial - User Guide theo thứ tự trên trang mục lục; phần Streamlit theo mục Get started và Deploy.",
+  "sources": ["MIT 6.102 Software Construction Spring 2025 (Reading 2, 4, 13)", "MIT Missing Semester: Debugging and Profiling", "MDN HTTP", "FastAPI Tutorial", "Streamlit docs"],
+  "outline_note": "Xét nguồn MIT trước: 6.102 có bài đọc công khai về đặc tả, kiểm thử, gỡ lỗi (CC BY-SA) dùng làm bài 1, 17, 18; 6.1040 Software Design có lịch công khai nhưng các PDF bài giảng không mở được ngày 31/12/2026 nên không dùng; MIT không có khoá công khai về FastAPI hay Streamlit nên phần đó dùng tài liệu chính thức. Các trang FastAPI Tutorial - User Guide theo thứ tự mục lục; Streamlit theo Get started và Deploy.",
   "lessons": [
     L("FastAPI: First Steps", 3), L("Path Parameters và Query Parameters", 3.5), L("Request Body", 3.5),
     L("Validation cho query parameter và path parameter", 4),
