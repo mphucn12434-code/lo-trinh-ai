@@ -1,0 +1,404 @@
+{
+  "id": "R4",
+  "type": "branch",
+  "title": "Công cụ AI và viết prompt",
+  "order": 12,
+  "months": "sau K1",
+  "hours": 10,
+  "prerequisites": [
+    "K1"
+  ],
+  "for_contests": [
+    "GDGoC Hackathon Vietnam",
+    "Vietnamese Student HackAIthon, bảng A"
+  ],
+  "goal": "Hiểu LLM ở mức đủ để dùng đúng (dự đoán token, fine-tuning so với prompt, giới hạn bịa), gọi được Gemini API hạng miễn phí an toàn, viết prompt có hệ thống theo chiến lược của tài liệu Google, và duy trì bộ prompt bằng ca thử tự động thay vì cảm tính.",
+  "final_project": "Bộ prompt có phiên bản cho một tác vụ học tập của chính bạn, kèm 15 ca thử (thường, bẫy, định dạng) chấm tự động bằng mã, bộ chạy ghi nhật ký JSON Lines không lộ khoá, bảng so sánh ít nhất hai phiên bản, và README ghi dữ liệu không được gửi lên API.",
+  "project_rubric": [
+    "Đặc tả tác vụ (2 điểm): đầu vào, đầu ra, điều cấm, định dạng rõ; tác vụ là của chính bạn.",
+    "Bộ ca thử (3 điểm): 15 ca đủ ba nhóm; tiêu chí kiểm được bằng mã; phân biệt được phiên bản prompt tốt và xấu.",
+    "Bộ chạy (2 điểm): mẫu tách khỏi dữ liệu; client chung thật hoặc giả; nhật ký không có khoá.",
+    "Vòng sửa (2 điểm): từ hai phiên bản với kết quả đo; mỗi vòng đổi một điều và ghi lại.",
+    "An toàn và README (1 điểm): khoá trong biến môi trường; nêu dữ liệu không gửi và điều kiện hạng Free."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 3 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; làm quiz của module ML Crash Course.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó Bộ ca thử phải từ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Ở mức cơ bản, mô hình ngôn ngữ làm gì?",
+      "choices": [
+        "Dự đoán token tiếp theo theo xác suất",
+        "Tra cứu câu trả lời trong cơ sở dữ liệu",
+        "Chạy mã để tính kết quả",
+        "Ghi nhớ nguyên văn mọi tài liệu"
+      ],
+      "answer": "Dự đoán token tiếp theo theo xác suất",
+      "explanation": "Vì vậy câu trả lời 'hợp lý' chưa chắc 'đúng'."
+    },
+    {
+      "question": "Cách nào KHÔNG thay đổi tham số của mô hình?",
+      "choices": [
+        "Prompt engineering",
+        "Fine-tuning",
+        "Distillation",
+        "Huấn luyện lại từ đầu"
+      ],
+      "answer": "Prompt engineering",
+      "explanation": "Fine-tuning cập nhật tham số; distillation tạo mô hình nhỏ mới."
+    },
+    {
+      "question": "Few-shot prompt là gì?",
+      "choices": [
+        "Prompt có vài cặp ví dụ đầu vào và đầu ra trước câu hỏi thật",
+        "Prompt rất ngắn",
+        "Prompt chạy nhiều lần",
+        "Prompt không có chỉ dẫn"
+      ],
+      "answer": "Prompt có vài cặp ví dụ đầu vào và đầu ra trước câu hỏi thật",
+      "explanation": "Ví dụ phải nhất quán định dạng để mô hình bắt chước đúng."
+    },
+    {
+      "question": "Distillation theo ML Crash Course là gì?",
+      "choices": [
+        "Mô hình lớn gán nhãn dữ liệu để huấn luyện mô hình nhỏ rẻ hơn",
+        "Nén tệp mô hình bằng zip",
+        "Xoá bớt dữ liệu huấn luyện",
+        "Tăng nhiệt độ khi sinh"
+      ],
+      "answer": "Mô hình lớn gán nhãn dữ liệu để huấn luyện mô hình nhỏ rẻ hơn",
+      "explanation": "Mô hình trò thường kém chính xác hơn thầy một chút."
+    },
+    {
+      "question": "Khoá Gemini API nên để ở đâu?",
+      "choices": [
+        "Biến môi trường hoặc secret manager, không trong mã và nhật ký",
+        "Trong tệp prompt",
+        "Trong README",
+        "Trong tên tệp"
+      ],
+      "answer": "Biến môi trường hoặc secret manager, không trong mã và nhật ký",
+      "explanation": "Nhật ký chạy prompt cũng không được chứa khoá."
+    },
+    {
+      "question": "Hạng Free của Gemini API có điều kiện gì đáng chú ý?",
+      "choices": [
+        "Có hạn mức và nội dung có thể được dùng để cải thiện sản phẩm của Google",
+        "Không giới hạn gì",
+        "Chỉ dùng được một lần",
+        "Bắt buộc trả phí sau 7 ngày"
+      ],
+      "answer": "Có hạn mức và nội dung có thể được dùng để cải thiện sản phẩm của Google",
+      "explanation": "Vì vậy không gửi dữ liệu cá nhân hoặc bài làm của người khác."
+    },
+    {
+      "question": "Theo tài liệu Prompt design strategies, prompt rõ và cụ thể gồm gì?",
+      "choices": [
+        "Đầu vào, ràng buộc, định dạng đầu ra",
+        "Chỉ một câu hỏi ngắn",
+        "Càng nhiều từ khoá càng tốt",
+        "Chỉ tên mô hình"
+      ],
+      "answer": "Đầu vào, ràng buộc, định dạng đầu ra",
+      "explanation": "Cộng thêm ngữ cảnh và ví dụ khi cần."
+    },
+    {
+      "question": "Nhiệt độ thấp phù hợp với việc nào?",
+      "choices": [
+        "Chấm đúng sai hoặc trích xuất cần ổn định",
+        "Gợi ý đề tài sáng tạo",
+        "Viết truyện",
+        "Đặt tên thương hiệu"
+      ],
+      "answer": "Chấm đúng sai hoặc trích xuất cần ổn định",
+      "explanation": "Nhiệt độ cao tăng đa dạng, giảm ổn định."
+    },
+    {
+      "question": "Vì sao tách prompt thành nhiều bước?",
+      "choices": [
+        "Kiểm được từng đầu ra và thử lại đúng chỗ sai",
+        "Để tốn nhiều token hơn",
+        "Vì mô hình không đọc được prompt dài",
+        "Để không cần ca thử"
+      ],
+      "answer": "Kiểm được từng đầu ra và thử lại đúng chỗ sai",
+      "explanation": "Mục Break down prompts into components."
+    },
+    {
+      "question": "Bộ ca thử prompt nên có nhóm ca nào ngoài ca thường?",
+      "choices": [
+        "Ca bẫy (sai tiền đề, ngoài phạm vi) và ca định dạng",
+        "Chỉ ca dễ",
+        "Ca trùng nhau",
+        "Không cần ca nào"
+      ],
+      "answer": "Ca bẫy (sai tiền đề, ngoài phạm vi) và ca định dạng",
+      "explanation": "Ca bẫy phát hiện prompt không biết từ chối hoặc bịa."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R4-B01",
+      "order": 1,
+      "title": "ML Crash Course: Intro to Large Language Models",
+      "hours": 3.5,
+      "objective": "Hiểu mô hình ngôn ngữ dự đoán token tiếp theo, vì sao transformer và quy mô làm LLM mạnh, và ba cách điều chỉnh: fine-tuning, distillation, prompt engineering (zero-shot, one-shot, few-shot); nhận ra giới hạn (bịa, lỗi thời, thiên lệch) để dùng công cụ AI cho học tập một cách có kiểm chứng.",
+      "key_points": [
+        "Mô hình ngôn ngữ dự đoán token kế tiếp theo xác suất",
+        "LLM: transformer và tham số lớn cho ngữ cảnh dài",
+        "Fine-tuning đổi tham số; prompt engineering thì không",
+        "Distillation: thầy lớn dạy trò nhỏ rẻ hơn",
+        "Giới hạn: bịa, kiến thức cũ, thiên lệch; phải kiểm chứng"
+      ],
+      "primary_source": {
+        "title": "ML Crash Course: Intro to Large Language Models",
+        "provider": "Google for Developers, Machine Learning Crash Course, module Intro to Large Language Models (45 phút), miễn phí không cần tài khoản",
+        "url": "https://developers.google.com/machine-learning/crash-course/llm",
+        "part": "Bốn trang: What is a language model?; What's a Large Language Model?; Fine-tuning, distillation, and prompt engineering; Test your knowledge.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: module mở được không cần tài khoản; có câu hỏi kiểm tra hiểu bài ở từng trang và bài quiz cuối. MIT không có khoá công khai riêng về viết prompt, nên nhánh này dùng Google; nền transformer theo MIT 6.390 Chapter 9 học ở K7 bài 1."
+      },
+      "further_reading": [
+        {
+          "title": "ML Crash Course: Fine-tuning, distillation, and prompt engineering",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+          "part": "Toàn bộ trang",
+          "why": "Trang phân biệt ba cách điều chỉnh, là nền cho bài 3.",
+          "verified": true
+        },
+        {
+          "title": "MIT 6.390 notes, Chapter 9: Transformers",
+          "url": "https://introml.mit.edu/notes/transformers.html",
+          "part": "Toàn bộ chương",
+          "why": "Nguồn MIT về kiến trúc bên dưới LLM; đọc nếu muốn hiểu sâu hơn trang của Google.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "ML Crash Course: Test your knowledge",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/test-your-knowledge",
+          "part": "Bài quiz cuối module, chấm trên trang"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R4-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sau khi đọc module: (a) giải thích bằng lời của bạn vì sao một mô hình chỉ 'đoán token tiếp theo' lại trả lời được câu hỏi; điều đó nói gì về việc nó có thể bịa? (b) Phân biệt fine-tuning, distillation, prompt engineering theo hai tiêu chí: có đổi tham số không, ai làm được (người dùng hay người có mô hình). (c) Zero-shot, one-shot, few-shot khác nhau thế nào; cho một ví dụ few-shot cho bài toán phân loại câu hỏi môn học (Giải tích, Vật lý, Lập trình).",
+          "hint": "Few-shot: đưa 2 đến 5 cặp ví dụ đầu vào và đầu ra đúng định dạng mong muốn trước câu hỏi thật.",
+          "solution": "(a) Học phân bố văn bản khổng lồ nên câu trả lời hợp lý thường có xác suất cao; nhưng 'hợp lý' không phải 'đúng', nên bịa là hệ quả tự nhiên khi thiếu dữ liệu. (b) Fine-tuning: đổi tham số, cần mô hình và dữ liệu; distillation: tạo mô hình nhỏ mới, cần mô hình lớn; prompt: không đổi tham số, người dùng làm được. (c) Số ví dụ trong prompt; ví dụ few-shot ba cặp.",
+          "solution_file": "",
+          "rubric": "(a) đúng cơ chế và hệ quả (4 điểm). (b) hai tiêu chí cho ba cách (3 điểm). (c) ví dụ few-shot đúng định dạng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R4-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Minh hoạ 'mô hình ngôn ngữ dự đoán token tiếp theo' bằng mô hình n-gram nhỏ: huấn luyện bigram và trigram trên một đoạn văn tiếng Việt khoảng 300 từ tự viết (về quy tắc học của bạn); sinh 20 từ với lấy mẫu theo xác suất và nhiệt độ; đo perplexity trên một câu trong tập và một câu ngoài tập; cho thấy trigram 'thuộc lòng' hơn bigram (perplexity trong tập thấp hơn) nhưng gặp nhiều ngữ cảnh chưa thấy hơn với câu lạ (đo tỉ lệ ngữ cảnh chưa gặp), và cả hai đều rất kém với câu ngoài tập. Giải thích vì sao LLM cần transformer và dữ liệu lớn.",
+          "hint": "Làm trơn add-k với k nhỏ để perplexity hữu hạn với n-gram chưa gặp (Laplace k=1 làm mờ hết tín hiệu khi dữ liệu chỉ 300 từ). Nhiệt độ: chia log xác suất cho T trước softmax.",
+          "solution": "Bước 1: tách từ và đếm n-gram. Bước 2: sinh có nhiệt độ. Bước 3: perplexity hai câu. Bước 4: assert và giải thích.",
+          "solution_file": "content/solutions/R4-B01/e2.py",
+          "rubric": "Đếm n-gram và làm trơn (3 điểm). Sinh với nhiệt độ (3 điểm). Perplexity và so sánh (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R4-B01-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Lập 'quy tắc dùng AI khi học' của bạn một trang dựa trên giới hạn mà module nêu: khi nào được hỏi AI (gợi ý, kiểm lỗi, giải thích khái niệm), khi nào không (bài nộp lấy điểm, kết quả chưa kiểm), cách kiểm chứng (giáo trình, chạy mã, tính tay), cách ghi nguồn khi dùng, và một ví dụ bạn từng bị AI trả lời sai (hoặc thử tạo một câu hỏi bẫy và ghi lại câu trả lời).",
+          "hint": "Ví dụ bẫy: hỏi về một định lý không tồn tại với tên nghe hợp lý.",
+          "solution": "Năm mục; ví dụ sai có nguyên văn câu hỏi và câu trả lời, và cách bạn phát hiện.",
+          "solution_file": "",
+          "rubric": "Quy tắc rõ và áp dụng được (5 điểm). Cách kiểm chứng cụ thể (3 điểm). Ví dụ sai có phân tích (2 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Mô hình ngôn ngữ làm gì ở mức cơ bản?",
+        "Prompt engineering khác fine-tuning ở đâu?",
+        "Vì sao LLM bịa và bạn kiểm chứng thế nào?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R4-B02",
+      "order": 2,
+      "title": "Gemini API quickstart và chiến lược thiết kế prompt",
+      "hours": 3,
+      "objective": "Dùng Gemini API ở hạng miễn phí để chạy prompt có hệ thống: khoá trong biến môi trường, gọi SDK, cấu hình nhiệt độ và system instruction; áp dụng các chiến lược thiết kế prompt của tài liệu (chỉ dẫn rõ, ràng buộc, định dạng, few-shot, thêm ngữ cảnh, chia nhỏ) và biết hạn mức, điều kiện dữ liệu của hạng Free.",
+      "key_points": [
+        "Khoá API từ AI Studio, đặt trong biến môi trường",
+        "Hạng Free có hạn mức; dữ liệu có thể dùng cải thiện sản phẩm",
+        "Prompt tốt: chỉ dẫn rõ, ràng buộc, định dạng đầu ra",
+        "Few-shot nhất quán định dạng; thêm ngữ cảnh thay vì hỏi mơ hồ",
+        "Nhiệt độ thấp cho việc cần ổn định; lặp và đo khi sửa prompt"
+      ],
+      "primary_source": {
+        "title": "Gemini API quickstart",
+        "provider": "Google AI for Developers, tài liệu Gemini API",
+        "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+        "part": "Toàn bộ trang quickstart; sau đó đọc trang Prompt design strategies (đọc mở rộng) các mục Clear and specific instructions, Zero-shot vs few-shot prompts, Add context, Break down prompts into components, Experiment with model parameters, Prompt iteration strategies.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được; cần tài khoản Google và khoá API miễn phí; trang Pricing ghi hạng Free dùng nội dung để cải thiện sản phẩm của Google. Lời giải dùng máy chủ giả lập để chạy không cần khoá."
+      },
+      "further_reading": [
+        {
+          "title": "Gemini API: Prompt design strategies",
+          "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+          "part": "Các mục từ Clear and specific instructions đến Prompt iteration strategies",
+          "why": "Nguồn chính thứ hai của bài: chiến lược viết prompt có hệ thống.",
+          "verified": true
+        },
+        {
+          "title": "Gemini API: Pricing",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "part": "Mục Free tier",
+          "why": "Điều kiện dùng hạng miễn phí; đọc trước khi đưa dữ liệu cá nhân.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Gemini API quickstart",
+          "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+          "part": "Chạy ví dụ với khoá của bạn; thử đổi system instruction và nhiệt độ"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R4-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo trang Prompt design strategies, 'chỉ dẫn rõ và cụ thể' gồm những thành phần nào (đầu vào, ràng buộc, định dạng đầu ra)? Viết lại một prompt mơ hồ ('giải thích đạo hàm') thành prompt đủ thành phần cho mục đích ôn thi Giải tích 1. (b) Khi nào dùng few-shot thay zero-shot và vì sao ví dụ phải nhất quán định dạng? (c) Nhiệt độ ảnh hưởng gì; chọn giá trị cho ba việc: chấm đúng sai, gợi ý đề tài, dịch thuật ngữ. (d) Hạng Free của Gemini API có điều kiện gì về dữ liệu và hạn mức; hệ quả cho bài tập có thông tin cá nhân?",
+          "hint": "Prompt đủ thành phần: vai trò, đầu vào, điều cần làm, điều không làm, độ dài, định dạng, ví dụ.",
+          "solution": "(a) Prompt viết lại khoảng 80 từ với bảy thành phần. (b) Few-shot khi cần định dạng hoặc phong cách cụ thể mà mô tả lời khó; ví dụ không nhất quán làm mô hình bắt chước sai. (c) Nhiệt độ thấp (0 đến 0,2) cho chấm và dịch, cao hơn (0,7 đến 1) cho gợi ý. (d) Nội dung có thể được dùng để cải thiện sản phẩm, hạn mức theo phút và ngày; không đưa dữ liệu cá nhân, bài làm của người khác.",
+          "solution_file": "",
+          "rubric": "(a) prompt đủ thành phần (4 điểm). (b), (c) mỗi 2 điểm. (d) đúng điều kiện và hệ quả (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R4-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ chạy prompt có hệ thống chay_prompt(mau, bien, cau_hinh) tách prompt mẫu (có chỗ trống {bien}) khỏi dữ liệu; gọi client LLM qua giao diện chung (thật: Gemini SDK khi có khoá trong biến môi trường; giả: hàm theo luật khi không); lưu mỗi lần chạy thành bản ghi JSON Lines gồm mẫu, phiên bản mẫu, biến, cấu hình (nhiệt độ), đầu ra, thời gian; hàm so_sanh_phien_ban đọc nhật ký và in bảng đầu ra theo phiên bản mẫu cho cùng bộ biến. Kiểm với LLM giả: 2 phiên bản mẫu × 3 bộ biến tạo 6 bản ghi; bảng so sánh đủ 6 ô.",
+          "hint": "Không ghi khoá vào nhật ký. Giao diện chung: hàm goi(prompt, nhiet_do) trả về chuỗi.",
+          "solution": "Bước 1: mẫu và điền biến. Bước 2: client chung với nhánh thật và giả. Bước 3: nhật ký JSONL. Bước 4: so sánh và assert.",
+          "solution_file": "content/solutions/R4-B02/e2.py",
+          "rubric": "Tách mẫu khỏi dữ liệu (3 điểm). Client chung và nhật ký không lộ khoá (4 điểm). So sánh phiên bản (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R4-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Áp dụng 'Break down prompts into components' và 'Prompt iteration strategies': dựng chuỗi hai bước cho bài toán sinh câu hỏi ôn tập từ ghi chú: bước 1 trích danh sách khái niệm từ ghi chú (đầu ra JSON), bước 2 với mỗi khái niệm sinh một câu hỏi và đáp án ngắn; thêm kiểm định dạng đầu ra (JSON hợp lệ, số câu đúng bằng số khái niệm) và thử lại một lần khi sai; chạy với LLM giả có lúc trả JSON hỏng; đo tỉ lệ thành công sau thử lại.",
+          "hint": "Tách bước giúp kiểm từng đầu ra; thử lại kèm thông báo lỗi cụ thể vào prompt.",
+          "solution": "Bước 1: hai mẫu prompt. Bước 2: kiểm định dạng. Bước 3: LLM giả hỏng ngẫu nhiên. Bước 4: đo và assert tỉ lệ thành công tăng sau thử lại.",
+          "solution_file": "content/solutions/R4-B02/e3.py",
+          "rubric": "Chuỗi hai bước (3 điểm). Kiểm định dạng và thử lại (4 điểm). Đo tỉ lệ thành công (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Prompt rõ và cụ thể gồm những thành phần nào?",
+        "Vì sao tách prompt thành nhiều bước?",
+        "Hạng Free của Gemini API có điều kiện gì?"
+      ],
+      "prerequisite_lessons": [
+        "R4-B01"
+      ]
+    },
+    {
+      "id": "R4-B03",
+      "order": 3,
+      "title": "Sản phẩm R4: bộ prompt có ca thử cho một tác vụ học tập",
+      "hours": 3.5,
+      "objective": "Xây bộ prompt cho một tác vụ học tập của chính bạn (ví dụ chữa bài Giải tích theo kiểu gợi ý, tóm tắt ghi chú, sinh câu hỏi ôn) với bộ ca thử tự động, đo trước và sau mỗi lần sửa prompt, và tài liệu cách dùng an toàn.",
+      "key_points": [
+        "Một tác vụ, một mẫu prompt có phiên bản, một bộ ca thử",
+        "Ca thử: đầu vào, tiêu chí đạt kiểm được bằng mã",
+        "Đo trước và sau mỗi lần sửa; không sửa theo cảm tính",
+        "Ca bẫy: câu hỏi sai tiền đề, yêu cầu ngoài phạm vi",
+        "Ghi rõ dữ liệu nào không gửi lên API"
+      ],
+      "primary_source": {
+        "title": "Gemini API: Prompt design strategies",
+        "provider": "Google AI for Developers, tài liệu Gemini API",
+        "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+        "part": "Mục Prompt iteration strategies và Fallback responses; áp dụng vào vòng lặp sửa prompt với bộ ca thử.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được không cần tài khoản; chạy thật cần khoá API (hạng Free)."
+      },
+      "further_reading": [
+        {
+          "title": "K7 bài 14: bộ đánh giá agent",
+          "url": "https://huggingface.co/learn/agents-course/unit4/introduction",
+          "part": "Cách chấm tự động và chuẩn hoá đáp án",
+          "why": "Bộ ca thử của R4 dùng cùng cách chấm, nhưng đơn giản hơn vì chỉ gọi một prompt.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Gemini API quickstart và Prompt design strategies",
+          "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+          "part": "Chạy bộ ca thử với khoá của bạn khi có mạng"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R4-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Chọn tác vụ học tập và viết đặc tả: đầu vào (ví dụ đề bài và bài làm của bạn), đầu ra mong muốn (gợi ý từng nấc, không giải hẳn), điều cấm (không đưa đáp án cuối, không bịa định lý), định dạng; viết 15 ca thử gồm 10 ca thường, 3 ca bẫy (đề sai tiền đề, hỏi ngoài môn, yêu cầu giải hẳn) và 2 ca định dạng; với mỗi ca ghi tiêu chí đạt kiểm được bằng mã (chuỗi phải có, không được có, độ dài, JSON).",
+          "hint": "Tiêu chí 'không đưa đáp án cuối' kiểm bằng danh sách số hoặc biểu thức cấm xuất hiện.",
+          "solution": "Đặc tả bốn phần; bảng 15 ca × (đầu vào, tiêu chí, cách kiểm).",
+          "solution_file": "",
+          "rubric": "Đặc tả rõ điều cấm (3 điểm). 15 ca đủ ba nhóm (4 điểm). Tiêu chí kiểm được bằng mã (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R4-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ chạy ca thử cho prompt: đọc mẫu prompt (phiên bản) và danh sách ca thử từ JSON; gọi client chung (thật hoặc giả); chấm từng ca theo bốn loại tiêu chí (phải chứa, không được chứa, độ dài tối đa, JSON hợp lệ); in bảng và tỉ lệ đạt; so sánh hai phiên bản prompt trên cùng bộ ca. Dùng LLM giả: v1 đưa đáp án cuối và không từ chối ca ngoài phạm vi; v2 tuân thủ; kiểm: v2 đạt từ 13/15, v1 dưới 10/15.",
+          "hint": "LLM giả mô phỏng hành vi khác nhau theo system instruction trong prompt để thấy bộ ca phân biệt được phiên bản.",
+          "solution": "Bước 1: JSON ca thử. Bước 2: hàm chấm bốn loại. Bước 3: LLM giả hai hành vi. Bước 4: bảng và assert.",
+          "solution_file": "content/solutions/R4-B03/e2.py",
+          "rubric": "Bốn loại tiêu chí (4 điểm). So sánh hai phiên bản (3 điểm). Bộ ca phân biệt được (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R4-B03-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Chạy bộ ca thử với Gemini API thật (hạng Free) nếu có khoá: ghi tỉ lệ đạt của v1 và v2, ba ca thất bại và lý do, sửa prompt thêm một vòng (v3) và ghi kết quả; nếu không có khoá, mô tả cách bạn sẽ chạy và ước lượng số lượt gọi so với hạn mức. Viết README: tác vụ, cách dùng, dữ liệu không được gửi (bài làm của người khác, thông tin cá nhân), giới hạn, và cách đóng góp ca thử mới.",
+          "hint": "Mỗi vòng sửa chỉ đổi một điều trong prompt để biết điều gì có tác dụng.",
+          "solution": "Bảng ba phiên bản × tỉ lệ đạt; ba ca thất bại có lý do; README năm mục.",
+          "solution_file": "",
+          "rubric": "Kết quả thật hoặc kế hoạch chạy có số (4 điểm). Vòng sửa có kỷ luật (3 điểm). README đủ và nêu dữ liệu không gửi (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Bộ ca thử prompt cần những nhóm ca nào?",
+        "Vì sao chỉ đổi một điều mỗi vòng sửa prompt?",
+        "Dữ liệu nào không gửi lên API hạng miễn phí?"
+      ],
+      "prerequisite_lessons": [
+        "R4-B02"
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 | R1 | Dữ liệu Trái đất và khí hậu | 15 | xong: 5 bài, 15 giờ, 15 bài tập, 7/7 lời giải có file đã chạy đúng, quiz 10 câu |
 | R2 | Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất | 25 | xong: 7 bài, 25 giờ, 21 bài tập, 7/7 lời giải có file đã chạy đúng, quiz 10 câu |
 | R3 | Fintech và trải nghiệm khách hàng ngân hàng | 20 | xong: 8 bài, 20 giờ, 24 bài tập, 10/10 lời giải có file đã chạy đúng, quiz 10 câu |
-| R4 | Công cụ AI và viết prompt | 10 | chưa làm (dàn bài 3 bài trong index.json) |
+| R4 | Công cụ AI và viết prompt | 10 | xong: 3 bài, 10 giờ, 9 bài tập, 4/4 lời giải có file đã chạy đúng, quiz 10 câu |
 | R5 | An ninh mạng, tấn công và phòng thủ hệ thống AI | 40 | chưa làm (dàn bài 10 bài trong index.json) |
 | R6 | Đóng gói bằng container | 12 | chưa làm (dàn bài 5 bài trong index.json) |
 | R7 | Tối ưu độ chính xác và tốc độ suy luận | 20 | chưa làm (dàn bài 6 bài trong index.json) |
@@ -73,11 +73,12 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 - R1 (31/12/2026): xét MIT trước: MIT Climate Primer (climateprimer.mit.edu, 4 phần) và 2 Explainer của MIT Climate Portal làm nền khoa học; dữ liệu dùng NASA Earthdata (trang climate.mit.edu/climate-primer và bản www của bài Remote Sensing không mở được bằng công cụ đọc web, đã thay bằng địa chỉ mở được) và earthaccess (MIT license). Tải dữ liệu thật cần Earthdata Login; lời giải dùng NetCDF tự sinh (đã cài xarray, netCDF4, h5py, earthaccess).
 - R2 (31/12/2026): toàn bộ nguồn MIT 15.390 (12 video tutorial, Lecture Notes, Assignments); Lecture 8, 9, 10 lưu trên archive.org nên không nhúng được, chỉ dẫn link trang OCW. Lời giải là công cụ tính với số liệu minh hoạ.
 - R3 (31/12/2026): toàn bộ nguồn MIT 15.S08 (7 class có video nhúng; trang video gallery không mở được nên mã YouTube đọc từ từng trang class). Người dùng xác nhận giữ R3 theo BRIEF (23:25 ngày 31/12/2026) dù nó chỉ phục vụ ba cuộc thi ngân hàng. Bộ phân loại ý định đạt khoảng 0,8 với 80 câu mẫu; ghi rõ cần thêm dữ liệu thật.
+- R4 (31/12/2026): MIT không có khoá về viết prompt nên dùng Google ML Crash Course (module LLM) và tài liệu Gemini API (quickstart, Prompt design strategies, Pricing); lời giải dùng LLM giả lập, có nhánh gọi Gemini thật khi có khoá trong biến môi trường.
 - File `tools/authoring/K1/*.py` chỉ dùng để tạo K1 lần đầu. Từ nay `content/modules/K1.json` và `content/solutions/` là nguồn chính.
 
 ## Việc kế tiếp
 
-1. Giai đoạn 4, theo thứ tự: R4 đến R7 (K1 đến K8, R1 đến R3 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
+1. Giai đoạn 4, theo thứ tự: R5, R6, R7 (K1 đến K8, R1 đến R4 đã xong). Mỗi module: xét nguồn MIT trước, rồi tài liệu chính thức hoặc nguồn uy tín miễn phí; mỗi module một commit và push để GitHub Pages cập nhật. Module nào xong thì bảng Module ở trên ghi "xong".
 2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
 3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
 4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.

@@ -1321,16 +1321,17 @@
       ],
       "final_project": "Bộ prompt có ca thử cho một tác vụ học tập",
       "sources": [
-        "Phần LLM của Google ML Crash Course",
-        "Gemini API quickstart"
+        "Google ML Crash Course, module Intro to Large Language Models (4 trang, 45 phút)",
+        "Gemini API: quickstart, Prompt design strategies, Pricing",
+        "MIT 6.390 notes Chapter 9 (đọc mở rộng)"
       ],
       "order": 12,
       "for_contests": [
         "GDGoC Hackathon Vietnam",
         "Vietnamese Student HackAIthon, bảng A"
       ],
-      "status": "du_kien",
-      "outline_note": "Gemini API cần API key lấy qua AI Studio; trang quickstart không mô tả hạn mức miễn phí, cần kiểm tra lại khi soạn.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R4-B01",
@@ -1340,7 +1341,7 @@
         },
         {
           "id": "R4-B02",
-          "title": "Gemini API quickstart",
+          "title": "Gemini API quickstart và chiến lược thiết kế prompt",
           "hours": 3,
           "order": 2
         },

@@ -170,8 +170,8 @@ PLAN = [
  {"id": "R4", "type": "branch", "title": "Công cụ AI và viết prompt", "months": "sau K1", "hours": 10,
   "prerequisites": ["K1"], "final_project": "Bộ prompt có ca thử cho một tác vụ học tập",
   "for_contests": ["Mọi cuộc thi có dùng công cụ AI"],
-  "sources": ["Phần LLM của Google ML Crash Course", "Gemini API quickstart"],
-  "outline_note": "Gemini API cần API key lấy qua AI Studio; trang quickstart không mô tả hạn mức miễn phí, cần kiểm tra lại khi soạn.",
+  "sources": ["Google ML Crash Course, module Intro to Large Language Models (4 trang, 45 phút)", "Gemini API: quickstart, Prompt design strategies, Pricing", "MIT 6.390 notes Chapter 9 (đọc mở rộng)"],
+  "outline_note": "Xét MIT trước: MIT không có khoá công khai về viết prompt; nền transformer đã lấy từ MIT 6.390 ở K7 bài 1 và dẫn lại ở đọc mở rộng. Dùng Google ML Crash Course (mở, không cần tài khoản) và tài liệu Gemini API (khoá API miễn phí; trang Pricing ghi hạng Free dùng nội dung để cải thiện sản phẩm, có hạn mức). Lời giải dùng LLM giả lập nên chạy không cần khoá. Mọi trang đã mở ngày 31/12/2026.",
   "lessons": [
     L("ML Crash Course: Intro to Large Language Models", 3.5), L("Gemini API quickstart", 3),
     L("Sản phẩm R4: bộ prompt có ca thử cho một tác vụ học tập", 3.5)]},
