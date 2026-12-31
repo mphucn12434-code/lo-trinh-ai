@@ -1449,37 +1449,39 @@
       ],
       "final_project": "App K4 chạy trong container",
       "sources": [
-        "Docker: Get started with Docker containers"
+        "MIT Missing Semester 2026: Packaging and Shipping Code (video YouTube nhúng)",
+        "Docker Docs: Get started with Docker containers (4 bước)",
+        "FastAPI in Containers - Docker"
       ],
       "order": 14,
       "for_contests": [
         "RMIT Hackathon"
       ],
-      "status": "du_kien",
-      "outline_note": "Bốn bước của learning path lấy từ trang nguồn.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R6-B01",
-          "title": "Docker: What is a container?",
-          "hours": 2,
+          "title": "MIT Missing Semester: Packaging and Shipping Code",
+          "hours": 2.5,
           "order": 1
         },
         {
           "id": "R6-B02",
-          "title": "Docker: Run your first container",
+          "title": "Docker: chạy container đầu tiên",
           "hours": 2.5,
           "order": 2
         },
         {
           "id": "R6-B03",
-          "title": "Docker: Keep data with volumes and bind mounts",
+          "title": "Docker: giữ dữ liệu bằng volume và bind mount",
           "hours": 2.5,
           "order": 3
         },
         {
           "id": "R6-B04",
-          "title": "Docker: Run a multi-container app with Compose",
-          "hours": 3,
+          "title": "Docker: nhiều container với Compose",
+          "hours": 2.5,
           "order": 4
         },
         {

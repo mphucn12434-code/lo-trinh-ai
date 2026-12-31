@@ -1,0 +1,596 @@
+{
+  "id": "R6",
+  "type": "branch",
+  "title": "Đóng gói bằng container",
+  "order": 14,
+  "months": "sau K4",
+  "hours": 12,
+  "prerequisites": [
+    "K4"
+  ],
+  "for_contests": [
+    "RMIT Hackathon"
+  ],
+  "goal": "Đóng gói một ứng dụng để người khác chạy lại được bằng một lệnh: hiểu image, container, layer và cache; giữ dữ liệu bằng volume; nối nhiều dịch vụ bằng Compose; dựng image nhỏ, không chạy bằng root, không lộ khoá.",
+  "final_project": "App K4 chạy trong container: Dockerfile hai tầng, compose.yaml, .dockerignore, .env.example, healthcheck, script kiểm tự động và README có đúng một lệnh chạy; kèm bản image xuất ra tệp để chạy khi không có mạng.",
+  "project_rubric": [
+    "Chạy lại được (3 điểm): người khác clone repo và chạy bằng một lệnh trên máy sạch, README ghi địa chỉ mở và kết quả mong đợi.",
+    "Dockerfile (2 điểm): image nền có tag, phiên bản thư viện cố định, tận dụng cache, hai tầng hoặc giải thích vì sao không cần.",
+    "An toàn (2 điểm): không chạy bằng root, không có khoá trong image và trong lịch sử git, chỉ mở cổng cần thiết.",
+    "Dữ liệu và sẵn sàng (2 điểm): dữ liệu còn sau khi thay container; healthcheck phản ánh đúng trạng thái.",
+    "Kiểm tự động (1 điểm): script dựng, chạy, gọi API, dọn dẹp và báo kết quả."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 5 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó Chạy lại được phải từ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Chạy ba container từ một image thì có gì được dùng chung?",
+      "choices": [
+        "Lớp ghi của container đầu tiên",
+        "Các layer chỉ đọc của image",
+        "Toàn bộ bộ nhớ RAM",
+        "Không có gì, image bị chép ba lần"
+      ],
+      "answer": "Các layer chỉ đọc của image",
+      "explanation": "Mỗi container có thêm một lớp ghi riêng nằm trên các layer chung."
+    },
+    {
+      "question": "Container nhẹ hơn máy ảo chủ yếu vì sao?",
+      "choices": [
+        "Dùng chung kernel với máy chủ thay vì khởi động hệ điều hành riêng",
+        "Không có hệ thống tệp",
+        "Không cần CPU",
+        "Luôn nén dữ liệu"
+      ],
+      "answer": "Dùng chung kernel với máy chủ thay vì khởi động hệ điều hành riêng",
+      "explanation": "Đổi lại, mức cách ly yếu hơn máy ảo."
+    },
+    {
+      "question": "Vì sao nên COPY requirements.txt và cài thư viện trước khi COPY mã nguồn?",
+      "choices": [
+        "Python bắt buộc thứ tự đó",
+        "Để image không cần tag",
+        "Sửa mã thì layer cài thư viện vẫn dùng lại từ cache",
+        "Để mã nguồn được mã hoá"
+      ],
+      "answer": "Sửa mã thì layer cài thư viện vẫn dùng lại từ cache",
+      "explanation": "Layer đổi thì mọi layer sau phải dựng lại; mã đổi thường xuyên nên để sau."
+    },
+    {
+      "question": "Lệnh docker run -p 9000:80 anh cho phép mở app ở đâu trên máy bạn?",
+      "choices": [
+        "http://localhost:80",
+        "http://anh:9000",
+        "Không mở được từ máy",
+        "http://localhost:9000"
+      ],
+      "answer": "http://localhost:9000",
+      "explanation": "Vế trái là cổng của máy, vế phải là cổng trong container."
+    },
+    {
+      "question": "Thao tác nào làm mất tệp nằm trong lớp ghi của container?",
+      "choices": [
+        "docker rm",
+        "docker stop",
+        "docker logs",
+        "docker start"
+      ],
+      "answer": "docker rm",
+      "explanation": "stop và start giữ nguyên lớp ghi; rm xoá nó."
+    },
+    {
+      "question": "Cơ sở dữ liệu của app nên để ở đâu?",
+      "choices": [
+        "Lớp ghi của container",
+        "Trong Dockerfile bằng ENV",
+        "Named volume",
+        "Trong tên image"
+      ],
+      "answer": "Named volume",
+      "explanation": "Volume sống lâu hơn container và do Docker quản lý."
+    },
+    {
+      "question": "Trong mạng của Compose, dịch vụ web nối tới dịch vụ db bằng gì?",
+      "choices": [
+        "localhost và cổng của máy",
+        "Tên dịch vụ db và cổng bên trong container",
+        "Địa chỉ IP cố định ghi trong mã",
+        "Tên image của db"
+      ],
+      "answer": "Tên dịch vụ db và cổng bên trong container",
+      "explanation": "Compose tạo mạng riêng có phân giải tên theo tên dịch vụ."
+    },
+    {
+      "question": "Muốn web chỉ khởi động khi db đã nhận kết nối, cần gì?",
+      "choices": [
+        "Chỉ cần depends_on: [db]",
+        "Đặt web lên trên db trong tệp",
+        "Công bố cổng của db ra máy",
+        "healthcheck cho db và depends_on với condition: service_healthy"
+      ],
+      "answer": "healthcheck cho db và depends_on với condition: service_healthy",
+      "explanation": "depends_on dạng ngắn chỉ chờ container được khởi động."
+    },
+    {
+      "question": "Cách nào đưa khoá API vào container mà không để nó nằm trong image?",
+      "choices": [
+        "Truyền lúc chạy, ví dụ qua tệp .env không commit",
+        "ENV trong Dockerfile",
+        "COPY .env vào image",
+        "Ghi trong nhãn LABEL"
+      ],
+      "answer": "Truyền lúc chạy, ví dụ qua tệp .env không commit",
+      "explanation": "Mọi thứ ghi lúc dựng đều đọc lại được từ image và lịch sử của nó."
+    },
+    {
+      "question": "CMD viết dạng mảng có lợi gì so với dạng chuỗi?",
+      "choices": [
+        "Image nhỏ đi một nửa",
+        "Tự động chạy nhiều worker",
+        "Ứng dụng nhận trực tiếp tín hiệu tắt nên dừng gọn",
+        "Không cần cài Python"
+      ],
+      "answer": "Ứng dụng nhận trực tiếp tín hiệu tắt nên dừng gọn",
+      "explanation": "Dạng chuỗi chạy qua shell, shell không chuyển tín hiệu cho ứng dụng theo mặc định."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R6-B01",
+      "order": 1,
+      "title": "MIT Missing Semester: Packaging and Shipping Code",
+      "hours": 2.5,
+      "objective": "Hiểu vì sao 'chạy được trên máy tôi' chưa đủ để nộp bài: phụ thuộc, môi trường, artifact, lockfile, rồi container như cách đóng gói cả hệ thống tệp; đọc được một Dockerfile, đoán được layer nào phải dựng lại và chỉ ra lỗi thường gặp.",
+      "key_points": [
+        "Image là bản đóng gói; container là một lần chạy của image",
+        "Container dùng chung kernel của máy chủ, máy ảo thì không",
+        "Mỗi lệnh Dockerfile tạo một layer được cache",
+        "Đổi một layer thì mọi layer sau phải dựng lại",
+        "Lockfile và phiên bản cố định giúp dựng lại y hệt"
+      ],
+      "primary_source": {
+        "title": "Packaging and Shipping Code",
+        "provider": "MIT, The Missing Semester of Your CS Education (2026), giấy phép CC BY-NC-SA 4.0",
+        "url": "https://missing.csail.mit.edu/2026/shipping-code",
+        "youtube_id": "KBMiB-8P4Ns",
+        "part": "Xem video và đọc các mục Dependencies & Environments, Artifacts & Packaging, Reproducibility, VMs & Containers, Configuration, Services & Orchestration. Mục Publishing đọc lướt.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở không cần tài khoản, có video YouTube nhúng và phần Exercises. Ví dụ trong trang dùng uv để quản lý gói Python; cách làm bằng pip vẫn áp dụng cùng nguyên tắc."
+      },
+      "further_reading": [
+        {
+          "title": "Docker: What is a container?",
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/?path=get-started-with-docker-containers",
+          "part": "Các mục What a container is, What an image is, Images you can trust",
+          "why": "Cùng khái niệm theo cách trình bày của Docker, thêm phần chọn image đáng tin.",
+          "verified": true
+        },
+        {
+          "title": "Docker: Building best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "part": "Các mục Leverage build cache, Exclude with .dockerignore, USER",
+          "why": "Danh sách quy tắc chính thức để đối chiếu với bộ kiểm Dockerfile ở bài tập 3.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "The Missing Semester: Packaging and Shipping Code, Exercises",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Bài 3 (cài Docker, dựng trang web của khoá bằng docker compose) và bài 4 (Dockerfile cho app Python chạy cùng Redis)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R6-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Nêu hai điểm khác nhau giữa container và máy ảo, và một hệ quả về an toàn. (b) Từ một image chạy ba container: có mấy bản hệ thống tệp chỉ đọc, mấy lớp ghi riêng? (c) requirements.txt ghi 'fastapi' không kèm phiên bản. Hôm nay dựng image chạy tốt, ba tháng sau dựng lại thì lỗi. Giải thích và nêu cách sửa. (d) Vì sao đặt khoá API bằng lệnh ENV trong Dockerfile là sai, kể cả khi lệnh sau đó xoá biến?",
+          "hint": "Câu (d): mỗi lệnh tạo một layer, layer cũ không mất đi khi layer sau ghi đè.",
+          "solution": "(a) Container dùng chung kernel với máy chủ, máy ảo có kernel riêng; vì vậy container khởi động nhanh và nhẹ hơn, nhưng cách ly yếu hơn: lỗi kernel ảnh hưởng tới mọi container. (b) Một bộ layer chỉ đọc dùng chung, ba lớp ghi riêng. (c) Không ghi phiên bản thì pip lấy bản mới nhất ở thời điểm dựng; bản mới có thể đổi giao diện. Sửa bằng phiên bản cố định hoặc lockfile, và cố định cả tag của image nền. (d) Giá trị nằm trong metadata và lịch sử image, ai có image đều đọc được bằng docker history hoặc docker inspect. Truyền khoá lúc chạy (biến môi trường, tệp secret).",
+          "solution_file": "",
+          "rubric": "(a) hai điểm khác và hệ quả (3 điểm). (b) đúng cả hai số (2 điểm). (c) nguyên nhân và cách sửa (3 điểm). (d) đúng lý do (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R6-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết mô hình cache của Docker bằng Python: hàm dung(dockerfile, tep, cache) nhận danh sách lệnh, từ điển tên tệp và nội dung, tập khoá cache; trả về danh sách lệnh phải chạy lại. Khoá của một layer phụ thuộc khoá của layer trước, chuỗi lệnh, và với COPY thì cả nội dung các tệp được chép. Dùng mô hình so hai Dockerfile: bản A chép toàn bộ mã rồi mới cài thư viện, bản B chép requirements.txt, cài thư viện, rồi mới chép mã. Khi chỉ sửa main.py, bản nào phải chạy lại pip install?",
+          "hint": "Dùng hashlib.sha256 trên khoá trước cộng nội dung lệnh. COPY . . tính mọi tệp; COPY requirements.txt . chỉ tính một tệp.",
+          "solution": "Bước 1: tính khoá theo chuỗi, layer sau chứa khoá layer trước nên một thay đổi lan xuống dưới. Bước 2: khoá có trong cache thì bỏ qua, không có thì ghi là phải chạy. Bước 3: dựng lần đầu, sửa main.py, dựng lần hai cho từng bản. Kết quả: A chạy lại pip install, B chỉ chạy lại lệnh COPY . . cuối.",
+          "solution_file": "content/solutions/R6-B01/e2.py",
+          "rubric": "Khoá phụ thuộc layer trước (4 điểm). COPY tính theo nội dung tệp (3 điểm). So sánh A và B có assert (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R6-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết bộ kiểm Dockerfile kiem(van_ban) trả về tập mã lỗi, bắt được sáu lỗi: image nền không có tag hoặc dùng latest (TAG); cài gói Python không ghi phiên bản (PIN); chạy bằng root vì thiếu USER (ROOT); ghi khoá bằng ENV hoặc ARG (SECRET); chép toàn bộ mã trước khi cài thư viện (CACHE); CMD không ở dạng mảng (CMD). Thử với một Dockerfile xấu dính cả sáu lỗi và một Dockerfile tốt không dính lỗi nào.",
+          "hint": "Gộp dòng kết thúc bằng dấu \\ trước khi xét. CACHE: vị trí của COPY . đứng trước lệnh pip install.",
+          "solution": "Bước 1: chuẩn hoá thành danh sách (lệnh, đối số). Bước 2: viết từng luật thành một điều kiện nhỏ. Bước 3: hai ca thử và assert tập lỗi. Bộ kiểm này chỉ bắt mẫu dễ thấy, không thay cho công cụ quét image.",
+          "solution_file": "content/solutions/R6-B01/e3.py",
+          "rubric": "Đủ sáu luật (6 điểm). Ca tốt không báo nhầm (2 điểm). Nêu được giới hạn của cách kiểm bằng mẫu (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Image khác container ở đâu?",
+        "Sửa một dòng mã thì những layer nào phải dựng lại?",
+        "Vì sao không ghi khoá API vào Dockerfile?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R6-B02",
+      "order": 2,
+      "title": "Docker: chạy container đầu tiên",
+      "hours": 2.5,
+      "objective": "Dùng thành thạo vòng đời một container: chạy nền, công bố cổng, xem log, vào bên trong, đặt biến môi trường, dừng, chạy lại, xoá; hiểu dữ liệu trong container mất khi xoá container.",
+      "key_points": [
+        "docker run tạo container mới từ image",
+        "-p cổng_máy:cổng_container để truy cập từ ngoài",
+        "docker logs và docker exec để quan sát bên trong",
+        "stop giữ dữ liệu của container, rm thì xoá",
+        "Cấu hình qua biến môi trường, không sửa image"
+      ],
+      "primary_source": {
+        "title": "Run your first container",
+        "provider": "Docker Docs, learning path Get started with Docker containers, miễn phí không cần tài khoản",
+        "url": "https://docs.docker.com/learn/content/run-your-first-container/?path=get-started-with-docker-containers",
+        "part": "Làm đủ bảy bước, từ Step 1: Get the app's image đến Step 7: Stop, start, and remove. Đọc trước trang What is a container? nếu chưa đọc ở bài 1.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang ghi khoảng 20 phút; image mẫu dựng từ repo docker/getting-started-todo-app. Lời giải là script bash: trên Windows 11 cài Docker Desktop với WSL 2 rồi chạy trong cửa sổ WSL."
+      },
+      "further_reading": [
+        {
+          "title": "Docker: What is a container?",
+          "url": "https://docs.docker.com/learn/content/what-is-a-container/?path=get-started-with-docker-containers",
+          "part": "Toàn bộ trang và phần Check your understanding",
+          "why": "Bước đầu của learning path, giải thích registry, repository, tag.",
+          "verified": true
+        },
+        {
+          "title": "MIT Missing Semester: Packaging and Shipping Code",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Mục VMs & Containers",
+          "why": "Đối chiếu lệnh docker run với khái niệm image và container.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Docker: Run your first container",
+          "url": "https://docs.docker.com/learn/content/run-your-first-container/?path=get-started-with-docker-containers",
+          "part": "Step 3 (chạy bản thứ hai ở cổng khác) và Step 6 (biến môi trường)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R6-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Cho lệnh: docker run -d --name web -p 127.0.0.1:8080:80 -e CHE_DO=demo anh:1.2 (a) Giải thích từng phần. (b) Mở http://localhost:80 trên máy có thấy trang không, vì sao? (c) Muốn chạy thêm một container từ cùng image thì phải đổi hai chỗ nào? (d) Bỏ 127.0.0.1 đi thì khác gì khi bạn đang dùng Wi-Fi ở nơi thi?",
+          "hint": "Vế trái của -p là phía máy bạn, vế phải là phía container.",
+          "solution": "(a) -d chạy nền; --name đặt tên; -p nối cổng 8080 của máy, chỉ trên địa chỉ nội bộ, vào cổng 80 của container; -e đặt biến môi trường; anh:1.2 là image và tag. (b) Không: máy chỉ mở cổng 8080. (c) Tên container và cổng phía máy. (d) Cổng được mở trên mọi giao diện mạng, nên máy khác cùng mạng có thể truy cập.",
+          "solution_file": "",
+          "rubric": "(a) đủ năm phần (4 điểm). (b), (c), (d) mỗi câu 2 điểm.",
+          "tested": false
+        },
+        {
+          "id": "R6-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết script bash chạy hai container từ python:3.12-slim, mỗi container là một máy chủ web python -m http.server ở cổng 8000 bên trong, công bố ở hai cổng khác nhau của máy. Ghi vào container thứ nhất một tệp ghi_chu.txt. Script tự kiểm bốn điều: cả hai đều trả lời HTTP; tệp chỉ có ở container thứ nhất; docker logs thấy yêu cầu GET; tên máy (hostname) bên trong hai container khác nhau. Dọn sạch container khi kết thúc, kể cả khi lỗi.",
+          "hint": "Dùng trap để dọn. Để Docker tự chọn cổng trống: -p 127.0.0.1::8000 rồi đọc bằng docker port.",
+          "solution": "Bước 1: đặt trap gọi docker rm -f. Bước 2: chạy hai container, đọc cổng. Bước 3: chờ máy chủ sẵn sàng bằng vòng lặp curl thay vì sleep cố định. Bước 4: docker exec ghi tệp, curl hai cổng. Bước 5: kiểm log và hostname.",
+          "solution_file": "content/solutions/R6-B02/e2.sh",
+          "rubric": "Hai container chạy song song (3 điểm). Bốn phép kiểm (4 điểm). Dọn dẹp bằng trap, chờ có giới hạn (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R6-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chứng minh bằng script vòng đời dữ liệu và giới hạn tài nguyên: (1) ghi tệp vào container, stop rồi start, tệp còn; (2) rm rồi run lại cùng tên, tệp mất; (3) đặt --memory 64m và --cpus 0.5, đọc lại hai giới hạn bằng docker inspect; (4) biến môi trường truyền lúc chạy hiện ra trong docker inspect, từ đó giải thích vì sao biến môi trường không phải nơi giấu khoá quan trọng.",
+          "hint": "docker inspect -f '{{.HostConfig.Memory}}' trả về byte; --cpus 0.5 thành NanoCpus 500000000.",
+          "solution": "Bước 1: container chạy sleep infinity, ghi tệp, stop -t 0, start, đọc lại. Bước 2: rm -f, run lại, test -e phải sai. Bước 3: so 64 * 1024 * 1024 và 500000000. Bước 4: tìm giá trị biến trong .Config.Env. Ai có quyền dùng Docker trên máy đều đọc được biến môi trường.",
+          "solution_file": "content/solutions/R6-B02/e3.sh",
+          "rubric": "Phân biệt stop và rm bằng phép kiểm (4 điểm). Hai giới hạn đọc lại đúng (3 điểm). Giải thích về biến môi trường (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Trong -p 8080:80, số nào là cổng của máy bạn?",
+        "Khi nào dữ liệu trong container mất?",
+        "Xem log và vào bên trong container bằng lệnh nào?"
+      ],
+      "prerequisite_lessons": [
+        "R6-B01"
+      ]
+    },
+    {
+      "id": "R6-B03",
+      "order": 3,
+      "title": "Docker: giữ dữ liệu bằng volume và bind mount",
+      "hours": 2.5,
+      "objective": "Giữ dữ liệu sống lâu hơn container: dùng named volume cho dữ liệu của ứng dụng, bind mount cho tệp bạn tự sửa, gắn chỉ đọc khi có thể; sao lưu và khôi phục được một volume trước ngày thi.",
+      "key_points": [
+        "Lớp ghi của container mất khi docker rm",
+        "Named volume do Docker quản lý, sống lâu hơn container",
+        "Bind mount chia sẻ thư mục của máy với container",
+        ":ro chặn ghi, kể cả khi container chạy bằng root",
+        "Volume cần sao lưu như mọi dữ liệu khác"
+      ],
+      "primary_source": {
+        "title": "Keep data with volumes and bind mounts",
+        "provider": "Docker Docs, learning path Get started with Docker containers, miễn phí không cần tài khoản",
+        "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/?path=get-started-with-docker-containers",
+        "part": "Làm đủ năm bước, từ Step 1: Watch the data disappear đến Step 5: Choose between a volume and a bind mount, rồi Clean up.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang ghi khoảng 20 phút. Lời giải là script bash: trên Windows 11 cài Docker Desktop với WSL 2 rồi chạy trong cửa sổ WSL."
+      },
+      "further_reading": [
+        {
+          "title": "Docker: Building best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "part": "Các mục Create ephemeral containers và VOLUME",
+          "why": "Vì sao nên thiết kế container bỏ đi được và để dữ liệu ở ngoài.",
+          "verified": true
+        },
+        {
+          "title": "MIT Missing Semester: Packaging and Shipping Code",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Mục Configuration",
+          "why": "Tách cấu hình khỏi mã, cùng ý với việc gắn tệp cấu hình từ ngoài vào.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "Docker: Keep data with volumes and bind mounts",
+          "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/?path=get-started-with-docker-containers",
+          "part": "Step 2 và Step 4: volume có tên, rồi gắn chỉ đọc và quan sát ứng dụng lỗi khi cần ghi"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R6-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Chọn named volume, bind mount hay không gắn gì cho từng trường hợp và nêu lý do một câu: (a) cơ sở dữ liệu của app ghi chú; (b) mã nguồn đang sửa, muốn container thấy thay đổi ngay; (c) tệp cấu hình chỉ đọc; (d) tệp tạm khi xử lý ảnh; (e) trọng số mô hình 2 GB tải một lần dùng nhiều lần. Sau đó: lệnh docker volume prune nguy hiểm ở chỗ nào?",
+          "hint": "Hỏi: ai sở hữu dữ liệu, ứng dụng hay bạn? Mất đi có sao không?",
+          "solution": "(a) Volume: ứng dụng sở hữu, phải còn sau khi thay container. (b) Bind mount: bạn sửa trên máy. (c) Bind mount kèm :ro. (d) Không gắn, mất cũng được. (e) Volume (hoặc bind mount tới thư mục mô hình) để không tải lại và không làm image phình. docker volume prune xoá các volume không có container nào dùng; container vừa bị xoá thì volume dữ liệu của nó cũng thành không được dùng.",
+          "solution_file": "",
+          "rubric": "Năm lựa chọn có lý do (7 điểm). Giải thích prune (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R6-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết script chạy app ghi chú SQLite nhỏ (một tệp Python dùng sqlite3) trong container. App nằm trên máy, gắn vào bằng bind mount chỉ đọc; cơ sở dữ liệu nằm trong named volume. Kiểm ba điều: thêm hai ghi chú ở hai container khác nhau (mỗi container chạy xong là xoá) vẫn đọc ra đủ hai; không gắn volume thì danh sách rỗng; container không ghi được vào thư mục gắn chỉ đọc.",
+          "hint": "docker run --rm xoá container ngay khi xong. Gắn: -v \"$PWD/app:/app:ro\" và -v ten_volume:/du_lieu.",
+          "solution": "Bước 1: viết app/ghi_chu.py với hai lệnh them và xem. Bước 2: hàm chạy container với hai mount. Bước 3: thêm hai lần, xem một lần, so chuỗi. Bước 4: chạy lại không có volume. Bước 5: thử touch /app/x và mong lỗi.",
+          "solution_file": "content/solutions/R6-B03/e2.sh",
+          "rubric": "Tách mã (bind, chỉ đọc) và dữ liệu (volume) đúng (4 điểm). Ba phép kiểm (4 điểm). Dọn volume khi xong (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R6-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hai hàm sao_luu và khoi_phuc cho một volume, dùng container tạm để nén và giải nén bằng tar. Kiểm: tạo volume có ba tệp, sao lưu ra tệp .tar.gz trên máy, xoá volume, khôi phục vào volume mới, so mã băm của toàn bộ nội dung trước và sau. Volume nguồn phải được gắn chỉ đọc khi sao lưu.",
+          "hint": "Container tạm gắn cả volume lẫn thư mục hiện tại: tar czf /ra/sao_luu.tgz -C /vao . Mã băm: find ... | sort | xargs sha256sum | sha256sum.",
+          "solution": "Bước 1: tạo volume và ghi ba tệp. Bước 2: tính mã băm nội dung. Bước 3: sao lưu với nguồn :ro. Bước 4: xoá volume, tạo volume mới, giải nén. Bước 5: so mã băm. Với cơ sở dữ liệu đang chạy, phải dừng ứng dụng hoặc dùng lệnh sao lưu riêng của nó, vì chép tệp giữa lúc ghi có thể ra bản hỏng.",
+          "solution_file": "content/solutions/R6-B03/e3.sh",
+          "rubric": "Sao lưu và khôi phục đúng (5 điểm). So mã băm (3 điểm). Nêu lưu ý khi dữ liệu đang được ghi (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Dữ liệu nào nên để trong volume, dữ liệu nào nên dùng bind mount?",
+        "Gắn :ro có tác dụng gì?",
+        "Bạn khôi phục volume từ bản sao lưu bằng cách nào?"
+      ],
+      "prerequisite_lessons": [
+        "R6-B02"
+      ]
+    },
+    {
+      "id": "R6-B04",
+      "order": 4,
+      "title": "Docker: nhiều container với Compose",
+      "hours": 2.5,
+      "objective": "Mô tả một ứng dụng nhiều dịch vụ bằng compose.yaml: mạng riêng có tên miền theo tên dịch vụ, volume, healthcheck, thứ tự khởi động; dựng và dọn cả hệ bằng một lệnh để giám khảo chạy lại được.",
+      "key_points": [
+        "Mỗi container một việc: web riêng, dữ liệu riêng",
+        "Trong mạng Compose, tên dịch vụ là tên miền",
+        "depends_on kèm service_healthy mới thật sự chờ sẵn sàng",
+        "Chỉ công bố cổng của dịch vụ cần mở ra ngoài",
+        "down giữ volume; down --volumes xoá luôn dữ liệu"
+      ],
+      "primary_source": {
+        "title": "Run a multi-container app with Compose",
+        "provider": "Docker Docs, learning path Get started with Docker containers, miễn phí không cần tài khoản",
+        "url": "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/?path=get-started-with-docker-containers",
+        "part": "Làm đủ sáu bước: nối tay hai container ở Step 3, rồi viết compose.yaml ở Step 4 đến Step 6. Đọc mục What Compose did for you.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang ghi khoảng 25 phút, dùng image mysql:9.3 (tải về khá nặng). Lời giải là script bash: trên Windows 11 cài Docker Desktop với WSL 2 rồi chạy trong cửa sổ WSL."
+      },
+      "further_reading": [
+        {
+          "title": "MIT Missing Semester: Packaging and Shipping Code",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Mục Services & Orchestration",
+          "why": "Vì sao tách dịch vụ và khi nào mới cần công cụ điều phối lớn hơn Compose.",
+          "verified": true
+        },
+        {
+          "title": "FastAPI in Containers - Docker",
+          "url": "https://fastapi.tiangolo.com/deployment/docker/",
+          "part": "Các mục Deployment Concepts và Replication - Number of Processes",
+          "why": "Chuẩn bị cho bài 5: một tiến trình mỗi container hay nhiều worker.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "The Missing Semester: Packaging and Shipping Code, Exercises",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Bài 4: docker-compose.yml chạy app Python cùng Redis"
+        },
+        {
+          "title": "Docker: Run a multi-container app with Compose",
+          "url": "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/?path=get-started-with-docker-containers",
+          "part": "Step 3, mục What happens if you forget the network"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R6-B04-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Một compose.yaml có hai dịch vụ web và db; db không có mục ports; web có depends_on: [db]. (a) web nối tới db bằng địa chỉ nào? (b) Từ trình duyệt trên máy có nối thẳng tới db được không? Điều đó tốt hay xấu? (c) Thỉnh thoảng web lỗi 'connection refused' ngay sau khi khởi động dù có depends_on. Vì sao và sửa thế nào? (d) docker compose down khác docker compose down --volumes ra sao?",
+          "hint": "depends_on dạng ngắn chỉ bảo đảm container đã được khởi động, chưa bảo đảm dịch vụ bên trong đã sẵn sàng.",
+          "solution": "(a) Tên dịch vụ db và cổng bên trong container. (b) Không, vì cổng không được công bố; tốt, vì giảm bề mặt tấn công. (c) db đã chạy nhưng chưa nhận kết nối; thêm healthcheck cho db và depends_on với condition: service_healthy, đồng thời web nên tự thử lại. (d) Lệnh đầu xoá container và mạng, giữ volume; lệnh sau xoá cả volume, tức mất dữ liệu.",
+          "solution_file": "",
+          "rubric": "(a) 2 điểm. (b) 2 điểm. (c) nguyên nhân và cách sửa (4 điểm). (d) 2 điểm.",
+          "tested": false
+        },
+        {
+          "id": "R6-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết compose.yaml và script kiểm cho bộ đếm lượt truy cập: dịch vụ web là máy chủ HTTP bằng thư viện chuẩn của Python, mỗi lần gọi tăng một khoá trong Redis (nói chuyện với Redis qua socket, lệnh INCR); dịch vụ redis lưu dữ liệu vào volume và có healthcheck. Kiểm: ba lần gọi trả về 1, 2, 3; sau down rồi up, lần gọi kế trả về 4; sau down --volumes rồi up, trả về 1.",
+          "hint": "Giao thức Redis nhận lệnh dạng dòng: gửi b'INCR luot\\r\\n', nhận b':1\\r\\n'. Redis lưu ra đĩa khi bật --appendonly yes.",
+          "solution": "Bước 1: web.py mở socket tới máy tên redis. Bước 2: compose.yaml với healthcheck redis-cli ping và depends_on condition service_healthy. Bước 3: up -d --wait. Bước 4: gọi ba lần, down, up, gọi tiếp. Bước 5: down --volumes và kiểm số về 1.",
+          "solution_file": "content/solutions/R6-B04/e2.sh",
+          "rubric": "Compose đúng: mạng, volume, healthcheck (4 điểm). Ba phép kiểm vòng đời (4 điểm). Redis không công bố cổng (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R6-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chia mạng để giảm thiệt hại khi một dịch vụ bị chiếm: ba dịch vụ cong (cổng vào), api, kho (Redis). cong và api ở mạng ngoai; api và kho ở mạng trong, mạng trong đặt internal: true. Script kiểm bằng cách thử mở kết nối TCP từ bên trong từng container: cong tới api được, api tới kho được, cong tới kho không được. Giải thích ích lợi khi cong có lỗ hổng.",
+          "hint": "Thử kết nối bằng python -c với socket.create_connection và timeout ngắn. Tên không phân giải được cũng tính là không tới được.",
+          "solution": "Bước 1: compose.yaml hai mạng. Bước 2: hàm toi_duoc(dịch vụ, đích, cổng). Bước 3: ba phép kiểm. Nếu cong bị chiếm, kẻ tấn công chưa chạm được tới kho mà phải đi qua api, nơi có kiểm quyền; đây là cách ly theo nguyên tắc quyền tối thiểu.",
+          "solution_file": "content/solutions/R6-B04/e3.sh",
+          "rubric": "Hai mạng khai báo đúng (4 điểm). Ba phép kiểm, gồm một phép kiểm phủ định (4 điểm). Giải thích (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Trong mạng Compose, web gọi db bằng tên gì?",
+        "depends_on dạng ngắn thiếu điều gì?",
+        "Lệnh nào xoá cả dữ liệu?"
+      ],
+      "prerequisite_lessons": [
+        "R6-B03"
+      ]
+    },
+    {
+      "id": "R6-B05",
+      "order": 5,
+      "title": "Sản phẩm R6: app K4 chạy trong container",
+      "hours": 2.5,
+      "objective": "Đóng gói app FastAPI của K4 thành image nhỏ, chạy bằng người dùng thường, có healthcheck và cấu hình qua biến môi trường; viết hướng dẫn để người khác chạy bằng một lệnh, và chuẩn bị bản mang đi được khi nơi thi mạng yếu.",
+      "key_points": [
+        "Chép requirements trước, chép mã sau để tận dụng cache",
+        "CMD dạng mảng để app tắt gọn và nhận tín hiệu",
+        "Chạy bằng người dùng thường, không phải root",
+        ".dockerignore giữ .env và .git ngoài image",
+        "docker save và docker load để mang image đi offline"
+      ],
+      "primary_source": {
+        "title": "FastAPI in Containers - Docker",
+        "provider": "FastAPI docs, miễn phí không cần tài khoản",
+        "url": "https://fastapi.tiangolo.com/deployment/docker/",
+        "part": "Các mục Build a Docker Image for FastAPI (Package Requirements, Dockerfile, Docker Cache), Check it, Deployment Concepts, Deploy the Container Image.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được. Trang ghi rõ nên dùng CMD dạng mảng và không dùng image tiangolo/uvicorn-gunicorn-fastapi nữa vì đã ngừng hỗ trợ. Lời giải là script bash: trên Windows 11 cài Docker Desktop với WSL 2 rồi chạy trong cửa sổ WSL."
+      },
+      "further_reading": [
+        {
+          "title": "Docker: Building best practices",
+          "url": "https://docs.docker.com/build/building/best-practices/",
+          "part": "Các mục Use multi-stage builds, Choose the right base image, Exclude with .dockerignore, USER",
+          "why": "Danh sách kiểm trước khi nộp.",
+          "verified": true
+        },
+        {
+          "title": "MIT Missing Semester: Packaging and Shipping Code",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Mục Reproducibility và Publishing",
+          "why": "Tiêu chí 'người khác dựng lại được' cho phần README.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "The Missing Semester: Packaging and Shipping Code, Exercises",
+          "url": "https://missing.csail.mit.edu/2026/shipping-code",
+          "part": "Bài 5: dựng image và đẩy lên ghcr.io (cần tài khoản GitHub)"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R6-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết kế hoạch đóng gói app K4 của bạn trong nửa trang: (1) app gồm mấy tiến trình, mỗi tiến trình một container hay gộp; (2) dữ liệu nào phải còn sau khi thay container và để ở đâu; (3) danh sách biến môi trường, biến nào là bí mật; (4) nội dung .dockerignore; (5) lệnh duy nhất để giám khảo chạy; (6) cách biết app đã sẵn sàng.",
+          "hint": "Đối chiếu sáu mục với bài 1 đến bài 4.",
+          "solution": "Mẫu trả lời: (1) FastAPI và Streamlit là hai dịch vụ trong compose. (2) Tệp SQLite trong named volume gắn ở /du_lieu. (3) DATABASE_URL, GEMINI_API_KEY (bí mật, truyền qua tệp .env không commit, kèm .env.example không có giá trị). (4) .git, .env, .venv, __pycache__, *.db. (5) docker compose up --build. (6) Healthcheck gọi /suc-khoe, README ghi địa chỉ mở và kết quả mong đợi.",
+          "solution_file": "",
+          "rubric": "Đủ sáu mục, áp vào app thật (7 điểm). Tách đúng biến bí mật (2 điểm). Một lệnh chạy (1 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R6-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết script tạo một app FastAPI nhỏ có /suc-khoe và /tinh, Dockerfile hai tầng (tầng dựng cài thư viện vào môi trường ảo, tầng chạy chỉ chép môi trường ảo và mã), .dockerignore có .env; rồi dựng, chạy và kiểm: /suc-khoe trả 200; tiến trình không chạy bằng root; .env không nằm trong image; docker stop kết thúc dưới 5 giây (app nhận được tín hiệu); healthcheck báo healthy.",
+          "hint": "CMD dạng mảng thì uvicorn là tiến trình số 1 và nhận SIGTERM. Dạng chuỗi thì shell nhận thay.",
+          "solution": "Bước 1: tạo tệp app, requirements có phiên bản, .env giả, .dockerignore. Bước 2: Dockerfile hai tầng, USER thường, HEALTHCHECK. Bước 3: build, run với cổng tự chọn. Bước 4: năm phép kiểm. Áp nguyên khung này cho app K4, thay phần app và requirements.",
+          "solution_file": "content/solutions/R6-B05/e2.sh",
+          "rubric": "Dockerfile hai tầng, cố định phiên bản (3 điểm). Không root, không lộ .env (3 điểm). Healthcheck và tắt gọn (2 điểm). Script kiểm tự động (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R6-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Chuẩn bị bản mang đi khi nơi thi không có mạng: script dựng một image nhỏ, xuất bằng docker save thành tệp nén, ghi mã băm sha256, xoá image, nạp lại bằng docker load rồi chạy với --network none để chắc rằng app không cần mạng. Kiểm: mã băm khớp trước khi nạp; image sau khi nạp có cùng ID; app trả đúng kết quả khi không có mạng.",
+          "hint": "docker save anh | gzip > anh.tgz; docker load đọc được tệp gzip. Lấy ID bằng docker image inspect -f '{{.Id}}'.",
+          "solution": "Bước 1: dựng image có một chương trình tính nhỏ. Bước 2: save, gzip, sha256sum. Bước 3: rmi, kiểm image không còn. Bước 4: sha256sum -c, load, so ID. Bước 5: chạy với --network none. App cần tải mô hình lúc chạy sẽ hỏng ở bước 5, nên phải tải mô hình vào image hoặc volume trước.",
+          "solution_file": "content/solutions/R6-B05/e3.sh",
+          "rubric": "Xuất, kiểm băm và nạp đúng (5 điểm). Chạy không mạng (3 điểm). Nêu việc phải tải trước (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Người khác chạy app của bạn bằng đúng một lệnh nào?",
+        "Vì sao CMD dạng mảng giúp app tắt gọn?",
+        "Khoá API nằm ở đâu, và làm sao biết nó không có trong image?"
+      ],
+      "prerequisite_lessons": [
+        "R6-B04"
+      ]
+    }
+  ]
+}
