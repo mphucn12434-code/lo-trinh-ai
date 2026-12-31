@@ -58,9 +58,9 @@ def main():
         # Bản trên máy: B01 và B03 đã học.
         for lesson in ("K1-B01", "K1-B03"):
             page.goto(BASE + f"#/bai/{lesson}")
-            page.get_by_role("button", name="Đánh dấu đã học").click()
+            page.get_by_role("button", name="Học xong").click()
 
-        page.get_by_role("button", name="Đăng nhập bằng Google").click()
+        page.get_by_role("button", name="Đăng nhập Google").click()
         page.wait_for_function("document.getElementById('account').textContent.includes('đã đồng bộ')")
         local = json.loads(page.evaluate("localStorage.getItem('lo-trinh-ai.tien-do.v1')"))
         cloud = json.loads(json.loads(page.evaluate("localStorage.getItem('mock:progress/u1')"))["json"])
@@ -73,16 +73,16 @@ def main():
         # Thay đổi sau khi đăng nhập được đẩy lên sau khoảng trễ ngắn.
         pushes = page.evaluate("window.__pushes")
         page.goto(BASE + "#/bai/K1-B04")
-        page.get_by_role("button", name="Đánh dấu đã học").click()
+        page.get_by_role("button", name="Học xong").click()
         page.wait_for_function(f"window.__pushes > {pushes}", timeout=10000)
         cloud = json.loads(json.loads(page.evaluate("localStorage.getItem('mock:progress/u1')"))["json"])
         assert cloud["lessons"]["K1-B04"][0] == 1, "thay đổi mới phải lên tài khoản"
 
         page.get_by_role("button", name="Đăng xuất").click()
-        page.wait_for_selector("#account button:has-text('Đăng nhập bằng Google')")
+        page.wait_for_selector("#account button:has-text('Đăng nhập Google')")
         page.goto(BASE + "#/tien-do")
         page.wait_for_selector(".notice")
-        assert "Đăng nhập để lưu lộ trình" in page.inner_text(".notice")
+        assert "Tiến độ chỉ lưu trên trình duyệt này" in page.inner_text(".notice")
         assert not errors, errors
         browser.close()
     print("OK: đăng nhập, kéo về, gộp, đẩy lên, đăng xuất chạy đúng với Firebase giả lập")
@@ -133,15 +133,15 @@ def test_login_button():
         saved = json.loads(page.evaluate("localStorage.getItem('lo-trinh-ai.firebase-config')"))
         assert saved["projectId"] == "thu-lo-trinh" and saved["apiKey"] == "AIzaSyThu"
 
-        page.locator("#account").get_by_role("button", name="Đăng nhập bằng Google").click()
+        page.locator("#account").get_by_role("button", name="Đăng nhập Google").click()
         page.wait_for_function("document.getElementById('account').textContent.includes('Người thử')")
         page.get_by_role("button", name="Đăng xuất").click()
-        page.wait_for_selector("#account button:has-text('Đăng nhập bằng Google')")
+        page.wait_for_selector("#account button:has-text('Đăng nhập Google')")
 
         page.goto(BASE + "#/tien-do")                              # nút trên trang Tiến độ khi chưa có cấu hình
         page.evaluate("localStorage.removeItem('lo-trinh-ai.firebase-config')")
         page.reload()
-        page.get_by_role("button", name="Bật đăng nhập Google").click()
+        page.locator("main .notice").get_by_role("button", name="Đăng nhập", exact=True).click()
         page.locator("dialog#login-dialog[open]").wait_for()
         page.keyboard.press("Escape")
         assert page.locator("dialog#login-dialog").count() == 0

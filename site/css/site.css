@@ -51,6 +51,7 @@
   --color-pencil: oklch(48% 0.012 262);
   --color-focus: oklch(46% 0.19 262);
   --color-select: oklch(88% 0.045 262);
+  --color-scrim: oklch(21% 0.014 262 / 0.45);
 
   --font-ui: "Archivo Variable", "Segoe UI", sans-serif;
   --font-read: "Literata Variable", "Cambria", serif;
@@ -278,8 +279,20 @@ details[open] summary { margin-bottom: var(--space-3); }
 
 /* Hộp thoại đăng nhập */
 .dialog { max-width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: var(--space-5); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); }
-.dialog::backdrop { background: oklch(21% 0.014 262 / 0.45); }
+.dialog::backdrop { background: var(--color-scrim); }
 .dialog h2 { margin-top: 0; }
 .dialog label { display: block; margin-top: var(--space-4); font-family: var(--font-ui); font-weight: 600; }
 .dialog textarea { width: 100%; margin-top: var(--space-2); font-family: var(--font-code); font-size: var(--step--1); padding: var(--space-2); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); }
 .dialog-error { color: var(--color-mark); }
+
+/* Khối gập dùng cho phần dài (đọc mở rộng, bảng phụ, bài kiểm tra, mục hướng dẫn) */
+details.fold { max-width: none; }
+details.fold > summary::before { content: "+"; display: inline-block; width: 1.25rem; color: var(--color-line); font-family: var(--font-code); }
+details.fold[open] > summary::before { content: "−"; }
+details.fold > summary { list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+summary > h2 { display: inline; margin: 0; font-size: inherit; }
+details.guide-part > summary, details#kiem-tra > summary { font-size: var(--step-1); }
+dd details.fold { border: 0; padding: 0; }
+dd details.fold > summary { min-height: 0; font-weight: 400; }
+ol.sub-items { list-style: lower-alpha; margin-top: 0; }

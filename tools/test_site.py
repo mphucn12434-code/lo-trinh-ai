@@ -70,7 +70,8 @@ def main():
         check("Mốc thi nằm đúng chỗ theo thời gian",
               order.index("M") > order.index("K3") and order.index("M") < order.index("K4") and len([x for x in order if x == "M"]) == len(index["milestones"]), " ".join(order))
         known = [c for c in contests["contests"] if isinstance(c["core"], list)]
-        cover = page.locator("#phu-cuoc-thi ~ .table-scroll tbody tr")
+        page.locator("#phu-cuoc-thi > summary").click()
+        cover = page.locator("#phu-cuoc-thi .table-scroll tbody tr")
         want = f"{sum(1 for c in known if 'K8' in c['core'])}/{len(known)}"
         check("Bảng đúc kết: mỗi khối lõi một dòng, đếm đúng số cuộc thi", cover.count() == n_core and want in cover.nth(n_core - 1).inner_text(), want)
         hours_before = page.locator(".summary dd small").first.inner_text()
@@ -81,21 +82,24 @@ def main():
         check("Mục Cuộc thi liệt kê đủ cuộc thi", page.locator("main a[href^='#/cuoc-thi/']").count() >= len(contests["contests"]))
         check("Mục Cuộc thi có đủ nhánh", page.locator("input[id^='chon-R']").count() == n_branch, f"{n_branch}")
         shot(page, "cuoc-thi.png")
+        page.locator("#nhanh > summary").click()
         page.locator("#chon-R4").check()
+        check("Bảng nhánh giữ mở sau khi bật tắt", page.locator("#nhanh[open]").count() == 1)
         page.goto(BASE); page.wait_for_selector(".route li")
         check("Chọn nhánh làm đổi mẫu số phần trăm", page.locator(".summary dd small").first.inner_text() != hours_before)
         page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
+        page.locator("#nhanh > summary").click()
         page.locator("#chon-R4").uncheck()
         nasa = next(c for c in contests["contests"] if c["id"] == "nasa-space-apps")
         page.goto(BASE + "#/cuoc-thi/nasa-space-apps"); page.wait_for_selector("table.ruled")
         first = page.locator("table.ruled").first.locator("tbody tr")
         check("Trang cuộc thi: đúng các khối lõi cần xong", first.count() == len(nasa["core"]))
         check("Trang cuộc thi: có nhánh học sâu kèm danh sách bài", page.locator("main h3 a[href='#/module/R1']").count() == 1)
-        page.get_by_role("button", name="Chọn dự cuộc này").click()
+        page.get_by_role("button", name="Chọn cuộc này").click()
         st = page.evaluate("JSON.parse(localStorage.getItem('lo-trinh-ai.tien-do.v1'))")
         check("Chọn cuộc thi bật nhánh của nó", st["contests"]["nasa-space-apps"][0] == 1 and st["branches"]["R1"][0] == 1)
         shot(page, "cuoc-thi-nasa.png")
-        page.get_by_role("button", name="Đã chọn dự cuộc này").click()
+        page.get_by_role("button", name="Bỏ chọn").click()
         st = page.evaluate("JSON.parse(localStorage.getItem('lo-trinh-ai.tien-do.v1'))")
         check("Bỏ chọn cuộc thi tắt nhánh không còn ai cần", st["contests"]["nasa-space-apps"][0] == 0 and st["branches"]["R1"][0] == 0)
         page.goto(BASE + "#/cuoc-thi/gdgoc"); page.wait_for_selector("h1")
@@ -107,14 +111,16 @@ def main():
 
         # Hướng dẫn học
         page.goto(BASE + "#/huong-dan"); page.wait_for_selector("main h2")
-        check("Hướng dẫn học: đủ các mục trong guide.json", page.locator("main h2").count() == len(guide["sections"]))
-        pace = page.locator("#nhip-hoc ~ .table-scroll tbody tr")
+        check("Hướng dẫn học: đủ các mục trong guide.json, gập sẵn",
+              page.locator("main details.guide-part").count() == len(guide["sections"]) and page.locator("main details.guide-part[open]").count() == 0)
+        page.locator("#nhip-hoc > summary").click()
+        pace = page.locator("#nhip-hoc .table-scroll tbody tr")
         check("Hướng dẫn học: bảng nhịp học tính đúng cho K1", pace.count() == n_core and pace.first.locator("td").nth(3).inner_text() == "13" and pace.first.locator("td").nth(4).inner_text() == "8,5",
               pace.first.inner_text().replace("\t", " | "))
         shot(page, "huong-dan.png")
-        page.locator(".toc a").nth(3).click(); page.wait_for_function("location.hash === '#/huong-dan/nhip-hoc'")
+        page.goto(BASE + "#/huong-dan/khi-bi"); page.reload(); page.wait_for_selector("#khi-bi[open]")
         page.wait_for_timeout(150)
-        check("Mục lục hướng dẫn cuộn tới đúng mục", page.evaluate("Math.abs(document.getElementById('nhip-hoc').getBoundingClientRect().top) < 120"))
+        check("Link tới một mục hướng dẫn mở và cuộn tới mục đó", page.evaluate("(() => { const t = document.getElementById('khi-bi').getBoundingClientRect().top; return t >= 0 && t < innerHeight / 2 && scrollY > 0; })()"))
 
         # Bài học
         page.goto(BASE + "#/bai/K1-B15"); page.wait_for_selector(".exercise")
@@ -124,7 +130,8 @@ def main():
         check("Video YouTube của nguồn được nhúng vào bài", frame.count() == 1 and b15["primary_source"]["youtube_id"] in frame.get_attribute("src"))
         heads = page.locator("main h2").all_inner_texts()
         check("Nhúng video không làm mất nội dung đã soạn",
-              all(h in heads for h in ["Các ý cần học", "Nguồn chính", "Đọc mở rộng", "Bài tập của nguồn", "Bài tập tự soạn", "Tự kiểm tra"])
+              all(h in heads for h in ["Các ý cần học", "Nguồn chính", "Bài tập của nguồn", "Bài tập tự soạn", "Tự kiểm tra"])
+              and page.locator("main details:not([open]) > summary:has-text('Đọc mở rộng')").count() == 1
               and page.locator("main li").count() >= len(b15["key_points"]) and "Phần cần học" in page.locator(".source").first.inner_text(), str(heads))
         check("Gợi ý và lời giải ẩn mặc định", page.locator(".reveal").count() == 0)
         ex = page.locator(".exercise").nth(2)
@@ -135,9 +142,9 @@ def main():
         ex.scroll_into_view_if_needed(); shot(page, "bai-tap-mo.png")
         ex.get_by_role("button", name="Ẩn lời giải").click()
         check("Ẩn lại được lời giải", ex.locator(".reveal:visible").count() == 1)
-        ex.get_by_label("Đã làm bài này").check()
+        ex.get_by_label("Đã làm").check()
         check("Link nguồn mở tab mới", page.evaluate("[...document.querySelectorAll('main a[href^=http]')].every(a => a.target === '_blank' && a.rel.includes('noopener'))"))
-        page.get_by_role("button", name="Đánh dấu đã học").click()
+        page.get_by_role("button", name="Học xong").click()
         check("Đánh dấu đã học", page.locator(".next button").get_attribute("aria-pressed") == "true")
         page.locator(".next a").click(); page.wait_for_function("location.hash === '#/bai/K1-B16'")
         check("Nút bài kế tiếp", True)
@@ -155,7 +162,9 @@ def main():
         check("Tiến độ còn sau khi tải lại", page.locator("table.ruled tr.is-done").count() == 1)
         shot(page, "module.png")
 
-        # Bài kiểm tra chấm ngay
+        # Bài kiểm tra chấm ngay (gập sẵn; link "Bài kiểm tra" ở bài cuối mở thẳng)
+        check("Bài kiểm tra gập sẵn", page.locator("#kiem-tra:not([open])").count() == 1)
+        page.locator("#kiem-tra > summary").click()
         page.get_by_role("button", name="Chấm điểm").click()
         check("Chưa trả lời hết thì không chấm", "chưa trả lời" in page.locator(".quiz .verdict.bad").inner_text())
         for qi, q in enumerate(k1["quiz"]):
@@ -171,7 +180,7 @@ def main():
         row = page.locator("table.ruled tbody tr").first.inner_text()
         check("Trang Tiến độ: phần trăm và điểm kiểm tra", "1/27" in row and "8/10" in row, row.replace("\t", " | ").replace("\n", " "))
         with page.expect_download() as d:
-            page.get_by_role("button", name="Tải bản sao lưu").click()
+            page.get_by_role("button", name="Tải sao lưu").click()
         backup = json.loads(Path(d.value.path()).read_text(encoding="utf-8"))
         check("Tải bản sao lưu", backup["app"] == "lo-trinh-ai" and backup["state"]["lessons"]["K1-B15"][0] == 1)
         shot(page, "tien-do.png")
