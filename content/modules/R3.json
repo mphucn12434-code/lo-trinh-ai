@@ -1,0 +1,813 @@
+{
+  "id": "R3",
+  "type": "branch",
+  "title": "Fintech và trải nghiệm khách hàng ngân hàng",
+  "order": 11,
+  "months": "sau K5",
+  "hours": 20,
+  "prerequisites": [
+    "K5"
+  ],
+  "for_contests": [
+    "Swin Hackathon",
+    "Hack CX in Banking Together",
+    "BK Fintech Hackday"
+  ],
+  "goal": "Hiểu fintech theo khung của MIT 15.S08 ở các mảng gắn với AI và trải nghiệm khách hàng (AI trong tài chính, open API, thanh toán, tín dụng, ngân hàng số), nắm các vấn đề công bằng, giải thích, riêng tư, và dựng được nguyên mẫu đo được (phễu, chatbot ý định, API đồng ý, thẻ điểm giải thích được) cho hackathon ngân hàng.",
+  "final_project": "Bản phân tích 900 đến 1 200 từ về một hành trình khách hàng ngân hàng (theo mẫu bài tập cá nhân của 15.S08, có đánh giá riêng về tác động kinh doanh), kèm nguyên mẫu FastAPI chạy một lệnh gồm phễu hành trình, chatbot ý định có ngưỡng, API đồng ý kiểu open banking và endpoint báo cáo ba chỉ số; phụ lục rủi ro theo bốn vấn đề công bằng, giải thích, riêng tư, bền vững.",
+  "project_rubric": [
+    "Hành trình và điểm đau (2 điểm): một nhóm khách, bằng chứng từ ít nhất 3 cuộc trò chuyện hoặc số liệu công khai có nguồn.",
+    "Phân tích cạnh tranh và đề xuất (2 điểm): ngân hàng, big tech, fintech; đề xuất có đánh giá riêng với số.",
+    "Nguyên mẫu (3 điểm): ba thành phần chạy bằng TestClient; báo cáo trả đúng chỉ số; chatbot có ngưỡng chuyển nhân viên.",
+    "Rủi ro và tuân thủ (2 điểm): bảng theo bốn vấn đề của Class 3; đồng ý có phạm vi, hạn, thu hồi, nhật ký; không dữ liệu nhạy cảm trong log.",
+    "Trình bày (1 điểm): đúng độ dài, người không chuyên đọc hiểu, đối chiếu tiêu chí cuộc thi."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 8 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; xem 7 video class đã chọn.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Nguyên mẫu phải từ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Theo Gensler, ba nhóm chơi chính trong fintech là ai?",
+      "choices": [
+        "Ngân hàng truyền thống, big tech, startup fintech",
+        "Chính phủ, trường đại học, báo chí",
+        "Sàn chứng khoán, quỹ, môi giới",
+        "Nhà mạng, nhà bán lẻ, hãng xe"
+      ],
+      "answer": "Ngân hàng truyền thống, big tech, startup fintech",
+      "explanation": "Mỗi nhóm có lợi thế khác nhau về niềm tin, dữ liệu và trải nghiệm."
+    },
+    {
+      "question": "Vì sao độ chính xác 99,5% không đủ để đánh giá mô hình phát hiện gian lận?",
+      "choices": [
+        "Vì gian lận chỉ chiếm phần rất nhỏ nên đoán 'không gian lận' cho tất cả cũng đạt mức đó",
+        "Vì mô hình phải đạt 100%",
+        "Vì ngân hàng không dùng độ chính xác",
+        "Vì dữ liệu luôn sai"
+      ],
+      "answer": "Vì gian lận chỉ chiếm phần rất nhỏ nên đoán 'không gian lận' cho tất cả cũng đạt mức đó",
+      "explanation": "Dùng precision, recall và PR-AUC."
+    },
+    {
+      "question": "Bốn vấn đề chính sách công với AI trong tài chính theo Class 3 là gì?",
+      "choices": [
+        "Công bằng, giải thích được, riêng tư, bền vững",
+        "Tốc độ, giá, màu sắc, thương hiệu",
+        "Lãi suất, tỉ giá, lạm phát, thuế",
+        "GPU, dữ liệu, mã nguồn, giấy phép"
+      ],
+      "answer": "Công bằng, giải thích được, riêng tư, bền vững",
+      "explanation": "Mô hình tín dụng phải đo được theo nhóm và giải thích được lý do từ chối."
+    },
+    {
+      "question": "Open API khác screen scraping ở điểm nào?",
+      "choices": [
+        "Khách cấp đồng ý có phạm vi, thời hạn và thu hồi được, không đưa mật khẩu cho bên thứ ba",
+        "Open API chậm hơn",
+        "Screen scraping an toàn hơn",
+        "Không khác gì"
+      ],
+      "answer": "Khách cấp đồng ý có phạm vi, thời hạn và thu hồi được, không đưa mật khẩu cho bên thứ ba",
+      "explanation": "Screen scraping cần mật khẩu và không giới hạn phạm vi."
+    },
+    {
+      "question": "RPA trong ngân hàng là gì?",
+      "choices": [
+        "Phần mềm bắt chước thao tác người trên giao diện cũ để tự động hoá quy trình",
+        "Một chuẩn API mở",
+        "Một loại thẻ tín dụng",
+        "Một thuật toán học sâu"
+      ],
+      "answer": "Phần mềm bắt chước thao tác người trên giao diện cũ để tự động hoá quy trình",
+      "explanation": "Dùng khi hệ thống lõi chưa có API."
+    },
+    {
+      "question": "Ba bước của một giao dịch thẻ là gì?",
+      "choices": [
+        "Uỷ quyền, bù trừ, quyết toán",
+        "Đăng ký, đăng nhập, đăng xuất",
+        "Mua, bán, hoàn",
+        "Tạo, sửa, xoá"
+      ],
+      "answer": "Uỷ quyền, bù trừ, quyết toán",
+      "explanation": "Uỷ quyền trong vài giây, quyết toán có thể sau nhiều ngày."
+    },
+    {
+      "question": "Khoá idempotency trong thanh toán để làm gì?",
+      "choices": [
+        "Gửi lại cùng yêu cầu không tạo giao dịch kép",
+        "Mã hoá số thẻ",
+        "Tăng tốc mạng",
+        "Tính phí trao đổi"
+      ],
+      "answer": "Gửi lại cùng yêu cầu không tạo giao dịch kép",
+      "explanation": "Cùng khoá trả về cùng giao dịch đã có."
+    },
+    {
+      "question": "Dữ liệu thay thế trong thẩm định tín dụng có đánh đổi gì?",
+      "choices": [
+        "Mở rộng tiếp cận cho người thiếu lịch sử tín dụng nhưng có thể mã hoá thiên lệch và xâm phạm riêng tư",
+        "Luôn tốt hơn dữ liệu truyền thống",
+        "Không ảnh hưởng gì tới mô hình",
+        "Chỉ dùng được cho doanh nghiệp"
+      ],
+      "answer": "Mở rộng tiếp cận cho người thiếu lịch sử tín dụng nhưng có thể mã hoá thiên lệch và xâm phạm riêng tư",
+      "explanation": "Class 7 và bài đọc Experian về dữ liệu thay thế."
+    },
+    {
+      "question": "Vì sao nhiều neobank khó có lãi?",
+      "choices": [
+        "Chi phí thu hút khách cao, doanh thu mỗi khách thấp, nhiều khách chỉ dùng làm tài khoản phụ",
+        "Vì họ có quá nhiều chi nhánh",
+        "Vì lãi suất luôn âm",
+        "Vì không ai dùng điện thoại"
+      ],
+      "answer": "Chi phí thu hút khách cao, doanh thu mỗi khách thấp, nhiều khách chỉ dùng làm tài khoản phụ",
+      "explanation": "Nguồn thu phí trao đổi và chênh lệch lãi chỉ có khi khách dùng thường xuyên."
+    },
+    {
+      "question": "Bài tập cá nhân của 15.S08 yêu cầu điều gì ngoài tóm tắt?",
+      "choices": [
+        "Đánh giá riêng có lập luận về tác động tài chính và kinh doanh",
+        "Dịch bài đọc sang tiếng khác",
+        "Vẽ logo công ty",
+        "Liệt kê mọi công ty fintech"
+      ],
+      "answer": "Đánh giá riêng có lập luận về tác động tài chính và kinh doanh",
+      "explanation": "Bản phân tích sản phẩm R3 theo cùng yêu cầu."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R3-B01",
+      "order": 1,
+      "title": "15.S08 Class 1: Intro and Key Technological Trends Affecting Financial Services",
+      "hours": 2.5,
+      "objective": "Nắm bức tranh fintech theo Gensler: các xu hướng công nghệ (AI, blockchain, open API, cloud, IoT) tác động tới dịch vụ tài chính, cấu trúc thị trường (ngân hàng truyền thống, big tech, startup) và cách họ vừa cạnh tranh vừa hợp tác.",
+      "key_points": [
+        "Fintech là công nghệ đổi cách tiếp cận và đo rủi ro tài chính",
+        "Ba nhóm chơi: ngân hàng, big tech, startup",
+        "Xu hướng: AI, open API, blockchain, cloud, dữ liệu",
+        "Lợi thế: niềm tin và giấy phép so với dữ liệu và trải nghiệm",
+        "Hackathon ngân hàng thường chấm trải nghiệm khách và tính khả thi"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 1: Intro and Key Technological Trends Affecting Financial Services",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
+        "youtube_id": "90JWoR9MfYU",
+        "part": "Video bài giảng và slide Class 1; ba bài đọc bắt buộc là báo cáo của BIS, FSB và FDIC (link trên trang); bốn câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Instructor Insights: What is FinTech?",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/instructor-insights-1/what-is-fintech/",
+          "part": "Toàn bộ trang",
+          "why": "Gensler giải thích cách ông định nghĩa fintech rộng hơn giao diện người dùng.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 1, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
+          "part": "Trả lời bốn câu hỏi chuẩn bị bằng ví dụ Việt Nam"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sau khi xem Class 1: (a) liệt kê các xu hướng công nghệ Gensler nêu và với mỗi xu hướng cho một ví dụ ở Việt Nam (ngân hàng hoặc ví điện tử bạn biết, ghi rõ bạn biết từ đâu); (b) so sánh lợi thế của ngân hàng truyền thống, big tech và startup theo ba trục: niềm tin và giấy phép, dữ liệu, trải nghiệm; (c) vì sao Gensler nói ngân hàng và fintech vừa cạnh tranh vừa hợp tác?",
+          "hint": "Không bịa ví dụ: nếu không chắc một ngân hàng có tính năng nào đó thì ghi 'cần kiểm'.",
+          "solution": "(a) Bảng xu hướng và ví dụ có nguồn. (b) Ngân hàng: giấy phép, vốn, niềm tin; big tech: dữ liệu hành vi, kênh tiếp cận; startup: trải nghiệm, tốc độ. (c) Startup cần giấy phép và vốn của ngân hàng; ngân hàng cần công nghệ và trải nghiệm; nên hợp tác qua API và mua lại.",
+          "solution_file": "",
+          "rubric": "(a) đủ xu hướng, ví dụ có nguồn (4 điểm). (b) ba trục (3 điểm). (c) đúng ý (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Xây bản đồ hành trình khách hàng số hoá: định nghĩa hành trình mở tài khoản trực tuyến gồm 6 bước (tải app, nhập thông tin, eKYC chụp giấy tờ, xác thực khuôn mặt, ký điện tử, nạp tiền lần đầu); mô phỏng 10 000 khách với tỉ lệ rớt từng bước; tính tỉ lệ hoàn thành, bước rớt nhiều nhất, và 'giá trị của 5 điểm phần trăm' (nếu giảm rớt ở bước xấu nhất 5 điểm thì thêm bao nhiêu khách); vẽ biểu đồ phễu. Kiểm: tổng khách hoàn thành bằng tích các tỉ lệ; bước xấu nhất đúng với tham số.",
+          "hint": "Phễu: khách còn lại sau bước i = khách trước × (1 − rớt_i). Giá trị cải thiện tính bằng chạy lại phễu với tham số mới.",
+          "solution": "Bước 1: tham số rớt. Bước 2: mô phỏng và phễu. Bước 3: phân tích cải thiện. Bước 4: vẽ và assert.",
+          "solution_file": "content/solutions/R3-B01/e2.py",
+          "rubric": "Phễu đúng (3 điểm). Phân tích bước xấu nhất và giá trị cải thiện (4 điểm). Biểu đồ và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B01-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Chọn một cuộc thi ngân hàng trong mục Cuộc thi của bạn; đọc thể lệ và tiêu chí chấm công khai (ghi link và ngày đọc); lập bảng đối chiếu: mỗi tiêu chí chấm ứng với xu hướng nào của Class 1 và module nào của lộ trình (K4 app, K5 mô hình, K7 agent); nêu một ý tưởng hợp tiêu chí và một ý tưởng hay nhưng không hợp (và vì sao vẫn không nên chọn).",
+          "hint": "Tiêu chí thường gồm trải nghiệm khách, tính khả thi tích hợp với ngân hàng, bảo mật, tác động kinh doanh.",
+          "solution": "Bảng tiêu chí × xu hướng × module; hai ý tưởng với lập luận.",
+          "solution_file": "",
+          "rubric": "Đọc đúng thể lệ có nguồn (3 điểm). Bảng đối chiếu (4 điểm). Hai ý tưởng với lập luận (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Ba nhóm chơi trong fintech và lợi thế của mỗi nhóm?",
+        "Vì sao hành trình mở tài khoản là bài toán trải nghiệm quan trọng?",
+        "Cuộc thi ngân hàng thường chấm gì?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R3-B02",
+      "order": 2,
+      "title": "15.S08 Class 2: Artificial Intelligence, Machine Learning, and Deep Learning",
+      "hours": 2.5,
+      "objective": "Ôn AI, học máy, học sâu dưới góc nhìn dịch vụ tài chính: nhận dạng mẫu và ra quyết định, xử lý ngôn ngữ tự nhiên cho giao diện khách hàng, và các mảng ngân hàng đã áp dụng nhiều nhất (tuân thủ, chăm sóc khách, rủi ro, thẩm định, đầu tư).",
+      "key_points": [
+        "AI trong ngân hàng: nhận dạng mẫu, dự đoán, hội thoại",
+        "Năm mảng áp dụng: tuân thủ, giao diện khách, rủi ro, thẩm định, đầu tư",
+        "Chatbot và trợ lý giọng nói đổi giao diện ngân hàng",
+        "Dữ liệu ngân hàng mất cân bằng và có yêu cầu giải thích",
+        "Nối với K5: phân loại, hồi quy, đánh giá trên tập kiểm định"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 2: Artificial Intelligence, Machine Learning, and Deep Learning",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
+        "youtube_id": "nq8la9qknx8",
+        "part": "Video và slide Class 2; bài đọc bắt buộc gồm báo cáo của Financial Stability Board (trang 3 đến 23); ba câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Class 2 slides",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
+          "part": "Class 2 Lecture Slides PDF",
+          "why": "Slide liệt kê các mảng áp dụng AI trong tài chính.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 2, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
+          "part": "Ba câu hỏi chuẩn bị"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Với năm mảng áp dụng AI mà Class 2 nêu, ghi mỗi mảng một bài toán học máy cụ thể (đầu vào, đầu ra, loại bài toán theo K5) và một rủi ro nếu mô hình sai. (b) Vì sao giao diện hội thoại (chatbot) đổi trải nghiệm ngân hàng nhiều hơn các mảng khác dù độ phức tạp kỹ thuật không cao nhất? (c) Dữ liệu gian lận có tỉ lệ dương rất nhỏ; độ chính xác 99,5% có ý nghĩa gì và nên dùng chỉ số nào?",
+          "hint": "Gian lận: precision, recall, PR-AUC; chi phí sai âm và sai dương khác nhau.",
+          "solution": "(a) Bảng 5 hàng: tuân thủ (phát hiện giao dịch đáng ngờ, phân loại), giao diện (ý định câu hỏi, phân loại văn bản), rủi ro (xác suất vỡ nợ, phân loại có xác suất), thẩm định (điểm tín dụng, hồi quy hoặc phân loại), đầu tư (dự báo, chuỗi thời gian); rủi ro từng mảng. (b) Vì mọi khách đều chạm vào; chi phí phục vụ giảm; nhưng sai thì mất niềm tin ngay. (c) Dự đoán 'không gian lận' cho tất cả cũng đạt 99,5%; dùng recall ở mức precision chấp nhận được, hoặc PR-AUC.",
+          "solution_file": "",
+          "rubric": "(a) năm mảng đủ ba cột (5 điểm). (b) đúng ý (2 điểm). (c) đúng chỉ số và lý do (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng bộ phân loại ý định cho chatbot ngân hàng: 8 ý định (số dư, chuyển tiền, khoá thẻ, sao kê, lãi suất, mở tài khoản, khiếu nại, gặp nhân viên) với 10 câu mẫu mỗi ý định tự viết (tiếng Việt có và không dấu, lỗi chính tả nhẹ); TF-IDF ký tự n-gram và logistic regression; đánh giá bằng kiểm định chéo 5 lần; thêm ngưỡng tin cậy: nếu xác suất cao nhất dưới 0,5 thì trả 'gặp nhân viên'; kiểm: độ chính xác kiểm định chéo từ 0,78 với 80 câu mẫu (ghi nhận rằng muốn cao hơn phải thu thêm câu thật từ người dùng); câu không liên quan ('thời tiết hôm nay') đi vào 'gặp nhân viên'.",
+          "hint": "Bỏ dấu trước khi vector hoá rồi ghép char_wb n-gram 2 đến 5 với word n-gram 1 đến 2 để chịu được thiếu dấu và lỗi chính tả. Dùng predict_proba cho ngưỡng; dùng StratifiedKFold có xáo trộn vì dữ liệu xếp theo lớp.",
+          "solution": "Bước 1: dữ liệu 80 câu. Bước 2: pipeline. Bước 3: cross_val_score. Bước 4: ngưỡng và assert.",
+          "solution_file": "content/solutions/R3-B02/e2.py",
+          "rubric": "Dữ liệu đa dạng (3 điểm). Pipeline và đánh giá chéo (4 điểm). Ngưỡng tin cậy và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mô phỏng phát hiện gian lận với dữ liệu mất cân bằng: sinh 20 000 giao dịch với 0,5% gian lận (đặc trưng: số tiền, giờ, khoảng cách địa lý, số giao dịch trong 10 phút, thiết bị mới); huấn luyện logistic regression và rừng ngẫu nhiên; so sánh độ chính xác (gần 99,5% cho cả hai) với precision, recall, PR-AUC; chọn ngưỡng để recall ≥ 0,8 và báo precision tại đó; vẽ đường precision-recall; kiểm: mô hình 'luôn đoán không gian lận' có độ chính xác ≥ 0,99 nhưng recall 0.",
+          "hint": "sklearn.metrics.precision_recall_curve và average_precision_score; class_weight='balanced'.",
+          "solution": "Bước 1: sinh dữ liệu. Bước 2: hai mô hình. Bước 3: chỉ số và ngưỡng. Bước 4: vẽ và assert.",
+          "solution_file": "content/solutions/R3-B02/e3.py",
+          "rubric": "Dữ liệu mất cân bằng hợp lý (3 điểm). So sánh chỉ số đúng (4 điểm). Ngưỡng theo recall và kiểm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Năm mảng ngân hàng áp dụng AI nhiều nhất là gì?",
+        "Vì sao độ chính xác không đủ cho bài toán gian lận?",
+        "Chatbot ngân hàng cần ngưỡng tin cậy để làm gì?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B01"
+      ]
+    },
+    {
+      "id": "R3-B03",
+      "order": 3,
+      "title": "15.S08 Class 3: Artificial Intelligence in Finance",
+      "hours": 3,
+      "objective": "Đi sâu vào AI trong tài chính: cách AI thay đổi cạnh tranh giữa ngân hàng, big tech và startup, và các vấn đề chính sách công về công bằng, giải thích được, riêng tư, bền vững; áp dụng vào kiểm tra công bằng của một mô hình tín dụng.",
+      "key_points": [
+        "AI tái định hình cạnh tranh qua dữ liệu và chi phí phục vụ",
+        "Bốn vấn đề chính sách: công bằng, giải thích, riêng tư, bền vững",
+        "Mô hình tín dụng phải giải thích được lý do từ chối",
+        "Đo công bằng: tỉ lệ chấp thuận và lỗi theo nhóm",
+        "Dữ liệu thay thế mở rộng tiếp cận nhưng tăng rủi ro thiên lệch"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 3: Artificial Intelligence in Finance",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+        "youtube_id": "OUAMdi281mQ",
+        "part": "Video và slide Class 3; bài đọc bắt buộc gồm báo cáo Oliver Wyman (trang 11 đến 30), Mayer Brown (trang 3 đến 13) và bài của St. Louis Fed; ba câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Class 3 slides",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+          "part": "Class 3 Lecture Slides PDF",
+          "why": "Phần về chính sách công và quy định với AI trong tài chính.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 3, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+          "part": "Câu hỏi 3 về công bằng, giải thích, riêng tư"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Class 3, AI đổi cạnh tranh giữa ba nhóm chơi thế nào; nhóm nào có lợi nhất về dữ liệu và vì sao điều đó đáng lo với cơ quan quản lý? (b) Với bốn vấn đề chính sách (công bằng, giải thích được, riêng tư, bền vững), nêu mỗi vấn đề một ví dụ sai sót có thể xảy ra trong mô hình chấm điểm tín dụng và một biện pháp kỹ thuật. (c) Nếu sản phẩm hackathon của bạn dùng AI để quyết định hạn mức, bạn phải cho khách biết gì?",
+          "hint": "Giải thích được: lý do từ chối cụ thể, không phải 'mô hình quyết định'.",
+          "solution": "(a) Big tech có dữ liệu hành vi rộng, chi phí tiếp cận thấp; lo ngại tập trung quyền lực và dùng dữ liệu chéo. (b) Công bằng: tỉ lệ từ chối khác nhau theo nhóm, đo và hiệu chỉnh ngưỡng; giải thích: dùng mô hình giải thích được hoặc SHAP; riêng tư: tối thiểu hoá dữ liệu; bền vững: kiểm tra trôi dạt dữ liệu. (c) Lý do chính, dữ liệu dùng, quyền khiếu nại và được người xem xét.",
+          "solution_file": "",
+          "rubric": "(a) đúng ý (3 điểm). (b) bốn ví dụ với biện pháp (4 điểm). (c) ba điều (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Kiểm tra công bằng của mô hình tín dụng: sinh dữ liệu 5 000 hồ sơ với hai nhóm (A, B) có phân bố thu nhập khác nhau nhưng cùng xác suất trả nợ ở cùng thu nhập; huấn luyện logistic regression dự đoán vỡ nợ; tính theo nhóm: tỉ lệ được chấp thuận ở ngưỡng chung, tỉ lệ sai âm (từ chối người sẽ trả) và sai dương; chỉ ra chênh lệch; thử ngưỡng riêng theo nhóm để cân bằng tỉ lệ sai âm và báo cái giá về lợi nhuận kỳ vọng; viết 4 câu kết luận trung thực về đánh đổi.",
+          "hint": "Đây là minh hoạ kỹ thuật; quyết định dùng ngưỡng riêng theo nhóm là vấn đề pháp lý và đạo đức, phải ghi rõ.",
+          "solution": "Bước 1: sinh dữ liệu. Bước 2: mô hình. Bước 3: chỉ số theo nhóm. Bước 4: ngưỡng riêng và đánh đổi.",
+          "solution_file": "content/solutions/R3-B03/e2.py",
+          "rubric": "Dữ liệu và mô hình (3 điểm). Chỉ số theo nhóm (4 điểm). Đánh đổi và kết luận (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B03-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết 'phiếu mô hình' (model card) một trang cho mô hình tín dụng của bài tập 2 theo bốn vấn đề của Class 3: mục đích và phạm vi; dữ liệu và nguồn; chỉ số tổng và theo nhóm; giải thích cho khách (mẫu câu lý do từ chối); rủi ro và giới hạn; quy trình khiếu nại và người xem xét; kế hoạch theo dõi trôi dạt. Thêm phần 'không dùng cho' với ba trường hợp.",
+          "hint": "Phiếu mô hình là tài liệu người không kỹ thuật đọc được; mỗi số có cách tính.",
+          "solution": "Tám mục; mẫu câu lý do từ chối cụ thể; ba trường hợp không dùng.",
+          "solution_file": "",
+          "rubric": "Đủ tám mục (5 điểm). Giải thích cho khách và khiếu nại (3 điểm). Theo dõi và không dùng cho (2 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Bốn vấn đề chính sách với AI trong tài chính là gì?",
+        "Đo công bằng của mô hình tín dụng bằng chỉ số nào?",
+        "Khách bị từ chối có quyền biết gì?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B02"
+      ]
+    },
+    {
+      "id": "R3-B04",
+      "order": 4,
+      "title": "15.S08 Class 4: Open APIs and Marketing Channels",
+      "hours": 2.5,
+      "objective": "Hiểu open banking và API mở: ngân hàng mở dữ liệu và dịch vụ cho bên thứ ba qua API có sự đồng ý của khách; phân biệt với screen scraping và RPA; thiết kế một API ngân hàng giả lập với đồng ý, phạm vi và nhật ký truy cập để sản phẩm hackathon tích hợp được.",
+      "key_points": [
+        "Open API: khách cho phép bên thứ ba truy cập dữ liệu và dịch vụ",
+        "Khác screen scraping ở chỗ có đồng ý, phạm vi và thu hồi",
+        "Kênh tiếp thị đổi: nhúng dịch vụ tài chính vào app khác",
+        "RPA tự động hoá quy trình nội bộ, không phải API",
+        "Sản phẩm hackathon tích hợp qua API sandbox của ngân hàng"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 4: Open APIs and Marketing Channels",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
+        "youtube_id": "LaP0Ut84GzI",
+        "part": "Video và slide Class 4; bài đọc bắt buộc gồm báo cáo của BIS về open banking và API; ba câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "K4 bài về FastAPI và xác thực",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
+          "part": "Đối chiếu với K4-B06 đến K4-B10 của lộ trình",
+          "why": "Kỹ thuật dựng API đã học ở K4; bài này thêm lớp đồng ý và phạm vi.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 4, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
+          "part": "Câu hỏi 2 và 3 về open API, RPA, screen scraping"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B04-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Class 4 và báo cáo BIS, open banking gồm những thành phần nào (khách, ngân hàng, bên thứ ba, đồng ý, tiêu chuẩn API)? (b) Vì sao screen scraping rủi ro hơn API mở về bảo mật và trách nhiệm? (c) RPA khác API ở đâu và khi nào ngân hàng vẫn dùng RPA? (d) Kể hai cách 'nhúng tài chính' (dịch vụ ngân hàng xuất hiện trong app khác) mà bạn từng thấy ở Việt Nam, ghi nguồn hoặc đánh dấu cần kiểm.",
+          "hint": "Screen scraping cần khách đưa mật khẩu cho bên thứ ba.",
+          "solution": "(a) Năm thành phần với vai trò. (b) Khách chia sẻ mật khẩu, không giới hạn phạm vi, không thu hồi được, không rõ trách nhiệm khi mất tiền. (c) RPA là phần mềm bắt chước thao tác người trên giao diện cũ; dùng khi hệ thống lõi chưa có API. (d) Hai ví dụ có nguồn.",
+          "solution_file": "",
+          "rubric": "(a) năm thành phần (3 điểm). (b) ba rủi ro (3 điểm). (c) đúng ý (2 điểm). (d) hai ví dụ (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng API ngân hàng giả lập theo mô hình open banking bằng FastAPI: endpoint tạo đồng ý (khách cấp cho app bên thứ ba phạm vi 'doc_so_du' hoặc 'doc_giao_dich' với hạn 90 ngày), endpoint thu hồi, endpoint dữ liệu yêu cầu token đồng ý còn hạn và đúng phạm vi, nhật ký mọi truy cập (ai, khi nào, phạm vi, kết quả). Kiểm bằng TestClient: app có đồng ý đọc được số dư nhưng không đọc được giao dịch (403); sau thu hồi bị 401; nhật ký ghi đủ 4 lần truy cập.",
+          "hint": "Token đồng ý là chuỗi ngẫu nhiên lưu kèm phạm vi và hạn; không trả mật khẩu khách cho bên thứ ba.",
+          "solution": "Bước 1: kho đồng ý trong bộ nhớ. Bước 2: dependency kiểm token và phạm vi. Bước 3: ba endpoint và nhật ký. Bước 4: assert.",
+          "solution_file": "content/solutions/R3-B04/e2.py",
+          "rubric": "Đồng ý có phạm vi và hạn (4 điểm). Kiểm phạm vi và thu hồi (3 điểm). Nhật ký và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B04-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Thiết kế màn hình đồng ý (consent screen) cho app của bạn khi xin quyền đọc dữ liệu ngân hàng: liệt kê đúng dữ liệu sẽ đọc, mục đích, thời hạn, cách thu hồi, ai nhìn thấy dữ liệu; viết văn bản dưới 120 từ bằng ngôn ngữ người thường; thiết kế 'bảng điều khiển đồng ý' nơi khách xem và thu hồi; nêu ba mẫu tối (dark pattern) phải tránh và vì sao chúng phá niềm tin (liên hệ với lợi thế niềm tin của ngân hàng ở Class 1).",
+          "hint": "Mẫu tối: nút đồng ý nổi bật còn từ chối mờ, gộp nhiều phạm vi vào một ô, mặc định chọn sẵn.",
+          "solution": "Văn bản dưới 120 từ; mô tả hai màn hình; ba mẫu tối với lý do.",
+          "solution_file": "",
+          "rubric": "Văn bản đủ năm điều và dễ hiểu (4 điểm). Bảng điều khiển có thu hồi (3 điểm). Ba mẫu tối (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Open banking khác screen scraping ở gì?",
+        "Đồng ý của khách cần những thuộc tính nào?",
+        "RPA dùng khi nào?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B03"
+      ]
+    },
+    {
+      "id": "R3-B05",
+      "order": 5,
+      "title": "15.S08 Class 6: Payments",
+      "hours": 2.5,
+      "objective": "Hiểu kiến trúc hệ thống thanh toán (tài khoản, bù trừ, quyết toán, mạng thẻ, ví), bài học từ big tech và fintech thanh toán, và câu hỏi về stablecoin; dựng máy trạng thái của một giao dịch thanh toán với đối soát.",
+      "key_points": [
+        "Thanh toán: uỷ quyền, bù trừ, quyết toán là ba bước khác nhau",
+        "Ví và QR giảm chi phí tiếp cận; mạng thẻ thu phí trung gian",
+        "Bài học Alipay, WeChat Pay, Square, Stripe: nhúng vào hành trình mua",
+        "Giao dịch phải idempotent và đối soát được",
+        "Stablecoin và token hoá: câu hỏi mở về khoảng trống thật"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 6: Payments",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
+        "youtube_id": "4FGNLl9Btfw",
+        "part": "Video và slide Class 6; ba bài đọc (Fed, Codete, BlueSnap) là bài của 2019 đến 2020; ba câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Class 6 slides",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
+          "part": "Class 6 Lecture Slides PDF",
+          "why": "Sơ đồ kiến trúc thanh toán và các lớp trung gian.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 6, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
+          "part": "Câu hỏi 1 và 2 về kiến trúc và bài học big tech"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Class 6, phân biệt uỷ quyền (authorization), bù trừ (clearing) và quyết toán (settlement) bằng ví dụ một lần quẹt thẻ; ai thu phí ở đâu? (b) Bài học từ Alipay và WeChat Pay khác bài học từ Stripe thế nào về chỗ đứng trong hành trình khách? (c) Với thanh toán QR ở Việt Nam, nêu một lợi ích và một rủi ro cho ngân hàng (ghi nguồn hoặc đánh dấu cần kiểm). (d) Câu hỏi 3 của Class 6 về stablecoin: bạn trả lời thế nào với bằng chứng hiện có?",
+          "hint": "Uỷ quyền xảy ra trong vài giây; quyết toán có thể sau một hoặc nhiều ngày.",
+          "solution": "(a) Uỷ quyền: xác nhận thẻ và hạn mức; bù trừ: trao đổi thông tin giao dịch giữa các bên; quyết toán: chuyển tiền thật; phí trung gian chủ yếu ở mạng thẻ và ngân hàng phát hành. (b) Alipay và WeChat Pay nằm trong siêu ứng dụng nơi khách sống hằng ngày; Stripe nằm trong hạ tầng của người bán. (c) Một lợi ích và một rủi ro có nguồn. (d) Câu trả lời có bằng chứng và nêu phần chưa chắc.",
+          "solution_file": "",
+          "rubric": "(a) ba bước và phí (4 điểm). (b) đúng ý (2 điểm). (c) có nguồn (2 điểm). (d) lập luận có bằng chứng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng máy trạng thái giao dịch thanh toán: trạng thái tạo → uỷ quyền → đã bù trừ → đã quyết toán, với nhánh thất bại và hoàn tiền; mỗi giao dịch có khoá idempotency để gửi lại không tạo giao dịch kép; hàm doi_soat so sánh sổ cái nội bộ với báo cáo của mạng thẻ (danh sách giao dịch) và liệt kê lệch: thiếu bên nào, lệch số tiền. Kiểm: gửi lại cùng khoá trả về cùng giao dịch; chuyển trạng thái sai bị từ chối; đối soát bắt được 3 loại lệch đã cài.",
+          "hint": "Bảng chuyển trạng thái hợp lệ dưới dạng dict; idempotency: dict khoá → id giao dịch.",
+          "solution": "Bước 1: lớp GiaoDich và bảng chuyển. Bước 2: idempotency. Bước 3: đối soát. Bước 4: assert.",
+          "solution_file": "content/solutions/R3-B05/e2.py",
+          "rubric": "Máy trạng thái đúng (4 điểm). Idempotency (2 điểm). Đối soát ba loại lệch (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mô phỏng kinh tế của thanh toán QR so với thẻ cho một cửa hàng nhỏ: 2 000 giao dịch/tháng với phân bố giá trị lệch phải; phí thẻ gồm phần trăm cộng cố định, phí QR phần trăm nhỏ hoặc miễn; tính tổng phí, phí trung bình theo nhóm giá trị (dưới 50 nghìn, 50 đến 500 nghìn, trên 500 nghìn), và điểm hoà vốn giá trị giao dịch mà hai phương thức bằng phí; vẽ. Kiểm: với giao dịch nhỏ, thẻ đắt hơn hẳn theo tỉ lệ; điểm hoà vốn tính đúng công thức.",
+          "hint": "Phí thẻ = a × giá trị + b; phí QR = c × giá trị; hoà vốn khi (a − c) × v + b = 0 nếu c > a, ngược lại thẻ luôn đắt hơn.",
+          "solution": "Bước 1: sinh giao dịch. Bước 2: hai hàm phí. Bước 3: nhóm và hoà vốn. Bước 4: vẽ và assert.",
+          "solution_file": "content/solutions/R3-B05/e3.py",
+          "rubric": "Mô phỏng và hai hàm phí (3 điểm). Phân tích theo nhóm (3 điểm). Hoà vốn và kiểm (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Ba bước của một giao dịch thẻ là gì?",
+        "Idempotency trong thanh toán để làm gì?",
+        "Vì sao phí cố định bất lợi cho giao dịch nhỏ?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B04"
+      ]
+    },
+    {
+      "id": "R3-B06",
+      "order": 6,
+      "title": "15.S08 Class 7: Credit and Lending",
+      "hours": 2.5,
+      "objective": "Hiểu cách big tech và fintech tham gia tín dụng (cho vay ngang hàng, cho vay tại điểm bán), dữ liệu thay thế và học máy trong thẩm định; dựng mô hình điểm tín dụng đơn giản có giải thích và kiểm tra tác động của dữ liệu thay thế.",
+      "key_points": [
+        "Cho vay ngang hàng và tại điểm bán đổi cách tiếp cận tín dụng",
+        "Dữ liệu thay thế: thanh toán hoá đơn, hành vi app, dữ liệu kinh doanh",
+        "Mô hình thẩm định phải giải thích được lý do",
+        "Dữ liệu thay thế mở rộng tiếp cận nhưng có thể mã hoá thiên lệch",
+        "Vòng đời khoản vay: thẩm định, giải ngân, thu hồi, xử lý nợ"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 7: Credit and Lending",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-7-credit-lending/",
+        "youtube_id": "JuKKBf-uSDI",
+        "part": "Video và slide Class 7; bốn bài đọc (Crunchbase, NBC, American Banker, Experian về dữ liệu thay thế); ba câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Class 3 slides",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+          "part": "Phần công bằng và giải thích",
+          "why": "Nối với yêu cầu giải thích khi dùng học máy để thẩm định.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 7, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-7-credit-lending/",
+          "part": "Câu hỏi 3 về dữ liệu thay thế và học máy"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B06-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Class 7, cho vay ngang hàng và cho vay tại điểm bán khác ngân hàng truyền thống ở nguồn vốn, thời điểm tiếp cận khách và dữ liệu thẩm định như thế nào? (b) Liệt kê 6 loại dữ liệu thay thế mà bài đọc Experian nêu và với mỗi loại, nêu nó giúp ai được tiếp cận tín dụng và rủi ro thiên lệch nào. (c) Nếu sản phẩm hackathon của bạn chấm điểm tín dụng cho sinh viên không có lịch sử tín dụng, bạn dùng dữ liệu gì, không dùng dữ liệu gì, và vì sao?",
+          "hint": "Không dùng dữ liệu mạng xã hội hoặc danh bạ: thiên lệch và riêng tư.",
+          "solution": "(a) Vốn từ nhà đầu tư cá nhân hoặc nền tảng; tiếp cận ngay lúc mua; dữ liệu giao dịch và hành vi. (b) Bảng 6 loại với hai cột. (c) Dùng: lịch sử trả hoá đơn, thu nhập có chứng từ, hành vi tiết kiệm có đồng ý; không dùng: mạng xã hội, danh bạ, vị trí; lý do riêng tư và thiên lệch.",
+          "solution_file": "",
+          "rubric": "(a) ba khác biệt (3 điểm). (b) sáu loại đủ hai cột (4 điểm). (c) lựa chọn có lý do (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng điểm tín dụng giải thích được: sinh 4 000 hồ sơ với 5 đặc trưng truyền thống và 2 đặc trưng thay thế (tỉ lệ trả hoá đơn đúng hạn, độ ổn định thu nhập từ sao kê); huấn luyện logistic regression có chuẩn hoá; chuyển hệ số thành 'thẻ điểm' (điểm cộng trừ theo từng đặc trưng); hàm giai_thich(ho_so) trả về ba yếu tố ảnh hưởng mạnh nhất kèm chiều; so sánh AUC khi có và không có dữ liệu thay thế; kiểm: AUC tăng; giải thích của một hồ sơ bị từ chối nêu đúng yếu tố đã cài.",
+          "hint": "Đóng góp của đặc trưng = hệ số × giá trị đã chuẩn hoá; sắp theo giá trị tuyệt đối.",
+          "solution": "Bước 1: dữ liệu. Bước 2: hai mô hình. Bước 3: thẻ điểm và giải thích. Bước 4: assert.",
+          "solution_file": "content/solutions/R3-B06/e2.py",
+          "rubric": "Mô hình và AUC so sánh (3 điểm). Thẻ điểm (3 điểm). Giải thích đúng và kiểm (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B06-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Thiết kế hành trình khách cho khoản vay tại điểm bán (mua trả sau) trong app bán hàng: 7 bước từ lúc chọn 'trả sau' tới lần thu nợ đầu; với mỗi bước ghi dữ liệu thu, quyết định tự động hay có người, thông tin phải hiển thị cho khách theo nguyên tắc minh bạch (lãi, phí, lịch trả, hậu quả trễ), và điểm có thể gây hại (vay quá khả năng). Nêu ba biện pháp bảo vệ người vay mà sản phẩm nên có dù cuộc thi không yêu cầu.",
+          "hint": "Bảo vệ người vay: trần số khoản vay đồng thời, nhắc trước hạn, tạm dừng khi dấu hiệu khó khăn.",
+          "solution": "Bảng 7 bước × 4 cột; ba biện pháp với lý do.",
+          "solution_file": "",
+          "rubric": "Hành trình đủ 7 bước (4 điểm). Minh bạch đủ bốn thông tin (3 điểm). Ba biện pháp bảo vệ (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Cho vay tại điểm bán khác cho vay truyền thống ở đâu?",
+        "Dữ liệu thay thế có lợi và rủi ro gì?",
+        "Thẻ điểm giải thích một hồ sơ thế nào?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B05"
+      ]
+    },
+    {
+      "id": "R3-B07",
+      "order": 7,
+      "title": "15.S08 Class 8: Challenger Banks",
+      "hours": 2,
+      "objective": "Hiểu ngân hàng số thách thức (neobank): khoảng trống họ nhắm tới, mô hình kinh tế mỏng dựa trên chi phí thấp và trải nghiệm, các thách thức về lợi nhuận và giấy phép; dùng để thiết kế sản phẩm trải nghiệm khách cho hackathon.",
+      "key_points": [
+        "Neobank: không chi nhánh, mở tài khoản phút, giao diện là sản phẩm",
+        "Khoảng trống: phí ẩn, mở tài khoản chậm, phục vụ nhóm bị bỏ quên",
+        "Kinh tế mỏng: phí trao đổi thẻ, lãi tiền gửi, bán chéo",
+        "Thách thức: lợi nhuận, giấy phép, niềm tin khi có sự cố",
+        "Ngân hàng truyền thống phản ứng bằng app mới và hợp tác"
+      ],
+      "primary_source": {
+        "title": "15.S08 Class 8: Challenger Banks",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-8-challenger-banks/",
+        "youtube_id": "oYR6xdcFNwc",
+        "part": "Video và slide Class 8; ba bài đọc (The Financial Brand, Forbes, TechCrunch) của 2019 đến 2020; ba câu hỏi chuẩn bị.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang class mở được, gồm video bài giảng (YouTube nhúng, mã đọc từ trang), slide PDF, bài đọc bắt buộc (link ngoài, một số là báo chí) và câu hỏi chuẩn bị. Khoá dạy nửa học kỳ Spring 2020 nên ví dụ công ty và số liệu là của 2019 đến 2020; học khung phân tích, số liệu phải tự cập nhật."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Class 1 slides",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
+          "part": "Phần về cấu trúc thị trường",
+          "why": "Đặt neobank vào bức tranh ba nhóm chơi của Class 1.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Class 8, Study Questions",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-8-challenger-banks/",
+          "part": "Ba câu hỏi về neobank"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B07-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Class 8, neobank nhắm vào những 'điểm đau' nào của ngân hàng truyền thống? (b) Vì sao nhiều neobank khó có lãi; nguồn thu của họ là gì và phụ thuộc vào điều gì? (c) Ngân hàng Việt Nam đã phản ứng thế nào (app ngân hàng số, mở tài khoản eKYC); ghi nguồn hoặc đánh dấu cần kiểm. (d) Điều gì trong trải nghiệm neobank bạn có thể làm được trong 48 giờ hackathon và điều gì không (giấy phép, lõi ngân hàng)?",
+          "hint": "Nguồn thu neobank: phí trao đổi khi khách quẹt thẻ, chênh lệch lãi, gói trả phí; tất cả cần khách dùng thường xuyên.",
+          "solution": "(a) Phí ẩn, mở tài khoản chậm, giao diện cũ, nhóm thu nhập thấp hoặc không có lịch sử. (b) Chi phí thu hút khách cao, doanh thu mỗi khách thấp, khách dùng làm tài khoản phụ. (c) Ví dụ có nguồn. (d) Làm được: giao diện, luồng mở tài khoản giả lập, thông báo chi tiêu, chatbot; không: giữ tiền thật, giấy phép, kết nối lõi.",
+          "solution_file": "",
+          "rubric": "(a) đủ điểm đau (3 điểm). (b) đúng cơ chế (3 điểm). (c) có nguồn (2 điểm). (d) phân định rõ (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Mô hình kinh tế đơn vị của một neobank: khách mang lại phí trao đổi theo chi tiêu thẻ hằng tháng, chênh lệch lãi trên số dư, một phần mua gói trả phí; chi phí gồm CAC, chi phí vận hành mỗi khách mỗi tháng, chi phí gian lận; mô phỏng 3 nhóm khách (dùng chính, dùng phụ, không hoạt động) với tỉ lệ cho trước; tính doanh thu và biên mỗi khách theo nhóm, LTV với churn theo nhóm, và tỉ lệ 'dùng chính' tối thiểu để tổng LTV/CAC ≥ 3; vẽ. Kiểm: nhóm không hoạt động có biên âm; ngưỡng tìm được nằm trong (0, 1).",
+          "hint": "Khách dùng phụ có số dư và chi tiêu thấp; khách không hoạt động chỉ tốn chi phí vận hành.",
+          "solution": "Bước 1: tham số theo nhóm. Bước 2: biên và LTV theo nhóm. Bước 3: quét tỉ lệ dùng chính. Bước 4: vẽ và assert.",
+          "solution_file": "content/solutions/R3-B07/e2.py",
+          "rubric": "Mô hình ba nhóm (3 điểm). LTV theo nhóm (3 điểm). Ngưỡng dùng chính và kiểm (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B07-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Thiết kế một tính năng trải nghiệm khách cho hackathon ngân hàng theo tinh thần neobank nhưng chạy trên ngân hàng hiện có (qua API bài 4): mô tả người dùng mục tiêu và điểm đau (từ 3 cuộc trò chuyện thật), luồng 5 màn hình, chỉ số thành công (ví dụ thời gian hoàn thành, tỉ lệ bỏ dở), cách đo trong demo, và điều kiện kỹ thuật để ngân hàng triển khai thật (API, bảo mật, tuân thủ) để ban giám khảo thấy tính khả thi.",
+          "hint": "Tính năng nhỏ nhưng đo được thắng tính năng lớn nhưng không chứng minh.",
+          "solution": "Năm phần; ba trích dẫn trò chuyện; chỉ số có cách đo.",
+          "solution_file": "",
+          "rubric": "Điểm đau có bằng chứng (3 điểm). Luồng và chỉ số đo được (4 điểm). Điều kiện triển khai thật (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Neobank nhắm vào điểm đau nào?",
+        "Vì sao neobank khó có lãi?",
+        "Trong 48 giờ hackathon, phần nào của trải nghiệm ngân hàng làm được?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B06"
+      ]
+    },
+    {
+      "id": "R3-B08",
+      "order": 8,
+      "title": "Sản phẩm R3: bản phân tích một hành trình khách hàng ngân hàng",
+      "hours": 2.5,
+      "objective": "Viết bản phân tích theo mẫu bài tập cá nhân của 15.S08 (900 đến 1 200 từ, có đánh giá riêng) cho một hành trình khách hàng ngân hàng cụ thể, kèm nguyên mẫu đo được từ các bài trước, để nộp cho hackathon ngân hàng.",
+      "key_points": [
+        "Một hành trình, một nhóm khách, điểm đau có bằng chứng",
+        "Phân tích đối thủ: ngân hàng, big tech, fintech",
+        "Đề xuất có đánh giá riêng, không chỉ tóm tắt",
+        "Nguyên mẫu đo được: phễu, chatbot, API đồng ý",
+        "Rủi ro: công bằng, riêng tư, gian lận, tuân thủ"
+      ],
+      "primary_source": {
+        "title": "15.S08 Assignments",
+        "provider": "MIT OpenCourseWare, 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler, MIT Sloan, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/assignments/",
+        "part": "Dùng cấu trúc bài tập cá nhân (900 đến 1 200 từ, đánh giá riêng về tác động kinh doanh) và khung bài nhóm (khuyến nghị cho một CEO về một mảng) làm mẫu cho bản phân tích.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được, mô tả bài tập cá nhân 30% và bài nhóm 40% của khoá."
+      },
+      "further_reading": [
+        {
+          "title": "15.S08 Instructor Insights",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/instructor-insights-1/",
+          "part": "Toàn bộ trang",
+          "why": "Cách Gensler đánh giá bài: phán đoán riêng có lập luận hơn là tóm tắt.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "15.S08 Group Research Paper",
+          "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/assignments/",
+          "part": "Khung khuyến nghị cho CEO về một mảng; thu gọn cho một hành trình"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R3-B08-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Lập dàn ý bản phân tích 900 đến 1 200 từ: hành trình chọn (ví dụ mở tài khoản, khiếu nại giao dịch, vay tại điểm bán) và nhóm khách; điểm đau với bằng chứng (phỏng vấn, số liệu công khai); cách ngân hàng, big tech, fintech đang giải (bài 1, 7); đề xuất của bạn và đánh giá riêng về tác động kinh doanh (bài 5, 6); nguyên mẫu đo được (bài 1, 2, 4); rủi ro và tuân thủ (bài 3); số từ dự kiến mỗi phần.",
+          "hint": "Phần đánh giá riêng phải có lập luận và số, không phải ý kiến suông.",
+          "solution": "Dàn ý 6 phần với số từ; mỗi phần ghi bằng chứng sẽ dùng.",
+          "solution_file": "",
+          "rubric": "Dàn ý đủ và cân đối (5 điểm). Bằng chứng từng phần (3 điểm). Phần đánh giá riêng có số (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R3-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Ghép nguyên mẫu đo được: một app FastAPI gồm (1) endpoint phễu nhận sự kiện bước của hành trình và trả tỉ lệ hoàn thành theo thời gian thực; (2) endpoint chatbot dùng bộ phân loại ý định bài 2 với ngưỡng; (3) endpoint đồng ý và dữ liệu theo bài 4; (4) endpoint /bao-cao tổng hợp ba chỉ số (hoàn thành phễu, tỉ lệ câu chatbot chuyển nhân viên, số đồng ý đang hiệu lực). Kiểm bằng TestClient với 50 sự kiện và 20 câu hỏi; báo cáo trả đúng ba số.",
+          "hint": "Tái dùng mã của bài 1, 2, 4; giữ trong một tệp để demo chạy một lệnh.",
+          "solution": "Bước 1: ghép ba thành phần. Bước 2: endpoint báo cáo. Bước 3: mô phỏng dữ liệu. Bước 4: assert.",
+          "solution_file": "content/solutions/R3-B08/e2.py",
+          "rubric": "Ba thành phần chạy (4 điểm). Báo cáo đúng số (3 điểm). Mô phỏng và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R3-B08-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết bản phân tích hoàn chỉnh 900 đến 1 200 từ theo dàn ý bài tập 1, kèm phụ lục: ảnh hoặc số đo từ nguyên mẫu bài tập 2, bảng rủi ro theo bốn vấn đề của Class 3, và một trang 'điều kiện để ngân hàng triển khai thật'. Nhờ một người không học tài chính đọc và ghi lại ba chỗ họ không hiểu; sửa. Đối chiếu với tiêu chí chấm của cuộc thi đã chọn ở bài 1.",
+          "hint": "Đếm từ; cắt phần tóm tắt lý thuyết để dành chỗ cho đánh giá riêng.",
+          "solution": "Bản 900 đến 1 200 từ; phụ lục ba phần; ba chỗ đã sửa; bảng đối chiếu tiêu chí.",
+          "solution_file": "",
+          "rubric": "Bản phân tích đủ và có đánh giá riêng (5 điểm). Phụ lục đo được (3 điểm). Phản hồi và đối chiếu (2 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Bản phân tích cần phần nào là đánh giá riêng?",
+        "Nguyên mẫu đo được gồm những gì?",
+        "Điều kiện để ngân hàng triển khai thật là gì?"
+      ],
+      "prerequisite_lessons": [
+        "R3-B07"
+      ]
+    }
+  ]
+}

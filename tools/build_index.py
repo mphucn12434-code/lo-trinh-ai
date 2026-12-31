@@ -159,8 +159,8 @@ PLAN = [
  {"id": "R3", "type": "branch", "title": "Fintech và trải nghiệm khách hàng ngân hàng", "months": "sau K5", "hours": 20,
   "prerequisites": ["K5"], "final_project": "Bản phân tích một hành trình khách hàng ngân hàng",
   "for_contests": ["Hackathon về fintech, ngân hàng"],
-  "sources": ["MIT OCW 15.S08 Spring 2020"],
-  "outline_note": "Chọn 7 trong 12 class của 15.S08; tên class lấy từ trang khoá học.",
+  "sources": ["MIT OCW 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler: 7 class có video YouTube nhúng, slide PDF, bài đọc, câu hỏi chuẩn bị; Assignments; Instructor Insights"],
+  "outline_note": "Toàn bộ nguồn là MIT. Chọn 7 trong 12 class gắn với AI và trải nghiệm khách (Class 1, 2, 3, 4, 6, 7, 8; bỏ blockchain, trading, insurance, coronavirus, conclusion); mã YouTube đọc từ từng trang class. Khoá dạy Spring 2020 nên ví dụ công ty là của 2019 đến 2020, bài học là khung phân tích. Lời giải là nguyên mẫu chạy offline: phễu, chatbot ý định, công bằng tín dụng, API đồng ý, máy trạng thái thanh toán, thẻ điểm, kinh tế neobank. Mọi trang đã mở ngày 31/12/2026.",
   "lessons": [
     L("15.S08 Class 1: Intro & Key Technological Trends", 2.5), L("15.S08 Class 2: AI & Machine Learning", 2.5),
     L("15.S08 Class 3: AI in Finance", 3), L("15.S08 Class 4: Open API & Marketing Channels", 2.5),

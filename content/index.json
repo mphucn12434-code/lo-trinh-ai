@@ -1248,7 +1248,7 @@
       ],
       "final_project": "Bản phân tích một hành trình khách hàng ngân hàng",
       "sources": [
-        "MIT OCW 15.S08 Spring 2020"
+        "MIT OCW 15.S08 FinTech: Shaping the Financial World (Spring 2020), Gary Gensler: 7 class có video YouTube nhúng, slide PDF, bài đọc, câu hỏi chuẩn bị; Assignments; Instructor Insights"
       ],
       "order": 11,
       "for_contests": [
@@ -1256,30 +1256,30 @@
         "Hack CX in Banking Together",
         "BK Fintech Hackday"
       ],
-      "status": "du_kien",
-      "outline_note": "Chọn 7 trong 12 class của 15.S08; tên class lấy từ trang khoá học.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R3-B01",
-          "title": "15.S08 Class 1: Intro & Key Technological Trends",
+          "title": "15.S08 Class 1: Intro and Key Technological Trends Affecting Financial Services",
           "hours": 2.5,
           "order": 1
         },
         {
           "id": "R3-B02",
-          "title": "15.S08 Class 2: AI & Machine Learning",
+          "title": "15.S08 Class 2: Artificial Intelligence, Machine Learning, and Deep Learning",
           "hours": 2.5,
           "order": 2
         },
         {
           "id": "R3-B03",
-          "title": "15.S08 Class 3: AI in Finance",
+          "title": "15.S08 Class 3: Artificial Intelligence in Finance",
           "hours": 3,
           "order": 3
         },
         {
           "id": "R3-B04",
-          "title": "15.S08 Class 4: Open API & Marketing Channels",
+          "title": "15.S08 Class 4: Open APIs and Marketing Channels",
           "hours": 2.5,
           "order": 4
         },
@@ -1291,7 +1291,7 @@
         },
         {
           "id": "R3-B06",
-          "title": "15.S08 Class 7: Credit & Lending",
+          "title": "15.S08 Class 7: Credit and Lending",
           "hours": 2.5,
           "order": 6
         },
