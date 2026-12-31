@@ -56,6 +56,8 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 
 - 19:29 đến 19:32 ngày 21/12/2026: nút Đăng nhập không được chuyển sang trang Tiến độ; nó mở hộp thoại hướng dẫn tạo Firebase và nhận cấu hình dán trên trang (lưu localStorage, khoá `lo-trinh-ai.firebase-config`). Người dùng muốn nơi xuất bản bền hơn Netlify, chấp nhận một file HTML: hướng chính là GitHub Pages với bản một file làm `index.html`.
 
+- 20:06 ngày 31/12/2026: giao diện ít chữ: nút tối đa 3 từ, đoạn văn đang hiện tối đa 2 câu, mô tả thẻ tối đa 12 từ; phần dài gập vào `<details>`; không xoá kiến thức, nguồn, bài tập, video (kiểm bằng `tools/check_text_rules.py`, `tools/check_no_loss.py`, đếm bằng `tools/word_count.py`). Đăng nhập email và quên mật khẩu dùng `site/js/mat-khau.js` (nút Google vẫn là nút chính); không ghi mật khẩu hay oobCode ra log, localStorage, Firestore. GitHub Pages qua `.github/workflows/pages.yml` (build `dist/index.html`). Phải hỏi người dùng trước khi tạo repo công khai và push.
+
 ## Sau mỗi module
 
 Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.

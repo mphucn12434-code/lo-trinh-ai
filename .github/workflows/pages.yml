@@ -1,0 +1,45 @@
+# Đưa website lên GitHub Pages: mỗi lần push vào main, build một file dist/index.html
+# (tools/build_single.py, chỉ dùng thư viện chuẩn của Python) rồi triển khai thư mục dist.
+# Bật một lần: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kiểm tra dữ liệu
+        run: python3 tools/validate.py
+      - name: Build một file
+        run: |
+          rm -rf dist
+          python3 tools/build_single.py --out dist/index.html
+          touch dist/.nojekyll
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -287,10 +287,10 @@ details[open] summary { margin-bottom: var(--space-3); }
 
 /* Khối gập dùng cho phần dài (đọc mở rộng, bảng phụ, bài kiểm tra, mục hướng dẫn) */
 details.fold { max-width: none; }
-details.fold > summary::before { content: "+"; display: inline-block; width: 1.25rem; color: var(--color-line); font-family: var(--font-code); }
-details.fold[open] > summary::before { content: "−"; }
-details.fold > summary { list-style: none; }
-details.fold > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; display: inline-block; width: 1.25rem; color: var(--color-line); font-family: var(--font-code); }
+details[open] > summary::before { content: "−"; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
 summary > h2 { display: inline; margin: 0; font-size: inherit; }
 details.guide-part > summary, details#kiem-tra > summary { font-size: var(--step-1); }
 dd details.fold { border: 0; padding: 0; }

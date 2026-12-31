@@ -53,7 +53,13 @@ Không cần sửa file `site/config.js`: bấm nút **Đăng nhập** trên tha
 
 ## Đưa website lên GitHub Pages (bền, miễn phí)
 
-1. Tạo repo công khai mới trên GitHub, ví dụ `lo-trinh-ai`.
-2. Add file, Upload files: tải lên file `index.html` (bản một file, đổi tên từ `lo-trinh-ai-mot-file.html`). Commit.
-3. Settings, Pages, Build and deployment: Source là Deploy from a branch, Branch là `main`, thư mục `/ (root)`. Save.
-4. Sau vài phút trang có ở `https://<tên-tài-khoản>.github.io/lo-trinh-ai/`. Mỗi lần có bản mới, tải `index.html` mới lên đè file cũ.
+Cách chính (tự động): đẩy cả repo dự án lên GitHub. Workflow `.github/workflows/pages.yml` chạy `tools/validate.py`, build `dist/index.html` bằng `tools/build_single.py --out dist/index.html` rồi triển khai thư mục `dist` sau mỗi lần push vào `main`.
+
+1. Tạo repo công khai trên GitHub, push nhánh `main` của dự án.
+2. Settings, Pages, Build and deployment: Source là GitHub Actions (làm một lần).
+3. Xem tab Actions; khi job `deploy` xong, trang có ở `https://<tên-tài-khoản>.github.io/<tên-repo>/`.
+4. Trước khi push: `tools/scan_secrets.sh <đường dẫn gitleaks>` quét khoá bí mật trong cả lịch sử git và `dist/`. `firebaseConfig` là định danh công khai, được phép có.
+
+Cách tay (không cần Actions): tạo repo, Upload files một file `index.html` lấy từ `python3 tools/build_single.py --out dist/index.html`, rồi chọn Source là Deploy from a branch, `main`, `/ (root)`.
+
+Đăng nhập trên GitHub Pages: thêm `<tên-tài-khoản>.github.io` vào Authentication, Settings, Authorized domains của Firebase. Ghi `firebaseConfig` vào `site/config.js` thì bản build nhúng sẵn, người học bấm Đăng nhập Google là vào thẳng. Nút phụ Dùng email (đăng nhập, tạo tài khoản, quên mật khẩu) cần bật thêm Email/Password ở Sign-in method; email đặt lại mật khẩu dẫn về đúng trang đang mở.

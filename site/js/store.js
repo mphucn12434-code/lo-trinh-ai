@@ -1,7 +1,7 @@
 // Tiến độ học: lưu ở localStorage, gộp được với bản trên tài khoản.
 // Mỗi mục là [giá trị 0|1, thời điểm ms] để lần sửa sau cùng thắng khi gộp hai máy.
 
-const KEY = "lo-trinh-ai.tien-do.v1";
+const KEY = "lo-trinh-ai.tien-do.v1"; // gitleaks:allow (tên khoá localStorage, không phải bí mật)
 const listeners = new Set();
 
 export function emptyState() {

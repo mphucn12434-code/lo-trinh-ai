@@ -50,7 +50,9 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 - Mã ở `site/`. Chạy: `python -m http.server 8765` ở gốc dự án, mở http://localhost:8765/site/.
 - Có thêm trang Cuộc thi (`content/contests.json`) và Hướng dẫn học (`content/guide.json`); trang Lộ trình chỉ còn 8 khối lõi và bảng đúc kết theo cuộc thi.
 - Nghiệm thu ngày 21/12/2026: `tools/test_site.py` 71/71, `tools/check_design.py` 0 lỗi, `tools/test_store.mjs` đạt, `tools/test_cloud_mock.py` đạt.
-- Chưa làm: đăng nhập Google với Firebase thật (cần người dùng tạo project theo `docs/DANG_NHAP_GOOGLE.md`); thử trên máy tính bảng thật; triển khai lên mạng (chưa được yêu cầu).
+- 31/12/2026: giảm chữ trên 6 trang (bảng trước/sau ở `docs/GIAM_CHU.md`); đăng nhập bằng email và quên mật khẩu (`site/js/mat-khau.js`, nút phụ "Dùng email"); workflow GitHub Pages build `dist/index.html`; quét khoá bằng `tools/scan_secrets.sh`.
+- Kiểm ngày 31/12/2026: `tools/test_site.py` 74/74, `tools/test_cloud_mock.py` 3 nhóm đạt (Firebase giả lập), `tools/check_text_rules.py` 85 trang 0 vi phạm, `tools/check_no_loss.py` 51 bài 0 thiếu, `tools/check_design.py` 0 lỗi, gitleaks 8.30.1 trên 13 commit và `dist/`: không có khoá (một báo nhầm đã ghi ở `.gitleaksignore`).
+- Chưa làm: đăng nhập với Firebase thật (cần project Firebase của người dùng; `site/config.js` đang null); repo GitHub công khai và push (chờ người dùng đồng ý); thử trên máy tính bảng thật.
 
 ## Giả định và giới hạn đã biết
 
@@ -71,4 +73,4 @@ Cập nhật lần cuối: 21/12/2026, đang ở giai đoạn 4.
 2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
 3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
 4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.
-5. Việc cần người dùng: tạo project Firebase (hoặc cho phép tạo hộ qua công cụ Firebase trên máy) để bật đăng nhập Google thật; thêm một thư mục trên máy để chép dự án về.
+5. Việc cần người dùng: đồng ý tạo repo công khai và push (cho biết tên tài khoản GitHub, tên repo); tạo project Firebase (hoặc cho phép tạo hộ qua công cụ Firebase trên máy) để bật đăng nhập Google thật; thêm một thư mục trên máy để chép dự án về.
