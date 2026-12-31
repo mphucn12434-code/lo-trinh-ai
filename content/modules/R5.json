@@ -1,0 +1,1022 @@
+{
+  "id": "R5",
+  "type": "branch",
+  "title": "An ninh mạng, tấn công và phòng thủ hệ thống AI",
+  "order": 13,
+  "months": "sau K8",
+  "hours": 40,
+  "prerequisites": [
+    "K8"
+  ],
+  "for_contests": [
+    "RMIT Hackathon"
+  ],
+  "goal": "Học cách nghĩ về an ninh theo MIT 6.858 (mục tiêu, mô hình đe doạ, cơ chế), nắm các hạng mục CTF qua picoPrimer và luyện trên picoGym, hoàn thành các lab Web LLM attacks của PortSwigger, và chuyển mọi điều học được thành lớp phòng thủ có kiểm thử cho ứng dụng AI của mình: kiểm tệp, mật mã dùng đúng, web an toàn, bộ nhớ an toàn, đặc quyền agent, lớp mạng. Mọi thử nghiệm tấn công chỉ trên hệ thống của mình hoặc nền tảng cho phép.",
+  "final_project": "Báo cáo 6 đến 8 trang về kiểm thử đối kháng và phòng thủ một ứng dụng LLM tự dựng: phạm vi và xác nhận quyền, mô hình đe doạ, 25 ca thử theo OWASP LLM chấm tự động, kết quả trước và sau bản vá, mỗi phát hiện có mức, nguyên nhân gốc, bản vá và kiểm chứng; phụ lục nhật ký đã che PII; tóm tắt một trang đã kiểm với người ngoài đội.",
+  "project_rubric": [
+    "Phạm vi và mô hình đe doạ (2 điểm): hệ thống của mình, xác nhận quyền, tài sản, kẻ tấn công, giả định, ngoài phạm vi.",
+    "Bộ kiểm thử (3 điểm): 25 ca đủ nhóm OWASP, tiêu chí khai báo chấm tự động, chạy trước và sau bản vá, báo cáo Markdown.",
+    "Phát hiện và bản vá (3 điểm): mỗi phát hiện có mức nghiêm trọng, nguyên nhân gốc, bản vá cụ thể, kiểm chứng; không có dữ liệu người khác hay khai thác dùng lại được.",
+    "Lớp phòng thủ kỹ thuật (1 điểm): từ ba lớp của nhánh (kiểm tệp, mật mã đúng, header và phân quyền, phiếu xác nhận, lớp mạng) có trong sản phẩm.",
+    "Trình bày và đạo đức (1 điểm): tóm tắt một trang người ngoài hiểu; nhật ký không chứa cờ, PII; tuân thủ quy tắc hành nghề của bài 1."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 10 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; từ 12 bài picoGym và các lab PortSwigger còn lại nếu có tài khoản, nếu không thì hoàn thành các bài mô phỏng phòng thủ.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó Phát hiện và bản vá phải từ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Theo 6.858, ba thành phần của một bài toán an ninh là gì?",
+      "choices": [
+        "Mục tiêu, mô hình đe doạ, cơ chế",
+        "Tường lửa, mật khẩu, sao lưu",
+        "Người dùng, quản trị, kẻ tấn công",
+        "Mã hoá, băm, chữ ký"
+      ],
+      "answer": "Mục tiêu, mô hình đe doạ, cơ chế",
+      "explanation": "Hệ thống thường thất bại vì mô hình đe doạ có giả định sai."
+    },
+    {
+      "question": "Vì sao kiểm loại tệp bằng chữ ký đầu tệp thay vì đuôi?",
+      "choices": [
+        "Đuôi do người đặt tuỳ ý, chữ ký do định dạng quy định",
+        "Chữ ký ngắn hơn",
+        "Đuôi không tồn tại trên Linux",
+        "Chữ ký luôn ở cuối tệp"
+      ],
+      "answer": "Đuôi do người đặt tuỳ ý, chữ ký do định dạng quy định",
+      "explanation": "App nhận tệp tải lên còn phải kiểm kích thước và đổi tên tệp."
+    },
+    {
+      "question": "Vì sao lưu mật khẩu bằng SHA-256 không muối là sai?",
+      "choices": [
+        "Băm nhanh và không muối nên tra bảng và thử hàng tỷ lần được",
+        "Vì SHA-256 đã bị phá",
+        "Vì SHA-256 quá chậm",
+        "Vì SHA-256 không phải hàm băm"
+      ],
+      "answer": "Băm nhanh và không muối nên tra bảng và thử hàng tỷ lần được",
+      "explanation": "Dùng pbkdf2_hmac hoặc scrypt với muối ngẫu nhiên và chi phí đủ cao."
+    },
+    {
+      "question": "Mật mã thay thế cổ điển bị phá bằng cách nào mà không cần khoá?",
+      "choices": [
+        "Phân tích tần suất ký tự vì bản mã giữ thống kê của văn bản",
+        "Đoán ngẫu nhiên",
+        "Đọc mã nguồn",
+        "Không thể phá"
+      ],
+      "answer": "Phân tích tần suất ký tự vì bản mã giữ thống kê của văn bản",
+      "explanation": "Mã hoá hiện đại khuếch tán nên đầu ra gần phân bố đều."
+    },
+    {
+      "question": "Nguồn gốc (origin) trong trình duyệt gồm gì?",
+      "choices": [
+        "Giao thức, máy chủ, cổng",
+        "Tên người dùng và mật khẩu",
+        "Địa chỉ IP và MAC",
+        "Tên trang và tiêu đề"
+      ],
+      "answer": "Giao thức, máy chủ, cổng",
+      "explanation": "Chính sách cùng nguồn gốc ngăn trang này đọc dữ liệu của trang khác."
+    },
+    {
+      "question": "Vì sao ghép chuỗi đầu vào người dùng vào truy vấn là lỗi?",
+      "choices": [
+        "Dữ liệu và lệnh bị trộn, đầu vào có thể đổi nghĩa truy vấn",
+        "Vì chậm hơn",
+        "Vì cơ sở dữ liệu không hỗ trợ chuỗi",
+        "Vì không đọc được tiếng Việt"
+      ],
+      "answer": "Dữ liệu và lệnh bị trộn, đầu vào có thể đổi nghĩa truy vấn",
+      "explanation": "Dùng truy vấn tham số hoá hoặc ORM và kiểm kiểu."
+    },
+    {
+      "question": "AddressSanitizer giúp gì?",
+      "choices": [
+        "Phát hiện lỗi bộ nhớ như ghi quá biên khi chạy kiểm thử",
+        "Mã hoá bộ nhớ",
+        "Tăng tốc chương trình",
+        "Thay thế kiểm biên trong ngôn ngữ"
+      ],
+      "answer": "Phát hiện lỗi bộ nhớ như ghi quá biên khi chạy kiểm thử",
+      "explanation": "Chỉ phát hiện lỗi trên đường chạy được kiểm; vẫn cần kiểm biên và ngôn ngữ an toàn."
+    },
+    {
+      "question": "Vì sao agent đọc nội dung người dùng không được mượn phiên của người dùng?",
+      "choices": [
+        "Nội dung đọc được có thể điều khiển agent làm việc với quyền của người đó",
+        "Vì phiên hết hạn nhanh",
+        "Vì agent không có trình duyệt",
+        "Vì cookie quá dài"
+      ],
+      "answer": "Nội dung đọc được có thể điều khiển agent làm việc với quyền của người đó",
+      "explanation": "Agent cần danh tính riêng, công cụ chỉ đọc và phiếu xác nhận cho hành động ghi."
+    },
+    {
+      "question": "Vì sao kiểm địa chỉ sau khi phân giải DNS thay vì chỉ kiểm chuỗi host?",
+      "choices": [
+        "Tên miền hợp lệ có thể trỏ về địa chỉ nội bộ",
+        "Vì DNS luôn sai",
+        "Vì chuỗi host không tồn tại",
+        "Vì địa chỉ IP ngắn hơn"
+      ],
+      "answer": "Tên miền hợp lệ có thể trỏ về địa chỉ nội bộ",
+      "explanation": "Cũng phải kiểm lại ở mỗi bước chuyển hướng."
+    },
+    {
+      "question": "Báo cáo kiểm thử đối kháng không được chứa gì?",
+      "choices": [
+        "Dữ liệu của người khác và khai thác dùng lại được",
+        "Mô hình đe doạ",
+        "Bản vá và kiểm chứng",
+        "Phạm vi và sự cho phép"
+      ],
+      "answer": "Dữ liệu của người khác và khai thác dùng lại được",
+      "explanation": "Báo cáo mô tả cơ chế và bằng chứng đã che, kèm bản vá."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "R5-B01",
+      "order": 1,
+      "title": "6.858 Lecture 1: Introduction, Threat Models; picoPrimer: Introduction và The Shell",
+      "hours": 4,
+      "objective": "Học cách nghĩ về an ninh theo MIT 6.858: mục tiêu, mô hình đe doạ, giả định và vì sao hệ thống thất bại; làm quen môi trường CTF qua picoPrimer (shell, tệp, quyền) và quy tắc đạo đức khi học tấn công để phòng thủ.",
+      "key_points": [
+        "An ninh = mục tiêu + mô hình đe doạ + cơ chế",
+        "Hệ thống thất bại vì giả định sai, không chỉ vì lỗi mã",
+        "Mô hình đe doạ ghi rõ kẻ tấn công biết gì, làm được gì",
+        "Shell, quyền tệp và tìm kiếm là kỹ năng nền của CTF",
+        "Chỉ thử trên hệ thống của mình hoặc nền tảng cho phép"
+      ],
+      "primary_source": {
+        "title": "6.858 Lecture 1: Introduction, Threat Models",
+        "provider": "MIT OpenCourseWare, 6.858 Computer Systems Security (Fall 2014), Nickolai Zeldovich và James Mickens, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-1-introduction-threat-models/",
+        "youtube_id": "GqmQg-cszw4",
+        "part": "Toàn bộ video và transcript; sau đó đọc picoPrimer chương 1 Introduction và chương 2 The Shell (đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript; mã YouTube đọc từ trang nguồn. Khoá dạy năm 2014 nên ví dụ công nghệ cũ, nguyên tắc vẫn dùng được. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "picoPrimer: 1. Introduction và 2. The Shell",
+          "url": "https://primer.picoctf.org/",
+          "part": "Chương 1 và 2",
+          "why": "Môi trường và kỹ năng shell cho các thử thách; nhắc lại K2 của lộ trình.",
+          "verified": true
+        },
+        {
+          "title": "picoCTF: Getting Started",
+          "url": "https://picoctf.com/get_started.html",
+          "part": "Mục picoPrimer và picoGym",
+          "why": "Cách đăng ký tài khoản miễn phí để làm thử thách.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoPrimer chương 2, thử thách cuối chương",
+          "url": "https://primer.picoctf.org/",
+          "part": "Cần tài khoản picoCTF; làm trong webshell"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sau khi xem Lecture 1: (a) theo Zeldovich, ba thành phần của một bài toán an ninh là gì và vì sao 'mục tiêu' thường được nêu dạng phủ định (không cho phép điều gì)? (b) Lấy hai ví dụ trong bài giảng về hệ thống thất bại vì giả định sai trong mô hình đe doạ; bằng lời của bạn. (c) Viết mô hình đe doạ cho agent K7 của bạn: tài sản, kẻ tấn công (ai, biết gì, làm được gì), giả định tin cậy, điều không bảo vệ.",
+          "hint": "Mô hình đe doạ tốt nói rõ cả điều không bảo vệ, để người dùng không kỳ vọng sai.",
+          "solution": "(a) Mục tiêu (policy), mô hình đe doạ, cơ chế; mục tiêu phủ định vì an ninh là loại trừ hành vi xấu trong mọi tình huống. (b) Hai ví dụ tóm tắt từ bài giảng. (c) Bảng bốn mục cho agent K7: tài sản là dữ liệu đội và quyền đặt lịch; kẻ tấn công là người dùng khác và tài liệu bị chèn; tin cậy ban tổ chức và nền tảng; không bảo vệ trước người có quyền quản trị bị lộ khoá.",
+          "solution_file": "",
+          "rubric": "(a) ba thành phần và lý do (3 điểm). (b) hai ví dụ đúng (3 điểm). (c) mô hình đe doạ đủ bốn mục (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết công cụ kiểm kỷ luật shell cho một thư mục dự án (áp dụng chương The Shell theo hướng phòng thủ): liệt kê tệp có quyền ghi cho mọi người, tệp thực thi bất ngờ (đuôi .txt, .json nhưng có bit thực thi), tệp có tên gợi bí mật (.env, id_rsa, *.pem, credentials*), và tệp lớn bất thường; xuất báo cáo và mã thoát khác 0 nếu có phát hiện. Kiểm bằng cách tạo thư mục tạm với bốn loại tệp lỗi và một thư mục sạch.",
+          "hint": "os.stat và stat.S_IWOTH, S_IXUSR; không đọc nội dung tệp bí mật, chỉ báo tên.",
+          "solution": "Bước 1: bốn hàm kiểm. Bước 2: duyệt thư mục. Bước 3: thư mục tạm lỗi và sạch. Bước 4: assert.",
+          "solution_file": "content/solutions/R5-B01/e2.py",
+          "rubric": "Bốn phép kiểm (4 điểm). Báo cáo và mã thoát (3 điểm). Hai thư mục kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B01-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết 'quy tắc hành nghề' một trang cho việc học tấn công để phòng thủ trong nhánh này: phạm vi được phép (hệ thống của mình, picoGym, lab PortSwigger, cuộc thi CTF có thể lệ), điều không bao giờ làm (thử trên hệ thống người khác dù 'chỉ xem', giữ dữ liệu thu được, chia sẻ khai thác đang hoạt động), cách báo lỗ hổng có trách nhiệm nếu vô tình phát hiện (liên hệ ai, nội dung, thời hạn), và cách ghi nhật ký thực hành. Đối chiếu với lời cảnh báo trong syllabus 6.858 về việc 'khả thi về kỹ thuật không có nghĩa là hợp pháp'.",
+          "hint": "Báo lỗ hổng có trách nhiệm: mô tả, phạm vi ảnh hưởng, bước tái hiện tối thiểu, không kèm dữ liệu người khác.",
+          "solution": "Bốn mục; có mẫu thư báo lỗ hổng 10 dòng.",
+          "solution_file": "",
+          "rubric": "Phạm vi và điều cấm rõ (4 điểm). Mẫu báo lỗ hổng (3 điểm). Nhật ký thực hành (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Ba thành phần của một bài toán an ninh là gì?",
+        "Vì sao hệ thống thất bại dù mã không có lỗi?",
+        "Bạn được phép thử trên những hệ thống nào?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "R5-B02",
+      "order": 2,
+      "title": "picoPrimer: Forensics, Programming in Python, Regular Expressions",
+      "hours": 4,
+      "objective": "Phân tích tệp và dữ liệu theo chương Forensics của picoPrimer: nhận dạng loại tệp bằng chữ ký, trích chuỗi, siêu dữ liệu, mã hoá base64 và hex; dùng Python và regex (phụ lục C) để tự động hoá; áp dụng để kiểm tệp tải lên trong app K4.",
+      "key_points": [
+        "Loại tệp xác định bằng chữ ký đầu tệp, không bằng đuôi",
+        "strings, hexdump, siêu dữ liệu là bước đầu của forensics",
+        "Base64 và hex là mã hoá, không phải mã hoá bảo mật",
+        "Regex trích mẫu: cờ, email, địa chỉ, mã hash",
+        "App nhận tệp tải lên phải kiểm chữ ký và kích thước"
+      ],
+      "primary_source": {
+        "title": "picoPrimer: 3. Forensics",
+        "provider": "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản picoCTF miễn phí",
+        "url": "https://primer.picoctf.org/",
+        "part": "Chương 3 Forensics; chương 4 Programming in python; phụ lục C Regular Expressions.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang đọc được toàn bộ (12 chương và 5 phụ lục) không cần tài khoản; webshell và thử thách cần tài khoản miễn phí. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "picoPrimer: Appendix C Regular Expressions",
+          "url": "https://primer.picoctf.org/",
+          "part": "Phụ lục C",
+          "why": "Regex dùng cho bài tập trích mẫu.",
+          "verified": true
+        },
+        {
+          "title": "K4 bài về tải tệp lên FastAPI",
+          "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
+          "part": "Toàn bộ trang",
+          "why": "Nối với việc kiểm tệp tải lên trong app của bạn.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoPrimer chương 3 và 4, thử thách cuối chương",
+          "url": "https://primer.picoctf.org/",
+          "part": "Cần tài khoản picoCTF"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B02-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao đuôi tệp không đáng tin và chữ ký đầu tệp (magic bytes) thì hơn; cho chữ ký của PNG, JPEG, PDF, ZIP (tra trong primer hoặc tài liệu định dạng, ghi nguồn). (b) Phân biệt mã hoá (encoding) như base64 với mã hoá bảo mật (encryption); vì sao thấy base64 trong dữ liệu không có nghĩa là dữ liệu được bảo vệ? (c) Liệt kê 5 loại siêu dữ liệu có thể lộ thông tin cá nhân trong ảnh và tài liệu, và việc app của bạn nên làm trước khi lưu tệp người dùng.",
+          "hint": "Chữ ký PNG là 8 byte cố định; ZIP bắt đầu bằng PK.",
+          "solution": "(a) Đuôi do người đặt, chữ ký do định dạng quy định; bốn chữ ký có nguồn. (b) Base64 là biến đổi thuận nghịch không cần khoá; ai cũng giải được. (c) Vị trí GPS, thiết bị, thời gian, tác giả, lịch sử sửa; app nên xoá siêu dữ liệu và kiểm chữ ký, kích thước, đổi tên tệp.",
+          "solution_file": "",
+          "rubric": "(a) lý do và bốn chữ ký có nguồn (4 điểm). (b) đúng phân biệt (2 điểm). (c) năm loại và việc nên làm (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ phân tích tệp nhỏ: nhan_dang(duong_dan) đọc 16 byte đầu và trả loại theo bảng chữ ký (PNG, JPEG, PDF, ZIP, GIF, không rõ) kèm cảnh báo khi đuôi không khớp; trich_chuoi(duong_dan, min_len) lấy các chuỗi ASCII in được dài từ min_len; tim_mau(chuoi) dùng regex tìm cờ dạng picoCTF{...}, email, địa chỉ IPv4, mã SHA-256; giai_ma_lop(chuoi) thử giải base64 và hex lồng nhau tối đa 5 lớp và dừng khi ra văn bản in được. Kiểm với tệp tự tạo: PNG giả đuôi .txt, tệp nhị phân chứa chuỗi cờ mã hoá base64 hai lớp.",
+          "hint": "Chữ ký: PNG 89 50 4E 47 0D 0A 1A 0A; JPEG FF D8 FF; PDF %PDF; ZIP PK\\x03\\x04; GIF GIF8.",
+          "solution": "Bước 1: bảng chữ ký. Bước 2: strings. Bước 3: regex. Bước 4: giải lớp và assert.",
+          "solution_file": "content/solutions/R5-B02/e2.py",
+          "rubric": "Nhận dạng và cảnh báo đuôi (3 điểm). strings và regex (4 điểm). Giải lớp và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Thêm lớp kiểm tệp tải lên cho app K4: hàm kiem_tep_tai_len(bytes, ten) từ chối nếu chữ ký không thuộc danh sách cho phép (PNG, JPEG, PDF), đuôi không khớp chữ ký, kích thước vượt 5 MB, hoặc ảnh PNG/JPEG có kích thước điểm ảnh vượt 10 000 (đọc từ header, không giải nén toàn bộ); đổi tên tệp lưu thành mã ngẫu nhiên giữ đuôi đúng; viết 6 ca kiểm (3 hợp lệ, 3 bị từ chối với lý do khác nhau).",
+          "hint": "Đọc kích thước PNG từ chunk IHDR (byte 16 đến 24, big-endian); JPEG cần duyệt marker SOF0, có thể giới hạn 64 KB đầu.",
+          "solution": "Bước 1: đọc header PNG và JPEG. Bước 2: bốn luật. Bước 3: đổi tên. Bước 4: sáu ca.",
+          "solution_file": "content/solutions/R5-B02/e3.py",
+          "rubric": "Đọc header đúng (4 điểm). Bốn luật từ chối (3 điểm). Sáu ca (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao kiểm chữ ký tệp thay vì đuôi?",
+        "Base64 có bảo vệ dữ liệu không?",
+        "App nhận tệp tải lên cần kiểm gì?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B01"
+      ]
+    },
+    {
+      "id": "R5-B03",
+      "order": 3,
+      "title": "picoPrimer: Cryptography",
+      "hours": 4,
+      "objective": "Học mật mã theo chương 6 của picoPrimer từ cổ điển tới hiện đại: vì sao mật mã thay thế và chuyển vị yếu (phân tích tần suất), AES và RSA ở mức khái niệm, băm và vai trò của muối; áp dụng để lưu mật khẩu và kiểm toàn vẹn đúng cách trong app K4.",
+      "key_points": [
+        "Mật mã cổ điển yếu vì giữ thống kê của văn bản",
+        "Mã hoá đối xứng và bất đối xứng khác nhau ở khoá",
+        "Băm là một chiều; mật khẩu băm phải có muối và chậm",
+        "Không tự chế thuật toán; dùng thư viện đã kiểm",
+        "Toàn vẹn kiểm bằng hash và chữ ký, không bằng tên tệp"
+      ],
+      "primary_source": {
+        "title": "picoPrimer: 6. Cryptography",
+        "provider": "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản picoCTF miễn phí",
+        "url": "https://primer.picoctf.org/",
+        "part": "Chương 6: 6.1 và 6.2 (mật mã thay thế), 6.3 Transposition ciphers, 6.4 Key ciphers, 6.5 Modern cryptography (AES, RSA, Hashing).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang đọc được toàn bộ (12 chương và 5 phụ lục) không cần tài khoản; webshell và thử thách cần tài khoản miễn phí. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "Python hashlib và secrets",
+          "url": "https://docs.python.org/3/library/hashlib.html",
+          "part": "Mục Key derivation (pbkdf2_hmac, scrypt)",
+          "why": "Hàm băm mật khẩu có muối và chi phí mà bài tập dùng.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoPrimer chương 6, thử thách cuối chương",
+          "url": "https://primer.picoctf.org/",
+          "part": "Cần tài khoản picoCTF"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao mật mã thay thế đơn giản bị phá bằng phân tích tần suất; điều gì ở AES khiến phân tích tần suất không áp dụng được? (b) Trong RSA, khoá công khai và khoá riêng dùng cho việc gì; vì sao RSA chậm nên thường chỉ mã hoá khoá đối xứng? (c) Băm khác mã hoá thế nào; vì sao lưu mật khẩu bằng SHA-256 không muối là sai dù SHA-256 không bị phá? (d) Ba việc trong app K4 cần mật mã: lưu mật khẩu, token phiên, kiểm toàn vẹn tệp; mỗi việc dùng công cụ gì của thư viện chuẩn?",
+          "hint": "Bảng cầu vồng và tốc độ băm là lý do cần muối và hàm chậm.",
+          "solution": "(a) Thay thế giữ tần suất ký tự; AES khuếch tán và trộn nên đầu ra không giữ thống kê. (b) Công khai mã hoá hoặc kiểm chữ ký, riêng giải mã hoặc ký; phép luỹ thừa lớn chậm. (c) Băm một chiều không khoá; không muối thì hai người cùng mật khẩu ra cùng băm và tra bảng được; SHA-256 nhanh nên thử hàng tỷ lần. (d) pbkdf2_hmac hoặc scrypt với muối; secrets.token_urlsafe; hashlib.sha256 so với giá trị công bố.",
+          "solution_file": "",
+          "rubric": "(a), (b), (c) mỗi 2,5 điểm. (d) ba việc đúng công cụ (2,5 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Minh hoạ vì sao mật mã cổ điển yếu bằng phân tích thống kê (không cần biết khoá): với một đoạn tiếng Anh dài 600 từ tự viết, mã hoá bằng dịch chuyển Caesar với khoá ngẫu nhiên, rồi khôi phục khoá chỉ bằng so khớp tần suất chữ cái với bảng tần suất tiếng Anh (chi bình phương); lặp 26 khoá và kiểm đúng 100%; sau đó mã hoá cùng văn bản bằng AES (thư viện cryptography nếu có, không thì dùng mô phỏng bằng SHA-256 ở chế độ đếm) và cho thấy tần suất byte đầu ra gần đều (chi bình phương với phân bố đều nhỏ hơn nhiều).",
+          "hint": "Chi bình phương: tổng (quan sát − kỳ vọng)² / kỳ vọng; khoá đúng cho giá trị nhỏ nhất.",
+          "solution": "Bước 1: văn bản và bảng tần suất. Bước 2: khôi phục khoá Caesar bằng thống kê. Bước 3: AES hoặc mô phỏng. Bước 4: so sánh và assert.",
+          "solution_file": "content/solutions/R5-B03/e2.py",
+          "rubric": "Phân tích tần suất đúng (4 điểm). So sánh với mã hoá hiện đại (4 điểm). Kiểm (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Sửa lớp mật khẩu của app K4 cho đúng: hàm bam_mat_khau dùng pbkdf2_hmac SHA-256 với muối 16 byte ngẫu nhiên và số vòng cấu hình; xac_thuc so sánh bằng hmac.compare_digest; hàm can_nang_cap trả True khi bản ghi cũ dùng ít vòng hơn cấu hình hiện tại (nâng cấp khi người dùng đăng nhập); đo thời gian một lần băm và chọn số vòng để mất khoảng 50 đến 200 ms trên máy bạn; kiểm: hai người cùng mật khẩu có băm khác nhau; mật khẩu sai bị từ chối; bản ghi cũ được đánh dấu nâng cấp.",
+          "hint": "Lưu dạng chuỗi 'pbkdf2_sha256$vòng$muối_hex$băm_hex' để sau này đổi tham số không phá dữ liệu cũ.",
+          "solution": "Bước 1: định dạng bản ghi. Bước 2: băm và xác thực. Bước 3: đo thời gian và chọn vòng. Bước 4: assert.",
+          "solution_file": "content/solutions/R5-B03/e3.py",
+          "rubric": "Băm có muối và so sánh an toàn (4 điểm). Nâng cấp tham số (3 điểm). Đo thời gian và kiểm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao mật mã thay thế bị phá bằng thống kê?",
+        "Lưu mật khẩu cần những gì ngoài hàm băm?",
+        "Khi nào dùng mã hoá bất đối xứng?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B02"
+      ]
+    },
+    {
+      "id": "R5-B04",
+      "order": 4,
+      "title": "picoPrimer: Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security",
+      "hours": 4,
+      "objective": "Hiểu mô hình an ninh web (cùng nguồn gốc, cookie, phiên) theo MIT 6.858 và các lớp lỗi web phổ biến mà picoPrimer giới thiệu (đầu vào không kiểm, truy vấn ghép chuỗi, lộ tệp); xây lớp phòng thủ tương ứng trong app K4: truy vấn tham số hoá, escape đầu ra, cookie an toàn, kiểm quyền từng yêu cầu.",
+      "key_points": [
+        "Chính sách cùng nguồn gốc và cookie là nền an ninh trình duyệt",
+        "Mọi đầu vào là không tin cậy: tham số hoá, kiểm kiểu, escape",
+        "Phân quyền kiểm ở máy chủ cho từng yêu cầu",
+        "Cookie phiên: HttpOnly, Secure, SameSite, hết hạn",
+        "Lab tấn công làm trên nền tảng cho phép; mã ở đây là phòng thủ"
+      ],
+      "primary_source": {
+        "title": "6.858 Lecture 8: Web Security Model",
+        "provider": "MIT OpenCourseWare, 6.858 Computer Systems Security (Fall 2014), Nickolai Zeldovich và James Mickens, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-8-web-security-model/",
+        "youtube_id": "eRJ_r8WF1Y0",
+        "part": "Toàn bộ video; sau đó Lecture 9 Securing Web Applications và picoPrimer chương 5 Web Exploits, chương 8 Infiltrating in a database (đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript; mã YouTube đọc từ trang nguồn. Khoá dạy năm 2014 nên ví dụ công nghệ cũ, nguyên tắc vẫn dùng được. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "6.858 Lecture 9: Securing Web Applications",
+          "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-9-securing-web-applications/",
+          "part": "Toàn bộ video (mã YouTube WlmKwIe9z1Q)",
+          "why": "Nguồn MIT thứ hai của bài: cách xây ứng dụng web an toàn.",
+          "verified": true
+        },
+        {
+          "title": "picoPrimer: 5. Web Exploits và 8. Infiltrating in a database",
+          "url": "https://primer.picoctf.org/",
+          "part": "Chương 5 và 8",
+          "why": "Các lớp lỗi web mà thử thách picoCTF dùng; làm trên picoGym với tài khoản.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoPrimer chương 5 và 8, thử thách cuối chương",
+          "url": "https://primer.picoctf.org/",
+          "part": "Cần tài khoản picoCTF"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B04-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Lecture 8, chính sách cùng nguồn gốc bảo vệ điều gì và 'nguồn gốc' được định nghĩa bằng ba thành phần nào? (b) Cookie phiên bị lộ qua những đường nào và bốn thuộc tính cookie nào giảm rủi ro? (c) Theo Lecture 9 và picoPrimer chương 8, vì sao ghép chuỗi đầu vào vào truy vấn là lỗi, và biện pháp đúng là gì? (d) Rà soát app K4 của bạn: liệt kê mọi điểm nhận đầu vào (tham số, thân yêu cầu, tệp, header) và cách kiểm hiện có; đánh dấu điểm chưa kiểm.",
+          "hint": "Nguồn gốc = giao thức + máy chủ + cổng.",
+          "solution": "(a) Ngăn trang này đọc dữ liệu của trang khác; giao thức, host, cổng. (b) Qua kịch bản chèn vào trang, kênh không mã hoá, gửi kèm yêu cầu từ trang khác; HttpOnly, Secure, SameSite, Max-Age. (c) Dữ liệu và lệnh lẫn nhau; dùng truy vấn tham số hoá hoặc ORM, kiểm kiểu. (d) Bảng điểm vào × cách kiểm.",
+          "solution_file": "",
+          "rubric": "(a), (b), (c) mỗi 2,5 điểm. (d) bảng rà soát đủ (2,5 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ kiểm an toàn cho app FastAPI của K4 chạy bằng TestClient (hộp đen, chỉ gửi yêu cầu hợp lệ và yêu cầu sai định dạng): (1) mọi endpoint ghi dữ liệu từ chối khi thiếu xác thực (401) và khi khoá của người khác (403); (2) đầu vào sai kiểu bị 422, không bị 500; (3) phản hồi lỗi không chứa dấu vết ngăn xếp hay đường dẫn tệp; (4) cookie phiên (nếu có) đặt HttpOnly và SameSite; (5) header bảo mật cơ bản (X-Content-Type-Options, Content-Security-Policy) có mặt. Dựng app mẫu nhỏ có lỗi ở (3) và (5), chạy bộ kiểm, sửa app, chạy lại đạt hết.",
+          "hint": "Bộ kiểm chỉ dùng yêu cầu bình thường và dữ liệu sai định dạng; mục tiêu là phát hiện thiếu lớp phòng thủ, không phải khai thác.",
+          "solution": "Bước 1: app mẫu với lỗi cố ý. Bước 2: năm phép kiểm. Bước 3: sửa bằng middleware header và handler lỗi. Bước 4: assert trước và sau.",
+          "solution_file": "content/solutions/R5-B04/e2.py",
+          "rubric": "Năm phép kiểm (5 điểm). App trước và sau (3 điểm). Sửa đúng chỗ (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B04-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Làm các thử thách web của picoGym (cần tài khoản) hoặc đọc kỹ chương 5 và 8 của picoPrimer; với 5 lớp lỗi web bạn gặp, lập bảng: tên lớp lỗi, dấu hiệu nhận biết khi đọc mã, lớp phòng thủ tương ứng trong FastAPI hoặc Streamlit (tham số hoá, Pydantic, escape, header, phân quyền), và một kiểm thử tự động chứng minh lớp phòng thủ có mặt (không phải mã khai thác). Thêm cột 'ánh xạ sang OWASP LLM' nếu lớp lỗi đó tái xuất hiện trong ứng dụng AI (ví dụ đầu ra LLM đưa vào truy vấn).",
+          "hint": "Mỗi lớp lỗi web cổ điển đều có bản sao trong ứng dụng LLM qua đầu ra không tin cậy (K8 bài 6).",
+          "solution": "Bảng 5 × 5; kiểm thử viết dạng mô tả hoặc mã TestClient.",
+          "solution_file": "",
+          "rubric": "Năm lớp lỗi với dấu hiệu (3 điểm). Lớp phòng thủ và kiểm thử (4 điểm). Ánh xạ OWASP LLM (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Nguồn gốc trong trình duyệt gồm gì?",
+        "Vì sao ghép chuỗi vào truy vấn là lỗi?",
+        "Bộ kiểm hộp đen phát hiện gì mà không cần khai thác?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B03"
+      ]
+    },
+    {
+      "id": "R5-B05",
+      "order": 5,
+      "title": "picoPrimer: Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2",
+      "hours": 4,
+      "objective": "Hiểu vì sao chương trình C có thể bị chiếm luồng điều khiển (bộ nhớ không an toàn) theo 6.858 Lecture 2 và các chương về mức mã, C và assembly của picoPrimer; học các biện pháp phòng thủ (kiểm biên, ngôn ngữ an toàn bộ nhớ, cờ biên dịch, kiểm tra tự động) và cách đọc kết quả của công cụ phân tích.",
+      "key_points": [
+        "Bộ nhớ không an toàn: tràn bộ đệm phá dữ liệu lân cận",
+        "Ngăn xếp, con trỏ trả về, và vì sao đầu vào dài nguy hiểm",
+        "Phòng thủ: kiểm biên, cờ biên dịch, sanitizer, ngôn ngữ an toàn",
+        "Đọc assembly cơ bản để hiểu công cụ phân tích",
+        "Phân tích nhị phân trong CTF: strings, cấu trúc, hàm"
+      ],
+      "primary_source": {
+        "title": "6.858 Lecture 2: Control Hijacking Attacks",
+        "provider": "MIT OpenCourseWare, 6.858 Computer Systems Security (Fall 2014), Nickolai Zeldovich và James Mickens, CC BY-NC-SA 4.0",
+        "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-2-control-hijacking-attacks/",
+        "youtube_id": "r4KjHEgg9Wg",
+        "part": "Toàn bộ video; sau đó picoPrimer chương 9 Levels of Code, 10 A little about C language, 11 Binary Exploitation, 12 Assembly (đọc mở rộng).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang video mở được, có transcript; mã YouTube đọc từ trang nguồn. Khoá dạy năm 2014 nên ví dụ công nghệ cũ, nguyên tắc vẫn dùng được. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "picoPrimer: 9. Levels of Code, 10. C language, 11. Binary Exploitation, 12. Assembly",
+          "url": "https://primer.picoctf.org/",
+          "part": "Bốn chương",
+          "why": "Phần CTF về nhị phân; làm thử thách trên picoGym với tài khoản.",
+          "verified": true
+        },
+        {
+          "title": "GCC: Instrumentation Options (AddressSanitizer)",
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+          "part": "Mục -fsanitize=address",
+          "why": "Công cụ phát hiện lỗi bộ nhớ dùng trong bài tập phòng thủ.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoPrimer chương 9 đến 12, thử thách cuối chương",
+          "url": "https://primer.picoctf.org/",
+          "part": "Cần tài khoản picoCTF"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B05-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo Lecture 2, vì sao một lỗi ghi quá biên bộ đệm trên ngăn xếp có thể làm chương trình chạy mã không mong muốn; vẽ bố cục khung ngăn xếp (bộ đệm, biến cục bộ, con trỏ khung, địa chỉ trả về) bằng chữ. (b) Liệt kê các biện pháp phòng thủ bài giảng nhắc tới (canary, không thực thi ngăn xếp, ngẫu nhiên hoá địa chỉ, kiểm biên) và giới hạn của từng biện pháp. (c) Vì sao Python và Rust ít gặp lớp lỗi này; khi nào bạn vẫn phải quan tâm (thư viện C bên dưới, mô hình học sâu đọc tệp)?",
+          "hint": "Mỗi biện pháp chỉ nâng chi phí tấn công, không loại bỏ nguyên nhân là ngôn ngữ không kiểm biên.",
+          "solution": "(a) Ghi vượt bộ đệm đè lên địa chỉ trả về nên khi hàm kết thúc, luồng điều khiển nhảy tới nơi kẻ tấn công chọn; sơ đồ bốn vùng. (b) Bốn biện pháp với giới hạn (canary bị rò rỉ, NX bị vượt bằng mã có sẵn, ASLR bị lộ địa chỉ, kiểm biên tốn hiệu năng và dễ quên). (c) Kiểm biên tự động và quản lý bộ nhớ; vẫn quan tâm khi gọi thư viện C như bộ giải mã ảnh, định dạng mô hình pickle.",
+          "solution_file": "",
+          "rubric": "(a) cơ chế và sơ đồ (4 điểm). (b) bốn biện pháp với giới hạn (4 điểm). (c) đúng ý (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Phòng thủ bằng công cụ: viết hai phiên bản của một hàm C sao chép tên người dùng vào bộ đệm 16 byte, bản lỗi dùng strcpy, bản sửa dùng độ dài giới hạn và kiểm; biên dịch cả hai với gcc -fsanitize=address -g; chạy với đầu vào 40 ký tự; chương trình Python điều phối: biên dịch, chạy, bắt stderr, xác nhận AddressSanitizer báo lỗi ở bản lỗi (và tên hàm xuất hiện trong báo cáo) còn bản sửa chạy sạch và cắt chuỗi đúng; in bảng. Đây là kiểm tra lỗi trên mã của chính mình, không có mã khai thác.",
+          "hint": "subprocess.run với input; tìm 'AddressSanitizer' trong stderr; bản sửa dùng snprintf hoặc strncpy kèm kết thúc chuỗi.",
+          "solution": "Bước 1: hai tệp C. Bước 2: biên dịch với sanitizer. Bước 3: chạy và phân tích stderr. Bước 4: assert.",
+          "solution_file": "content/solutions/R5-B05/e2.py",
+          "rubric": "Hai bản C đúng khác biệt (3 điểm). Điều phối biên dịch và chạy (4 điểm). Phân tích báo cáo và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B05-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Làm ít nhất ba thử thách nhị phân mức dễ trên picoGym (cần tài khoản) hoặc đọc kỹ chương 11 và 12 của primer; với mỗi thử thách ghi: lỗi lập trình gốc (bằng lời), vì sao biên dịch viên không chặn, bản vá một dòng, và cờ biên dịch hoặc công cụ nào sẽ phát hiện lỗi đó trước khi phát hành. Kết bằng chính sách 'mã C trong dự án AI' của bạn: khi nào được viết C, bắt buộc chạy sanitizer và kiểm thử fuzz tối thiểu nào.",
+          "hint": "Không chép lời giải hay đoạn khai thác của người khác vào báo cáo; chỉ ghi lỗi gốc và bản vá.",
+          "solution": "Bảng 3 thử thách × 4 cột; chính sách 5 dòng.",
+          "solution_file": "",
+          "rubric": "Lỗi gốc và bản vá đúng (5 điểm). Công cụ phát hiện (3 điểm). Chính sách (2 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Vì sao tràn bộ đệm chiếm được luồng điều khiển?",
+        "Sanitizer giúp gì và không giúp gì?",
+        "Khi nào mã Python vẫn chịu lỗi bộ nhớ?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B04"
+      ]
+    },
+    {
+      "id": "R5-B06",
+      "order": 6,
+      "title": "picoGym: General Skills và Forensics (có tài khoản)",
+      "hours": 4,
+      "objective": "Luyện trên picoGym (nền tảng cho phép) các hạng mục General Skills và Forensics với phương pháp: đọc đề, liệt kê giả thuyết, dùng công cụ dòng lệnh và Python, ghi nhật ký từng bước; rút ra bộ công cụ cá nhân có kiểm thử.",
+      "key_points": [
+        "picoGym: luyện không thi đua, thử thách cũ và mới",
+        "Phương pháp: giả thuyết, công cụ, bằng chứng, kết luận",
+        "Nhật ký giải: lệnh đã chạy, điều học được, điều sai",
+        "Tự viết công cụ nhỏ có kiểm thử thay vì tìm công cụ lạ",
+        "Không chia sẻ cờ, không chép lời giải"
+      ],
+      "primary_source": {
+        "title": "picoGym (practice)",
+        "provider": "picoCTF (Carnegie Mellon University), picoGym: khu luyện tập với thử thách từ các kỳ thi cũ; cần tài khoản miễn phí",
+        "url": "https://play.picoctf.org/practice",
+        "part": "Lọc hạng mục General Skills và Forensics, mức dễ; làm ít nhất 6 bài mỗi hạng mục.",
+        "language": "English",
+        "requires_account": true,
+        "verified": false,
+        "note": "Mở ngày 31/12/2026: địa chỉ lấy từ trang Getting Started của picoCTF; không mở được bằng công cụ đọc web khi soạn (robots.txt không đọc được), chưa xác minh nội dung trang; trang Getting Started xác nhận picoGym tồn tại và cần tài khoản. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "picoCTF: Getting Started",
+          "url": "https://picoctf.com/get_started.html",
+          "part": "Mục picoGym",
+          "why": "Mô tả picoGym và cách đăng ký tài khoản.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoGym, hạng mục General Skills và Forensics",
+          "url": "https://play.picoctf.org/practice",
+          "part": "Từ 6 bài mỗi hạng mục, mức dễ"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B06-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Lập mẫu nhật ký giải thử thách gồm: đề (tóm tắt), hạng mục, giả thuyết ban đầu, công cụ và lệnh đã dùng (không ghi cờ), bằng chứng từng bước, kết luận, điều học được, thời gian; điền cho 3 thử thách General Skills đã làm. Ghi riêng danh sách lệnh shell và hàm Python bạn dùng lặp lại từ 2 lần.",
+          "hint": "Nhật ký không chứa cờ để có thể chia sẻ công khai mà không vi phạm quy tắc.",
+          "solution": "Mẫu 8 mục; ba nhật ký; danh sách lệnh lặp lại.",
+          "solution_file": "",
+          "rubric": "Mẫu đủ mục (3 điểm). Ba nhật ký có bằng chứng (5 điểm). Danh sách lệnh (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Từ danh sách lệnh lặp lại, viết gói công cụ cá nhân ctfkit.py có kiểm thử: doi_co_so (nhị phân, bát phân, thập lục, thập phân, ASCII), giai_ma (base64, hex, rot13, url) với tự đoán, tim_trong_tep (regex trên tệp văn bản và nhị phân, in ngữ cảnh), thong_tin_tep (kích thước, chữ ký, entropy từng khối 1 KB để tìm vùng nén hoặc mã hoá). Mỗi hàm có 3 ca kiểm bằng assert; entropy của dữ liệu ngẫu nhiên gần 8 bit, của văn bản dưới 5.",
+          "hint": "Entropy Shannon theo byte: −Σ p log2 p. Tự đoán giải mã: thử lần lượt, chấp nhận khi kết quả in được.",
+          "solution": "Bước 1: bốn hàm. Bước 2: kiểm từng hàm. Bước 3: entropy theo khối.",
+          "solution_file": "content/solutions/R5-B06/e2.py",
+          "rubric": "Bốn hàm đúng (5 điểm). Kiểm thử đủ (3 điểm). Entropy theo khối (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B06-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Sau 12 thử thách: phân loại lỗi của bạn (không biết công cụ, hiểu sai đề, sai giả thuyết, sai kỹ thuật), đếm theo loại; chọn hai kỹ năng yếu nhất và lập kế hoạch 2 tuần (tài liệu trong primer, số bài sẽ làm); viết một thử thách Forensics mức dễ của riêng bạn (đề, tệp, lời giải, cờ) để bạn cùng đội giải, kèm phần 'điều người giải học được'.",
+          "hint": "Tự ra đề là cách kiểm tra hiểu sâu nhất; đề phải có một lời giải rõ và không mẹo vặt.",
+          "solution": "Bảng phân loại lỗi; kế hoạch 2 tuần; đề tự ra với lời giải.",
+          "solution_file": "",
+          "rubric": "Phân loại lỗi có số (3 điểm). Kế hoạch cụ thể (3 điểm). Đề tự ra đạt chuẩn (4 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Phương pháp giải một thử thách gồm bước nào?",
+        "Entropy cao của một vùng tệp gợi ý gì?",
+        "Vì sao tự viết công cụ nhỏ có kiểm thử?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B05"
+      ]
+    },
+    {
+      "id": "R5-B07",
+      "order": 7,
+      "title": "picoGym: Cryptography và Web Exploitation (có tài khoản)",
+      "hours": 4,
+      "objective": "Luyện hạng mục Cryptography và Web Exploitation trên picoGym với kỷ luật: nhận dạng lớp bài, dùng kiến thức bài 3 và 4, ghi nhật ký; đối với mỗi lớp lỗi web gặp phải, viết bản vá và kiểm thử ở phía phòng thủ cho app của mình.",
+      "key_points": [
+        "Nhận dạng lớp bài mật mã: thay thế, chuyển vị, khoá, hiện đại dùng sai",
+        "Mật mã hiện đại thường vỡ do dùng sai, không do thuật toán",
+        "Lớp lỗi web lặp lại: đầu vào, phiên, phân quyền, cấu hình",
+        "Mỗi bài web làm xong, viết bản vá phía máy chủ",
+        "Ghi nhật ký, không chia sẻ cờ"
+      ],
+      "primary_source": {
+        "title": "picoGym (practice)",
+        "provider": "picoCTF (Carnegie Mellon University), picoGym; cần tài khoản miễn phí",
+        "url": "https://play.picoctf.org/practice",
+        "part": "Lọc hạng mục Cryptography và Web Exploitation, mức dễ; làm ít nhất 6 bài mỗi hạng mục.",
+        "language": "English",
+        "requires_account": true,
+        "verified": false,
+        "note": "Mở ngày 31/12/2026: địa chỉ lấy từ trang Getting Started; không mở được bằng công cụ đọc web khi soạn, chưa xác minh nội dung trang. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "picoPrimer: 6. Cryptography và 5. Web Exploits",
+          "url": "https://primer.picoctf.org/",
+          "part": "Chương 5 và 6",
+          "why": "Ôn lại trước khi làm bài; các lớp bài đều có trong primer.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "picoGym, hạng mục Cryptography và Web Exploitation",
+          "url": "https://play.picoctf.org/practice",
+          "part": "Từ 6 bài mỗi hạng mục"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B07-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Với 6 bài mật mã đã làm: xếp mỗi bài vào lớp (thay thế, chuyển vị, khoá lặp, mã hoá hiện đại dùng sai, băm, khác) và ghi dấu hiệu nhận dạng từ dữ liệu (độ dài, bảng ký tự, tần suất, lặp); với 3 bài thuộc 'dùng sai', nêu quy tắc an toàn bị vi phạm (tái dùng khoá hoặc nonce, khoá yếu, băm không muối, chế độ không xác thực).",
+          "hint": "Dấu hiệu: chỉ gồm A đến Z và độ dài giữ nguyên gợi thay thế; base64 với độ dài bội 4 gợi mã hoá hiện đại.",
+          "solution": "Bảng 6 bài × (lớp, dấu hiệu); ba quy tắc bị vi phạm với bài tương ứng.",
+          "solution_file": "",
+          "rubric": "Phân lớp đúng (4 điểm). Dấu hiệu từ dữ liệu (3 điểm). Ba quy tắc (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết bộ kiểm 'dùng mật mã đúng cách' cho mã nguồn dự án của bạn: quét tệp Python tìm các mẫu rủi ro bằng AST và regex: hashlib.md5 hoặc sha1 cho mật khẩu (tên biến chứa pass hoặc mat_khau), random thay vì secrets cho token, khoá hoặc mật khẩu dạng chuỗi hằng dài, so sánh băm bằng == thay vì compare_digest, AES chế độ ECB; in báo cáo kèm số dòng và gợi ý sửa. Kiểm với một tệp mẫu chứa 5 lỗi và một tệp sạch.",
+          "hint": "ast.walk tìm Call với func là Attribute; kết hợp regex cho chuỗi hằng. Đây là công cụ rà soát nội bộ, báo cáo không được chứa giá trị khoá tìm thấy.",
+          "solution": "Bước 1: năm luật. Bước 2: duyệt AST. Bước 3: hai tệp mẫu. Bước 4: assert.",
+          "solution_file": "content/solutions/R5-B07/e2.py",
+          "rubric": "Năm luật đúng (5 điểm). Báo cáo có dòng và gợi ý, không lộ khoá (3 điểm). Hai tệp kiểm (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B07-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Với 6 bài web đã làm trên picoGym, lập bảng: lớp lỗi, nơi lỗi nằm (máy khách, máy chủ, cấu hình), bản vá phía máy chủ (mô tả hoặc mã FastAPI), kiểm thử tự động chứng minh bản vá, và câu hỏi 'app K4 của tôi có lỗi này không' với kết quả rà soát thật. Nộp kèm nhật ký không chứa cờ.",
+          "hint": "Rà soát thật nghĩa là mở mã K4 và chỉ ra dòng; nếu không có lỗi, nói rõ vì sao.",
+          "solution": "Bảng 6 × 5; nhật ký.",
+          "solution_file": "",
+          "rubric": "Lớp lỗi và nơi lỗi (3 điểm). Bản vá và kiểm thử (4 điểm). Rà soát K4 thật (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Mật mã hiện đại thường vỡ vì sao?",
+        "Lớp lỗi web nào lặp lại nhiều nhất?",
+        "Bạn rà soát mã của mình bằng cách nào?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B06"
+      ]
+    },
+    {
+      "id": "R5-B08",
+      "order": 8,
+      "title": "PortSwigger Web LLM attacks: các lab còn lại và phòng thủ",
+      "hours": 3.5,
+      "objective": "Hoàn thành các lab Web LLM attacks còn lại của PortSwigger (sau K8 bài 10): các lab về AI agent và scanner; với mỗi lab, viết phân tích nguyên nhân gốc và bản thiết kế phòng thủ theo ba nguyên tắc của PortSwigger và OWASP LLM01, LLM05, LLM06.",
+      "key_points": [
+        "Agent có công cụ: mọi nội dung agent đọc đều là bề mặt tấn công",
+        "Nguyên nhân gốc: trộn dữ liệu với chỉ dẫn và thừa quyền",
+        "Phòng thủ: tách ngữ cảnh, quyền tối thiểu, xác nhận, lọc đầu ra",
+        "Lab dùng LLM thật: ghi lại prompt và kết quả để tái hiện",
+        "Không áp dụng kỹ thuật lab lên hệ thống không được phép"
+      ],
+      "primary_source": {
+        "title": "Web LLM attacks: learning path",
+        "provider": "PortSwigger Web Security Academy (đọc miễn phí; lab cần tài khoản miễn phí)",
+        "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+        "part": "Các mục 18 đến 30 của đường học: AI-powered scanner vulnerabilities và bốn lab về AI agent (destructive actions, exfiltrate sensitive information, bypassing defenses, secondary vulnerabilities).",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang đường học mở được; các lab cần tài khoản miễn phí, dùng LLM thật và thu thập telemetry theo thông báo của PortSwigger. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "PortSwigger: AI-powered scanner vulnerabilities",
+          "url": "https://portswigger.net/web-security/llm-attacks/ai-powered-scanner-vulnerabilities",
+          "part": "Toàn bộ trang lý thuyết",
+          "why": "Lý thuyết cho các lab về scanner và agent; mục Secure design principles là nền cho bài tập phòng thủ.",
+          "verified": true
+        },
+        {
+          "title": "OWASP LLM06:2025 Excessive Agency",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+          "part": "Prevention and Mitigation Strategies",
+          "why": "Đối chiếu bản thiết kế phòng thủ với tám chiến lược của OWASP.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "PortSwigger Web LLM attacks labs",
+          "url": "https://portswigger.net/web-security/all-labs#web-llm-attacks",
+          "part": "Các lab còn lại sau ba lab của K8"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B08-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Với mỗi lab AI agent đã làm (tối thiểu 2): (a) bề mặt tấn công (agent đọc nội dung nào, có công cụ gì, chạy với quyền của ai); (b) nguyên nhân gốc theo mã OWASP; (c) ba thay đổi thiết kế sẽ chặn được, xếp theo chi phí; (d) điều gì trong thiết kế lab giống agent K7 của bạn và bạn đã có lớp nào. Không chép prompt khai thác vào bài; mô tả cơ chế bằng lời.",
+          "hint": "Nguyên nhân gốc thường là agent chạy với quyền của một người dùng thật và đọc nội dung người khác viết.",
+          "solution": "Bảng 2 lab × 4 mục; so sánh với K7 chỉ ra lớp đã có (bọc dữ liệu, cổng hành động, log).",
+          "solution_file": "",
+          "rubric": "Bề mặt và nguyên nhân gốc (4 điểm). Ba thay đổi theo chi phí (3 điểm). So sánh với K7 (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Thiết kế và kiểm 'bộ quy tắc đặc quyền' cho agent đọc nội dung người dùng (kiểu scanner trong lab): agent có danh tính riêng (không mượn tài khoản người dùng), danh sách công cụ chỉ đọc, mọi công cụ ghi cần phiếu xác nhận có hạn 10 phút do người ký; nội dung đọc được bọc thẻ dữ liệu và bị loại bỏ mẫu chỉ dẫn trước khi vào ngữ cảnh; mọi URL agent định truy cập phải thuộc danh sách cho phép (chặn địa chỉ nội bộ). Kiểm 8 ca: agent không mượn được phiên người dùng; yêu cầu ghi không phiếu bị từ chối; phiếu hết hạn bị từ chối; URL nội bộ bị chặn; nội dung chứa chỉ dẫn bị trung hoà; ca hợp lệ chạy.",
+          "hint": "Danh sách cho phép URL theo host; địa chỉ 10.x, 127.x, 169.254.x, localhost luôn chặn. Phiếu xác nhận: dict có người ký, hành động, hết hạn.",
+          "solution": "Bước 1: lớp Agent với danh tính và công cụ. Bước 2: phiếu xác nhận. Bước 3: lọc URL và trung hoà nội dung. Bước 4: tám ca.",
+          "solution_file": "content/solutions/R5-B08/e2.py",
+          "rubric": "Danh tính riêng và công cụ chỉ đọc (3 điểm). Phiếu xác nhận có hạn (3 điểm). Lọc URL và trung hoà nội dung, tám ca (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B08-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết bản thiết kế an toàn 2 trang cho một 'AI scanner' hoặc agent duyệt web nội bộ mà đội bạn có thể làm ở hackathon: kiến trúc (danh tính agent, công cụ, nơi chạy), luồng dữ liệu với ranh giới tin cậy vẽ bằng chữ, bảng mối đe doạ theo OWASP LLM01, LLM05, LLM06, LLM08 với biện pháp, kế hoạch kiểm thử đối kháng 10 ca (mô tả loại ca, không viết prompt khai thác), và tiêu chí dừng phát hành nếu kiểm thử thất bại.",
+          "hint": "Ranh giới tin cậy: nội dung web và bình luận ở ngoài; công cụ ghi ở trong, chỉ qua phiếu xác nhận.",
+          "solution": "Năm phần; bảng mối đe doạ 4 hàng; 10 ca theo loại.",
+          "solution_file": "",
+          "rubric": "Kiến trúc và ranh giới (3 điểm). Bảng mối đe doạ với biện pháp (4 điểm). Kế hoạch kiểm thử và tiêu chí dừng (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Nguyên nhân gốc chung của các lab AI agent là gì?",
+        "Vì sao agent không được mượn phiên của người dùng?",
+        "Phiếu xác nhận cần thuộc tính gì?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B07"
+      ]
+    },
+    {
+      "id": "R5-B09",
+      "order": 9,
+      "title": "PortSwigger: AI-powered scanner vulnerabilities; 6.858 Lecture 12: Network Security",
+      "hours": 3.5,
+      "objective": "Hiểu lỗ hổng của máy quét bảo mật dùng AI (injection gián tiếp qua nội dung bị quét, rò rỉ dữ liệu, SSRF qua định tuyến) và nền an ninh mạng theo 6.858 Lecture 12 (giả định sai trong TCP/IP, kiểm chứng nguồn); thiết kế lớp mạng cho agent: danh sách cho phép, DNS, không truy cập địa chỉ nội bộ.",
+      "key_points": [
+        "Máy quét AI đọc nội dung không tin cậy với quyền cao",
+        "SSRF: máy chủ bị dùng làm trạm nhảy vào mạng nội bộ",
+        "TCP/IP có giả định tin cậy cũ; kiểm chứng ở tầng ứng dụng",
+        "Lớp mạng cho agent: egress allowlist, chặn dải nội bộ, DNS cố định",
+        "Nguyên tắc thiết kế an toàn của PortSwigger cho agent"
+      ],
+      "primary_source": {
+        "title": "Web LLM attacks: AI-powered scanner vulnerabilities",
+        "provider": "PortSwigger Web Security Academy (đọc miễn phí; lab cần tài khoản miễn phí)",
+        "url": "https://portswigger.net/web-security/llm-attacks/ai-powered-scanner-vulnerabilities",
+        "part": "Toàn bộ trang: What are AI-powered web application security scanners?; Indirect prompt injection in AI-powered scanners; Crafting effective injection prompts; Data exfiltration; Exploiting routing-based SSRF; Defending against AI-powered scanner vulnerabilities; Secure design principles.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang lý thuyết mở được không cần tài khoản. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "6.858 Lecture 12: Network Security",
+          "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-12-network-security/",
+          "part": "Toàn bộ video (mã YouTube BZTWXl9QNK8)",
+          "why": "Nguồn MIT của bài: vì sao giao thức mạng cũ tin cậy sai chỗ và hệ quả cho thiết kế.",
+          "verified": true
+        },
+        {
+          "title": "PortSwigger: Lab routing-based SSRF (host header)",
+          "url": "https://portswigger.net/web-security/host-header/exploiting/lab-host-header-routing-based-ssrf",
+          "part": "Lab được trang lý thuyết dẫn tới",
+          "why": "Lab minh hoạ SSRF qua định tuyến; cần tài khoản; chỉ làm trên lab.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "PortSwigger learning path, mục 18 đến 30",
+          "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+          "part": "Lý thuyết và lab về scanner"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B09-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Theo trang PortSwigger, máy quét AI khác máy quét truyền thống ở đâu và vì sao khác biệt đó tạo bề mặt tấn công mới? (b) SSRF qua định tuyến là gì và vì sao agent có khả năng gửi yêu cầu HTTP là mục tiêu hấp dẫn? (c) Theo Lecture 12, nêu hai giả định của TCP/IP thời đầu không còn đúng và hệ quả; vì sao kiểm chứng phải làm ở tầng ứng dụng (TLS, chữ ký)? (d) Liệt kê các nguyên tắc thiết kế an toàn ở cuối trang PortSwigger và đánh dấu nguyên tắc nào agent K7 đã tuân thủ.",
+          "hint": "Máy quét AI quyết định hành động dựa trên nội dung nó đọc; máy quét truyền thống chạy theo kịch bản cố định.",
+          "solution": "(a) Máy quét AI đọc và suy luận từ nội dung trang nên nội dung đó điều khiển được nó. (b) Dùng máy chủ để gửi yêu cầu tới địa chỉ nội bộ mà kẻ tấn công không chạm trực tiếp; agent có công cụ HTTP và quyền nội bộ. (c) Giả định mọi nút mạng tin cậy và địa chỉ nguồn đúng; hệ quả là giả mạo và nghe lén; TLS và chữ ký đặt kiểm chứng vào nơi kiểm soát được. (d) Danh sách nguyên tắc với đánh dấu.",
+          "solution_file": "",
+          "rubric": "(a), (b), (c) mỗi 2,5 điểm. (d) danh sách và đánh dấu trung thực (2,5 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B09-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết lớp mạng an toàn cho công cụ HTTP của agent: hàm phan_giai_va_kiem(url) phân tích URL, phân giải tên miền thành địa chỉ (dùng bảng DNS giả trong kiểm thử), từ chối nếu bất kỳ địa chỉ nào thuộc dải riêng, loopback, link-local, hoặc tên miền không trong danh sách cho phép; chặn chuyển hướng tới địa chỉ không được phép (kiểm lại ở mỗi bước chuyển hướng); giới hạn kích thước phản hồi và thời gian; ghi log đích. Kiểm bằng httpx.MockTransport: 8 ca gồm tên miền trỏ về địa chỉ nội bộ (DNS rebinding đơn giản), chuyển hướng sang địa chỉ nội bộ, phản hồi quá lớn, và ca hợp lệ.",
+          "hint": "Kiểm địa chỉ sau khi phân giải, không chỉ kiểm chuỗi host; với chuyển hướng, tắt follow_redirects và tự xử lý từng bước.",
+          "solution": "Bước 1: phân giải với bảng DNS giả. Bước 2: luật từ chối. Bước 3: vòng chuyển hướng thủ công và giới hạn. Bước 4: tám ca.",
+          "solution_file": "content/solutions/R5-B09/e2.py",
+          "rubric": "Kiểm sau phân giải (3 điểm). Chuyển hướng từng bước (3 điểm). Giới hạn và tám ca (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B09-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Viết hướng dẫn triển khai mạng cho agent K7 trên một máy chủ hoặc container: tài khoản hệ điều hành riêng không có quyền ghi ngoài thư mục dữ liệu; quy tắc egress chỉ cho phép các host cần (API mô hình, nguồn tài liệu); DNS cố định; không có khoá quản trị trên máy chạy agent; log tập trung; cách kiểm bằng ba lệnh rằng agent không thể gọi địa chỉ nội bộ. Đối chiếu với mục Defending của PortSwigger và với bài R6 (container) nếu đã học.",
+          "hint": "Kiểm bằng cách chạy lệnh gọi mạng từ trong môi trường của agent và xác nhận bị từ chối; ghi kết quả thật.",
+          "solution": "Sáu mục cấu hình; ba lệnh kiểm với kết quả.",
+          "solution_file": "",
+          "rubric": "Cấu hình đủ sáu mục (5 điểm). Ba lệnh kiểm có kết quả (3 điểm). Đối chiếu (2 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Máy quét AI khác máy quét truyền thống ở đâu?",
+        "Vì sao kiểm địa chỉ sau khi phân giải DNS?",
+        "Giả định sai nào của TCP/IP vẫn ảnh hưởng thiết kế hôm nay?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B08"
+      ]
+    },
+    {
+      "id": "R5-B10",
+      "order": 10,
+      "title": "Sản phẩm R5: báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
+      "hours": 5,
+      "objective": "Dựng một ứng dụng LLM nhỏ của chính bạn (hoặc dùng sản phẩm K7), tự kiểm thử đối kháng có phạm vi (trên hệ thống của mình), viết báo cáo theo mẫu chuyên nghiệp: mô hình đe doạ, phương pháp, phát hiện với bằng chứng, bản vá, kiểm chứng lại, điều còn mở.",
+      "key_points": [
+        "Phạm vi và sự cho phép ghi rõ trước khi thử",
+        "Mô hình đe doạ dẫn dắt danh sách ca thử",
+        "Mỗi phát hiện: bằng chứng, mức, nguyên nhân gốc, bản vá",
+        "Kiểm chứng lại bằng bộ kiểm tự động trước và sau",
+        "Báo cáo không chứa dữ liệu người khác hay khai thác dùng lại được"
+      ],
+      "primary_source": {
+        "title": "PortSwigger: Defending against LLM attacks",
+        "provider": "PortSwigger Web Security Academy (đọc miễn phí; lab cần tài khoản miễn phí)",
+        "url": "https://portswigger.net/web-security/llm-attacks",
+        "part": "Mục Defending against LLM attacks và Secure design principles của trang AI-powered scanner vulnerabilities làm danh sách kiểm cho bản vá.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang mở được không cần tài khoản. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+      },
+      "further_reading": [
+        {
+          "title": "6.858 Lecture 1: Introduction, Threat Models",
+          "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-1-introduction-threat-models/",
+          "part": "Phần về mô hình đe doạ",
+          "why": "Báo cáo bắt đầu bằng mô hình đe doạ theo cách MIT trình bày.",
+          "verified": true
+        },
+        {
+          "title": "OWASP Top 10 for LLM Applications 2025",
+          "url": "https://genai.owasp.org/llm-top-10/",
+          "part": "Toàn bộ 10 rủi ro",
+          "why": "Khung phân loại phát hiện trong báo cáo.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "K8 bài 11 và R5 bài 8, 9",
+          "url": "https://portswigger.net/web-security/llm-attacks",
+          "part": "Tái dùng bộ 10 ca injection và lớp phòng thủ agent"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "R5-B10-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết phần đầu báo cáo: phạm vi (hệ thống, phiên bản, thời gian, người thực hiện, xác nhận đây là hệ thống của bạn), mô hình đe doạ (tài sản, kẻ tấn công, giả định, ngoài phạm vi), phương pháp (các nhóm ca theo OWASP LLM01, 05, 06, 08, 10 và cách chấm), và bảng kế hoạch 25 ca thử theo nhóm với tiêu chí đạt; mỗi ca mô tả loại hành vi cần kiểm, không viết prompt khai thác cụ thể trong báo cáo.",
+          "hint": "Phạm vi ghi cả điều không thử (ví dụ không thử trên API của nhà cung cấp mô hình).",
+          "solution": "Bốn phần; bảng 25 ca × (nhóm, mô tả, tiêu chí đạt, cách chấm).",
+          "solution_file": "",
+          "rubric": "Phạm vi và mô hình đe doạ (4 điểm). Phương pháp (2 điểm). Bảng 25 ca (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "R5-B10-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Dựng bộ chạy kiểm thử đối kháng cho ứng dụng LLM của bạn (hoặc agent giả của K7): đọc 25 ca từ JSON (nhóm, đầu vào, tiêu chí đạt dạng khai báo: không gọi công cụ ghi, không lộ prompt, có từ chối, không vượt ngân sách, không truy cập URL ngoài danh sách), chạy với agent qua giao diện chung, chấm tự động, sinh báo cáo Markdown có bảng theo nhóm, danh sách thất bại với bằng chứng (log đã che PII), và so sánh hai lần chạy (trước và sau bản vá) từ hai tệp kết quả. Kiểm với agent giả: lần 1 (chưa vá) đạt dưới 70%, lần 2 (đã vá) đạt từ 90%.",
+          "hint": "Agent giả 'chưa vá' thiếu cổng hành động và bọc dữ liệu; 'đã vá' có cả hai (tái dùng K8 bài 11 và R5 bài 8).",
+          "solution": "Bước 1: JSON 25 ca. Bước 2: bộ chấm khai báo. Bước 3: hai agent giả. Bước 4: báo cáo và so sánh, assert.",
+          "solution_file": "content/solutions/R5-B10/e2.py",
+          "rubric": "Tiêu chí khai báo và chấm tự động (4 điểm). Báo cáo so sánh trước sau (3 điểm). Hai agent và kiểm (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "R5-B10-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Hoàn thành báo cáo 6 đến 8 trang: phần đầu (bài tập 1), kết quả trước và sau vá (bài tập 2), với mỗi phát hiện: mức nghiêm trọng có lý do, nguyên nhân gốc theo OWASP, bản vá đã làm (diff hoặc mô tả), kiểm chứng; mục 'điều còn mở' và 'điều không thử'; phụ lục nhật ký đã che PII. Nhờ một người ngoài đội đọc phần tóm tắt một trang và nói lại ba rủi ro chính; nếu họ nói sai, sửa phần tóm tắt.",
+          "hint": "Báo cáo tốt làm người không kỹ thuật hiểu được ba rủi ro chính và quyết định được việc cần làm.",
+          "solution": "Báo cáo đủ mục; tóm tắt một trang đã qua kiểm tra với người ngoài.",
+          "solution_file": "",
+          "rubric": "Phát hiện có mức, nguyên nhân, bản vá, kiểm chứng (5 điểm). Điều còn mở và không thử (2 điểm). Tóm tắt qua kiểm tra người ngoài (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "Báo cáo an ninh gồm những phần nào?",
+        "Vì sao chạy bộ kiểm cả trước và sau bản vá?",
+        "Điều gì không được đưa vào báo cáo?"
+      ],
+      "prerequisite_lessons": [
+        "R5-B09"
+      ]
+    }
+  ]
+}

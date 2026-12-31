@@ -178,8 +178,8 @@ PLAN = [
  {"id": "R5", "type": "branch", "title": "An ninh mạng, tấn công và phòng thủ hệ thống AI", "months": "sau K8", "hours": 40,
   "prerequisites": ["K8"], "final_project": "Báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
   "for_contests": ["CTF và cuộc thi an ninh mạng"],
-  "sources": ["picoCTF", "PortSwigger Web LLM attacks"],
-  "outline_note": "picoCTF cần tài khoản. Tên chương của picoPrimer và nhóm bài của picoGym chưa đọc được từ trang, nên dàn bài chỉ đánh số phần; sẽ đặt tên khi soạn.",
+  "sources": ["MIT OCW 6.858 Computer Systems Security (Fall 2014): Lecture 1, 2, 8, 9, 12 (video YouTube nhúng)", "picoCTF picoPrimer (12 chương, 5 phụ lục; đọc mở) và picoGym (cần tài khoản)", "PortSwigger Web Security Academy: Web LLM attacks, AI-powered scanner vulnerabilities (lab cần tài khoản)"],
+  "outline_note": "Xét MIT trước: 5 bài giảng 6.858 làm khung tư duy (mô hình đe doạ, chiếm luồng điều khiển, an ninh web, an ninh mạng). picoPrimer đọc được toàn bộ nên đặt tên chương cho 5 bài; picoGym (play.picoctf.org/practice) không mở được bằng công cụ đọc web nên verified false. Lời giải trong module là mã phòng thủ, phân tích và kiểm tra (kiểm tệp, mật mã dùng đúng, bộ kiểm hộp đen, sanitizer trên mã của mình, đặc quyền agent, lớp mạng), không chứa mã khai thác; thực hành tấn công chỉ trên picoGym và lab PortSwigger. Mọi trang đã mở ngày 31/12/2026.",
   "lessons": [
     L("picoCTF: Get Started và picoPrimer, phần 1", 4), L("picoPrimer, phần 2", 4), L("picoPrimer, phần 3", 4),
     L("picoPrimer, phần 4", 4), L("picoGym, nhóm bài thứ nhất", 4), L("picoGym, nhóm bài thứ hai", 4),

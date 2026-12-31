@@ -1365,67 +1365,68 @@
       ],
       "final_project": "Báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
       "sources": [
-        "picoCTF",
-        "PortSwigger Web LLM attacks"
+        "MIT OCW 6.858 Computer Systems Security (Fall 2014): Lecture 1, 2, 8, 9, 12 (video YouTube nhúng)",
+        "picoCTF picoPrimer (12 chương, 5 phụ lục; đọc mở) và picoGym (cần tài khoản)",
+        "PortSwigger Web Security Academy: Web LLM attacks, AI-powered scanner vulnerabilities (lab cần tài khoản)"
       ],
       "order": 13,
       "for_contests": [
         "RMIT Hackathon"
       ],
-      "status": "du_kien",
-      "outline_note": "picoCTF cần tài khoản. Tên chương của picoPrimer và nhóm bài của picoGym chưa đọc được từ trang, nên dàn bài chỉ đánh số phần; sẽ đặt tên khi soạn.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "R5-B01",
-          "title": "picoCTF: Get Started và picoPrimer, phần 1",
+          "title": "6.858 Lecture 1: Introduction, Threat Models; picoPrimer: Introduction và The Shell",
           "hours": 4,
           "order": 1
         },
         {
           "id": "R5-B02",
-          "title": "picoPrimer, phần 2",
+          "title": "picoPrimer: Forensics, Programming in Python, Regular Expressions",
           "hours": 4,
           "order": 2
         },
         {
           "id": "R5-B03",
-          "title": "picoPrimer, phần 3",
+          "title": "picoPrimer: Cryptography",
           "hours": 4,
           "order": 3
         },
         {
           "id": "R5-B04",
-          "title": "picoPrimer, phần 4",
+          "title": "picoPrimer: Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security",
           "hours": 4,
           "order": 4
         },
         {
           "id": "R5-B05",
-          "title": "picoGym, nhóm bài thứ nhất",
+          "title": "picoPrimer: Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2",
           "hours": 4,
           "order": 5
         },
         {
           "id": "R5-B06",
-          "title": "picoGym, nhóm bài thứ hai",
+          "title": "picoGym: General Skills và Forensics (có tài khoản)",
           "hours": 4,
           "order": 6
         },
         {
           "id": "R5-B07",
-          "title": "picoGym, nhóm bài thứ ba",
+          "title": "picoGym: Cryptography và Web Exploitation (có tài khoản)",
           "hours": 4,
           "order": 7
         },
         {
           "id": "R5-B08",
-          "title": "PortSwigger Web LLM attacks: các lab còn lại",
+          "title": "PortSwigger Web LLM attacks: các lab còn lại và phòng thủ",
           "hours": 3.5,
           "order": 8
         },
         {
           "id": "R5-B09",
-          "title": "PortSwigger: AI-powered scanner vulnerabilities",
+          "title": "PortSwigger: AI-powered scanner vulnerabilities; 6.858 Lecture 12: Network Security",
           "hours": 3.5,
           "order": 9
         },
