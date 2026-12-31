@@ -541,7 +541,7 @@ if __name__ == "__main__":
 
 lesson("K6", 5, "6.S191 Lecture 2: Deep Sequence Modeling", 4,
     "Từ RNN tới attention và transformer: hạn chế của RNN, self-attention với query, key, value, positional encoding, và vì sao transformer thay thế RNN trong ngôn ngữ.",
-    ["Mô hình chuỗi cần: thứ tự, độ dài thay đổi, phụ thuộc xa, chia sẻ tham số",
+    ["Chuỗi cần: thứ tự, độ dài thay đổi, phụ thuộc xa, chia sẻ tham số",
      "Self-attention tính trọng số giữa mọi cặp vị trí",
      "Query, key, value và softmax trên tích vô hướng chia √d",
      "Positional encoding đưa thứ tự vào attention",
