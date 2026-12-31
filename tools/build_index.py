@@ -93,8 +93,8 @@ PLAN = [
     L("Sản phẩm K5: mô hình có tập validation, gắn vào app K4", 5)]},
  {"id": "K6", "type": "core", "title": "Học sâu cơ bản", "months": "11–12/2027", "hours": 60,
   "prerequisites": ["K5"], "final_project": "Tinh chỉnh một mô hình nhỏ trên RTX 5070",
-  "sources": ["MIT 6.S191", "MIT 6.036 Fall 2020, tuần 8–13"],
-  "outline_note": "Ngày 21/12/2026 trang 6.S191 hiển thị lịch bản 2027 (04–08/01/2027), slide và video ghi coming soon; tên lecture và lab lấy từ lịch đó. Tên tuần của 6.036 lấy từ Open Learning Library.",
+  "sources": ["MIT 6.S191 bản 2026 (video và slide công khai, lab trên GitHub)", "MIT 6.036 trên Open Learning Library, tuần 8–11 (video YouTube nhúng)", "MIT 6.390 course notes"],
+  "outline_note": "Toàn bộ nguồn là MIT. Trang 6.S191 2027 (04–08/01/2027) còn ghi slide và video coming soon nên dùng bản 2026 tại introtodeeplearning.com/2026 với 6 bài giảng có video; 3 Software Lab lấy từ repo GitHub MITDeepLearning/introtodeeplearning (giấy phép MIT, chạy trên Colab). Thứ tự bài xếp theo kiến thức: mạng tích chập của 6.036 trước bài thị giác của 6.S191, RNN của 6.036 trước bài chuỗi và attention. Lời giải chạy bằng PyTorch trên CPU trong workspace; bài sản phẩm cần GPU của người học.",
   "lessons": [
     L("6.S191 Lecture 1: Intro to Deep Learning", 4), L("6.S191 Lecture 2: Deep Sequence Modeling", 4),
     L("6.S191 Software Lab 1: Deep Learning in Python; Music Generation", 5),

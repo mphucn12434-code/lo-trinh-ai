@@ -791,8 +791,9 @@
       ],
       "final_project": "Tinh chỉnh một mô hình nhỏ trên RTX 5070",
       "sources": [
-        "MIT 6.S191",
-        "MIT 6.036 Fall 2020, tuần 8–13"
+        "MIT 6.S191 bản 2026 (video và slide công khai, lab trên GitHub)",
+        "MIT 6.036 trên Open Learning Library, tuần 8–11 (video YouTube nhúng)",
+        "MIT 6.390 course notes"
       ],
       "order": 6,
       "for_contests": [
@@ -800,8 +801,8 @@
         "Vietnamese Student HackAIthon, bảng C",
         "Vietnam AI Innovation Challenge"
       ],
-      "status": "du_kien",
-      "outline_note": "Ngày 21/12/2026 trang 6.S191 hiển thị lịch bản 2027 (04–08/01/2027), slide và video ghi coming soon; tên lecture và lab lấy từ lịch đó. Tên tuần của 6.036 lấy từ Open Learning Library.",
+      "status": "soan_xong",
+      "outline_note": "",
       "lessons": [
         {
           "id": "K6-B01",
@@ -811,74 +812,74 @@
         },
         {
           "id": "K6-B02",
-          "title": "6.S191 Lecture 2: Deep Sequence Modeling",
-          "hours": 4,
+          "title": "6.036 Week 8: Mạng tích chập",
+          "hours": 4.5,
           "order": 2
         },
         {
           "id": "K6-B03",
-          "title": "6.S191 Software Lab 1: Deep Learning in Python; Music Generation",
-          "hours": 5,
+          "title": "6.S191 Lecture 3: Deep Computer Vision",
+          "hours": 4,
           "order": 3
         },
         {
           "id": "K6-B04",
-          "title": "6.S191 Lecture 3: Deep Computer Vision",
-          "hours": 4,
+          "title": "6.036 Week 11: Mạng hồi quy",
+          "hours": 4.5,
           "order": 4
         },
         {
           "id": "K6-B05",
-          "title": "6.S191 Lecture 4: Deep Generative Modeling",
+          "title": "6.S191 Lecture 2: Deep Sequence Modeling",
           "hours": 4,
           "order": 5
         },
         {
           "id": "K6-B06",
-          "title": "6.S191 Software Lab 2: Facial Detection Systems",
+          "title": "6.S191 Software Lab 1: Deep Learning in Python; Music Generation",
           "hours": 5,
           "order": 6
         },
         {
           "id": "K6-B07",
-          "title": "6.S191 Lecture 5: Deep Reinforcement Learning",
-          "hours": 3.5,
+          "title": "6.S191 Lecture 4: Deep Generative Modeling",
+          "hours": 4,
           "order": 7
         },
         {
           "id": "K6-B08",
-          "title": "6.S191 Lecture 6: New Frontiers",
-          "hours": 3,
+          "title": "6.S191 Software Lab 2: Facial Detection Systems và giảm thiên lệch",
+          "hours": 5,
           "order": 8
         },
         {
           "id": "K6-B09",
-          "title": "6.S191 Software Lab 3: Fine-Tune an LLM, You Must!",
-          "hours": 5,
+          "title": "6.036 Week 9: Máy trạng thái và quá trình quyết định Markov",
+          "hours": 3.5,
           "order": 9
         },
         {
           "id": "K6-B10",
-          "title": "6.036 Week 8: Convolutional Neural Networks",
-          "hours": 4.5,
+          "title": "6.036 Week 10: Học tăng cường",
+          "hours": 3.5,
           "order": 10
         },
         {
           "id": "K6-B11",
-          "title": "6.036 Week 9: State Machines and Markov Decision Processes",
+          "title": "6.S191 Lecture 5: Deep Reinforcement Learning",
           "hours": 3.5,
           "order": 11
         },
         {
           "id": "K6-B12",
-          "title": "6.036 Week 10: Reinforcement Learning",
-          "hours": 3.5,
+          "title": "6.S191 Lecture 6: New Frontiers",
+          "hours": 3,
           "order": 12
         },
         {
           "id": "K6-B13",
-          "title": "6.036 Week 11: Recurrent Neural Networks",
-          "hours": 4.5,
+          "title": "6.S191 Software Lab 3: Fine-Tune an LLM",
+          "hours": 5,
           "order": 13
         },
         {

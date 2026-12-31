@@ -1,0 +1,1320 @@
+{
+  "id": "K6",
+  "type": "core",
+  "title": "Học sâu cơ bản",
+  "order": 6,
+  "months": "11–12/2027",
+  "hours": 60,
+  "prerequisites": [
+    "K5"
+  ],
+  "for_contests": [
+    "RMIT Hackathon",
+    "Vietnamese Student HackAIthon, bảng C",
+    "Vietnam AI Innovation Challenge"
+  ],
+  "goal": "Dựng và huấn luyện mạng sâu bằng PyTorch cho ảnh (CNN), chuỗi (RNN, attention, transformer), mô hình sinh (autoencoder, VAE) và học tăng cường (MDP, Q-learning, policy gradient); hiểu giới hạn của học sâu (độ không chắc chắn, đối kháng, thiên lệch) và tinh chỉnh một mô hình có sẵn bằng LoRA trên GPU cá nhân.",
+  "final_project": "Một lần tinh chỉnh thật trên RTX 5070: chọn mô hình nhỏ có sẵn với giấy phép cho phép và dữ liệu có giấy phép (có thể tự tạo), huấn luyện bằng LoRA hoặc toàn bộ với mixed precision, checkpoint và seed; đo chất lượng trước và sau trên bộ test tách riêng và đo độ trễ suy luận; báo cáo trong README kèm bảng số liệu, cấu hình, các lần thất bại và cách xử lý; mã và checkpoint nhỏ (hoặc adapter LoRA) đưa lên repo.",
+  "project_rubric": [
+    "Chọn mô hình và dữ liệu (2 điểm): giấy phép rõ; kích thước vừa 12 GB có tính toán; dữ liệu tách train, eval, test không rò rỉ.",
+    "Huấn luyện (2 điểm): LoRA hoặc toàn bộ có lý do; mixed precision, accumulation, checkpoint; seed cố định; chạy lại được từ checkpoint.",
+    "Đánh giá (2 điểm): chỉ số tác vụ trước và sau trên test; độ trễ trung vị và p90; nêu baseline.",
+    "Phân tích (2 điểm): ít nhất một thí nghiệm đổi siêu tham số (r, learning rate, số bước) và đường cong mất mát train, eval; nhận xét overfit hay chưa.",
+    "Trung thực và giới hạn (1 điểm): ghi các lần hết bộ nhớ, phân kỳ, kết quả không như mong đợi và cách xử lý; nêu rủi ro của mô hình.",
+    "Lịch sử làm việc (1 điểm): từ 8 commit có thông điệp rõ; README có lệnh chạy lại."
+  ],
+  "pass_criteria": [
+    "Hoàn thành cả 14 bài, mỗi bài làm ít nhất bài tập mức nhận biết và vận dụng; ba Software Lab của 6.S191 có notebook đã chạy.",
+    "Bài kiểm tra cuối module đạt từ 8 trên 10 câu.",
+    "Sản phẩm đạt từ 7 trên 10 điểm theo rubric, trong đó mục Đánh giá phải đủ 2 điểm."
+  ],
+  "quiz": [
+    {
+      "question": "Vòng huấn luyện PyTorch chuẩn gồm các bước theo thứ tự nào?",
+      "choices": [
+        "zero_grad, forward, loss, backward, step",
+        "step, backward, forward, loss",
+        "forward, step, backward, zero_grad",
+        "backward, forward, loss, step"
+      ],
+      "answer": "zero_grad, forward, loss, backward, step",
+      "explanation": "Xoá gradient cũ, tính đầu ra và mất mát, lan truyền ngược rồi cập nhật tham số."
+    },
+    {
+      "question": "Ảnh 28×28, lớp tích chập kernel 5×5, stride 1, không padding cho đầu ra kích thước bao nhiêu?",
+      "choices": [
+        "24×24",
+        "28×28",
+        "14×14",
+        "23×23"
+      ],
+      "answer": "24×24",
+      "explanation": "(28 − 5 + 0)/1 + 1 = 24."
+    },
+    {
+      "question": "Vì sao CNN cần ít tham số hơn mạng dày đặc trên ảnh?",
+      "choices": [
+        "Bộ lọc được chia sẻ trên mọi vị trí của ảnh",
+        "CNN không có bias",
+        "CNN chỉ dùng một kênh",
+        "CNN không có lớp dày đặc"
+      ],
+      "answer": "Bộ lọc được chia sẻ trên mọi vị trí của ảnh",
+      "explanation": "Một bộ lọc 3×3 có 9 trọng số dùng lại cho mọi vị trí, thay vì mỗi pixel đầu vào một trọng số riêng."
+    },
+    {
+      "question": "Trong RNN, gradient biến mất theo độ dài chuỗi chủ yếu vì",
+      "choices": [
+        "Tích lặp lại của các thừa số nhỏ hơn 1 qua nhiều bước thời gian",
+        "Trọng số không được chia sẻ",
+        "Hàm mất mát không lồi",
+        "Batch quá lớn"
+      ],
+      "answer": "Tích lặp lại của các thừa số nhỏ hơn 1 qua nhiều bước thời gian",
+      "explanation": "∂h_T/∂h_1 là tích T−1 thừa số dạng w·tanh'; LSTM dùng đường cộng và cổng để giảm hiện tượng này."
+    },
+    {
+      "question": "Self-attention không có positional encoding thì thiếu thông tin gì?",
+      "choices": [
+        "Thứ tự của các token",
+        "Giá trị của các token",
+        "Số lượng token",
+        "Nhãn của chuỗi"
+      ],
+      "answer": "Thứ tự của các token",
+      "explanation": "Attention là tổng có trọng số trên tập token, bất biến với hoán vị, nên cần mã hoá vị trí."
+    },
+    {
+      "question": "Số hạng KL trong mất mát của VAE có tác dụng gì?",
+      "choices": [
+        "Kéo phân phối ẩn về chuẩn tắc để lấy mẫu từ N(0, I) sinh được dữ liệu hợp lý",
+        "Giảm lỗi tái tạo",
+        "Tăng tốc huấn luyện",
+        "Thay thế reparameterization"
+      ],
+      "answer": "Kéo phân phối ẩn về chuẩn tắc để lấy mẫu từ N(0, I) sinh được dữ liệu hợp lý",
+      "explanation": "Không có KL, không gian ẩn có lỗ hổng và decoder không sinh được từ vùng chưa thấy."
+    },
+    {
+      "question": "Value iteration cập nhật V(s) theo công thức nào?",
+      "choices": [
+        "max theo a của [R(s,a) + γ Σ T(s,a,s') V(s')]",
+        "trung bình theo a của R(s,a)",
+        "V(s) + α(r − V(s))",
+        "Σ T(s,a,s') R(s')"
+      ],
+      "answer": "max theo a của [R(s,a) + γ Σ T(s,a,s') V(s')]",
+      "explanation": "Lấy hành động tốt nhất theo giá trị kỳ vọng một bước cộng giá trị chiết khấu của trạng thái sau."
+    },
+    {
+      "question": "Q-learning khác value iteration ở chỗ",
+      "choices": [
+        "Không cần biết T và R, học từ các chuyển tiếp quan sát được",
+        "Luôn hội tụ nhanh hơn",
+        "Chỉ dùng cho trạng thái liên tục",
+        "Không cần chiết khấu"
+      ],
+      "answer": "Không cần biết T và R, học từ các chuyển tiếp quan sát được",
+      "explanation": "Q-learning cập nhật Q(s,a) theo mẫu (s, a, r, s') mà không có mô hình môi trường."
+    },
+    {
+      "question": "Ước lượng gradient REINFORCE trừ đi baseline b(s) có tác dụng gì?",
+      "choices": [
+        "Giảm phương sai mà không làm chệch kỳ vọng",
+        "Làm chệch để hội tụ nhanh",
+        "Tăng khám phá",
+        "Thay thế hàm giá trị"
+      ],
+      "answer": "Giảm phương sai mà không làm chệch kỳ vọng",
+      "explanation": "Kỳ vọng của b·∇log π bằng 0 vì Σ∇π = ∇1 = 0."
+    },
+    {
+      "question": "LoRA tinh chỉnh một lớp tuyến tính bằng cách",
+      "choices": [
+        "Đóng băng W và học thêm tích hai ma trận hạng thấp BA cộng vào W",
+        "Huấn luyện lại toàn bộ W với learning rate nhỏ",
+        "Xoá bớt một nửa cột của W",
+        "Thay W bằng ma trận đơn vị"
+      ],
+      "answer": "Đóng băng W và học thêm tích hai ma trận hạng thấp BA cộng vào W",
+      "explanation": "Số tham số huấn luyện chỉ còn 2·d·r, tiết kiệm bộ nhớ cho gradient và trạng thái Adam."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "K6-B01",
+      "order": 1,
+      "title": "6.S191 Lecture 1: Intro to Deep Learning",
+      "hours": 4,
+      "objective": "Nối lại kiến thức mạng nơ-ron của K5 với cách trình bày của 6.S191: perceptron, mạng nhiều lớp, mất mát, tối ưu bằng SGD và Adam, overfitting và regularization; chuyển sang viết mạng bằng PyTorch.",
+      "key_points": [
+        "Perceptron, lớp dày đặc và mạng nhiều lớp trong ký hiệu của khoá",
+        "Mất mát cross-entropy và MSE, tối ưu bằng gradient descent",
+        "Learning rate thích nghi, mini-batch, regularization",
+        "nn.Module, autograd và vòng huấn luyện PyTorch"
+      ],
+      "primary_source": {
+        "title": "6.S191 Lecture 1: Intro to Deep Learning",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://introtodeeplearning.com/2026/index.html",
+        "youtube_id": "II4giR4vOOo",
+        "part": "Toàn bộ video Lecture 1 và slide L1 (link PDF trên trang). Sau đó đọc phần Part 1 của Software Lab 1 (bản PT) để quen cú pháp PyTorch.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang 2026 có video YouTube và slide PDF cho 6 bài giảng; trang 2027 (introtodeeplearning.com) ghi slide và video coming soon, lịch 04–08/01/2027, nên dùng bản 2026. Mã lab ở GitHub MITDeepLearning/introtodeeplearning, giấy phép MIT, chạy trên Google Colab (cần tài khoản Google). Video này cũng là video giới thiệu đặt trên trang chủ."
+      },
+      "further_reading": [
+        {
+          "title": "PyTorch docs: Learn the Basics",
+          "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+          "part": "Các mục Tensors, Datasets, Build Model, Autograd, Optimization",
+          "why": "Tài liệu chính thức để tra cú pháp khi làm bài tập; lab 1 phần 1 dùng cùng các khái niệm.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Software Lab 1, Part 1: Intro",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+          "part": "Notebook PT_Part1_Intro.ipynb trên Colab; thư mục solutions có bản lời giải"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B01-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Đối chiếu thuật ngữ giữa 6.036 (K5) và 6.S191: với mỗi khái niệm sau, ghi tên gọi ở hai khoá và công thức: (a) đơn vị tính toán cơ bản; (b) hàm mất mát cho phân loại nhị phân; (c) bước cập nhật tham số; (d) kỹ thuật chống overfit bằng tắt ngẫu nhiên nơ-ron; (e) cách chọn learning rate. Nêu một điểm 6.S191 nhấn mạnh mà K5 chưa nói tới.",
+          "hint": "6.S191 nhấn mạnh vòng lặp thực hành: forward, loss, backward, step; và việc dùng GPU.",
+          "solution": "(a) Perceptron/nơ-ron: z = w·x + b, a = g(z). (b) NLL ở 6.036, binary cross-entropy ở 6.S191, cùng công thức. (c) θ ← θ − η∇L. (d) Dropout. (e) Thử nhiều giá trị, dùng bộ tối ưu thích nghi như Adam. Điểm mới: viết mạng bằng framework với autograd, huấn luyện trên GPU, và chia batch bằng DataLoader.",
+          "solution_file": "",
+          "rubric": "Năm đối chiếu đúng (7 điểm). Điểm mới hợp lý (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B01-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết lại mạng một lớp ẩn của K5 bằng PyTorch: nn.Sequential(Linear, ReLU, Linear), mất mát BCEWithLogitsLoss, bộ tối ưu Adam, DataLoader với batch 32, huấn luyện 30 epoch trên dữ liệu vòng tròn 2 chiều có nhiễu. Kiểm: độ chính xác validation trên 0,9; gradient của một tham số do autograd tính khớp với sai phân hữu hạn (sai số tương đối dưới 1e-3, dùng float64).",
+          "hint": "torch.manual_seed cố định. Sai phân: sửa một phần tử của weight bằng torch.no_grad(), tính lại loss.",
+          "solution": "Bước 1: dữ liệu bằng numpy, chuyển sang tensor float64. Bước 2: mô hình double(). Bước 3: vòng huấn luyện chuẩn. Bước 4: kiểm độ chính xác và sai phân một phần tử.",
+          "solution_file": "content/solutions/K6-B01/e2.py",
+          "rubric": "Mô hình, mất mát, bộ tối ưu, DataLoader đúng (4 điểm). Vòng huấn luyện đúng thứ tự zero_grad, backward, step (3 điểm). Kiểm autograd bằng sai phân (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B01-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết hàm huấn luyện tổng quát train(model, loader_tr, loader_va, epochs, lr, weight_decay, patience) có dừng sớm theo mất mát validation và trả về lịch sử; dùng nó để so hai cấu hình trên dữ liệu vòng tròn với mạng quá lớn (3 lớp ẩn 128): không regularization và weight_decay 1e-3 với dropout 0,3. Kiểm: cả hai đạt độ chính xác trên 0,8; cấu hình có regularization có mất mát validation không tệ hơn cấu hình kia (chênh dưới 0,02). Ghi nhận thêm khoảng cách train-validation của hai bên, không bắt buộc nhỏ hơn vì với dữ liệu nhiễu khoảng cách chủ yếu do nhiễu.",
+          "hint": "model.train() và model.eval() để dropout bật tắt đúng pha. weight_decay là tham số của Adam.",
+          "solution": "Bước 1: hàm train với patience. Bước 2: hai mô hình. Bước 3: so sánh và assert.",
+          "solution_file": "content/solutions/K6-B01/e3.py",
+          "rubric": "Hàm train tổng quát với dừng sớm và hai pha train/eval (5 điểm). Hai cấu hình đúng (2 điểm). So sánh và kết luận (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vòng huấn luyện PyTorch gồm bốn bước nào theo thứ tự?",
+        "Vì sao phải gọi model.eval() khi đánh giá?",
+        "Autograd thay thế bước nào bạn đã làm tay ở K5?"
+      ],
+      "prerequisite_lessons": []
+    },
+    {
+      "id": "K6-B02",
+      "order": 2,
+      "title": "6.036 Week 8: Mạng tích chập",
+      "hours": 4.5,
+      "objective": "Hiểu phép tích chập một và hai chiều, lớp tích chập, max pooling, kiến trúc CNN điển hình và cách lan truyền ngược qua chúng; cài tích chập bằng numpy rồi đối chiếu với PyTorch.",
+      "key_points": [
+        "Bộ lọc trượt chia sẻ trọng số trên toàn ảnh",
+        "Kích thước đầu ra theo kernel, stride, padding",
+        "Nhiều kênh vào và nhiều bộ lọc ra",
+        "Max pooling giảm kích thước và tăng bất biến dịch",
+        "Số tham số của CNN ít hơn lớp dày đặc cùng đầu vào"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 8: Convolutional Neural Networks",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@convolutional_neural_networks",
+        "youtube_id": "hm7lfUg3obs",
+        "part": "Toàn bộ mục Convolutional Neural Networks: 8 video từ intro đến backprop and gradient descent và các trang ghi chú.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và ghi chú; Exercises, Lab, Homework cần tài khoản Open Learning Library miễn phí và enroll."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 7: Convolutional Neural Networks",
+          "url": "https://introml.mit.edu/notes/convolutional_neural_networks.html",
+          "part": "Toàn bộ chương",
+          "why": "Công thức kích thước và số tham số để đối chiếu.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 8 Exercises, Lab, Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week8_homework",
+          "part": "Cần đăng nhập Open Learning Library"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B02-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Ảnh xám 28×28, một lớp tích chập 8 bộ lọc 5×5, stride 1, không padding, rồi max pooling 2×2 stride 2, rồi lớp tích chập 16 bộ lọc 3×3 stride 1 padding 1, rồi flatten và lớp dày đặc ra 10 lớp. (a) Kích thước sau mỗi lớp. (b) Số tham số của từng lớp (kể cả bias). (c) Nếu thay toàn bộ bằng một lớp dày đặc từ 784 vào 10 lớp ẩn thì bao nhiêu tham số; so sánh.",
+          "hint": "Kích thước ra = (vào − kernel + 2·padding)/stride + 1. Tham số conv = (kernel² × kênh vào + 1) × số bộ lọc.",
+          "solution": "(a) 28×28×1 → 24×24×8 → 12×12×8 → 12×12×16 → 2 304 → 10. (b) Conv1: (25 + 1) × 8 = 208; pooling 0; conv2: (9 × 8 + 1) × 16 = 1 168; dense: 2 304 × 10 + 10 = 23 050. (c) 784 × 10 + 10 = 7 850 cho một lớp ẩn 10; CNN có 24 426 tham số nhưng phần lớn ở lớp dày đặc cuối; hai lớp conv chỉ 1 376 tham số mà trích đặc trưng cục bộ trên toàn ảnh.",
+          "solution_file": "",
+          "rubric": "(a) đúng cả chuỗi (4 điểm). (b) đúng từng lớp (4 điểm). (c) so sánh có ý (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B02-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài conv2d_numpy(X, W, b, stride, padding) cho đầu vào (N, C, H, W) và bộ lọc (F, C, k, k) bằng vòng lặp trên vị trí (chấp nhận chậm), và maxpool2d_numpy(X, k). So kết quả với torch.nn.functional.conv2d và max_pool2d trên tensor ngẫu nhiên nhỏ, sai khác dưới 1e-5. Kiểm công thức kích thước ở bài tập 1.",
+          "hint": "Padding bằng np.pad trên hai trục cuối. Với mỗi vị trí (i, j), lấy khối X[:, :, i*s:i*s+k, j*s:j*s+k] và tính tensordot với W.",
+          "solution": "Bước 1: hai hàm numpy. Bước 2: tensor ngẫu nhiên N=2, C=3, H=W=7, F=4, k=3. Bước 3: so với torch. Bước 4: kiểm kích thước 28 → 24 → 12.",
+          "solution_file": "content/solutions/K6-B02/e2.py",
+          "rubric": "conv2d đúng với stride và padding (5 điểm). maxpool đúng (2 điểm). Khớp torch và kiểm kích thước (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B02-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Sinh bộ dữ liệu ảnh 16×16 gồm hai lớp: hình vuông đặc và hình chữ thập, vị trí và kích thước ngẫu nhiên, thêm nhiễu. Huấn luyện bằng PyTorch (a) một mạng dày đặc 256→64→2 và (b) một CNN nhỏ (conv 8 bộ lọc 3×3, ReLU, maxpool, conv 16, ReLU, maxpool, dense). So độ chính xác trên tập kiểm tra có dịch chuyển hình nhiều hơn tập huấn luyện; CNN phải thắng. Đếm số tham số của hai mạng.",
+          "hint": "Tập huấn luyện đặt hình ở vùng giữa, tập kiểm tra đặt ở mọi vị trí để thử bất biến dịch. Số tham số: sum(p.numel()).",
+          "solution": "Bước 1: hàm vẽ vuông và chữ thập. Bước 2: hai mô hình. Bước 3: huấn luyện 15 epoch Adam. Bước 4: so độ chính xác và in tham số.",
+          "solution_file": "content/solutions/K6-B02/e3.py",
+          "rubric": "Dữ liệu tổng hợp đúng với dịch chuyển khác nhau (3 điểm). Hai mô hình đúng (3 điểm). So sánh có số tham số và kết luận về bất biến dịch (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao CNN ít tham số hơn mạng dày đặc trên ảnh?",
+        "Padding và stride ảnh hưởng kích thước đầu ra thế nào?",
+        "Max pooling đem lại tính chất gì?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B01"
+      ]
+    },
+    {
+      "id": "K6-B03",
+      "order": 3,
+      "title": "6.S191 Lecture 3: Deep Computer Vision",
+      "hours": 4,
+      "objective": "Nhìn thị giác máy tính qua CNN: trích đặc trưng theo tầng, phân loại ảnh, phát hiện và phân đoạn ở mức ý tưởng; thực hành phân loại ảnh với augmentation và transfer learning ở mức khái niệm.",
+      "key_points": [
+        "Tầng thấp học cạnh, tầng cao học bộ phận và vật thể",
+        "Augmentation tăng dữ liệu bằng biến đổi giữ nhãn",
+        "Transfer learning: tái dùng tầng đặc trưng đã huấn luyện",
+        "Phát hiện (bounding box) và phân đoạn (từng pixel) khác phân loại",
+        "Batch normalization và residual connection giúp mạng sâu"
+      ],
+      "primary_source": {
+        "title": "6.S191 Lecture 3: Deep Computer Vision",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://introtodeeplearning.com/2026/index.html",
+        "youtube_id": "pqIcoskUuWs",
+        "part": "Toàn bộ video Lecture 3 và slide L3. Đọc Part 1 (MNIST) của Software Lab 2 để thấy CNN trong mã.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang 2026 có video YouTube và slide PDF cho 6 bài giảng; trang 2027 (introtodeeplearning.com) ghi slide và video coming soon, lịch 04–08/01/2027, nên dùng bản 2026. Mã lab ở GitHub MITDeepLearning/introtodeeplearning, giấy phép MIT, chạy trên Google Colab (cần tài khoản Google). "
+      },
+      "further_reading": [
+        {
+          "title": "PyTorch docs: torchvision.transforms v2",
+          "url": "https://pytorch.org/vision/stable/transforms.html",
+          "part": "Mục Getting started with transforms v2",
+          "why": "Các phép augmentation sẵn có khi làm với ảnh thật trên Colab.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Software Lab 2, Part 1: MNIST",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+          "part": "Notebook PT_Part1_MNIST.ipynb trên Colab"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B03-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao lật ngang là augmentation hợp lệ cho ảnh mèo nhưng không hợp lệ cho ảnh chữ số? (b) Transfer learning từ một mạng đã huấn luyện trên ảnh tự nhiên sang ảnh X-quang: tầng nào nên giữ, tầng nào nên huấn luyện lại, vì sao? (c) Phân loại, phát hiện, phân đoạn khác nhau ở đầu ra thế nào? (d) Residual connection giải quyết khó khăn gì khi mạng rất sâu?",
+          "hint": "Augmentation phải giữ nhãn. Tầng thấp học đặc trưng chung (cạnh, kết cấu).",
+          "solution": "(a) Mèo lật vẫn là mèo; chữ số lật có thể thành ký hiệu khác hoặc không còn là chữ số đó. (b) Giữ các tầng đầu (cạnh, kết cấu chung), huấn luyện lại các tầng cuối và lớp phân loại vì đặc trưng cấp cao khác miền; nếu dữ liệu đủ nhiều có thể tinh chỉnh toàn bộ với learning rate nhỏ. (c) Phân loại: một nhãn cho ảnh; phát hiện: danh sách hộp kèm nhãn; phân đoạn: nhãn cho từng pixel. (d) Gradient biến mất và khó tối ưu khi quá sâu; đường tắt cho phép học phần dư và truyền gradient trực tiếp.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K6-B03-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Trên bộ ảnh vuông và chữ thập của bài 2 (hoặc sinh lại), thêm augmentation xoay 90 độ và lật khi huấn luyện CNN; tập kiểm tra gồm hình đã xoay lật ngẫu nhiên. So độ chính xác có và không augmentation; có augmentation phải cao hơn hoặc bằng. Cài augmentation bằng torch.rot90 và torch.flip theo batch, không dùng torchvision.",
+          "hint": "Áp augmentation ngẫu nhiên cho từng batch trong vòng huấn luyện; tập kiểm tra áp một lần cố định với seed.",
+          "solution": "Bước 1: tái dùng hàm vẽ; biến hình chữ thập thành chữ L (không đối xứng xoay) để augmentation có tác dụng. Bước 2: hàm augment(xb). Bước 3: hai lần huấn luyện. Bước 4: so sánh.",
+          "solution_file": "content/solutions/K6-B03/e2.py",
+          "rubric": "Augmentation đúng và chỉ trên tập huấn luyện (4 điểm). Tập kiểm tra biến đổi cố định (2 điểm). So sánh hai cấu hình (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B03-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Mô phỏng transfer learning: huấn luyện CNN trên bài toán nguồn (vuông và chữ L, 1 500 ảnh) rồi dùng cho bài toán đích có ít dữ liệu (100 ảnh: tam giác và chữ T). So ba cách: (a) huấn luyện từ đầu trên 100 ảnh; (b) đóng băng phần conv của mạng nguồn, chỉ huấn luyện lớp dense mới; (c) tinh chỉnh toàn bộ với learning rate nhỏ. Báo độ chính xác trên 1 000 ảnh đích; (b) hoặc (c) phải tốt hơn (a).",
+          "hint": "Đóng băng: requires_grad_(False) cho các tham số conv. Lớp dense mới thay cho lớp cuối.",
+          "solution": "Bước 1: hai hàm vẽ. Bước 2: huấn luyện nguồn. Bước 3: ba cách trên đích với cùng số epoch. Bước 4: so sánh.",
+          "solution_file": "content/solutions/K6-B03/e3.py",
+          "rubric": "Mạng nguồn và tách phần đặc trưng (3 điểm). Ba cách đúng kỹ thuật (4 điểm). So sánh và kết luận (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Augmentation nào là hợp lệ phụ thuộc vào gì?",
+        "Transfer learning giữ lại phần nào của mạng?",
+        "Phân đoạn khác phát hiện ở đầu ra thế nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B02"
+      ]
+    },
+    {
+      "id": "K6-B04",
+      "order": 4,
+      "title": "6.036 Week 11: Mạng hồi quy",
+      "hours": 4.5,
+      "objective": "Mô hình RNN cho chuỗi, lan truyền ngược theo thời gian, huấn luyện mô hình ngôn ngữ ở mức ký tự, và cơ chế cổng của LSTM.",
+      "key_points": [
+        "Trạng thái ẩn tóm tắt quá khứ, trọng số chia sẻ qua thời gian",
+        "Sequence-to-sequence và các dạng vào ra",
+        "BPTT: trải mạng theo thời gian rồi lan truyền ngược",
+        "Gradient biến mất hoặc bùng nổ theo độ dài chuỗi",
+        "Cổng của LSTM giữ thông tin dài hạn"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 11: Recurrent Neural Networks",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@rnn",
+        "youtube_id": "BIZRv1goajo",
+        "part": "Toàn bộ mục Recurrent Neural Networks: 7 video từ Recurrent neural network model đến gating mechanisms and LSTM và các trang ghi chú.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và ghi chú; Exercises, Lab, Homework cần tài khoản Open Learning Library miễn phí và enroll."
+      },
+      "further_reading": [
+        {
+          "title": "PyTorch docs: nn.RNN, nn.LSTM",
+          "url": "https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+          "part": "Mô tả đầu vào, đầu ra và hình dạng tensor",
+          "why": "Tra hình dạng (seq, batch, feature) khi cài bài tập.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 11 Exercises, Lab, Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week11_homework",
+          "part": "Cần đăng nhập Open Learning Library"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B04-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "RNN một chiều với trạng thái vô hướng h_t = tanh(w h_{t−1} + u x_t), h_0 = 0, w = 0,5, u = 1. Chuỗi vào x = (1, 0, −1). (a) Tính h_1, h_2, h_3 (làm tròn 3 chữ số). (b) Viết biểu thức ∂h_3/∂h_1 theo w và các đạo hàm tanh; với chuỗi dài T, đại lượng này chứa thừa số gì lặp lại T−1 lần, và hệ quả là gì khi |w| < 1 hay > 1? (c) LSTM giải quyết việc đó bằng cấu trúc nào?",
+          "hint": "∂h_t/∂h_{t−1} = w (1 − h_t²). Tích của nhiều số nhỏ hơn 1 tiến về 0.",
+          "solution": "(a) h_1 = tanh(1) ≈ 0,762; h_2 = tanh(0,381) ≈ 0,364; h_3 = tanh(0,182 − 1) = tanh(−0,818) ≈ −0,674. (b) ∂h_3/∂h_1 = w(1 − h_3²) · w(1 − h_2²); với T bước là tích T−1 thừa số dạng w(1 − h²); |w| < 1 thì gradient biến mất, |w| > 1 có thể bùng nổ. (c) Ô nhớ với đường cộng (không nhân lặp qua tanh) và các cổng quên, vào, ra điều khiển bằng sigmoid.",
+          "solution_file": "",
+          "rubric": "(a) đúng (3 điểm). (b) biểu thức và hai hệ quả (5 điểm). (c) đúng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B04-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài RNN đơn giản bằng numpy với forward và BPTT cho bài toán tính parity (chẵn lẻ) của chuỗi bit độ dài 6: h_t = tanh(W_h h_{t−1} + W_x x_t + b), đầu ra sigmoid tại bước cuối, mất mát BCE. Kiểm gradient BPTT bằng sai phân hữu hạn trên vài phần tử (sai số tương đối dưới 1e-5). Sau đó kiểm cùng kiến trúc bằng torch.nn.RNN và autograd cho cùng mất mát trên cùng tham số.",
+          "hint": "Lưu h_t của mọi bước; lan truyền ngược từ t = T về 1, cộng dồn gradient của W_h, W_x, b. Để so với torch, nạp cùng trọng số vào nn.RNN (weight_hh_l0, weight_ih_l0, bias) và đặt bias_hh bằng 0.",
+          "solution": "Bước 1: forward lưu h. Bước 2: backward. Bước 3: kiểm sai phân. Bước 4: torch RNN với cùng trọng số, so mất mát.",
+          "solution_file": "content/solutions/K6-B04/e2.py",
+          "rubric": "Forward và BPTT đúng (5 điểm). Kiểm sai phân (3 điểm). Khớp torch (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B04-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Huấn luyện mô hình ngôn ngữ mức ký tự bằng nn.LSTM trên một đoạn văn tiếng Việt ngắn tự viết (khoảng 600 ký tự, lặp lại vài lần để đủ dữ liệu): dự đoán ký tự tiếp theo, mất mát cross-entropy. Sau huấn luyện, (a) perplexity trên chính đoạn văn phải giảm rõ so với ban đầu; (b) sinh 80 ký tự từ một mồi và in ra; (c) so với nn.RNN cùng kích thước, LSTM đạt mất mát thấp hơn hoặc bằng sau cùng số bước.",
+          "hint": "Perplexity = exp(cross-entropy trung bình). Sinh bằng lấy mẫu theo softmax với nhiệt độ 0,8. Dùng embedding ký tự.",
+          "solution": "Bước 1: từ điển ký tự, chuỗi chỉ số. Bước 2: mô hình Embedding, LSTM, Linear. Bước 3: huấn luyện 150 bước với cửa sổ 40 ký tự. Bước 4: perplexity, sinh, so với RNN.",
+          "solution_file": "content/solutions/K6-B04/e3.py",
+          "rubric": "Mô hình ngôn ngữ ký tự đúng (4 điểm). Perplexity và sinh văn bản (3 điểm). So sánh LSTM và RNN (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Trọng số của RNN được chia sẻ theo chiều nào?",
+        "Vì sao gradient biến mất theo độ dài chuỗi?",
+        "LSTM khác RNN thường ở cấu trúc nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B03"
+      ]
+    },
+    {
+      "id": "K6-B05",
+      "order": 5,
+      "title": "6.S191 Lecture 2: Deep Sequence Modeling",
+      "hours": 4,
+      "objective": "Từ RNN tới attention và transformer: hạn chế của RNN, self-attention với query, key, value, positional encoding, và vì sao transformer thay thế RNN trong ngôn ngữ.",
+      "key_points": [
+        "Mô hình chuỗi cần: thứ tự, độ dài thay đổi, phụ thuộc xa, chia sẻ tham số",
+        "Self-attention tính trọng số giữa mọi cặp vị trí",
+        "Query, key, value và softmax trên tích vô hướng chia √d",
+        "Positional encoding đưa thứ tự vào attention",
+        "Multi-head attention nhìn nhiều quan hệ cùng lúc"
+      ],
+      "primary_source": {
+        "title": "6.S191 Lecture 2: Deep Sequence Modeling",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://introtodeeplearning.com/2026/index.html",
+        "youtube_id": "d02VkQ9MP44",
+        "part": "Toàn bộ video Lecture 2 và slide L2, chú ý nửa sau về attention.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang 2026 có video YouTube và slide PDF cho 6 bài giảng; trang 2027 (introtodeeplearning.com) ghi slide và video coming soon, lịch 04–08/01/2027, nên dùng bản 2026. Mã lab ở GitHub MITDeepLearning/introtodeeplearning, giấy phép MIT, chạy trên Google Colab (cần tài khoản Google). "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 9: Transformers",
+          "url": "https://introml.mit.edu/notes/transformers.html",
+          "part": "Toàn bộ chương",
+          "why": "Công thức attention và kiến trúc transformer theo ký hiệu của MIT.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Software Lab 1, Part 2: Music Generation",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+          "part": "Notebook PT_Part2_Music_Generation.ipynb, làm ở bài 6"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B05-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Ba token với vector query, key, value 2 chiều: q₁ = (1, 0), k₁ = (1, 0), v₁ = (1, 2); q₂ = (0, 1), k₂ = (0, 1), v₂ = (3, 4); q₃ = (1, 1), k₃ = (1, 1), v₃ = (5, 6). (a) Tính ma trận điểm số QKᵀ/√2. (b) Tính trọng số attention của token 3 (softmax hàng 3, làm tròn 3 chữ số). (c) Tính đầu ra của token 3. (d) Nếu đổi chỗ token 1 và 2 trong chuỗi, đầu ra của token 3 đổi không; điều đó cho thấy cần gì?",
+          "hint": "softmax(a, b, c) = e^a/(e^a + e^b + e^c)... Attention không có thứ tự nếu không có positional encoding.",
+          "solution": "(a) Hàng 3: q₃·k = (1, 1, 2)/√2 ≈ (0,707; 0,707; 1,414). (b) e^0,707 ≈ 2,028; e^1,414 ≈ 4,113; tổng 8,169; trọng số ≈ (0,248; 0,248; 0,504). (c) 0,248(1, 2) + 0,248(3, 4) + 0,504(5, 6) ≈ (3,51; 4,51). (d) Không đổi vì tổng có trọng số không phụ thuộc thứ tự; vì thế cần positional encoding.",
+          "solution_file": "",
+          "rubric": "(a) hàng 3 đúng (3 điểm). (b) và (c) đúng (5 điểm). (d) đúng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B05-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài scaled dot-product attention và multi-head attention bằng torch thuần (không dùng nn.MultiheadAttention), có mặt nạ nhân quả tuỳ chọn. Kiểm: (a) với mặt nạ nhân quả, đầu ra tại vị trí t không đổi khi thay đổi đầu vào ở vị trí sau t; (b) không mặt nạ, hoán vị thứ tự đầu vào làm hoán vị đầu ra tương ứng (bất biến hoán vị); (c) tổng trọng số mỗi hàng bằng 1; (d) so với nn.MultiheadAttention khi nạp cùng trọng số, sai khác dưới 1e-5.",
+          "hint": "Mặt nạ: điền −inf vào vị trí j > i trước softmax. nn.MultiheadAttention gộp Wq, Wk, Wv vào in_proj_weight theo thứ tự q, k, v.",
+          "solution": "Bước 1: hàm attention(Q, K, V, mask). Bước 2: lớp MHA tự viết với Wq, Wk, Wv, Wo. Bước 3: bốn kiểm tra.",
+          "solution_file": "content/solutions/K6-B05/e2.py",
+          "rubric": "Attention và MHA đúng (4 điểm). Mặt nạ nhân quả đúng (2 điểm). Bất biến hoán vị và tổng hàng (2 điểm). Khớp torch (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B05-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Dựng một transformer decoder nhỏ (embedding + positional embedding học được, 2 khối gồm MHA nhân quả và MLP với residual và LayerNorm) và huấn luyện làm mô hình ngôn ngữ ký tự trên cùng đoạn văn của bài 4. In 80 ký tự sinh ra. Kiểm: perplexity trên đoạn huấn luyện dưới 1,5; trên một câu mới cùng văn phong, perplexity của mô hình đã huấn luyện thấp hơn mô hình chưa huấn luyện. In thêm perplexity khi bỏ positional embedding và nhận xét (trên văn bản lặp đã thuộc lòng, chênh lệch có thể rất nhỏ; đừng kết luận vội).",
+          "hint": "Dùng nn.TransformerEncoderLayer với mặt nạ nhân quả (is_causal hoặc mask) để gọn, hoặc MHA tự viết của bài tập 2. LayerNorm trước hay sau đều được, ghi rõ.",
+          "solution": "Bước 1: lớp GPTNho(dung_pos). Bước 2: huấn luyện 150 bước như bài 4. Bước 3: perplexity trên đoạn huấn luyện và câu mới, so với mô hình chưa huấn luyện. Bước 4: sinh; in cả bản không positional embedding.",
+          "solution_file": "content/solutions/K6-B05/e3.py",
+          "rubric": "Kiến trúc đúng với residual và LayerNorm (4 điểm). Mặt nạ nhân quả (2 điểm). Perplexity trên câu mới so với mô hình chưa huấn luyện, sinh văn bản, nhận xét về positional embedding (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Self-attention khác RNN ở cách truy cập quá khứ thế nào?",
+        "Vì sao chia điểm số cho √d?",
+        "Không có positional encoding thì attention thiếu gì?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B04"
+      ]
+    },
+    {
+      "id": "K6-B06",
+      "order": 6,
+      "title": "6.S191 Software Lab 1: Deep Learning in Python; Music Generation",
+      "hours": 5,
+      "objective": "Làm trọn Lab 1 trên Colab: phần 1 làm quen PyTorch, phần 2 huấn luyện mô hình sinh nhạc dạng ký hiệu ABC bằng RNN; hiểu lấy mẫu với nhiệt độ và cách đánh giá mô hình sinh.",
+      "key_points": [
+        "Nhạc ABC là văn bản nên sinh nhạc là mô hình ngôn ngữ ký tự",
+        "Vòng huấn luyện với batch cắt từ chuỗi dài",
+        "Lấy mẫu với nhiệt độ: thấp thì lặp, cao thì loạn",
+        "Đánh giá mô hình sinh bằng mất mát và bằng nghe thử",
+        "Lưu checkpoint và tiếp tục huấn luyện"
+      ],
+      "primary_source": {
+        "title": "6.S191 Software Lab 1: Deep Learning in Python; Music Generation",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+        "part": "Cả hai notebook PT_Part1_Intro và PT_Part2_Music_Generation (hoặc bản TF). Làm từng ô TODO, so với thư mục solutions sau khi tự làm.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: thư mục lab trên GitHub (đọc qua git clone vì trang web chặn công cụ đọc); notebook mở bằng nút Run in Colab, có bản PyTorch (PT_) và TensorFlow (TF_) cho lab 1 và 2, lab 3 chỉ có bản PyTorch. Cần tài khoản Google để chạy Colab với GPU miễn phí."
+      },
+      "further_reading": [
+        {
+          "title": "6.S191 Lecture 2 slide",
+          "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L2.pdf",
+          "part": "Các slide về RNN và sinh chuỗi",
+          "why": "Lý thuyết cho phần 2 của lab.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Lab 1",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+          "part": "Các ô TODO trong hai notebook; thư mục solutions có bản hoàn chỉnh"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B06-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Vì sao sinh nhạc ở Lab 1 lại là bài toán mô hình ngôn ngữ ký tự? (b) Khi cắt chuỗi dài thành batch (seq_length, batch_size), nhãn của mỗi vị trí là gì? (c) Lấy mẫu với nhiệt độ 0,2 và 2,0 cho ra khác nhau thế nào, và nhiệt độ là gì về mặt toán? (d) Mất mát huấn luyện giảm đều nhưng bản nhạc sinh ra nghe tệ; nêu hai lý do có thể.",
+          "hint": "Nhiệt độ chia logits trước softmax. Mất mát thấp đo dự đoán ký tự tiếp theo, không đo cấu trúc dài.",
+          "solution": "(a) Bản nhạc ABC là chuỗi ký tự; mô hình học phân phối ký tự tiếp theo rồi lấy mẫu. (b) Ký tự ngay sau: nhãn là chuỗi dịch một bước. (c) 0,2: gần như argmax, lặp lại mẫu phổ biến; 2,0: phân phối phẳng, nhiều ký tự sai cú pháp; nhiệt độ T chia logits: softmax(z/T). (d) Overfit học thuộc đoạn ngắn; mất mát theo ký tự không bắt được cấu trúc câu nhạc dài; nhiệt độ lấy mẫu chưa phù hợp.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K6-B06-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Không cần Colab: tạo một ngôn ngữ nhạc giả đơn giản (các nốt A đến G với độ dài 1, 2, 4 và dấu gạch nhịp sau mỗi 4 phách) sinh ngẫu nhiên theo quy tắc, huấn luyện LSTM ký tự dự đoán ký tự tiếp theo, rồi viết hàm kiem_cu_phap đếm tỉ lệ nhịp hợp lệ (đủ 4 phách giữa hai gạch) trong 20 chuỗi sinh ra. Kiểm: tỉ lệ nhịp hợp lệ của mô hình đã huấn luyện cao hơn hẳn chuỗi ký tự ngẫu nhiên cùng bảng chữ.",
+          "hint": "Quy tắc sinh dữ liệu phải đơn giản để mô hình nhỏ học được: nốt là chữ cái, số sau nốt là độ dài. Sinh 200 ký tự mỗi chuỗi với nhiệt độ 0,7.",
+          "solution": "Bước 1: hàm sinh dữ liệu đúng quy tắc, 20 000 ký tự. Bước 2: LSTM 128 ẩn, huấn luyện 250 bước. Bước 3: hàm kiểm cú pháp. Bước 4: so với ngẫu nhiên.",
+          "solution_file": "content/solutions/K6-B06/e2.py",
+          "rubric": "Dữ liệu có quy tắc rõ và trình kiểm cú pháp đúng (4 điểm). Mô hình và lấy mẫu với nhiệt độ (3 điểm). So sánh có số liệu (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B06-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Khảo sát nhiệt độ: với mô hình của bài tập 2 (huấn luyện lại trong tệp), sinh 20 chuỗi ở mỗi nhiệt độ 0,3; 0,7; 1,0; 1,5; 2,0 và đo hai chỉ số: tỉ lệ nhịp hợp lệ và độ đa dạng (số nhịp khác nhau chia tổng số nhịp). Kiểm: tỉ lệ hợp lệ giảm khi nhiệt độ tăng (so 0,3 với 2,0); độ đa dạng tăng (so 0,3 với 1,5). Thêm cơ chế lưu và nạp checkpoint bằng torch.save và load_state_dict, kiểm mô hình nạp lại cho cùng logits.",
+          "hint": "Dùng cùng mã sinh dữ liệu và kiểm cú pháp. Độ đa dạng tính trên các nhịp hợp lệ hoặc toàn bộ, ghi rõ.",
+          "solution": "Bước 1: huấn luyện như bài 2. Bước 2: vòng nhiệt độ, hai chỉ số. Bước 3: checkpoint vào thư mục tạm, nạp vào mô hình mới, so logits trên một batch.",
+          "solution_file": "content/solutions/K6-B06/e3.py",
+          "rubric": "Hai chỉ số theo nhiệt độ (4 điểm). Hai kiểm tra chiều biến thiên (3 điểm). Checkpoint lưu nạp đúng (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Mô hình sinh nhạc ở Lab 1 học phân phối của gì?",
+        "Nhiệt độ ảnh hưởng gì tới lấy mẫu?",
+        "Vì sao mất mát thấp chưa bảo đảm bản nhạc hay?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B05"
+      ]
+    },
+    {
+      "id": "K6-B07",
+      "order": 7,
+      "title": "6.S191 Lecture 4: Deep Generative Modeling",
+      "hours": 4,
+      "objective": "Hiểu autoencoder, variational autoencoder (không gian ẩn, reparameterization, KL) và GAN ở mức ý tưởng; cài autoencoder và VAE nhỏ bằng PyTorch.",
+      "key_points": [
+        "Autoencoder nén rồi tái tạo, học biểu diễn không giám sát",
+        "VAE: encoder cho μ và σ, lấy mẫu z, decoder tái tạo",
+        "Mất mát VAE gồm tái tạo và KL kéo về chuẩn tắc",
+        "Reparameterization để lan truyền ngược qua phép lấy mẫu",
+        "GAN: generator và discriminator chơi trò đối kháng"
+      ],
+      "primary_source": {
+        "title": "6.S191 Lecture 4: Deep Generative Modeling",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://introtodeeplearning.com/2026/index.html",
+        "youtube_id": "R8V8CbuxryI",
+        "part": "Toàn bộ video Lecture 4 và slide L4.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang 2026 có video YouTube và slide PDF cho 6 bài giảng; trang 2027 (introtodeeplearning.com) ghi slide và video coming soon, lịch 04–08/01/2027, nên dùng bản 2026. Mã lab ở GitHub MITDeepLearning/introtodeeplearning, giấy phép MIT, chạy trên Google Colab (cần tài khoản Google). "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 8: Representation Learning",
+          "url": "https://introml.mit.edu/notes/representation.html",
+          "part": "Mục về autoencoder",
+          "why": "Cách 6.390 trình bày autoencoder trong khung học biểu diễn.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Software Lab 2, Part 2: Debiasing",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+          "part": "Notebook dùng VAE, làm ở bài 8"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B07-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "(a) Viết công thức KL giữa N(μ, σ²) và N(0, 1) cho một chiều; tính với μ = 1, σ = 0,5. (b) Reparameterization z = μ + σ·ε giải quyết vấn đề gì khi lan truyền ngược? (c) Nếu bỏ số hạng KL, không gian ẩn của VAE có xu hướng gì và vì sao sinh mẫu mới sẽ kém? (d) Trong GAN, discriminator đạt 50% chính xác nghĩa là gì?",
+          "hint": "KL = ½(μ² + σ² − 1 − ln σ²). Lấy mẫu trực tiếp từ N(μ, σ²) không có gradient theo μ, σ.",
+          "solution": "(a) KL = ½(μ² + σ² − 1 − ln σ²) = ½(1 + 0,25 − 1 − ln 0,25) = ½(0,25 + 1,386) ≈ 0,818. (b) Tách ngẫu nhiên vào ε độc lập với tham số nên gradient đi qua μ và σ được. (c) Encoder đẩy σ về 0 và μ rải xa nhau; không gian ẩn có lỗ hổng, lấy z từ N(0, I) rơi vào vùng decoder chưa thấy. (d) Không phân biệt được thật giả, generator đã khớp phân phối (hoặc discriminator yếu).",
+          "solution_file": "",
+          "rubric": "(a) công thức và số (4 điểm). (b), (c), (d) mỗi 2 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K6-B07-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài autoencoder cho dữ liệu nằm gần một đường cong 1 chiều không khép kín trong không gian 10 chiều (t trong [0, π], toạ độ là sin và cos của các bội của t, cộng nhiễu). Encoder 10→16→1, decoder 1→16→10. Kiểm: MSE tái tạo trên tập kiểm tra nhỏ hơn nhiều so với PCA một thành phần (sklearn PCA); biến ẩn học được giữ được t: hai điểm có z gần nhau thì t gần nhau (trung vị |Δt| giữa mỗi điểm và láng giềng gần nhất theo z nhỏ hơn 0,2, so với chọn láng giềng ngẫu nhiên khoảng 1).",
+          "hint": "Dữ liệu phi tuyến trong 10 chiều nên PCA một chiều kém. Biến ẩn không nhất thiết đơn điệu theo t (có thể gấp), nên kiểm bằng láng giềng theo z thay vì tương quan. Đường cong phải không khép kín.",
+          "solution": "Bước 1: sinh dữ liệu. Bước 2: AE huấn luyện 400 bước Adam. Bước 3: PCA so sánh. Bước 4: với mỗi điểm kiểm tra, tìm điểm có z gần nhất và tính |Δt|.",
+          "solution_file": "content/solutions/K6-B07/e2.py",
+          "rubric": "AE đúng kiến trúc và huấn luyện (4 điểm). So với PCA (3 điểm). Kiểm biến ẩn giữ t bằng láng giềng (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B07-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài VAE trên dữ liệu 2 chiều hình hai cụm (mixture of Gaussians) với không gian ẩn 2 chiều, mất mát tái tạo MSE cộng β·KL. Kiểm: (a) với β = 1, phân phối của z trên dữ liệu có trung bình gần 0 và độ lệch gần 1 mỗi chiều (chênh dưới 0,3); (b) mẫu sinh từ z ~ N(0, I) qua decoder có phân phối gần dữ liệu thật: khoảng cách trung bình từ mỗi mẫu sinh tới điểm thật gần nhất nhỏ hơn 0,5; (c) với β = 0 (autoencoder thuần), độ lệch của z khác 1 nhiều hơn.",
+          "hint": "KL theo công thức bài tập 1 cộng trên các chiều, trung bình theo batch. Reparameterization với torch.randn_like.",
+          "solution": "Bước 1: dữ liệu hai cụm. Bước 2: lớp VAE với encode trả μ, logσ². Bước 3: huấn luyện với β = 1 và β = 0. Bước 4: ba kiểm tra.",
+          "solution_file": "content/solutions/K6-B07/e3.py",
+          "rubric": "VAE với reparameterization và KL đúng (5 điểm). Kiểm phân phối z và mẫu sinh (3 điểm). So β = 0 (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Autoencoder và VAE khác nhau ở không gian ẩn thế nào?",
+        "Số hạng KL trong VAE làm nhiệm vụ gì?",
+        "Reparameterization cần thiết vì sao?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B06"
+      ]
+    },
+    {
+      "id": "K6-B08",
+      "order": 8,
+      "title": "6.S191 Software Lab 2: Facial Detection Systems và giảm thiên lệch",
+      "hours": 5,
+      "objective": "Làm Lab 2 trên Colab: CNN phân loại ảnh và VAE để phát hiện, giảm thiên lệch trong dữ liệu khuôn mặt; hiểu ý tưởng lấy mẫu lại theo mật độ không gian ẩn.",
+      "key_points": [
+        "CNN phân loại ảnh thật với DataLoader và GPU",
+        "Thiên lệch do nhóm thiếu đại diện trong tập huấn luyện",
+        "VAE ước lượng mật độ trong không gian ẩn",
+        "Lấy mẫu lại ưu tiên vùng hiếm để cân bằng",
+        "Đánh giá theo nhóm trước và sau khi giảm thiên lệch"
+      ],
+      "primary_source": {
+        "title": "6.S191 Software Lab 2: Facial Detection Systems",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+        "part": "Cả hai notebook PT_Part1_MNIST và PT_Part2_Debiasing. Đọc bài báo Mitigating Algorithmic Bias (link trên trang khoá) ở mức ý tưởng trước khi làm phần 2.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: thư mục lab trên GitHub (đọc qua git clone vì trang web chặn công cụ đọc); notebook mở bằng nút Run in Colab, có bản PyTorch (PT_) và TensorFlow (TF_) cho lab 1 và 2, lab 3 chỉ có bản PyTorch. Cần tài khoản Google để chạy Colab với GPU miễn phí."
+      },
+      "further_reading": [
+        {
+          "title": "6.S191: Uncovering and Mitigating Algorithmic Bias (bài báo kèm lab)",
+          "url": "https://introtodeeplearning.com/2026/AAAI_MitigatingAlgorithmicBias.pdf",
+          "part": "Mục giới thiệu và phương pháp",
+          "why": "Ý tưởng DB-VAE mà lab cài đặt.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Lab 2",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+          "part": "Các ô TODO trong hai notebook; thư mục solutions có bản hoàn chỉnh"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B08-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "(a) Tập huấn luyện khuôn mặt có 90% một nhóm da sáng, mô hình đạt 98% chung nhưng kém ở nhóm hiếm; đây là loại thiên lệch nào theo K5 bài 26? (b) Vì sao mật độ trong không gian ẩn của VAE giúp tìm vùng thiếu đại diện mà không cần nhãn nhóm? (c) Lấy mẫu lại theo xác suất tỉ lệ nghịch với mật độ thì ảnh hiếm được thấy nhiều hơn; rủi ro của việc này? (d) Sau khi giảm thiên lệch, nên báo chỉ số gì?",
+          "hint": "Mật độ thấp ở vùng ẩn nghĩa là ít ảnh có đặc điểm đó. Lấy mẫu lại quá tay thì overfit ảnh hiếm.",
+          "solution": "(a) Selection bias hoặc thiếu đại diện trong dữ liệu (historical bias nếu dữ liệu gốc đã lệch). (b) VAE học biểu diễn nén của ảnh; vùng ẩn thưa tương ứng với kiểu ảnh ít gặp, nên tự phát hiện nhóm hiếm theo đặc điểm ảnh, không cần nhãn nhóm. (c) Overfit vài ảnh hiếm được lặp nhiều; hoặc tăng ảnh nhiễu, lỗi nhãn ở vùng thưa. (d) Độ chính xác hoặc recall theo từng nhóm, kèm khoảng chênh giữa nhóm cao nhất và thấp nhất, trước và sau.",
+          "solution_file": "",
+          "rubric": "Mỗi câu 2,5 điểm.",
+          "tested": false
+        },
+        {
+          "id": "K6-B08-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Mô phỏng thiên lệch và cách lấy mẫu lại bằng mật độ ẩn trên dữ liệu 2 chiều: lớp dương gồm hai cụm, một cụm chiếm 95% và một cụm hiếm 5% nằm sát cụm âm (nên dễ bị bỏ qua); lớp âm một cụm. Huấn luyện hồi quy logistic phi tuyến (MLP nhỏ) và đo recall trên cụm hiếm. Rồi ước lượng mật độ bằng histogram 2 chiều trên không gian đặc trưng (thay cho VAE), lấy mẫu lại với trọng số tỉ lệ nghịch với mật độ, huấn luyện lại và đo lại. Recall cụm hiếm phải tăng, độ chính xác chung không giảm quá 0,03.",
+          "hint": "Histogram 2D bằng np.histogram2d; trọng số mẫu = 1/(mật độ ô + ε), chuẩn hoá rồi rng.choice có hoàn lại.",
+          "solution": "Bước 1: dữ liệu ba cụm. Bước 2: MLP sklearn hoặc torch, đo recall theo cụm. Bước 3: lấy mẫu lại. Bước 4: so sánh.",
+          "solution_file": "content/solutions/K6-B08/e2.py",
+          "rubric": "Dữ liệu lệch và đo theo cụm (3 điểm). Lấy mẫu lại theo mật độ (4 điểm). So sánh hai tiêu chí (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B08-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Thay histogram bằng VAE của bài 7 để ước lượng mật độ: huấn luyện VAE trên toàn bộ đặc trưng (không dùng nhãn), ước lượng mật độ của mỗi điểm bằng histogram trên μ trong không gian ẩn 2 chiều, rồi lấy mẫu lại và huấn luyện lại bộ phân loại như bài tập 2. So recall cụm hiếm trước và sau; và kiểm rằng trung bình mật độ ẩn của cụm hiếm thấp hơn của cụm phổ biến (VAE thật sự phát hiện vùng hiếm).",
+          "hint": "Dùng μ của encoder làm toạ độ ẩn. Histogram trên μ với 12 bin mỗi chiều.",
+          "solution": "Bước 1: dữ liệu như bài 2. Bước 2: VAE 2 chiều huấn luyện 800 bước. Bước 3: mật độ theo μ, kiểm cụm hiếm có mật độ thấp. Bước 4: lấy mẫu lại và so recall.",
+          "solution_file": "content/solutions/K6-B08/e3.py",
+          "rubric": "VAE không dùng nhãn (3 điểm). Mật độ ẩn thấp ở cụm hiếm được kiểm (4 điểm). Lấy mẫu lại và so sánh (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Vì sao VAE giúp phát hiện nhóm hiếm mà không cần nhãn nhóm?",
+        "Lấy mẫu lại theo mật độ có rủi ro gì?",
+        "Chỉ số nào cần báo sau khi giảm thiên lệch?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B07"
+      ]
+    },
+    {
+      "id": "K6-B09",
+      "order": 9,
+      "title": "6.036 Week 9: Máy trạng thái và quá trình quyết định Markov",
+      "hours": 3.5,
+      "objective": "Mô hình hoá bài toán tuần tự bằng máy trạng thái và MDP: trạng thái, hành động, hàm chuyển, phần thưởng, chính sách, hàm giá trị; cài value iteration trên lưới.",
+      "key_points": [
+        "Máy trạng thái là nền của RNN và của MDP",
+        "MDP: S, A, T, R, γ và chính sách π",
+        "Hàm giá trị hữu hạn và vô hạn chiều",
+        "Value iteration hội tụ về V* khi γ < 1",
+        "Chính sách tối ưu lấy argmax theo Q"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 9: State Machines and Markov Decision Processes",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@state_machines",
+        "youtube_id": "tocmxrAmfAs",
+        "part": "Toàn bộ mục Sequential models: 11 video từ state machines đến Grid world example demos và các trang ghi chú.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và ghi chú; Exercises, Lab, Homework cần tài khoản Open Learning Library miễn phí và enroll."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 11: Markov Decision Processes",
+          "url": "https://introml.mit.edu/notes/mdp.html",
+          "part": "Toàn bộ chương",
+          "why": "Định nghĩa và thuật toán value iteration theo ký hiệu của khoá.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 9 Exercises, Lab, Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week9_homework",
+          "part": "Cần đăng nhập Open Learning Library"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B09-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "MDP hai trạng thái A, B; hành động ở và đi. Ở A: ở → A với thưởng 1; đi → B với xác suất 0,8 (thưởng 0) hoặc ở lại A với 0,2 (thưởng 0). Ở B: ở → B thưởng 3; đi → A thưởng 0. γ = 0,9. (a) Với chính sách luôn ở, tính V(A) và V(B). (b) Chạy hai vòng value iteration từ V = 0, ghi V sau mỗi vòng. (c) Chính sách tối ưu ở A là gì và vì sao dù đi mất thưởng tức thời?",
+          "hint": "V^π(s) = R + γ Σ T V^π(s'). Value iteration: V(s) ← max_a [R(s,a) + γ Σ T(s,a,s') V(s')].",
+          "solution": "(a) Luôn ở: V(A) = 1/(1 − 0,9) = 10; V(B) = 3/0,1 = 30. (b) Vòng 1: V(A) = max(1, 0) = 1; V(B) = max(3, 0) = 3. Vòng 2: V(A) = max(1 + 0,9·1, 0 + 0,9(0,8·3 + 0,2·1)) = max(1,9; 2,34) = 2,34; V(B) = max(3 + 2,7; 0 + 0,9·1) = 5,7. (c) Đi: bỏ thưởng 1 lúc này để tới B thu 3 mỗi bước; V*(A) qua đi ≈ 0,9(0,8·V*(B) + 0,2·V*(A)) lớn hơn 10.",
+          "solution_file": "",
+          "rubric": "(a) đúng (3 điểm). (b) đúng hai vòng (4 điểm). (c) đúng với lý do (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B09-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài value iteration cho lưới 5×5 có ô đích thưởng +10 (kết thúc), ô hố −10 (kết thúc), các bước khác −0,1; hành động lên xuống trái phải với 80% đi đúng hướng và 10% trượt sang mỗi bên; va tường thì đứng yên. γ = 0,95, dừng khi thay đổi lớn nhất dưới 1e-6. Trả về V và chính sách tham lam. Kiểm: V(đích) = 0 (trạng thái kết thúc), V tăng khi tới gần đích, chính sách ở ô cạnh đích chỉ về đích, số vòng lặp hữu hạn.",
+          "hint": "Biểu diễn T bằng hàm trả về list (xác suất, trạng thái mới). Trạng thái kết thúc có V = 0 và không cập nhật.",
+          "solution": "Bước 1: hàm buoc(s, a) cho trạng thái mới có xử lý tường. Bước 2: hàm chuyen(s, a) trả phân phối. Bước 3: value iteration. Bước 4: kiểm.",
+          "solution_file": "content/solutions/K6-B09/e2.py",
+          "rubric": "Mô hình chuyển có trượt và tường (3 điểm). Value iteration đúng với điều kiện dừng (4 điểm). Ba kiểm tra (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B09-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài policy evaluation (giải hệ tuyến tính V = R + γ T V cho một chính sách cố định) và policy iteration trên cùng lưới của bài tập 2; kiểm policy iteration cho cùng V* với value iteration (sai khác dưới 1e-4) và số vòng cải thiện chính sách nhỏ hơn số vòng của value iteration. So sánh thời gian chạy.",
+          "hint": "Đánh số trạng thái, lập ma trận T_π (25×25) và vector R_π; trạng thái kết thúc có hàng đơn vị và thưởng 0. Giải bằng np.linalg.solve.",
+          "solution": "Bước 1: tái dùng mô hình. Bước 2: policy_evaluation(pi) giải hệ. Bước 3: policy_iteration lặp đánh giá và cải thiện đến khi chính sách không đổi. Bước 4: so với value iteration.",
+          "solution_file": "content/solutions/K6-B09/e3.py",
+          "rubric": "Policy evaluation bằng hệ tuyến tính đúng (4 điểm). Policy iteration hội tụ về cùng V* (4 điểm). So vòng và thời gian (2 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "MDP gồm năm thành phần nào?",
+        "Value iteration dừng khi nào và vì sao hội tụ?",
+        "Chính sách tối ưu suy ra từ V* bằng cách nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B08"
+      ]
+    },
+    {
+      "id": "K6-B10",
+      "order": 10,
+      "title": "6.036 Week 10: Học tăng cường",
+      "hours": 3.5,
+      "objective": "Học khi không biết mô hình chuyển: bandit nhiều tay, học dựa mô hình, Q-learning với epsilon-greedy, và kết hợp mạng nơ-ron với Q-learning ở mức ý tưởng.",
+      "key_points": [
+        "RL khác MDP ở chỗ T và R không biết trước",
+        "Khai thác và khám phá: epsilon-greedy, UCB",
+        "Q-learning cập nhật Q(s,a) theo mục tiêu r + γ max Q(s',·)",
+        "Học dựa mô hình: ước lượng T, R rồi value iteration",
+        "Hàm Q xấp xỉ bằng mạng khi trạng thái nhiều"
+      ],
+      "primary_source": {
+        "title": "6.036 Week 10: Reinforcement Learning",
+        "provider": "MIT Open Learning Library, 6.036 Introduction to Machine Learning",
+        "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@reinforcement_learning",
+        "youtube_id": "RD8c9atplDU",
+        "part": "Toàn bộ mục Reinforcement learning: 9 video từ Introduction đến Reinforcement learning demos và các trang ghi chú.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang xem được không cần đăng nhập, có video bài giảng YouTube nhúng và ghi chú; Exercises, Lab, Homework cần tài khoản Open Learning Library miễn phí và enroll."
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 12: Reinforcement Learning",
+          "url": "https://introml.mit.edu/notes/reinforcement_learning.html",
+          "part": "Toàn bộ chương",
+          "why": "Thuật toán Q-learning và bandit theo ký hiệu của khoá.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.036 Week 10 Exercises, Lab, Homework",
+          "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week10_homework",
+          "part": "Cần đăng nhập Open Learning Library"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B10-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Q-learning với α = 0,5, γ = 0,9, mọi Q ban đầu bằng 0. Tác tử ở s₁ chọn a, nhận r = 2, tới s₂ có Q(s₂, ·) = (1, 3). (a) Tính Q(s₁, a) mới. (b) Lặp lại cùng chuyển tiếp một lần nữa, Q(s₁, a) bằng bao nhiêu? (c) Với epsilon-greedy ε = 0,1 và 4 hành động, xác suất chọn hành động tốt nhất là bao nhiêu? (d) Vì sao ε nên giảm dần theo thời gian?",
+          "hint": "Q ← Q + α[r + γ max Q(s',·) − Q]. Epsilon-greedy: với xác suất ε chọn đều ngẫu nhiên trong mọi hành động.",
+          "solution": "(a) Mục tiêu 2 + 0,9·3 = 4,7; Q = 0 + 0,5(4,7 − 0) = 2,35. (b) Q = 2,35 + 0,5(4,7 − 2,35) = 3,525. (c) 0,9 + 0,1/4 = 0,925. (d) Đầu cần khám phá để ước lượng Q; về sau Q đã tốt thì khám phá nhiều chỉ làm mất phần thưởng.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (5 điểm). (c) đúng (2 điểm). (d) đúng (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B10-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài bandit 5 tay với phần thưởng Bernoulli có xác suất khác nhau; so ba chiến lược trong 5 000 bước, lặp 50 lần: tham lam thuần (ε = 0), epsilon-greedy ε = 0,1, và UCB1. Báo tổng phần thưởng trung bình và tỉ lệ chọn tay tốt nhất ở 1 000 bước cuối. Kiểm: epsilon-greedy và UCB tốt hơn tham lam thuần; UCB chọn tay tốt nhất ở cuối nhiều hơn 0,9.",
+          "hint": "UCB1: chọn argmax [Q(a) + sqrt(2 ln t / n(a))], mỗi tay kéo một lần lúc đầu. Tham lam thuần với Q khởi tạo 0 dễ kẹt.",
+          "solution": "Bước 1: hàm chạy chiến lược trả về chuỗi tay đã chọn và thưởng. Bước 2: vòng 50 lần. Bước 3: thống kê và assert.",
+          "solution_file": "content/solutions/K6-B10/e2.py",
+          "rubric": "Ba chiến lược đúng (5 điểm). Lặp và thống kê (3 điểm). Kiểm hai điều kiện (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B10-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài Q-learning dạng bảng cho lưới 5×5 của bài 9 (tác tử không biết T và R, chỉ tương tác), epsilon-greedy với ε giảm từ 1 về 0,05, α = 0,1, γ = 0,95, 3 000 tập. Kiểm: chính sách tham lam theo Q học được trùng chính sách tối ưu từ value iteration ở ít nhất 70% ô không kết thúc (các ô xa đích có Q gần bằng nhau giữa hai hướng nên không khớp hết); phần thưởng trung bình 200 tập cuối cao hơn 200 tập đầu.",
+          "hint": "Môi trường: hàm step(s, a) lấy mẫu từ chuyen và trả (s', r, kết thúc). Giới hạn 100 bước mỗi tập.",
+          "solution": "Bước 1: môi trường và value iteration tham chiếu. Bước 2: Q-learning. Bước 3: so chính sách và phần thưởng.",
+          "solution_file": "content/solutions/K6-B10/e3.py",
+          "rubric": "Môi trường lấy mẫu đúng (2 điểm). Q-learning với ε giảm dần (4 điểm). So với chính sách tối ưu và đường học (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "RL khác lập kế hoạch trên MDP ở điểm nào?",
+        "Q-learning cập nhật theo mục tiêu gì?",
+        "Vì sao cần khám phá và khi nào giảm khám phá?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B09"
+      ]
+    },
+    {
+      "id": "K6-B11",
+      "order": 11,
+      "title": "6.S191 Lecture 5: Deep Reinforcement Learning",
+      "hours": 3.5,
+      "objective": "Nối RL dạng bảng của 6.036 với học sâu: Q-network, policy gradient (REINFORCE), lợi thế và baseline; cài REINFORCE bằng PyTorch trên môi trường tự viết.",
+      "key_points": [
+        "Q-learning sâu xấp xỉ Q bằng mạng, cần replay và mạng đích",
+        "Policy gradient tối ưu trực tiếp chính sách ngẫu nhiên",
+        "REINFORCE: gradient của log π nhân với lợi nhuận",
+        "Baseline giảm phương sai mà không làm chệch",
+        "Khám phá đến từ tính ngẫu nhiên của chính sách"
+      ],
+      "primary_source": {
+        "title": "6.S191 Lecture 5: Deep Reinforcement Learning",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://introtodeeplearning.com/2026/index.html",
+        "youtube_id": "1ij3dweHu-0",
+        "part": "Toàn bộ video Lecture 5 và slide L5.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang 2026 có video YouTube và slide PDF cho 6 bài giảng; trang 2027 (introtodeeplearning.com) ghi slide và video coming soon, lịch 04–08/01/2027, nên dùng bản 2026. Mã lab ở GitHub MITDeepLearning/introtodeeplearning, giấy phép MIT, chạy trên Google Colab (cần tài khoản Google). "
+      },
+      "further_reading": [
+        {
+          "title": "6.390 notes, Chapter 12: Reinforcement Learning",
+          "url": "https://introml.mit.edu/notes/reinforcement_learning.html",
+          "part": "Mục về Q-learning với xấp xỉ hàm",
+          "why": "Cầu nối giữa Q dạng bảng và Q-network.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Lecture 5 slide",
+          "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L5.pdf",
+          "part": "Đọc lại các slide về policy gradient trước khi làm bài tập"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B11-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "(a) Viết công thức ước lượng gradient REINFORCE cho một tập (episode) gồm T bước. (b) Vì sao trừ baseline b không phụ thuộc hành động không làm chệch ước lượng (nêu ý chứng minh bằng kỳ vọng của ∇log π)? (c) Một chính sách softmax trên 2 hành động với logits (1, 0) chọn hành động 1 với xác suất bao nhiêu; nếu tập đó được thưởng cao, gradient đẩy logit nào lên? (d) Vì sao Q-learning sâu cần replay buffer?",
+          "hint": "E_a~π[∇log π(a)] = Σ ∇π(a) = ∇Σπ(a) = ∇1 = 0. Softmax(1, 0) = (e/(e+1), 1/(e+1)).",
+          "solution": "(a) ∇J ≈ Σ_t ∇log π(a_t|s_t) G_t với G_t là lợi nhuận từ t. (b) E[b ∇log π] = b Σ_a π ∇log π = b Σ ∇π = b ∇(Σπ) = 0 nên trừ b không đổi kỳ vọng, chỉ giảm phương sai. (c) e/(e+1) ≈ 0,731; thưởng cao thì tăng log π của hành động đã chọn, tức logit 1 lên. (d) Phá tương quan giữa các mẫu liên tiếp và tái dùng dữ liệu, giúp huấn luyện mạng ổn định hơn.",
+          "solution_file": "",
+          "rubric": "(a) đúng (2 điểm). (b) chứng minh ý chính (4 điểm). (c) và (d) đúng (4 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B11-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết môi trường đơn giản không cần thư viện ngoài: xe trên trục số từ vị trí ngẫu nhiên trong [−1, 1], hành động trái hoặc phải di chuyển 0,1 kèm nhiễu, thưởng +1 khi vào đoạn [−0,05; 0,05] (kết thúc), −0,01 mỗi bước, tối đa 50 bước. Cài REINFORCE với chính sách softmax trên trạng thái (vị trí), baseline là trung bình lợi nhuận chạy. Kiểm: tỉ lệ thành công trong 200 tập đánh giá sau huấn luyện trên 0,9 và cao hơn trước huấn luyện.",
+          "hint": "Chính sách: Linear(1, 16), Tanh, Linear(16, 2), softmax; lấy mẫu bằng torch.distributions.Categorical; mất mát là −Σ log π(a_t) (G_t − b).",
+          "solution": "Bước 1: lớp môi trường với reset và step. Bước 2: chính sách và vòng REINFORCE 400 tập, γ = 0,99. Bước 3: đánh giá tham lam trước và sau.",
+          "solution_file": "content/solutions/K6-B11/e2.py",
+          "rubric": "Môi trường đúng đặc tả (3 điểm). REINFORCE với baseline đúng (5 điểm). Đánh giá trước sau (2 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B11-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Cài Q-learning sâu tối giản cho cùng môi trường xe: Q-network Linear(1,32) ReLU Linear(32,2), replay buffer 5 000 chuyển tiếp, mạng đích cập nhật mỗi 100 bước, epsilon-greedy giảm dần, mất mát Huber. Đánh giá mỗi 50 tập và giữ lại bản mạng tốt nhất (DQN hay dao động, bản cuối có thể kém bản tốt nhất). Kiểm: tỉ lệ thành công của bản tốt nhất trên 0,9; in cả bản cuối và tập đầu tiên đạt 0,9 để so với REINFORCE của bài tập 2.",
+          "hint": "Mục tiêu: r + γ max Q_đích(s') (1 − xong). Lấy mẫu batch 64 từ buffer sau khi có 500 chuyển tiếp.",
+          "solution": "Bước 1: tái dùng môi trường. Bước 2: vòng tương tác và cập nhật. Bước 3: đánh giá mỗi 50 tập, lưu state_dict tốt nhất, ghi tập đầu tiên đạt 0,9. Bước 4: assert trên bản tốt nhất; in bản cuối để thấy dao động.",
+          "solution_file": "content/solutions/K6-B11/e3.py",
+          "rubric": "Replay buffer và mạng đích đúng (4 điểm). Cập nhật Q với Huber và mặt nạ kết thúc (3 điểm). Giữ bản tốt nhất, đánh giá và so sánh (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "REINFORCE cập nhật chính sách theo tín hiệu gì?",
+        "Baseline giúp gì và không làm hỏng gì?",
+        "Replay buffer và mạng đích giải quyết vấn đề nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B10"
+      ]
+    },
+    {
+      "id": "K6-B12",
+      "order": 12,
+      "title": "6.S191 Lecture 6: New Frontiers",
+      "hours": 3,
+      "objective": "Nhận diện các giới hạn của học sâu được nêu trong bài giảng (dữ liệu, tổng quát hoá, độ không chắc chắn, đối kháng) và các hướng mới; thực hành đo độ không chắc chắn và tạo ví dụ đối kháng trên mạng của mình.",
+      "key_points": [
+        "Mạng có thể tự tin sai trên dữ liệu ngoài phân phối",
+        "Ensemble và dropout lúc dự đoán ước lượng độ không chắc chắn",
+        "Ví dụ đối kháng: nhiễu nhỏ đổi dự đoán",
+        "Ghi lại các hướng mới mà bài giảng năm nay nêu"
+      ],
+      "primary_source": {
+        "title": "6.S191 Lecture 6: New Frontiers",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://introtodeeplearning.com/2026/index.html",
+        "youtube_id": "ev7cLSd-ySE",
+        "part": "Toàn bộ video Lecture 6 và slide L6. Ghi ra ba giới hạn và ba hướng mới mà bài giảng nêu, kèm số slide.",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: trang 2026 có video YouTube và slide PDF cho 6 bài giảng; trang 2027 (introtodeeplearning.com) ghi slide và video coming soon, lịch 04–08/01/2027, nên dùng bản 2026. Mã lab ở GitHub MITDeepLearning/introtodeeplearning, giấy phép MIT, chạy trên Google Colab (cần tài khoản Google). Nội dung mục New Frontiers thay đổi theo năm; ba ý cần học bên dưới là chủ đề để tự kiểm, không phải tóm tắt bài giảng."
+      },
+      "further_reading": [
+        {
+          "title": "6.S191 Lecture 6 slide",
+          "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L6.pdf",
+          "part": "Toàn bộ slide",
+          "why": "Để đối chiếu các giới hạn và hướng mới đã ghi.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Lecture 6",
+          "url": "https://introtodeeplearning.com/2026/index.html",
+          "part": "Không có bài tập kèm; làm bài tập tự soạn bên dưới"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B12-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Sau khi xem Lecture 6, lập bảng hai cột: cột trái ba giới hạn của học sâu mà bài giảng nêu (ghi số slide), cột phải mỗi giới hạn một ví dụ từ các sản phẩm K4, K5 của bạn hoặc từ cuộc thi bạn nhắm tới. Thêm một đoạn ngắn: hướng mới nào trong bài giảng bạn muốn thử trong R7 hoặc K7 và vì sao.",
+          "hint": "Nếu một giới hạn không áp dụng cho sản phẩm của bạn, ghi rõ vì sao thay vì bịa ví dụ.",
+          "solution": "Mẫu: giới hạn về dữ liệu (cần nhiều dữ liệu có nhãn) → sản phẩm K5 chỉ có vài nghìn hàng; giới hạn tổng quát hoá ngoài phân phối → app K4 nhận ảnh từ điện thoại khác với ảnh huấn luyện; độ không chắc chắn → mô hình xếp loại không báo khi gặp hồ sơ lạ. Hướng muốn thử: học với ít nhãn hoặc tinh chỉnh mô hình có sẵn trong K7.",
+          "solution_file": "",
+          "rubric": "Ba giới hạn có số slide và ví dụ gắn với sản phẩm thật (7 điểm). Hướng mới có lý do (3 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B12-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Đo độ không chắc chắn bằng deep ensemble: huấn luyện 5 mạng MLP với seed khác nhau trên dữ liệu phân loại 2 chiều chỉ phủ vùng [−1, 1]² với biên hình sin (x₂ > 0,5·sin 3x₁), là biên không ngoại suy được một cách hiển nhiên. Trên lưới điểm trải tới [−3, 3]², tính (a) xác suất trung bình của ensemble và (b) độ bất đồng (độ lệch chuẩn của xác suất giữa 5 mạng). Kiểm: độ bất đồng trung bình ở vùng ngoài phân phối (|x| > 2) lớn hơn ở vùng trong phân phối ít nhất 2 lần; một mạng đơn vẫn cho xác suất rất tự tin (gần 0 hoặc 1) ở vùng ngoài trên 50% điểm.",
+          "hint": "Ensemble: list 5 mô hình, dự đoán rồi stack. Vùng ngoài: điểm có max(|x₁|, |x₂|) > 2.",
+          "solution": "Bước 1: dữ liệu trong [−1, 1]². Bước 2: 5 mạng huấn luyện 300 bước. Bước 3: lưới và hai thống kê. Bước 4: assert.",
+          "solution_file": "content/solutions/K6-B12/e2.py",
+          "rubric": "Ensemble đúng (3 điểm). Hai thống kê trong và ngoài phân phối (4 điểm). Chỉ ra mạng đơn tự tin sai (3 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B12-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Tạo ví dụ đối kháng bằng FGSM cho CNN phân loại vuông và chữ L của bài 3: với ảnh được phân loại đúng, cộng ε·sign(∇ₓ loss) với ε = 0,3 (ảnh trong [0, 1] cộng nhiễu; thử trước ε = 0,1 để thấy CNN này khá bền với nhiễu nhỏ). Kiểm: độ chính xác trên ảnh đối kháng giảm ít nhất 30 điểm phần trăm so với ảnh gốc, trong khi nhiễu ngẫu nhiên cùng biên độ ε giảm dưới 10 điểm. Sau đó huấn luyện đối kháng (trộn ảnh FGSM vào mỗi batch) và kiểm độ chính xác trên ảnh đối kháng tăng lên.",
+          "hint": "requires_grad_ trên ảnh, lấy grad theo đầu vào. Huấn luyện đối kháng: mỗi batch sinh FGSM từ mô hình hiện tại rồi huấn luyện trên cả hai.",
+          "solution": "Bước 1: dữ liệu và CNN như bài 3. Bước 2: hàm fgsm. Bước 3: ba độ chính xác: gốc, đối kháng, nhiễu ngẫu nhiên. Bước 4: huấn luyện đối kháng và đo lại.",
+          "solution_file": "content/solutions/K6-B12/e3.py",
+          "rubric": "FGSM đúng (4 điểm). So với nhiễu ngẫu nhiên (2 điểm). Huấn luyện đối kháng có cải thiện (4 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Mạng đơn thể hiện độ không chắc chắn kém ở đâu?",
+        "Ensemble ước lượng độ không chắc chắn bằng cách nào?",
+        "Ví dụ đối kháng khác nhiễu ngẫu nhiên thế nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B11"
+      ]
+    },
+    {
+      "id": "K6-B13",
+      "order": 13,
+      "title": "6.S191 Software Lab 3: Fine-Tune an LLM",
+      "hours": 5,
+      "objective": "Làm Lab 3 trên Colab: tinh chỉnh một mô hình ngôn ngữ có sẵn bằng LoRA, đánh giá bằng mô hình khác; hiểu vì sao tinh chỉnh tham số hiệu quả (PEFT) phù hợp với GPU nhỏ.",
+      "key_points": [
+        "Tinh chỉnh toàn bộ tốn bộ nhớ gấp nhiều lần tham số",
+        "LoRA thêm hai ma trận hạng thấp vào lớp tuyến tính, đóng băng gốc",
+        "Số tham số huấn luyện giảm hàng trăm lần",
+        "Đánh giá mô hình ngôn ngữ bằng mô hình chấm hoặc bộ test",
+        "Chuẩn bị dữ liệu tinh chỉnh: cặp chỉ dẫn và trả lời"
+      ],
+      "primary_source": {
+        "title": "6.S191 Software Lab 3: Fine-Tune an LLM",
+        "provider": "MIT 6.S191 Introduction to Deep Learning (bản 2026, Alexander Amini và cộng sự), trang khoá học công khai",
+        "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+        "part": "Notebook LLM_Finetuning.ipynb. Cần GPU trên Colab; đọc README của lab về mô hình và dữ liệu được dùng trước khi chạy.",
+        "language": "English",
+        "requires_account": true,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: thư mục lab trên GitHub (đọc qua git clone vì trang web chặn công cụ đọc); notebook mở bằng nút Run in Colab, có bản PyTorch (PT_) và TensorFlow (TF_) cho lab 1 và 2, lab 3 chỉ có bản PyTorch. Cần tài khoản Google để chạy Colab với GPU miễn phí."
+      },
+      "further_reading": [
+        {
+          "title": "Hugging Face PEFT docs: LoRA",
+          "url": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+          "part": "Mục LoRA conceptual guide",
+          "why": "Công thức và siêu tham số r, alpha của LoRA; dùng lại ở K7.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Lab 3",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+          "part": "Các ô TODO trong notebook; thư mục solutions có bản hoàn chỉnh"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B13-E1",
+          "level": "nhan_biet",
+          "type": "tinh_toan",
+          "prompt": "Một lớp tuyến tính 4 096 × 4 096. (a) Số tham số của lớp. (b) LoRA hạng r = 8 thêm bao nhiêu tham số huấn luyện và bằng bao nhiêu phần trăm? (c) Với mô hình 1 tỷ tham số float16 (2 byte), tinh chỉnh toàn bộ bằng Adam cần xấp xỉ bao nhiêu GB cho tham số, gradient và hai trạng thái Adam (float32)? So với RTX 5070 12 GB. (d) LoRA tiết kiệm phần nào trong (c)?",
+          "hint": "LoRA: W + BA với B (d×r), A (r×d). Adam giữ hai trạng thái float32 cho mỗi tham số huấn luyện.",
+          "solution": "(a) 16 777 216. (b) 2 × 4 096 × 8 = 65 536, khoảng 0,39%. (c) Tham số 2 GB; gradient 2 GB (fp16) hoặc 4 GB (fp32); hai trạng thái Adam 8 GB; tổng 12 đến 14 GB chưa kể kích hoạt, vượt 12 GB. (d) Gradient và trạng thái Adam chỉ cho tham số LoRA (vài chục MB); còn lại là trọng số gốc đóng băng 2 GB, vừa GPU 12 GB.",
+          "solution_file": "",
+          "rubric": "(a) và (b) đúng (4 điểm). (c) ước lượng hợp lý có nêu giả định (4 điểm). (d) đúng (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B13-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Cài lớp LoRALinear bọc một nn.Linear đã đóng băng: y = Wx + b + (α/r)·B(Ax), A khởi tạo ngẫu nhiên nhỏ, B khởi tạo 0. Kiểm: (a) lúc đầu đầu ra bằng đúng lớp gốc; (b) chỉ A và B có requires_grad; (c) áp vào transformer ký tự của bài 5 đã huấn luyện trên văn bản 1, tinh chỉnh LoRA trên văn bản 2 (văn phong khác) với r = 4: mất mát trên văn bản 2 giảm, số tham số huấn luyện dưới 5% tổng; (d) hàm merge trả về lớp Linear thường với W + (α/r)BA cho cùng đầu ra.",
+          "hint": "Thay các nn.Linear trong khối attention và MLP bằng LoRALinear qua duyệt named_modules. Đóng băng toàn bộ trước, rồi bật grad cho A, B.",
+          "solution": "Bước 1: lớp LoRALinear và merge. Bước 2: huấn luyện mô hình gốc trên văn bản 1 (100 bước). Bước 3: bọc LoRA, đếm tham số, tinh chỉnh 100 bước trên văn bản 2. Bước 4: kiểm bốn điều.",
+          "solution_file": "content/solutions/K6-B13/e2.py",
+          "rubric": "LoRALinear đúng với khởi tạo B = 0 (3 điểm). Đóng băng đúng và đếm tham số (3 điểm). Tinh chỉnh có hiệu quả và merge đúng (4 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B13-E3",
+          "level": "mo_rong",
+          "type": "ly_thuyet",
+          "prompt": "Thiết kế bộ dữ liệu tinh chỉnh cho một trợ lý trả lời câu hỏi về quy chế hackathon của trường: (1) nguồn văn bản gốc và giấy phép; (2) 5 ví dụ cặp chỉ dẫn và trả lời viết tay (tiếng Việt), trong đó ít nhất một ví dụ mô hình phải từ chối vì ngoài phạm vi; (3) cách tách train và eval để không rò rỉ; (4) cách chấm: bộ test tự động (khớp đáp án) cộng chấm bằng mô hình khác theo rubric 3 tiêu chí; (5) rủi ro: ảo giác, lộ thông tin cá nhân trong dữ liệu.",
+          "hint": "Ví dụ từ chối giúp mô hình không bịa khi không có thông tin. Eval phải là câu hỏi diễn đạt khác với train.",
+          "solution": "Mẫu: nguồn là quy chế do ban tổ chức công bố (xin phép dùng); 5 cặp: hạn nộp, số thành viên tối đa, có được dùng mô hình có sẵn không, tiêu chí chấm, và một câu hỏi về học bổng (ngoài phạm vi, trả lời không có thông tin); tách theo chủ đề; chấm tự động 20 câu có đáp án chuẩn cộng mô hình chấm theo đúng, đủ, không bịa; rủi ro liệt kê kèm cách giảm (lọc PII, yêu cầu trích dẫn điều khoản).",
+          "solution_file": "",
+          "rubric": "Năm mục đủ (5 điểm). Có ví dụ từ chối (2 điểm). Cách chấm hai tầng và rủi ro cụ thể (3 điểm).",
+          "tested": false
+        }
+      ],
+      "self_check": [
+        "LoRA thêm gì vào lớp tuyến tính và đóng băng gì?",
+        "Vì sao tinh chỉnh toàn bộ tốn bộ nhớ hơn số tham số nhiều lần?",
+        "Đánh giá mô hình ngôn ngữ sau tinh chỉnh bằng cách nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B12"
+      ]
+    },
+    {
+      "id": "K6-B14",
+      "order": 14,
+      "title": "Sản phẩm K6: tinh chỉnh một mô hình nhỏ trên RTX 5070",
+      "hours": 5,
+      "objective": "Hoàn thành một lần tinh chỉnh thật trên GPU của mình: chọn mô hình nhỏ có sẵn và dữ liệu có giấy phép, huấn luyện với mixed precision và checkpoint, đo chất lượng và tốc độ suy luận, viết báo cáo.",
+      "key_points": [
+        "Chọn mô hình vừa 12 GB VRAM: LoRA hoặc mô hình nhỏ",
+        "Mixed precision và gradient accumulation",
+        "Checkpoint, tiếp tục huấn luyện, seed",
+        "Đo chất lượng trước và sau, đo độ trễ suy luận",
+        "Báo cáo trung thực cả thất bại"
+      ],
+      "primary_source": {
+        "title": "Tổng hợp từ 6.S191 Lab 3 và các bài K6",
+        "provider": "Tài liệu của chính module này",
+        "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+        "part": "Dùng notebook Lab 3 làm khung, chuyển sang chạy trên máy cá nhân có RTX 5070 (Windows 11, nên dùng WSL theo ghi chú K2).",
+        "language": "English",
+        "requires_account": false,
+        "verified": true,
+        "note": "Mở ngày 31/12/2026: repo GitHub công khai, giấy phép MIT."
+      },
+      "further_reading": [
+        {
+          "title": "PyTorch docs: Automatic Mixed Precision",
+          "url": "https://pytorch.org/docs/stable/amp.html",
+          "part": "Mục torch.autocast và GradScaler",
+          "why": "Giảm bộ nhớ và tăng tốc trên GPU có tensor core.",
+          "verified": true
+        },
+        {
+          "title": "PyTorch docs: Saving and Loading Models",
+          "url": "https://pytorch.org/tutorials/beginner/saving_loading_models.html",
+          "part": "Mục Saving and Loading a General Checkpoint",
+          "why": "Checkpoint gồm cả optimizer để tiếp tục huấn luyện.",
+          "verified": true
+        }
+      ],
+      "source_exercises": [
+        {
+          "title": "6.S191 Lab 3",
+          "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+          "part": "Làm lại trên máy cá nhân thay vì Colab"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "K6-B14-E1",
+          "level": "nhan_biet",
+          "type": "ly_thuyet",
+          "prompt": "Viết kế hoạch sản phẩm K6 một trang: (1) mô hình chọn (tên, số tham số, giấy phép) và vì sao vừa 12 GB; (2) dữ liệu (nguồn, giấy phép, số mẫu, cách tách); (3) cấu hình: LoRA hay toàn bộ, batch, accumulation, precision, số bước; (4) thước đo chất lượng trước và sau, và cách đo độ trễ suy luận; (5) kế hoạch dự phòng nếu hết bộ nhớ (ba cách).",
+          "hint": "Hết bộ nhớ: giảm batch và tăng accumulation, giảm độ dài chuỗi, dùng LoRA hạng nhỏ hơn hoặc gradient checkpointing.",
+          "solution": "Mẫu: mô hình ngôn ngữ cỡ nhỏ dưới 2 tỷ tham số với giấy phép cho phép; dữ liệu là 500 cặp hỏi đáp tự viết về quy chế thi cộng dữ liệu mở tiếng Việt có giấy phép; LoRA r = 8, batch 4, accumulation 8, bf16, 300 bước; chất lượng đo bằng 50 câu test và mô hình chấm; độ trễ đo trung vị trên 100 câu; dự phòng ba cách như gợi ý.",
+          "solution_file": "",
+          "rubric": "Năm mục đủ và nhất quán với 12 GB (6 điểm). Thước đo trước sau rõ (2 điểm). Dự phòng ba cách (2 điểm).",
+          "tested": false
+        },
+        {
+          "id": "K6-B14-E2",
+          "level": "van_dung",
+          "type": "code",
+          "prompt": "Viết khung huấn luyện dùng lại được: hàm train_loop(model, data, steps, accumulation, use_amp, ckpt_dir) có gradient accumulation, autocast và GradScaler khi có CUDA (tự tắt trên CPU), lưu checkpoint gồm model, optimizer, step, seed mỗi N bước, và hàm resume nạp lại rồi chạy tiếp cho kết quả giống hệt chạy liền (so tham số cuối). Kiểm trên CPU với transformer ký tự nhỏ: huấn luyện 40 bước liền so với 20 bước, lưu, nạp, 20 bước nữa; tham số khớp đến 1e-6.",
+          "hint": "Để hai lần chạy giống hệt, sinh batch từ Generator có trạng thái lưu trong checkpoint (gen.get_state()). GradScaler chỉ bật khi use_amp và cuda.",
+          "solution": "Bước 1: mô hình nhỏ và hàm batch dùng generator. Bước 2: train_loop với accumulation và checkpoint. Bước 3: resume. Bước 4: so sánh hai cách.",
+          "solution_file": "content/solutions/K6-B14/e2.py",
+          "rubric": "Accumulation đúng (chia loss, step mỗi k batch) (3 điểm). AMP bật tắt theo thiết bị (2 điểm). Checkpoint gồm optimizer và trạng thái generator, resume khớp (5 điểm).",
+          "tested": true
+        },
+        {
+          "id": "K6-B14-E3",
+          "level": "mo_rong",
+          "type": "code",
+          "prompt": "Viết bộ đo cho báo cáo: hàm do_do_tre(model, dau_vao, n=100) trả về trung vị, p90 và throughput (mẫu/giây) với warm-up 10 lần và đồng bộ CUDA nếu có; hàm so_sanh_truoc_sau(model_truoc, model_sau, test) trả về bảng mất mát và một chỉ số tác vụ (ví dụ độ chính xác ký tự tiếp theo). Áp dụng cho mô hình ký tự trước và sau khi huấn luyện; in bảng Markdown để dán vào README. Kiểm: mô hình sau tốt hơn trước ở cả hai chỉ số; p90 ≥ trung vị.",
+          "hint": "Đo thời gian bằng time.perf_counter; torch.cuda.synchronize() khi có GPU. Bảng Markdown là chuỗi có dòng tiêu đề và dòng gạch.",
+          "solution": "Bước 1: hai hàm đo. Bước 2: mô hình trước (chưa huấn luyện) và sau (huấn luyện 150 bước). Bước 3: bảng và assert.",
+          "solution_file": "content/solutions/K6-B14/e3.py",
+          "rubric": "Đo độ trễ có warm-up và đồng bộ (4 điểm). So sánh hai chỉ số (3 điểm). Bảng Markdown và kiểm (3 điểm).",
+          "tested": true
+        }
+      ],
+      "self_check": [
+        "Gradient accumulation thay thế gì và không thay thế gì?",
+        "Checkpoint cần chứa những gì để tiếp tục huấn luyện giống hệt?",
+        "Báo cáo tinh chỉnh cần những số liệu nào?"
+      ],
+      "prerequisite_lessons": [
+        "K6-B13"
+      ]
+    }
+  ]
+}
