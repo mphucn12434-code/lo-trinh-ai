@@ -1,8 +1,8 @@
 """Gom cả website và dữ liệu thành MỘT file HTML mở được bằng cách bấm đúp, không cần máy chủ.
 
 Dùng để xem nhanh trên bất kỳ máy nào (kể cả máy tính bảng). File này nhúng CSS, font,
-JavaScript, index.json, các module đã soạn và mã lời giải. Đăng nhập Google không có trong
-bản một file; tiến độ lưu trên trình duyệt mở file đó.
+JavaScript, index.json, các module đã soạn và mã lời giải. Đăng nhập (Google hoặc email) chỉ chạy khi
+file được mở qua địa chỉ web (GitHub Pages, http://localhost); mở thẳng từ ổ đĩa thì tiến độ lưu trên trình duyệt.
 
 Dùng: python3 tools/build_single.py   ->  dist/lo-trinh-ai-mot-file.html
 """
@@ -53,7 +53,9 @@ def main():
         + wrap("store", read("store.js"))
         + wrap("cloud", read("cloud.js"), prefix="const fileConfig = null;\n")
         + wrap("data", read("data.js").replace("fetch(", "__fetch("))
+        + wrap("matKhau", read("mat-khau.js"))
         + "(() => {\nconst { getIndex, getModule, getSolutionCode, getExtra } = data;\n"
+        + "const { moHopEmail, xuLyLinkDatLai } = matKhau;\n"
         + re.sub(r"^import .*?;[ \t]*$", "", read("app.js"), flags=re.M)
         + "\n})();\n"
     )

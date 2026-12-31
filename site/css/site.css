@@ -296,3 +296,15 @@ details.guide-part > summary, details#kiem-tra > summary { font-size: var(--step
 dd details.fold { border: 0; padding: 0; }
 dd details.fold > summary { min-height: 0; font-weight: 400; }
 ol.sub-items { list-style: lower-alpha; margin-top: 0; }
+
+/* Hộp đăng nhập bằng email, quên và đặt lại mật khẩu (site/js/mat-khau.js) */
+.hop-mat-khau { width: min(26rem, calc(100vw - 2rem)); padding: var(--space-5); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); }
+.hop-mat-khau::backdrop { background: var(--color-scrim); }
+.hop-mat-khau h2 { margin-top: 0; }
+.hop-mat-khau form { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); }
+.hop-mat-khau label { display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-ui); font-weight: 600; }
+.hop-mat-khau input { font: inherit; font-weight: 400; min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); }
+.hop-mat-khau input[readonly] { background: var(--color-paper-2); }
+.hop-mat-khau .btn { width: 100%; justify-content: center; }
+.hop-mat-khau [role=status]:empty { display: none; }
+.hop-mat-khau [role=status] { margin: 0; color: var(--color-ink-2); }

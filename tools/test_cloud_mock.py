@@ -25,6 +25,16 @@ export function onAuthStateChanged(auth, cb) { listeners.push(cb); setTimeout(()
 export async function signInWithPopup() { user = { uid: "u1", displayName: "Người thử", email: "thu@example.com" }; listeners.forEach((cb) => cb(user)); }
 export async function signInWithRedirect() {}
 export async function signOut() { user = null; listeners.forEach((cb) => cb(null)); }
+// Email và mật khẩu: tài khoản giả lưu trong bộ nhớ trang, không ghi ra đâu cả.
+const accounts = { "an@example.com": "matkhau-cu-123" };
+const err = (code) => Object.assign(new Error(code), { code });
+const signInAs = (email) => { user = { uid: "e:" + email, displayName: null, email }; listeners.forEach((cb) => cb(user)); };
+window.__resetMails = [];
+export async function signInWithEmailAndPassword(auth, email, pw) { if (accounts[email] !== pw) throw err("auth/invalid-credential"); signInAs(email); }
+export async function createUserWithEmailAndPassword(auth, email, pw) { if (email in accounts) throw err("auth/email-already-in-use"); accounts[email] = pw; signInAs(email); }
+export async function sendPasswordResetEmail(auth, email, settings) { if (!(email in accounts)) throw err("auth/user-not-found"); window.__resetMails.push({ email, url: settings.url, lang: auth.languageCode }); }
+export async function verifyPasswordResetCode(auth, code) { if (code !== "MA-THU") throw err("auth/invalid-action-code"); return "an@example.com"; }
+export async function confirmPasswordReset(auth, code, pw) { if (code !== "MA-THU") throw err("auth/invalid-action-code"); accounts["an@example.com"] = pw; }
 """
 STORE = """
 export function getFirestore() { return {}; }
@@ -88,6 +98,8 @@ def main():
     print("OK: đăng nhập, kéo về, gộp, đẩy lên, đăng xuất chạy đúng với Firebase giả lập")
     test_login_button()
     print("OK: nút Đăng nhập mở hộp thoại, dán cấu hình rồi đăng nhập được (Firebase giả lập)")
+    test_email_and_reset()
+    print("OK: đăng nhập email, tạo tài khoản, quên mật khẩu, đặt lại mật khẩu từ link chạy đúng; không lộ mật khẩu hay oobCode")
     return 0
 
 
@@ -145,6 +157,88 @@ def test_login_button():
         page.locator("dialog#login-dialog[open]").wait_for()
         page.keyboard.press("Escape")
         assert page.locator("dialog#login-dialog").count() == 0
+        assert not errors, errors
+        browser.close()
+
+
+
+def test_email_and_reset():
+    """Nút phụ Dùng email, quên mật khẩu và link đặt lại mật khẩu (site/js/mat-khau.js) với Firebase giả lập."""
+    secrets = ["matkhau-cu-123", "matkhau-moi-456", "MA-THU"]
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        logs, errors = [], []
+        page.on("console", lambda m: logs.append(m.text))
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/firebasejs/**/firebase-app.js", lambda r: r.fulfill(**js(APP)))
+        page.route("**/firebasejs/**/firebase-auth.js", lambda r: r.fulfill(**js(AUTH)))
+        page.route("**/firebasejs/**/firebase-firestore.js", lambda r: r.fulfill(**js(STORE)))
+        page.goto(BASE); page.wait_for_selector(".route li")
+        page.evaluate("localStorage.clear(); localStorage.setItem('lo-trinh-ai.firebase-config', JSON.stringify({apiKey:'k',authDomain:'d',projectId:'p',appId:'a'}))")
+        page.reload(); page.wait_for_selector("#account button:has-text('Dùng email')")
+        acc = page.locator("#account")
+        assert acc.get_by_role("button", name="Đăng nhập Google").get_attribute("class") == "btn", "nút Google phải là nút chính"
+
+        # Sai mật khẩu, rồi đúng
+        acc.get_by_role("button", name="Dùng email").click()
+        d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
+        d.locator("input[name=email]").fill("an@example.com")
+        d.locator("input[name=mk]").fill("sai-mat-khau-1")
+        d.get_by_role("button", name="Đăng nhập", exact=True).click()
+        page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]').textContent.includes('Sai email')")
+        d.locator("input[name=mk]").fill("matkhau-cu-123")
+        d.get_by_role("button", name="Đăng nhập", exact=True).click()
+        page.wait_for_function("document.getElementById('account').textContent.includes('an@example.com')")
+        assert page.locator("dialog.hop-mat-khau").count() == 0
+        acc.get_by_role("button", name="Đăng xuất").click()
+        page.wait_for_selector("#account button:has-text('Dùng email')")
+
+        # Quên mật khẩu: email có và không có tài khoản cho cùng một câu trả lời
+        answers = []
+        for email in ("an@example.com", "khong-co@example.com"):
+            acc.get_by_role("button", name="Dùng email").click()
+            d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
+            d.locator("input[name=email]").fill(email)
+            d.get_by_role("button", name="Quên mật khẩu?").click()
+            page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]').textContent.startsWith('Nếu email')")
+            answers.append(d.locator("[role=status]").inner_text())
+            d.get_by_role("button", name="Đóng").click()
+        assert answers[0] == answers[1], answers
+        mails = page.evaluate("window.__resetMails")
+        assert len(mails) == 1 and mails[0]["lang"] == "vi" and mails[0]["url"] == BASE, mails
+
+        # Tạo tài khoản mới
+        acc.get_by_role("button", name="Dùng email").click()
+        d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
+        d.locator("input[name=email]").fill("moi@example.com"); d.locator("input[name=mk]").fill("matkhau-moi-456")
+        d.get_by_role("button", name="Tạo tài khoản").click()
+        page.wait_for_function("document.getElementById('account').textContent.includes('moi@example.com')")
+        acc.get_by_role("button", name="Đăng xuất").click()
+
+        # Link trong email: mã sai, rồi mã đúng
+        page.goto(BASE + "?mode=resetPassword&oobCode=MA-SAI#/tien-do")
+        page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]')?.textContent.includes('Link sai')")
+        assert "oobCode" not in page.url
+        page.locator("dialog.hop-mat-khau").get_by_role("button", name="Đóng").click()
+        page.goto(BASE + "?mode=resetPassword&oobCode=MA-THU#/tien-do")
+        d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
+        assert "oobCode" not in page.url and page.url.endswith("#/tien-do"), page.url
+        assert d.locator("input[name=email]").input_value() == "an@example.com"
+        d.locator("input[name=mk]").fill("matkhau-moi-456"); d.locator("input[name=mk2]").fill("khac-nhau-789")
+        d.get_by_role("button", name="Đổi mật khẩu").click()
+        page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]').textContent.includes('chưa giống')")
+        d.locator("input[name=mk2]").fill("matkhau-moi-456")
+        d.get_by_role("button", name="Đổi mật khẩu").click()
+        page.wait_for_function("document.getElementById('account').textContent.includes('an@example.com')")
+        page.wait_for_timeout(1700)                                  # chờ lượt đẩy tiến độ lên "Firestore" giả lập
+
+        stored = page.evaluate("JSON.stringify(Object.fromEntries(Object.entries(localStorage)))")
+        history = page.evaluate("history.length")
+        for secret in secrets:
+            assert secret not in stored, f"{secret} nằm trong localStorage hoặc Firestore giả lập"
+            assert not any(secret in line for line in logs), f"{secret} bị ghi ra console"
+        assert "oobCode" not in page.url and history >= 1
         assert not errors, errors
         browser.close()
 

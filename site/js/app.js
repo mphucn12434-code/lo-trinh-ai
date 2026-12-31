@@ -1,6 +1,7 @@
 import { getIndex, getModule, getSolutionCode, getExtra } from "./data.js";
 import * as store from "./store.js";
 import * as cloud from "./cloud.js";
+import { moHopEmail, xuLyLinkDatLai } from "./mat-khau.js";
 
 const main = document.getElementById("main");
 const accountBox = document.getElementById("account");
@@ -765,7 +766,9 @@ function accountNotice() {
   if (!u) {
     return el("div", { class: "notice" },
       el("p", null, "Tiến độ chỉ lưu trên trình duyệt này."),
-      el("p", null, el("button", { class: "btn", type: "button", onclick: doSignIn }, "Đăng nhập Google")));
+      el("p", { class: "row-actions" },
+        el("button", { class: "btn", type: "button", onclick: doSignIn }, "Đăng nhập Google"),
+        el("button", { class: "btn btn-plain", type: "button", onclick: openEmail }, "Dùng email")));
   }
   const text = { dang: "Đang đồng bộ…", xong: "Đã đồng bộ với tài khoản.", loi: "Đồng bộ lỗi. Tiến độ vẫn được giữ trên máy này; thử lại khi có mạng." }[syncStatus] || "";
   return el("div", { class: "notice" },
@@ -909,13 +912,22 @@ function renderAccount() {
   if (!cloud.configured) {
     accountBox.replaceChildren(el("button", { class: "btn btn-plain", type: "button", onclick: () => openLoginDialog() }, "Đăng nhập"));
   } else if (!u) {
-    accountBox.replaceChildren(el("button", { class: "btn btn-plain", type: "button", onclick: doSignIn }, "Đăng nhập Google"));
+    accountBox.replaceChildren(
+      el("button", { class: "btn", type: "button", onclick: doSignIn }, "Đăng nhập Google"),
+      el("button", { class: "btn btn-plain", type: "button", onclick: openEmail }, "Dùng email"));
   } else {
     const label = { dang: "đang đồng bộ", xong: "đã đồng bộ", loi: "đồng bộ lỗi" }[syncStatus] || "";
     accountBox.replaceChildren(
       el("span", { class: "who", title: u.email }, u.name, label ? `, ${label}` : ""),
       el("button", { class: "btn btn-plain", type: "button", onclick: () => cloud.signOut() }, "Đăng xuất"));
   }
+}
+
+// Nút phụ: đăng nhập, tạo tài khoản, quên mật khẩu bằng email (site/js/mat-khau.js).
+function openEmail() {
+  const s = cloud.sdk();
+  if (!cloud.webOrigin || !s.auth) return openLoginDialog(cloud.webOrigin ? signInMessage(cloud.error() || { message: "chưa nạp được Firebase." }) : null);
+  moHopEmail(s);
 }
 
 async function doSignIn() {
@@ -983,7 +995,7 @@ function openLoginDialog(errorText) {
       el("p", null, "Đăng nhập Google cần một project Firebase miễn phí làm nơi lưu tiến độ. Trang chưa có project này nên chưa đăng nhập được. Làm một lần, khoảng 5 phút:"),
       el("ol", null,
         el("li", null, "Mở ", extLink("https://console.firebase.google.com/", "Firebase console"), ", đăng nhập Google, tạo project mới (không cần bật Google Analytics)."),
-        el("li", null, "Build, Authentication, Get started, tab Sign-in method: bật Google."),
+        el("li", null, "Build, Authentication, Get started, tab Sign-in method: bật Google, và bật Email/Password nếu muốn có nút Dùng email."),
         el("li", null, "Build, Firestore Database, Create database. Vào tab Rules, thay toàn bộ bằng đoạn dưới rồi bấm Publish, để mỗi người chỉ đọc và ghi được tiến độ của chính mình:",
           el("pre", null, el("code", null, FIRESTORE_RULES))),
         el("li", null, "Project settings, mục Your apps, bấm biểu tượng </> để thêm web app, rồi copy đoạn firebaseConfig."),
@@ -1079,4 +1091,4 @@ document.getElementById("search-form").addEventListener("submit", (event) => {
 
 renderAccount();
 route().then(settle);
-cloud.init(onUser);
+cloud.init(onUser).then((ok) => ok && xuLyLinkDatLai(cloud.sdk()));

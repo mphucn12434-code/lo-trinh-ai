@@ -42,6 +42,8 @@ let currentUser = null;
 let lastError = null;
 
 export function user() { return currentUser; }
+// Cho site/js/mat-khau.js dùng chung SDK đã nạp: { fb, auth } (auth là null khi chưa nạp xong hoặc chưa cấu hình).
+export function sdk() { return { fb, auth }; }
 export function error() { return lastError; }
 
 export async function init(onUser) {
