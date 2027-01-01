@@ -45,6 +45,9 @@ export function serverTimestamp() { return Date.now(); }
 """
 
 
+NO_CONFIG = "export const firebaseConfig = null;"
+
+
 def js(body):
     return {"status": 200, "content_type": "text/javascript", "body": body}
 
@@ -121,6 +124,7 @@ def test_login_button():
         page = browser.new_page(viewport={"width": 1280, "height": 800})
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/site/config.js", lambda r: r.fulfill(**js(NO_CONFIG)))
         page.route("**/firebasejs/**/firebase-app.js", lambda r: r.fulfill(**js(APP)))
         page.route("**/firebasejs/**/firebase-auth.js", lambda r: r.fulfill(**js(AUTH)))
         page.route("**/firebasejs/**/firebase-firestore.js", lambda r: r.fulfill(**js(STORE)))
@@ -171,6 +175,7 @@ def test_email_and_reset():
         logs, errors = [], []
         page.on("console", lambda m: logs.append(m.text))
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("**/site/config.js", lambda r: r.fulfill(**js(NO_CONFIG)))
         page.route("**/firebasejs/**/firebase-app.js", lambda r: r.fulfill(**js(APP)))
         page.route("**/firebasejs/**/firebase-auth.js", lambda r: r.fulfill(**js(AUTH)))
         page.route("**/firebasejs/**/firebase-firestore.js", lambda r: r.fulfill(**js(STORE)))

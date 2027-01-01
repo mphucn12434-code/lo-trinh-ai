@@ -9,4 +9,11 @@
 //   projectId: "<project-id>",
 //   appId: "..."
 // };
-export const firebaseConfig = null;
+export const firebaseConfig = {
+  apiKey: "AIzaSyBHZBs9A1Ex8ajflMQPVjZHkZoiIv5eSjU",
+  authDomain: "lo-trinh-hackathon.firebaseapp.com",
+  projectId: "lo-trinh-hackathon",
+  storageBucket: "lo-trinh-hackathon.firebasestorage.app",
+  messagingSenderId: "1079795875830",
+  appId: "1:1079795875830:web:241ed7c270e67227f551d7"
+};

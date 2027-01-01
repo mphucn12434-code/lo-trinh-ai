@@ -81,6 +81,12 @@ Cập nhật lần cuối: 01/01/2027, giai đoạn 5 đã xong.
 
 - Picks (01/01/2027): 207/207 mục `source_exercises` của 15 module có bài chọn lọc hiện trên trang. Nguồn đọc được để tóm tắt: OCW 6.100L, 6.102, 18.05 (PDF pset), 15.390, 15.S08, RES.16-9960 (PDF phiếu), Missing Semester, FastAPI, Streamlit, Docker, OWASP, PortSwigger (trang đường học), HF quiz (số câu và chủ đề), notebook 6.S191 và Google MLCC, Kaggle (notebook từ repo learntools; lesson 1–4 Pandas kiểm trên trình duyệt đám mây). Nguồn không đọc được: 6.036 trên Open Learning Library (cần đăng nhập; picks chỉ ghi phạm vi tuần và nhắc đăng nhập), picoGym và Challenge Library (cần tài khoản), 6.0002 pset (ZIP; viết theo hiểu biết, đã ghi chú trong part), 6.5940 lab Colab (cần tài khoản Google; picks viết theo chủ đề lab ghi trên trang khoá). Sửa: 6.390 chương Transformers và MIT Climate Primer không có "câu hỏi tự kiểm" như part cũ ghi (đã sửa part); PortSwigger đường học đã đổi cấu trúc nên part K8-B10 ghi tên ba lab thay vì số mục.
 
+## Đăng nhập Google (01/01/2027)
+
+- Đã gắn firebaseConfig của project `lo-trinh-hackathon` vào `site/config.js`. Người dùng đã bật Google, thêm domain GitHub Pages, tạo Firestore (asia-southeast1) và publish Rules.
+- Còn chờ: người dùng bấm Đăng nhập thật trên trang công khai.
+- `test_site.py` và hai bài thử trong `test_cloud_mock.py` giả `config.js` rỗng để không phụ thuộc Firebase thật.
+
 ## Việc kế tiếp
 
 1. Giai đoạn 4 xong: K1 đến K8 và R1 đến R7 đã soạn và push (R6, R7 do một phiên khác soạn song song đêm 31/12/2026, xem ghi chú ở trên).

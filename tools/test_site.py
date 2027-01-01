@@ -56,6 +56,8 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 800}, accept_downloads=True)
+        # Nghiệm thu chạy không phụ thuộc Firebase thật: đăng nhập được thử riêng ở test_cloud_mock.py.
+        ctx.route("**/site/config.js", lambda r: r.fulfill(status=200, content_type="text/javascript", body="export const firebaseConfig = null;"))
         page = ctx.new_page()
         page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)[:300]))
