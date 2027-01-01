@@ -1047,7 +1047,7 @@ function openLoginDialog(errorText) {
         el("li", null, "Build, Firestore Database, Create database. Vào tab Rules, thay toàn bộ bằng đoạn dưới rồi bấm Publish, để mỗi người chỉ đọc và ghi được tiến độ của chính mình:",
           el("pre", null, el("code", null, FIRESTORE_RULES))),
         el("li", null, "Project settings, mục Your apps, bấm biểu tượng </> để thêm web app, rồi copy đoạn firebaseConfig."),
-        el("li", null, "Authentication, Settings, Authorized domains: thêm địa chỉ của trang (ví dụ lo-trinh-ai-15-thang.netlify.app)."),
+        el("li", null, "Authentication, Settings, Authorized domains: thêm địa chỉ của trang (mphucn12434-code.github.io)."),
         el("li", null, "Dán đoạn firebaseConfig vào ô dưới rồi bấm Lưu. Trang tải lại và hiện nút Đăng nhập Google.")),
     ];
   }
