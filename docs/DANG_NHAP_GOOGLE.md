@@ -65,4 +65,4 @@ Cách chính (tự động): đẩy cả repo dự án lên GitHub. Workflow `.g
 
 Cách tay (không cần Actions): tạo repo, Upload files một file `index.html` lấy từ `python3 tools/build_single.py --out dist/index.html`, rồi chọn Source là Deploy from a branch, `main`, `/ (root)`.
 
-Đăng nhập trên GitHub Pages: thêm `<tên-tài-khoản>.github.io` vào Authentication, Settings, Authorized domains của Firebase. Ghi `firebaseConfig` vào `site/config.js` thì bản build nhúng sẵn, người học bấm Đăng nhập Google là vào thẳng. Nút phụ Dùng email (đăng nhập, tạo tài khoản, quên mật khẩu) cần bật thêm Email/Password ở Sign-in method; email đặt lại mật khẩu dẫn về đúng trang đang mở.
+Đăng nhập trên GitHub Pages: thêm `<tên-tài-khoản>.github.io` vào Authentication, Settings, Authorized domains của Firebase. Ghi `firebaseConfig` vào `site/config.js` thì bản build nhúng sẵn, người học bấm Đăng nhập Google là vào thẳng.

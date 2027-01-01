@@ -85,6 +85,7 @@ Cập nhật lần cuối: 01/01/2027, giai đoạn 5 đã xong.
 
 - Đã gắn firebaseConfig của project `lo-trinh-hackathon` vào `site/config.js`. Người dùng đã bật Google, thêm domain GitHub Pages, tạo Firestore (asia-southeast1) và publish Rules.
 - Còn chờ: người dùng bấm Đăng nhập thật trên trang công khai.
+- Bỏ đăng nhập bằng email (xoá `site/js/mat-khau.js`), chỉ còn Google.
 - `test_site.py` và hai bài thử trong `test_cloud_mock.py` giả `config.js` rỗng để không phụ thuộc Firebase thật.
 
 ## Việc kế tiếp

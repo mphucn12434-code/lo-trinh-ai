@@ -4,4 +4,4 @@
 # Đây là định danh công khai, vốn gửi xuống mọi trình duyệt; dữ liệu được chặn bằng Firestore Rules.
 58b71c83367daa25497c2fc78d76a20903ee39b9:site/config.js:gcp-api-key:13
 dist/config.js:gcp-api-key:13
-dist/index.html:gcp-api-key:570
+dist/index.html:gcp-api-key:559

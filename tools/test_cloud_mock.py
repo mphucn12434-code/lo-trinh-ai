@@ -101,8 +101,8 @@ def main():
     print("OK: đăng nhập, kéo về, gộp, đẩy lên, đăng xuất chạy đúng với Firebase giả lập")
     test_login_button()
     print("OK: nút Đăng nhập mở hộp thoại, dán cấu hình rồi đăng nhập được (Firebase giả lập)")
-    test_email_and_reset()
-    print("OK: đăng nhập email, tạo tài khoản, quên mật khẩu, đặt lại mật khẩu từ link chạy đúng; không lộ mật khẩu hay oobCode")
+    test_no_email_login()
+    print("OK: chỉ còn đăng nhập Google, không có nút Dùng email hay ô mật khẩu")
     return 0
 
 
@@ -166,84 +166,22 @@ def test_login_button():
 
 
 
-def test_email_and_reset():
-    """Nút phụ Dùng email, quên mật khẩu và link đặt lại mật khẩu (site/js/mat-khau.js) với Firebase giả lập."""
-    secrets = ["matkhau-cu-123", "matkhau-moi-456", "MA-THU"]
+def test_no_email_login():
+    """Chỉ còn đăng nhập Google: không có nút Dùng email, không có hộp mật khẩu, link đặt lại mật khẩu không mở gì."""
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844})
-        logs, errors = [], []
-        page.on("console", lambda m: logs.append(m.text))
+        errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.route("**/site/config.js", lambda r: r.fulfill(**js(NO_CONFIG)))
+        page.route("**/site/config.js", lambda r: r.fulfill(**js(CONFIG)))
         page.route("**/firebasejs/**/firebase-app.js", lambda r: r.fulfill(**js(APP)))
         page.route("**/firebasejs/**/firebase-auth.js", lambda r: r.fulfill(**js(AUTH)))
         page.route("**/firebasejs/**/firebase-firestore.js", lambda r: r.fulfill(**js(STORE)))
-        page.goto(BASE); page.wait_for_selector(".route li")
-        page.evaluate("localStorage.clear(); localStorage.setItem('lo-trinh-ai.firebase-config', JSON.stringify({apiKey:'k',authDomain:'d',projectId:'p',appId:'a'}))")
-        page.reload(); page.wait_for_selector("#account button:has-text('Dùng email')")
-        acc = page.locator("#account")
-        assert acc.get_by_role("button", name="Đăng nhập Google").get_attribute("class") == "btn", "nút Google phải là nút chính"
-
-        # Sai mật khẩu, rồi đúng
-        acc.get_by_role("button", name="Dùng email").click()
-        d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
-        d.locator("input[name=email]").fill("an@example.com")
-        d.locator("input[name=mk]").fill("sai-mat-khau-1")
-        d.get_by_role("button", name="Đăng nhập", exact=True).click()
-        page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]').textContent.includes('Sai email')")
-        d.locator("input[name=mk]").fill("matkhau-cu-123")
-        d.get_by_role("button", name="Đăng nhập", exact=True).click()
-        page.wait_for_function("document.getElementById('account').textContent.includes('an@example.com')")
-        assert page.locator("dialog.hop-mat-khau").count() == 0
-        acc.get_by_role("button", name="Đăng xuất").click()
-        page.wait_for_selector("#account button:has-text('Dùng email')")
-
-        # Quên mật khẩu: email có và không có tài khoản cho cùng một câu trả lời
-        answers = []
-        for email in ("an@example.com", "khong-co@example.com"):
-            acc.get_by_role("button", name="Dùng email").click()
-            d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
-            d.locator("input[name=email]").fill(email)
-            d.get_by_role("button", name="Quên mật khẩu?").click()
-            page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]').textContent.startsWith('Nếu email')")
-            answers.append(d.locator("[role=status]").inner_text())
-            d.get_by_role("button", name="Đóng").click()
-        assert answers[0] == answers[1], answers
-        mails = page.evaluate("window.__resetMails")
-        assert len(mails) == 1 and mails[0]["lang"] == "vi" and mails[0]["url"] == BASE, mails
-
-        # Tạo tài khoản mới
-        acc.get_by_role("button", name="Dùng email").click()
-        d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
-        d.locator("input[name=email]").fill("moi@example.com"); d.locator("input[name=mk]").fill("matkhau-moi-456")
-        d.get_by_role("button", name="Tạo tài khoản").click()
-        page.wait_for_function("document.getElementById('account').textContent.includes('moi@example.com')")
-        acc.get_by_role("button", name="Đăng xuất").click()
-
-        # Link trong email: mã sai, rồi mã đúng
-        page.goto(BASE + "?mode=resetPassword&oobCode=MA-SAI#/tien-do")
-        page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]')?.textContent.includes('Link sai')")
-        assert "oobCode" not in page.url
-        page.locator("dialog.hop-mat-khau").get_by_role("button", name="Đóng").click()
         page.goto(BASE + "?mode=resetPassword&oobCode=MA-THU#/tien-do")
-        d = page.locator("dialog.hop-mat-khau[open]"); d.wait_for()
-        assert "oobCode" not in page.url and page.url.endswith("#/tien-do"), page.url
-        assert d.locator("input[name=email]").input_value() == "an@example.com"
-        d.locator("input[name=mk]").fill("matkhau-moi-456"); d.locator("input[name=mk2]").fill("khac-nhau-789")
-        d.get_by_role("button", name="Đổi mật khẩu").click()
-        page.wait_for_function("document.querySelector('dialog.hop-mat-khau [role=status]').textContent.includes('chưa giống')")
-        d.locator("input[name=mk2]").fill("matkhau-moi-456")
-        d.get_by_role("button", name="Đổi mật khẩu").click()
-        page.wait_for_function("document.getElementById('account').textContent.includes('an@example.com')")
-        page.wait_for_timeout(1700)                                  # chờ lượt đẩy tiến độ lên "Firestore" giả lập
-
-        stored = page.evaluate("JSON.stringify(Object.fromEntries(Object.entries(localStorage)))")
-        history = page.evaluate("history.length")
-        for secret in secrets:
-            assert secret not in stored, f"{secret} nằm trong localStorage hoặc Firestore giả lập"
-            assert not any(secret in line for line in logs), f"{secret} bị ghi ra console"
-        assert "oobCode" not in page.url and history >= 1
+        page.wait_for_selector("#account button:has-text('Đăng nhập Google')")
+        page.wait_for_selector("main .notice button:has-text('Đăng nhập Google')")
+        assert page.get_by_role("button", name="Dùng email").count() == 0, "không còn nút Dùng email"
+        assert page.locator("input[type=password], dialog.hop-mat-khau").count() == 0, "không còn ô mật khẩu"
         assert not errors, errors
         browser.close()
 

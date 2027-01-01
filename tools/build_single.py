@@ -68,11 +68,9 @@ def main():
         + wrap("store", read("store.js"))
         + wrap("cloud", read("cloud.js"), prefix=file_config())
         + wrap("data", read("data.js").replace("fetch(", "__fetch("))
-        + wrap("matKhau", read("mat-khau.js"))
         + wrap("cham", read("cham.js"))
         + wrap("chayPython", read("chay-python.js"))
         + "(() => {\nconst { getIndex, getModule, getSolutionCode, getExtra } = data;\n"
-        + "const { moHopEmail, xuLyLinkDatLai } = matKhau;\n"
         + "const { grade, summarize } = cham;\nconst { runPython, available: pythonAvailable } = chayPython;\n"
         + re.sub(r"^import .*?;[ \t]*$", "", read("app.js"), flags=re.M)
         + "\n})();\n"
