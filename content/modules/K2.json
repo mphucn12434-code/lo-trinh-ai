@@ -264,10 +264,10 @@
       },
       "further_reading": [
         {
-          "title": "GNU Bash Reference Manual",
-          "url": "https://www.gnu.org/software/bash/manual/bash.html",
-          "part": "Mục 3.6 Redirections và mục 3.7.5 Exit Status",
-          "why": "Định nghĩa chính xác từng dạng chuyển hướng và quy ước mã thoát mà bài giảng chỉ nêu qua ví dụ.",
+          "title": "bash(1) manual page (man7.org)",
+          "url": "https://man7.org/linux/man-pages/man1/bash.1.html",
+          "part": "Mục REDIRECTION và mục EXIT STATUS",
+          "why": "Định nghĩa chính xác từng dạng chuyển hướng và quy ước mã thoát mà bài giảng chỉ nêu qua ví dụ. Trang gnu.org không phản hồi ngày 01/01/2027 ở cả hai nơi kiểm, nên dẫn bản man page trên man7.org.",
           "verified": true
         },
         {

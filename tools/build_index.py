@@ -137,10 +137,10 @@ PLAN = [
  {"id": "R1", "type": "branch", "title": "Dữ liệu Trái đất và khí hậu", "months": "sau K3", "hours": 15,
   "prerequisites": ["K3"], "final_project": "Phân tích ngắn một bộ dữ liệu Trái đất",
   "for_contests": ["NASA Space Apps"],
-  "sources": ["MIT Climate Portal: MIT Climate Primer (4 phần, 11 chương) và Explainers", "NASA Earthdata: Earth Observation Data Basics, Topics, Earthdata Search, Data Recipes", "earthaccess (thư viện mở của cộng đồng NASA, giấy phép MIT) và xarray"],
-  "outline_note": "Xét MIT trước: nền khoa học khí hậu lấy từ MIT Climate Primer (climateprimer.mit.edu, bản cập nhật 2024) và hai Explainer của MIT Climate Portal; phần dữ liệu dùng NASA Earthdata (bài What is Remote Sensing mở được ở địa chỉ không có www) và earthaccess. Tải dữ liệu thật cần tài khoản Earthdata Login miễn phí; lời giải dùng tệp NetCDF tự sinh để luyện xarray và pipeline chạy offline. Mọi trang đã mở ngày 31/12/2026.",
+  "sources": ["MIT Climate Portal: MIT Climate Primer (4 phần, 11 chương) và Explainers", "NASA: video ARSET Introduction to Satellite Remote Sensing (kênh NASA Video), bài Remote Sensing của Earth Observatory (science.nasa.gov), định nghĩa mức xử lý của NSIDC DAAC, Earthdata Search, Earthdata Cloud Cookbook (NASA Openscapes)", "earthaccess (thư viện mở của cộng đồng NASA, giấy phép MIT) và xarray"],
+  "outline_note": "Xét MIT trước: nền khoa học khí hậu lấy từ MIT Climate Primer (climateprimer.mit.edu, bản cập nhật 2024) và hai Explainer của MIT Climate Portal; phần dữ liệu lúc soạn dùng NASA Earthdata; ngày 01/01/2027 kiểm trên máy người dùng thấy earthdata.nasa.gov trả 403 (CloudFront) từ Việt Nam nên đổi sang video ARSET trên YouTube, Earth Observatory trên science.nasa.gov, NSIDC và Earthdata Cloud Cookbook; Earthdata Search (search.earthdata.nasa.gov) vẫn mở được. Tải dữ liệu thật cần tài khoản Earthdata Login miễn phí; lời giải dùng tệp NetCDF tự sinh để luyện xarray và pipeline chạy offline. Mọi trang đã mở ngày 31/12/2026.",
   "lessons": [
-    L("NASA Earthdata: tìm dữ liệu theo chủ đề", 3), L("NASA Earthdata: tải và đọc một bộ dữ liệu", 3.5),
+    L("NASA ARSET: viễn thám cơ bản và tìm dữ liệu bằng Earthdata Search", 3), L("NASA Earthdata: tải và đọc một bộ dữ liệu", 3.5),
     L("MIT Climate Portal: Climate Primer", 3), L("MIT Climate Portal: Explainers chọn lọc", 2.5),
     L("Sản phẩm R1: phân tích ngắn một bộ dữ liệu Trái đất", 3)]},
  {"id": "R2", "type": "branch", "title": "Ý tưởng, mô hình kinh doanh, hồ sơ đề xuất", "months": "sau K2", "hours": 25,

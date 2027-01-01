@@ -143,47 +143,49 @@
     {
       "id": "R1-B01",
       "order": 1,
-      "title": "NASA Earthdata: viễn thám cơ bản và tìm dữ liệu theo chủ đề",
+      "title": "NASA ARSET: viễn thám cơ bản và tìm dữ liệu bằng Earthdata Search",
       "hours": 3,
-      "objective": "Hiểu dữ liệu quan sát Trái đất đến từ đâu (quỹ đạo, phổ điện từ, cảm biến chủ động và thụ động, bốn loại độ phân giải, mức xử lý 0 đến 4) và biết tìm bộ dữ liệu phù hợp cho một câu hỏi bằng trang chủ đề và Earthdata Search.",
+      "objective": "Hiểu dữ liệu quan sát Trái đất đến từ đâu (quỹ đạo, phổ điện từ, cảm biến chủ động và thụ động, bốn loại độ phân giải, mức xử lý 0 đến 4) và biết tìm bộ dữ liệu phù hợp cho một câu hỏi bằng Earthdata Search.",
       "key_points": [
         "Quỹ đạo cực đồng bộ Mặt trời và quỹ đạo địa tĩnh",
         "Bốn độ phân giải: không gian, thời gian, phổ, bức xạ",
+        "Cảm biến thụ động đo năng lượng phản xạ, chủ động tự phát",
         "Mức xử lý L0 đến L4: thô, hiệu chuẩn, đại lượng, lưới, mô hình",
         "Chọn dữ liệu theo câu hỏi: biến, vùng, thời gian, độ phân giải",
-        "Tìm bằng trang chủ đề và Earthdata Search; tải cần Earthdata Login"
+        "Tìm bằng Earthdata Search; tải cần Earthdata Login"
       ],
       "primary_source": {
-        "title": "What is Remote Sensing?",
-        "provider": "NASA Earthdata (Earth Science Data Systems Program), dữ liệu và tài liệu mở; tải dữ liệu cần tài khoản Earthdata Login miễn phí",
-        "url": "https://earthdata.nasa.gov/learn/earth-observation-data-basics/remote-sensing",
-        "part": "Toàn bộ bài: Orbits, Observing with the Electromagnetic Spectrum, Passive and Active Instruments, Resolution, Data Processing Interpretation and Analysis, Data Pathfinders by Topic.",
+        "title": "NASA ARSET: Overview of Webinar Series and an Introduction to Satellite Remote Sensing, Part 1/5",
+        "provider": "NASA Applied Remote Sensing Training Program (ARSET), kênh YouTube NASA Video",
+        "url": "https://www.youtube.com/watch?v=vGU4UqhHhAA",
+        "part": "Toàn bộ video (72 phút): viễn thám là gì, cảm biến chủ động và thụ động, các loại quỹ đạo vệ tinh, bốn độ phân giải không gian, phổ, bức xạ, thời gian. Phần đầu giới thiệu chương trình ARSET và chuỗi webinar về chất lượng không khí có thể xem lướt.",
         "language": "English",
         "requires_account": false,
         "verified": true,
-        "note": "Mở ngày 31/12/2026: bài mở được không cần tài khoản (địa chỉ không có www; bản có www không mở được bằng công cụ đọc web khi soạn). Trang Earth Observation Data Basics còn các bài về mức xử lý, định dạng dữ liệu, độ trễ."
+        "note": "Mở ngày 01/01/2027: video công khai trên kênh NASA Video, mô tả của video ghi nội dung gồm fundamentals of remote sensing, active and passive sensors, satellite orbits và bốn loại resolution; độ dài 4328 giây. Kiểm ngày 01/01/2027 trên máy người dùng (Việt Nam): mọi trang earthdata.nasa.gov trả về 403 từ CloudFront, còn trình duyệt đám mây mở được; vì vậy đổi sang nguồn NASA khác mở được từ Việt Nam.",
+        "youtube_id": "vGU4UqhHhAA"
       },
       "further_reading": [
         {
-          "title": "Earthdata: Data Processing Levels",
-          "url": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels",
-          "part": "Toàn bộ trang ngắn",
-          "why": "Định nghĩa mức 0 đến 4 mà bài tập dùng để chọn dữ liệu.",
+          "title": "NASA Earth Observatory: Remote Sensing",
+          "url": "https://science.nasa.gov/earth/earth-observatory/remote-sensing/",
+          "part": "Các mục Radiation, Electromagnetic Spectrum, Absorption Bands and Atmospheric Windows, Spectral Signatures, Pixels and Bits, Color Images, Remote Sensing Methods",
+          "why": "Giải thích phổ điện từ, chữ ký phổ và các loại cảm biến (radiometer, spectrometer, radar, lidar) kỹ hơn video.",
           "verified": true
         },
         {
-          "title": "Earthdata Search",
-          "url": "https://www.earthdata.nasa.gov/data/tools/earthdata-search",
-          "part": "Mô tả công cụ và các liên kết hướng dẫn",
-          "why": "Công cụ tìm kiếm dùng ở bài tập 2; tìm không cần đăng nhập, tải cần Earthdata Login miễn phí.",
+          "title": "NSIDC DAAC: What do the various levels of AMSR-E data represent?",
+          "url": "https://nsidc.org/data/user-resources/help-center/what-do-various-levels-amsr-e-data-represent",
+          "part": "Toàn bộ trang ngắn: định nghĩa Level-0, 1A, 1B, 2, 3, 4",
+          "why": "Định nghĩa mức xử lý theo chuẩn EOSDIS mà bài tập dùng để chọn dữ liệu; trang viết cho AMSR-E nhưng định nghĩa dùng chung cho dữ liệu NASA.",
           "verified": true
         }
       ],
       "source_exercises": [
         {
-          "title": "Earthdata: Topics (Data Pathfinders)",
-          "url": "https://www.earthdata.nasa.gov/topics",
-          "part": "Chọn một chủ đề: Atmosphere, Biosphere, Cryosphere, Human Dimensions, Land Surface, Ocean, Terrestrial Hydrosphere"
+          "title": "Earthdata Search",
+          "url": "https://search.earthdata.nasa.gov/search",
+          "part": "Gõ một chủ đề (ví dụ aerosol, sea surface temperature, precipitation) và lọc theo thời gian, vùng; tìm không cần đăng nhập, tải cần Earthdata Login miễn phí"
         }
       ],
       "exercises": [
@@ -202,8 +204,8 @@
           "id": "R1-B01-E2",
           "level": "van_dung",
           "type": "ly_thuyet",
-          "prompt": "Mở trang Topics, chọn một chủ đề và một câu hỏi của riêng bạn (ví dụ chất lượng không khí ở Hà Nội). Dùng Earthdata Search (không cần đăng nhập để tìm) tìm 3 bộ dữ liệu ứng viên; với mỗi bộ ghi: short name, biến chính, độ phân giải không gian và thời gian, mức xử lý, định dạng tệp, khoảng thời gian có dữ liệu, trung tâm lưu trữ (DAAC), link trang bộ dữ liệu. Chọn một bộ và nêu lý do.",
-          "hint": "Trang bộ dữ liệu trên Earthdata có mục Understanding Metadata chỉ vị trí từng thông tin (short name, DOI, định dạng, độ phân giải).",
+          "prompt": "Chọn một câu hỏi của riêng bạn (ví dụ chất lượng không khí ở Hà Nội). Dùng Earthdata Search (không cần đăng nhập để tìm) gõ từ khoá, lọc theo vùng và thời gian để tìm 3 bộ dữ liệu ứng viên; với mỗi bộ ghi: short name, biến chính, độ phân giải không gian và thời gian, mức xử lý, định dạng tệp, khoảng thời gian có dữ liệu, trung tâm lưu trữ (DAAC), link trang bộ dữ liệu. Chọn một bộ và nêu lý do.",
+          "hint": "Trong Earthdata Search, bấm vào một bộ dữ liệu rồi mở phần thông tin bộ dữ liệu (collection details) để thấy short name, phiên bản, DOI, định dạng, độ phân giải, DAAC và khoảng thời gian.",
           "solution": "Bảng 3 hàng × 8 cột; lý do chọn nêu khớp giữa câu hỏi và độ phân giải, thời gian, định dạng dễ đọc bằng Python.",
           "solution_file": "",
           "rubric": "Ba bộ dữ liệu đủ 8 thông tin (6 điểm). Lý do chọn (2 điểm). Link đúng trang bộ dữ liệu (2 điểm).",
@@ -224,7 +226,7 @@
       "self_check": [
         "Bốn loại độ phân giải là gì?",
         "Mức xử lý L2 và L3 khác nhau thế nào?",
-        "Tìm dữ liệu Earthdata có cần đăng nhập không, tải thì sao?"
+        "Tìm dữ liệu bằng Earthdata Search có cần đăng nhập không, tải thì sao?"
       ],
       "prerequisite_lessons": []
     },
@@ -260,10 +262,10 @@
           "verified": true
         },
         {
-          "title": "Earthdata: Data Processing, Interpretation, and Analysis",
-          "url": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-interpretation-analysis",
-          "part": "Toàn bộ trang",
-          "why": "Định dạng HDF và NetCDF, công cụ cắt và chuyển đổi dữ liệu.",
+          "title": "NASA Earthdata Cloud Cookbook: Earthdata Cloud Clinic",
+          "url": "https://nasa-openscapes.github.io/earthdata-cloud-cookbook/tutorials/Earthdata-cloud-clinic.html",
+          "part": "Mục 1. earthaccess + xarray: Search for data, Access data, Subset data, Exercise",
+          "why": "Ví dụ đầy đủ do nhóm NASA Openscapes viết: tìm, mở và cắt dữ liệu NetCDF bằng earthaccess và xarray.",
           "verified": true
         }
       ],
@@ -523,17 +525,17 @@
       },
       "further_reading": [
         {
-          "title": "Earthdata: Data Recipes",
-          "url": "https://www.earthdata.nasa.gov/learn/data-recipes",
-          "part": "Chọn một recipe cùng định dạng dữ liệu của bạn",
-          "why": "Các bước xử lý mẫu do NASA viết cho từng loại dữ liệu.",
+          "title": "NASA Earthdata Cloud Cookbook: Tutorials",
+          "url": "https://nasa-openscapes.github.io/earthdata-cloud-cookbook/tutorials/",
+          "part": "Chọn một tutorial cùng loại dữ liệu của bạn: Sea Level Rise, Multi-datasets (Hurricanes), Carbon Stocks, Agriculture Observations",
+          "why": "Các bước xử lý mẫu do nhóm NASA Openscapes viết cho từng loại dữ liệu, thay cho Data Recipes của Earthdata.",
           "verified": true
         }
       ],
       "source_exercises": [
         {
           "title": "Earthdata Search",
-          "url": "https://www.earthdata.nasa.gov/data/tools/earthdata-search",
+          "url": "https://search.earthdata.nasa.gov/search",
           "part": "Tìm và tải bộ dữ liệu cho sản phẩm"
         }
       ],

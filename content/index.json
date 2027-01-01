@@ -1122,7 +1122,7 @@
       "final_project": "Phân tích ngắn một bộ dữ liệu Trái đất",
       "sources": [
         "MIT Climate Portal: MIT Climate Primer (4 phần, 11 chương) và Explainers",
-        "NASA Earthdata: Earth Observation Data Basics, Topics, Earthdata Search, Data Recipes",
+        "NASA: video ARSET Introduction to Satellite Remote Sensing (kênh NASA Video), bài Remote Sensing của Earth Observatory (science.nasa.gov), định nghĩa mức xử lý của NSIDC DAAC, Earthdata Search, Earthdata Cloud Cookbook (NASA Openscapes)",
         "earthaccess (thư viện mở của cộng đồng NASA, giấy phép MIT) và xarray"
       ],
       "order": 9,
@@ -1136,7 +1136,7 @@
       "lessons": [
         {
           "id": "R1-B01",
-          "title": "NASA Earthdata: viễn thám cơ bản và tìm dữ liệu theo chủ đề",
+          "title": "NASA ARSET: viễn thám cơ bản và tìm dữ liệu bằng Earthdata Search",
           "hours": 3,
           "order": 1
         },

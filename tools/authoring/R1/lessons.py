@@ -1,3 +1,6 @@
+# LƯU Ý 01/01/2027: content/modules/R1.json đã được sửa tay (R1-B01 nguồn chính là video ARSET trên YouTube; các link earthdata.nasa.gov
+# bị 403 từ Việt Nam thay bằng science.nasa.gov, nsidc.org, nasa-openscapes.github.io, search.earthdata.nasa.gov).
+# Nếu chạy lại build.py, cập nhật các nguồn dưới đây trước, nếu không sẽ ghi đè bản đã sửa.
 from common import lesson, ex, fr, src
 
 OPENED = "Mở ngày 31/12/2026"
