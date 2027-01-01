@@ -69,32 +69,33 @@ def main():
         order = page.evaluate("[...document.querySelectorAll('.route > li')].map(li => li.className.includes('milestone') ? 'M' : li.querySelector('.code-id').textContent)")
         check("Mốc thi nằm đúng chỗ theo thời gian",
               order.index("M") > order.index("K3") and order.index("M") < order.index("K4") and len([x for x in order if x == "M"]) == len(index["milestones"]), " ".join(order))
-        known = [c for c in contests["contests"] if isinstance(c["core"], list)]
-        page.locator("#phu-cuoc-thi > summary").click()
-        cover = page.locator("#phu-cuoc-thi .table-scroll tbody tr")
-        want = f"{sum(1 for c in known if 'K8' in c['core'])}/{len(known)}"
-        check("Bảng đúc kết: mỗi khối lõi một dòng, đếm đúng số cuộc thi", cover.count() == n_core and want in cover.nth(n_core - 1).inner_text(), want)
+        check("Lộ trình: không còn bảng khối nào cho cuộc thi nào (mọi khối lõi đều bắt buộc)", page.locator("#phu-cuoc-thi").count() == 0 and page.locator("main a[href='#/cuoc-thi']").count() >= 1)
         hours_before = page.locator(".summary dd small").first.inner_text()
         shot(page, "lo-trinh.png")
 
-        # Mục Cuộc thi: danh sách, nhánh, trang riêng từng cuộc
-        page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
-        check("Mục Cuộc thi liệt kê đủ cuộc thi", page.locator("main a[href^='#/cuoc-thi/']").count() >= len(contests["contests"]))
-        check("Mục Cuộc thi có đủ nhánh", page.locator("input[id^='chon-R']").count() == n_branch, f"{n_branch}")
+        # Mục Cuộc thi: danh sách bấm được, trang riêng từng cuộc hiện nhánh
+        page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector(".contest-list")
+        names = page.locator("main a.contest-name")
+        check("Mục Cuộc thi liệt kê đủ cuộc thi, tên là link", names.count() == len(contests["contests"]))
+        check("Mục Cuộc thi không có cột khối lõi", page.locator("main table").count() == 0 and "Khối lõi" not in page.locator("main").inner_text())
+        check("Tên cuộc thi tô màu link, không phải màu chữ thường",
+              page.evaluate("getComputedStyle(document.querySelector('a.contest-name')).color") != page.evaluate("getComputedStyle(document.querySelector('main h2')).color"))
+        n_branch_tags = page.evaluate("new Set([...document.querySelectorAll('.contest-side .tag-pencil')].map(t => t.textContent)).size")
+        used = {b for c in contests["contests"] for b in c["branches"]}
+        check("Mỗi cuộc thi ghi nhánh của nó", n_branch_tags == len(used), f"{n_branch_tags}/{len(used)}")
         shot(page, "cuoc-thi.png")
-        page.locator("#nhanh > summary").click()
-        page.locator("#chon-R4").check()
-        check("Bảng nhánh giữ mở sau khi bật tắt", page.locator("#nhanh[open]").count() == 1)
+        page.locator("a.contest-name").first.click(); page.wait_for_selector(".branch-lines")
+        check("Bấm tên cuộc thi ra ngay danh sách nhánh", page.locator(".branch-line").count() >= 1 and page.locator("main details").count() == 0)
+        page.goto(BASE + "#/cuoc-thi/gdgoc"); page.wait_for_selector(".branch-lines")
+        page.locator("input[data-branch='R4']").check()
         page.goto(BASE); page.wait_for_selector(".route li")
         check("Chọn nhánh làm đổi mẫu số phần trăm", page.locator(".summary dd small").first.inner_text() != hours_before)
-        page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
-        page.locator("#nhanh > summary").click()
-        page.locator("#chon-R4").uncheck()
+        page.goto(BASE + "#/cuoc-thi/gdgoc"); page.wait_for_selector(".branch-lines")
+        page.locator("input[data-branch='R4']").uncheck()
         nasa = next(c for c in contests["contests"] if c["id"] == "nasa-space-apps")
-        page.goto(BASE + "#/cuoc-thi/nasa-space-apps"); page.wait_for_selector("table.ruled")
-        first = page.locator("table.ruled").first.locator("tbody tr")
-        check("Trang cuộc thi: đúng các khối lõi cần xong", first.count() == len(nasa["core"]))
-        check("Trang cuộc thi: có nhánh học sâu kèm danh sách bài", page.locator("main h3 a[href='#/module/R1']").count() == 1)
+        page.goto(BASE + "#/cuoc-thi/nasa-space-apps"); page.wait_for_selector(".branch-lines")
+        check("Trang cuộc thi: không liệt kê khối lõi, chỉ nhánh", "Khối lõi" not in page.locator("main").inner_text() and page.locator(".branch-line").count() == len(nasa["branches"]))
+        check("Trang cuộc thi: nhánh kèm danh sách bài hiện sẵn", page.locator("main h3 a[href='#/module/R1']").count() == 1 and page.locator("table.ruled").count() == len(nasa["branches"]))
         page.get_by_role("button", name="Chọn cuộc này").click()
         st = page.evaluate("JSON.parse(localStorage.getItem('lo-trinh-ai.tien-do.v1'))")
         check("Chọn cuộc thi bật nhánh của nó", st["contests"]["nasa-space-apps"][0] == 1 and st["branches"]["R1"][0] == 1)
@@ -231,8 +232,8 @@ def main():
             page.goto(BASE + "#/module/X9"); page.reload(); page.wait_for_selector("table.ruled")   # tải lại để đọc index.json mới
             ok = page.locator("table.ruled a").count() == 2
             page.goto(BASE + "#/bai/X9-B02"); page.wait_for_selector(".exercise")
-            page.goto(BASE + "#/cuoc-thi"); page.wait_for_selector("table.ruled")
-            check("Thêm module mới chỉ bằng file JSON", ok and page.locator("#chon-X9").count() == 1)
+            page.goto(BASE + "#/module/X9"); page.wait_for_selector("h1")
+            check("Thêm module mới chỉ bằng file JSON", ok and page.locator("main h1").inner_text().startswith("X9"))
         finally:
             temp.unlink()
             subprocess.run([sys.executable, str(ROOT / "tools/build_index.py")], check=True, capture_output=True)

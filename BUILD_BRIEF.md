@@ -40,7 +40,7 @@ Chỗ không theo skill, có lý do: dữ liệu font và màu theo ngành của
 | Trang | Địa chỉ | Nội dung |
 | --- | --- | --- |
 | Lộ trình | `#/` | Lộ trình chung: tuyến 8 khối lõi và 4 mốc thi theo thời gian; phần trăm hoàn thành; nút Học tiếp; bảng đúc kết khối nào dùng cho cuộc thi nào (thay đổi 21/12/2026: nhánh chuyển sang mục Cuộc thi) |
-| Cuộc thi | `#/cuoc-thi`, `#/cuoc-thi/<id>` | Danh sách cuộc thi theo nhóm định kỳ và bất thường; 7 nhánh với ô chọn học; trang riêng từng cuộc: khối lõi cần xong, nhánh học sâu kèm danh sách bài, điều đã biết, kênh theo dõi; nút chọn dự cuộc thi |
+| Cuộc thi | `#/cuoc-thi`, `#/cuoc-thi/<id>` | Danh sách cuộc thi theo nhóm định kỳ và bất thường, mỗi dòng là link rõ màu kèm mức, thời điểm, mã nhánh, phần trăm; trang riêng từng cuộc: nhánh cần học thêm với ô "Học nhánh này", bảng bài của từng nhánh hiện sẵn, điều đã biết, kênh theo dõi; nút chọn dự cuộc thi. Không liệt kê khối lõi vì mọi khối lõi đều bắt buộc (01/01/2027) |
 | Hướng dẫn học | `#/huong-dan` | Cách học một bài, kết thúc module, nhịp giờ mỗi tuần tính từ `index.json`, cách dùng nhánh cuộc thi; nội dung ở `content/guide.json` |
 | Module | `#/module/K1` | Mục tiêu, thông tin, sản phẩm, rubric, danh sách bài, bài kiểm tra 10 câu chấm ngay. Module chưa soạn hiện dàn bài dự kiến |
 | Bài học | `#/bai/K1-B01` | Ý cần học, nguồn chính, đọc mở rộng, bài tập của nguồn, bài tập tự soạn (gợi ý và lời giải ẩn), tự kiểm tra, đánh dấu đã học, bài kế tiếp |

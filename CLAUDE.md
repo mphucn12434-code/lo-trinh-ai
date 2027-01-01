@@ -58,6 +58,8 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 
 - 20:06 ngày 31/12/2026: giao diện ít chữ: nút tối đa 3 từ, đoạn văn đang hiện tối đa 2 câu, mô tả thẻ tối đa 12 từ; phần dài gập vào `<details>`; không xoá kiến thức, nguồn, bài tập, video (kiểm bằng `tools/check_text_rules.py`, `tools/check_no_loss.py`, đếm bằng `tools/word_count.py`). Đăng nhập email và quên mật khẩu dùng `site/js/mat-khau.js` (nút Google vẫn là nút chính); không ghi mật khẩu hay oobCode ra log, localStorage, Firestore. GitHub Pages qua `.github/workflows/pages.yml` (build `dist/index.html`). Phải hỏi người dùng trước khi tạo repo công khai và push.
 
+- 09:07 ngày 01/01/2027: trang Cuộc thi làm lại: danh sách cuộc thi là các dòng bấm được, tên cuộc thi là link mực xanh gạch chân rõ; bỏ cột Khối lõi ở mọi cuộc thi và bỏ bảng "Khối nào cho cuộc thi nào" ở Lộ trình (mọi khối lõi đều bắt buộc); bỏ bảng "7 nhánh riêng" và các mục gập `<details>` trên trang Cuộc thi; bấm tên cuộc thi ra ngay trang có danh sách nhánh (ô "Học nhánh này") và bảng bài của từng nhánh hiện sẵn. Hạn chế giấu chữ trong `<details>` khi người dùng cần thấy ngay.
+
 ## Sau mỗi module
 
 Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.

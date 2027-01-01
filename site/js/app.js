@@ -208,27 +208,10 @@ function milestoneRow(m) {
     el("div", { class: "stop" }, el("p", null, el("strong", null, "Mốc thi: ", m.title), `, ${m.when}`)));
 }
 
-// Bảng đúc kết: mỗi khối lõi đem lại gì và những cuộc thi nào cần nó.
+// Mọi khối lõi đều bắt buộc, nên trang Lộ trình chỉ dẫn sang mục Cuộc thi.
 function coverageTable(index, contestData) {
   if (!contestData) return null;
-  const known = contestData.contests.filter((c) => Array.isArray(c.core));
-  const rows = index.modules.filter((m) => m.type === "core").map((mod) => {
-    const need = known.filter((c) => c.core.includes(mod.id));
-    const gives = (contestData.core_coverage || []).find((x) => x.module === mod.id);
-    return el("tr", null,
-      el("td", null, el("a", { href: `#/module/${mod.id}` }, el("span", { class: "code-id" }, mod.id), " ", mod.title)),
-      el("td", null, gives ? gives.gives : ""),
-      el("td", null, el("strong", { class: "num" }, `${need.length}/${known.length}`), el("span", { class: "meta" }, need.length ? `: ${need.map((c) => c.title).join("; ")}` : "")));
-  });
-  const unknown = contestData.contests.length - known.length;
-  return [
-    el("details", { class: "fold", id: "phu-cuoc-thi" }, el("summary", null, "Khối nào cho cuộc thi nào"),
-      el("p", { class: "meta" }, `Đếm trên ${known.length} cuộc đủ dữ kiện`, unknown ? `; ${unknown} cuộc chờ thể lệ` : "", ". Học hết 8 khối là đủ phần chung của mọi cuộc."),
-      el("div", { class: "table-scroll" }, el("table", { class: "ruled" },
-        el("thead", null, el("tr", null, el("th", { scope: "col" }, "Khối lõi"), el("th", { scope: "col" }, "Đem lại"), el("th", { scope: "col" }, "Cuộc thi cần khối này"))),
-        el("tbody", null, rows)))),
-    el("p", null, el("a", { class: "btn btn-line", href: "#/cuoc-thi" }, "Chọn cuộc thi")),
-  ];
+  return el("p", null, el("a", { class: "btn btn-line", href: "#/cuoc-thi" }, "Chọn cuộc thi"));
 }
 
 async function renderRoadmap() {
@@ -288,14 +271,6 @@ function scopeProgress(mods) {
   return { hours, doneHours, ratio: hours ? doneHours / hours : 0 };
 }
 
-const idList = (mods) => (mods.length ? mods.map((m) => m.id).join(", ") : "");
-
-function coreText(index, contest) {
-  if (!Array.isArray(contest.core)) return "Chưa đủ dữ kiện";
-  if (!contest.core.length) return "Không cần";
-  return contest.core.join(", ");
-}
-
 function setContest(index, data, contest, on) {
   store.setOn("contests", contest.id, on);
   if (on) {
@@ -307,63 +282,45 @@ function setContest(index, data, contest, on) {
   for (const id of contest.branches) if (!stillNeeded.has(id)) store.setOn("branches", id, false);
 }
 
+// Một dòng cho một nhánh: tên, giờ, số bài, ô "Học nhánh này".
+function branchLine(b, onToggle, key) {
+  const p = moduleProgress(b);
+  const id = `chon-${b.id}${key ? "-" + key : ""}`;
+  return el("li", { class: "branch-line" },
+    el("a", { class: "branch-name", href: `#/module/${b.id}` }, el("span", { class: "code-id" }, b.id), " ", b.title),
+    el("span", { class: "meta" }, `${num(b.hours)} giờ, ${p.done}/${p.total} bài`),
+    el("label", { class: "check", for: id },
+      el("input", { type: "checkbox", id, "data-branch": b.id, "data-focus": id, checked: store.isOn("branches", b.id),
+        onchange: (event) => { store.setOn("branches", b.id, event.target.checked); onToggle(id); } }),
+      "Học nhánh này"));
+}
+
 async function renderContests(focusId) {
-  const branchOpen = Boolean(focusId);   // vừa bật tắt một nhánh thì giữ bảng nhánh mở
   const index = await getIndex();
   const data = await getExtra("contests");
   if (!data) return renderMissing("Chưa có file content/contests.json.");
-  const branches = index.modules.filter((m) => m.type === "branch");
 
-  const table = (group) => {
-    const rows = data.contests.filter((c) => c.group === group.id).map((c) => {
-      const scope = contestScope(index, c);
-      const p = scopeProgress(scope.all);
-      const picked = store.isOn("contests", c.id);
-      return el("tr", { class: picked ? "is-picked" : null },
-        el("td", null, el("a", { href: `#/cuoc-thi/${c.id}` }, c.title), picked ? [" ", el("span", { class: "tag tag-mark" }, "đã chọn")] : null),
-        el("td", null, c.level || "chưa xếp"),
-        el("td", null, c.earliest),
-        el("td", null, coreText(index, c)),
-        el("td", null, c.branches.length ? c.branches.join(", ") : "Không"),
-        el("td", { class: "n" }, scope.all.length ? pct(p.ratio) : ""));
-    });
-    return [
-      el("h2", null, group.title),
-      el("p", { class: "meta" }, group.note),
-      el("div", { class: "table-scroll" }, el("table", { class: "ruled" },
-        el("thead", null, el("tr", null, el("th", { scope: "col" }, "Cuộc thi"), el("th", { scope: "col" }, "Mức"), el("th", { scope: "col" }, "Nên dự"),
-          el("th", { scope: "col" }, "Khối lõi"), el("th", { scope: "col" }, "Nhánh"), el("th", { class: "n", scope: "col" }, "Đã học"))),
-        el("tbody", null, rows))),
-    ];
+  const row = (c) => {
+    const scope = contestScope(index, c);
+    const p = scopeProgress(scope.branches);
+    const picked = store.isOn("contests", c.id);
+    return el("li", { class: picked ? "contest is-picked" : "contest" },
+      el("a", { class: "contest-name", href: `#/cuoc-thi/${c.id}` }, c.title),
+      el("span", { class: "contest-when" }, c.earliest),
+      el("span", { class: "contest-side" },
+        el("span", { class: "tag" }, c.level || "chưa xếp"),
+        scope.branches.length ? scope.branches.map((b) => el("span", { class: "tag tag-pencil" }, b.id)) : el("span", { class: "tag" }, "không cần nhánh"),
+        picked ? el("span", { class: "tag tag-mark" }, "đã chọn") : null,
+        scope.branches.length ? el("span", { class: "meta" }, pct(p.ratio)) : null));
   };
 
-  const branchRows = branches.map((b) => {
-    const p = moduleProgress(b);
-    const users = data.contests.filter((c) => c.branches.includes(b.id));
-    const id = `chon-${b.id}`;
-    return el("tr", null,
-      el("td", null, el("a", { href: `#/module/${b.id}` }, el("span", { class: "code-id" }, b.id), " ", b.title),
-        b.status === "du_kien" ? [" ", el("span", { class: "tag tag-pencil" }, "chưa soạn")] : null),
-      el("td", { class: "n" }, num(b.hours)),
-      el("td", null, b.months),
-      el("td", null, users.length ? users.map((c, i) => [i ? "; " : "", el("a", { href: `#/cuoc-thi/${c.id}` }, c.title)]) : "Chưa gắn cuộc thi"),
-      el("td", { class: "n" }, `${p.done}/${p.total}`),
-      el("td", null, el("label", { class: "check", for: id },
-        el("input", { type: "checkbox", id, checked: store.isOn("branches", b.id), "data-focus": id,
-          onchange: (event) => { store.setOn("branches", b.id, event.target.checked); renderContests(id); } }),
-        "Học nhánh này")));
-  });
-
   setPage("Cuộc thi", "cuoc-thi", [
-    el("div", { class: "page-head" }, el("h1", null, "Cuộc thi")),
-    data.groups.map(table),
-    el("details", { class: "fold", id: "nhanh", open: branchOpen }, el("summary", null, `${branches.length} nhánh riêng`),
-      el("p", { class: "meta" }, "Mỗi nhánh phủ phần kiến thức lộ trình chung không có."),
-      el("div", { class: "table-scroll" }, el("table", { class: "ruled" },
-        el("thead", null, el("tr", null, el("th", { scope: "col" }, "Nhánh"), el("th", { class: "n", scope: "col" }, "Giờ"), el("th", { scope: "col" }, "Học khi"),
-          el("th", { scope: "col" }, "Cho cuộc thi"), el("th", { class: "n", scope: "col" }, "Bài"), el("th", { scope: "col" }, "Tính tiến độ"))),
-        el("tbody", null, branchRows)))),
-    folded("Nguồn dữ liệu", el("p", { class: "meta" }, data.note)),
+    el("div", { class: "page-head" }, el("h1", null, "Cuộc thi"),
+      el("p", { class: "lede" }, "Bấm tên cuộc thi để xem nhánh cần học thêm. Tám khối lõi học chung cho mọi cuộc.")),
+    data.groups.map((group) => [
+      el("h2", null, group.title),
+      el("ol", { class: "contest-list" }, data.contests.filter((c) => c.group === group.id).map(row)),
+    ]),
   ]);
   if (focusId) document.querySelector(`[data-focus="${focusId}"]`)?.focus();
 }
@@ -374,31 +331,15 @@ async function renderContest(id, focus) {
   const contest = data && data.contests.find((c) => c.id === id);
   if (!contest) return renderMissing(`Không có cuộc thi ${id}.`, "#/cuoc-thi", "Không tìm thấy cuộc thi");
   const scope = contestScope(index, contest);
-  const p = scopeProgress(scope.all);
+  const p = scopeProgress(scope.branches);
   const picked = store.isOn("contests", contest.id);
-  const group = data.groups.find((g) => g.id === contest.group);
 
   let next = null;
-  for (const mod of scope.all) {
+  for (const mod of scope.branches) {
     if (mod.status !== "soan_xong") continue;
     const lesson = mod.lessons.find((l) => !store.isOn("lessons", l.id));
     if (lesson) { next = { mod, lesson }; break; }
   }
-
-  const modRow = (mod) => {
-    const mp = moduleProgress(mod);
-    return el("tr", { class: mp.done && mp.done === mp.total ? "is-done" : null },
-      el("td", null, el("a", { href: `#/module/${mod.id}` }, el("span", { class: "code-id" }, mod.id), " ", mod.title),
-        mod.status === "du_kien" ? [" ", el("span", { class: "tag tag-pencil" }, "chưa soạn")] : null),
-      el("td", null, mod.months),
-      el("td", { class: "n" }, `${num(mod.hours)} giờ`),
-      el("td", { class: "n" }, `${mp.done}/${mp.total}`),
-      el("td", { class: "n" }, pct(mp.ratio)));
-  };
-  const modTable = (mods) => el("div", { class: "table-scroll" }, el("table", { class: "ruled" },
-    el("thead", null, el("tr", null, el("th", { scope: "col" }, "Module"), el("th", { scope: "col" }, "Học khi"), el("th", { class: "n", scope: "col" }, "Thời lượng"),
-      el("th", { class: "n", scope: "col" }, "Bài"), el("th", { class: "n", scope: "col" }, "Hoàn thành"))),
-    el("tbody", null, mods.map(modRow))));
 
   const pickBtn = el("button", { class: picked ? "btn btn-done" : "btn", type: "button", "aria-pressed": String(picked), "data-focus": "chon-cuoc-thi",
     onclick: () => { setContest(index, data, contest, !picked); renderContest(id, true); } },
@@ -406,43 +347,35 @@ async function renderContest(id, focus) {
 
   setPage(contest.title, "cuoc-thi", [
     crumbs({ href: "#/cuoc-thi", label: "Cuộc thi" }, { label: contest.title }),
-    el("div", { class: "page-head" }, el("h1", null, contest.title)),
-    el("dl", { class: "facts" },
-      el("dt", null, "Nhóm"), el("dd", null, group ? group.title : contest.group),
-      el("dt", null, "Mức"), el("dd", null, contest.level || "chưa xếp vì thiếu thể lệ"),
-      el("dt", null, "Mỗi đội"), el("dd", null, contest.team),
-      el("dt", null, "Các mùa"), el("dd", null, contest.seasons),
-      el("dt", null, "Nên dự"), el("dd", null, contest.earliest),
-      scope.all.length ? [el("dt", null, "Đã học"), el("dd", { class: "num" }, `${num(p.doneHours)}/${num(p.hours)} giờ, ${pct(p.ratio)}`, bar(p.ratio, "Tiến độ cho cuộc thi này"))] : null),
+    el("div", { class: "page-head" }, el("h1", null, contest.title),
+      el("p", { class: "lede" }, `${contest.level ? "Mức " + contest.level.toLowerCase() : "Chưa xếp mức"}, nên dự ${contest.earliest.charAt(0).toLowerCase()}${contest.earliest.slice(1)}`)),
     el("div", { class: "row-actions" }, pickBtn,
       next ? el("a", { class: "btn btn-line", href: `#/bai/${next.lesson.id}`, "aria-label": `Học tiếp: ${next.mod.id}, bài ${next.lesson.order}` }, "Học tiếp") : null),
 
-    el("h2", null, "Khối lõi cần xong"),
-    scope.core.length ? modTable(scope.core) : el("p", null, contest.core_note || "Không cần khối lõi nào."),
-    scope.core.length && contest.core_note ? el("p", { class: "meta" }, contest.core_note) : null,
-    scope.onTheWay.length ? el("p", { class: "meta" }, `Không đòi ${idList(scope.onTheWay)}, nhưng học tuần tự nên vẫn đi qua.`) : null,
-
-    el("h2", null, "Học sâu cho cuộc này"),
-    el("p", null, contest.deeper),
-    scope.branches.length ? modTable(scope.branches) : null,
+    el("h2", null, scope.branches.length ? "Nhánh cần học thêm" : "Không cần nhánh riêng"),
+    scope.branches.length
+      ? [el("ul", { class: "branch-lines" }, scope.branches.map((b) => branchLine(b, () => renderContest(id, false), contest.id))),
+         el("p", { class: "meta" }, `Đã học ${num(p.doneHours)}/${num(p.hours)} giờ của các nhánh này, ${pct(p.ratio)}.`)]
+      : el("p", null, "Học xong tám khối lõi là đủ cho cuộc này."),
     scope.branches.map((b) => [
       el("h3", null, el("a", { href: `#/module/${b.id}` }, `${b.id} ${b.title}`)),
       el("p", { class: "meta" }, `Sản phẩm: ${b.final_project}`),
-      folded(`Các bài của ${b.id}`, lessonTable(b, b.status === "soan_xong")),
+      lessonTable(b, b.status === "soan_xong"),
     ]),
 
-    contest.facts.length ? [
-      el("h2", null, "Điều đã biết về cuộc thi"),
-      el("ul", null, contest.facts.map((f) => el("li", null, f.text, " ", el("span", { class: "tag" }, SRC[f.src] || f.src)))),
-    ] : null,
+    el("h2", null, "Về cuộc thi"),
+    el("dl", { class: "facts" },
+      el("dt", null, "Mỗi đội"), el("dd", null, contest.team),
+      el("dt", null, "Các mùa"), el("dd", null, contest.seasons),
+      contest.deeper ? [el("dt", null, "Vì sao học nhánh"), el("dd", null, contest.deeper)] : null),
+    contest.facts.length ? el("ul", null, contest.facts.map((f) => el("li", null, f.text))) : null,
 
     el("h2", null, "Kênh theo dõi"),
     contest.channels.length
       ? el("ul", null, contest.channels.map((ch) => el("li", null, extLink(ch.url, ch.title),
           ch.verified ? null : [" ", el("span", { class: "tag tag-pencil" }, "Link chưa xác minh")],
           ch.note ? el("span", { class: "meta" }, ` ${ch.note}`) : null)))
-      : el("p", null, "Không có link nào mở được trong ngày 21/12/2026."),
-    folded("Nguồn dữ liệu", el("p", { class: "meta" }, data.note)),
+      : el("p", null, "Chưa có kênh nào mở được; theo dõi trang của ban tổ chức."),
   ]);
   if (focus) document.querySelector('[data-focus="chon-cuoc-thi"]')?.focus();
 }
