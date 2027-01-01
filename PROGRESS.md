@@ -1,6 +1,6 @@
 # PROGRESS
 
-Cập nhật lần cuối: 01/01/2027, đang ở giai đoạn 4.
+Cập nhật lần cuối: 01/01/2027, giai đoạn 5 đã xong.
 
 ## Giai đoạn
 
