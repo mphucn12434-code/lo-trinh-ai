@@ -1,2 +1,7 @@
 # Báo nhầm đã xem tay: tên khoá localStorage "lo-trinh-ai.tien-do.v1" ở site/js/store.js (commit 5474020).
 5474020e367beba46b8ec74276fee13b50109715:site/js/store.js:generic-api-key:4
+# Đã xem tay 01/01/2027: apiKey của web app Firebase (project lo-trinh-hackathon) trong site/config.js và bản build.
+# Đây là định danh công khai, vốn gửi xuống mọi trình duyệt; dữ liệu được chặn bằng Firestore Rules.
+58b71c83367daa25497c2fc78d76a20903ee39b9:site/config.js:gcp-api-key:13
+dist/config.js:gcp-api-key:13
+dist/index.html:gcp-api-key:570
