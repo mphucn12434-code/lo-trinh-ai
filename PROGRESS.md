@@ -84,5 +84,5 @@ Cập nhật lần cuối: 01/01/2027, đang ở giai đoạn 4.
 1. Giai đoạn 4 xong: K1 đến K8 và R1 đến R7 đã soạn và push (R6, R7 do một phiên khác soạn song song đêm 31/12/2026, xem ghi chú ở trên).
 2. Cách soạn một module: mở từng link bằng công cụ đọc web; viết `tools/authoring/<id>/` dùng `tools/authoring/common.py` (xem K2 làm mẫu); chạy `python3 tools/authoring/<id>/build.py`.
 3. Sau mỗi module: `tools/build_index.py`, `tools/validate.py`, `tools/run_solutions.py <id>`, `tools/test_site.py` (cần máy chủ tĩnh cổng 8765), `tools/progress_table.py`, commit.
-4. Giai đoạn 5: kiểm tra toàn bộ, `tools/build_site.py`, `tools/build_single.py`, ghi REPORT.md.
+4. Giai đoạn 5 đã xong (01/01/2027): kiểm tra toàn bộ (validate 0 lỗi, test_site 74/74, test_cloud_mock đạt, 374/382 lời giải chạy lại được trong phiên này, 8 lời giải Docker của R6 chỉ chạy được nơi có Docker Hub), build dist/ và dist/index.html, ghi REPORT.md. Việc còn lại chỉ là phần cần người dùng ở mục 5.
 5. Việc cần người dùng: đồng ý tạo repo công khai và push (cho biết tên tài khoản GitHub, tên repo); tạo project Firebase (hoặc cho phép tạo hộ qua công cụ Firebase trên máy) để bật đăng nhập Google thật; thêm một thư mục trên máy để chép dự án về.
