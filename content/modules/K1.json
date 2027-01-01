@@ -189,12 +189,24 @@
         {
           "title": "Finger Exercise Lecture 1",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
-          "part": "Finger Exercise của Lecture 1, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 1, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Cho sẵn ba biến a, b, c. Tạo biến total bằng tổng của a và b rồi nhân với c; dòng cuối in total."
+            }
+          ]
         },
         {
           "title": "Problem Set 0",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
-          "part": "Problem Set 0 (không chấm điểm): cài đặt môi trường và chạy chương trình đầu tiên"
+          "part": "Problem Set 0 (không chấm điểm): cài đặt môi trường và chạy chương trình đầu tiên",
+          "picks": [
+            {
+              "label": "PS0",
+              "task": "Không có bài toán: cài Python và IDE theo hướng dẫn, chạy được một file .py đầu tiên, nộp ảnh màn hình theo mẫu của khoá."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -283,12 +295,32 @@
         {
           "title": "Finger Exercise Lecture 2",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
-          "part": "Finger Exercise của Lecture 2, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 2, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Cho biến number là số nguyên. Dùng if/elif/else in ra positive, negative hoặc zero tuỳ dấu của number."
+            }
+          ]
         },
         {
           "title": "Problem Set 1",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
-          "part": "Problem Set 1 và file code kèm theo"
+          "part": "Problem Set 1 và file code kèm theo",
+          "picks": [
+            {
+              "label": "Phần A (ps1a.py)",
+              "task": "Đọc lương năm, tỉ lệ tiết kiệm và giá nhà; với tiền đặt cọc 25%, lãi 5%/năm ghép theo tháng, tính số tháng để tiết kiệm đủ tiền đặt cọc, lưu vào biến months."
+            },
+            {
+              "label": "Phần B (ps1b.py)",
+              "task": "Như phần A nhưng thêm mức tăng lương nửa năm một lần: cứ hết 6 tháng lương tăng theo tỉ lệ đã nhập; vẫn trả về số tháng cần."
+            },
+            {
+              "label": "Phần C (ps1c.py)",
+              "task": "Đọc số tiền gửi ban đầu; với căn nhà 800 000 đô, đặt cọc 25%, hạn 36 tháng, dùng bisection search trên lãi suất từ 0 đến 100% để tìm lãi suất thấp nhất đủ tiền đặt cọc trong sai số 100 đô; in số bước tìm và lãi suất, trả về 0.0 nếu đã đủ tiền từ đầu và None nếu không có lãi suất nào đạt."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -379,7 +411,13 @@
         {
           "title": "Finger Exercise Lecture 3",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-3-iteration/",
-          "part": "Finger Exercise của Lecture 3, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 3, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Cho số nguyên dương N. In dòng hello world đúng N lần, mỗi lần một dòng; làm được bằng while hoặc for."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -470,7 +508,13 @@
         {
           "title": "Finger Exercise Lecture 4",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-4-loops-over-strings-guess-and-check-binary/",
-          "part": "Finger Exercise của Lecture 4, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 4, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Cho số nguyên dương N. Kiểm tra N có phải lập phương đúng không: nếu có, in căn bậc ba; nếu không, in error. Gợi ý dùng vòng lặp tăng dần một biến đếm cho tới khi lập phương của nó đạt hoặc vượt N."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -561,7 +605,13 @@
         {
           "title": "Finger Exercise Lecture 5",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
-          "part": "Finger Exercise của Lecture 5, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 5, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Cho chuỗi my_str. In chuỗi mới gồm các ký tự ở vị trí chẵn của my_str; ví dụ abcdefg cho aceg."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -652,7 +702,13 @@
         {
           "title": "Finger Exercise Lecture 6",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-6-bisection-search/",
-          "part": "Finger Exercise của Lecture 6, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 6, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Tìm số nguyên bí mật N trong đoạn 0 đến 1000 bằng bisection search, mỗi lần đoán chia đôi khoảng; khi điểm giữa rơi giữa hai số nguyên thì lấy số nhỏ hơn. In hai dòng: count (số lần đoán) và answer (giá trị N)."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -743,7 +799,17 @@
         {
           "title": "Finger Exercise Lecture 7",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-7-decomposition-abstraction-functions/",
-          "part": "Finger Exercise 7, có file lời giải của nguồn"
+          "part": "Finger Exercise 7, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài 1",
+              "task": "Viết eval_quadratic(a, b, c, x) trả về giá trị a·x² + b·x + c; với mọi đầu vào bằng 1 kết quả là 3."
+            },
+            {
+              "label": "Bài 2",
+              "task": "Viết two_quadratics nhận hai bộ hệ số và hai giá trị x, in tổng hai tam thức (không return); với mọi đầu vào bằng 1 in ra 6, và print của lời gọi cho thêm None."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -834,7 +900,13 @@
         {
           "title": "Finger Exercise Lecture 8",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-8-functions-as-objects/",
-          "part": "Finger Exercise của Lecture 8, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 8, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết same_chars(s1, s2) trả về True khi mọi ký tự có trong chuỗi này đều có trong chuỗi kia và ngược lại (không xét số lần xuất hiện); ví dụ abccc với caaab là True, abcd với cabaa là False vì d chỉ có một bên."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -925,12 +997,36 @@
         {
           "title": "Finger Exercise Lecture 9",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
-          "part": "Finger Exercise của Lecture 9, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 9, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết dot_product(tA, tB) với hai tuple số cùng độ dài, trả về tuple gồm độ dài và tổng các tích từng cặp; ví dụ (1, 2, 3) và (4, 5, 6) cho (3, 32)."
+            }
+          ]
         },
         {
           "title": "Problem Set 2",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
-          "part": "Problem Set 2 và file code kèm theo"
+          "part": "Problem Set 2 và file code kèm theo",
+          "picks": [
+            {
+              "label": "Bài 1: ba hàm phụ",
+              "task": "has_player_won kiểm tra đã đoán hết chữ của từ bí mật chưa; get_word_progress trả về từ với chữ chưa đoán thay bằng dấu sao; get_available_letters trả về các chữ thường chưa đoán theo thứ tự bảng chữ cái."
+            },
+            {
+              "label": "Bài 2.1 và 2.2: vòng chơi",
+              "task": "Viết hangman(secret_word, with_help): báo độ dài từ, cho 10 lượt; trước mỗi lượt hiện lượt còn lại và chữ còn dùng được; chỉ nhận một chữ cái (hoặc dấu ! khi bật trợ giúp) rồi báo đúng hay sai và tiến độ."
+            },
+            {
+              "label": "Bài 2.3: trừ lượt",
+              "task": "Nhập sai hoặc đoán lại chữ cũ không mất lượt; đoán đúng không mất lượt; phụ âm sai mất 1 lượt, nguyên âm sai mất 2 lượt."
+            },
+            {
+              "label": "Bài 2.4 và 2.5: trợ giúp và kết thúc",
+              "task": "Dấu ! lộ ngẫu nhiên một chữ còn thiếu với giá 3 lượt (dưới 3 lượt thì cảnh báo, không trừ); thắng thì in điểm tính từ lượt còn lại, số chữ khác nhau và độ dài từ, thua thì lộ từ."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1021,7 +1117,13 @@
         {
           "title": "Finger Exercise Lecture 10",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-10-lists-mutability/",
-          "part": "Finger Exercise của Lecture 10, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 10, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết all_true(n, Lf) với n là số nguyên và Lf là list các hàm nhận số nguyên trả về bool; trả về True chỉ khi mọi hàm trong Lf trả về True với n."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1112,7 +1214,13 @@
         {
           "title": "Finger Exercise Lecture 11",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-11-aliasing-cloning/",
-          "part": "Finger Exercise của Lecture 11, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 11, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết remove_and_sort(Lin, k) sửa list tại chỗ: bỏ k phần tử đầu rồi sắp xếp tăng dần phần còn lại, không return; k lớn hơn độ dài thì list rỗng. Ví dụ [1, 6, 3] với k = 1 thành [3, 6]."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1203,12 +1311,36 @@
         {
           "title": "Finger Exercise Lecture 12",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
-          "part": "Trang liệt kê file lời giải Finger Exercise của Lecture 12"
+          "part": "Trang liệt kê file lời giải Finger Exercise của Lecture 12",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết count_sqrts(nums_list) với list số dương không trùng; đếm số phần tử là bình phương của một phần tử khác trong list (1 tự khớp với chính nó). Ví dụ [3, 4, 2, 1, 9, 25] cho 3."
+            }
+          ]
         },
         {
           "title": "Problem Set 3",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
-          "part": "Problem Set 3 và file code kèm theo"
+          "part": "Problem Set 3 và file code kèm theo",
+          "picks": [
+            {
+              "label": "Bài 1 và 2",
+              "task": "text_to_list tách chuỗi đã chuẩn hoá thành list từ theo thứ tự; get_frequencies nhận list và trả về dict đếm số lần xuất hiện của từng phần tử; get_letter_frequencies làm tương tự cho từng chữ cái và phải gọi lại get_frequencies."
+            },
+            {
+              "label": "Bài 4: độ giống",
+              "task": "calculate_similarity_score so hai dict tần suất bằng hiệu số đếm từng mục trên tổng số đếm, trả về số từ 0 đến 1 làm tròn 2 chữ số."
+            },
+            {
+              "label": "Bài 5: từ hay gặp nhất",
+              "task": "get_most_frequent_words gộp số đếm của hai dict và trả về list các từ có tổng cao nhất, sắp theo bảng chữ cái."
+            },
+            {
+              "label": "Bài 6: TF-IDF",
+              "task": "get_tf tính tần suất từ trong một tệp; get_idf tính log cơ số 10 của nghịch đảo tần suất tài liệu trên nhiều tệp; get_tfidf trả về list (từ, điểm) sắp theo điểm rồi theo bảng chữ cái."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1299,7 +1431,13 @@
         {
           "title": "Finger Exercise Lecture 13",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-13-exceptions-assertions/",
-          "part": "Finger Exercise của Lecture 13, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 13, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết sum_str_lengths(L) với L là list gồm chuỗi hoặc list con toàn chuỗi; trả về tổng số ký tự của mọi chuỗi kể cả trong list con; gặp phần tử không phải chuỗi hay list, hoặc list con chứa thứ không phải chuỗi, thì raise ValueError. Ví dụ [\"abcd\", [\"e\", \"fg\"]] cho 7."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1390,7 +1528,17 @@
         {
           "title": "Finger Exercise Lecture 14",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
-          "part": "Finger Exercise của Lecture 14 (hai câu), có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 14 (hai câu), có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Câu 1",
+              "task": "Viết hàm nhận dict và một giá trị đích (số hoặc chuỗi), trả về list đã sắp xếp các khoá có giá trị bằng đích, không có thì trả list rỗng; ví dụ {1:2, 2:4, 5:2} với đích 2 cho [1, 5]."
+            },
+            {
+              "label": "Câu 2",
+              "task": "Viết hàm nhận dict khoá nguyên, giá trị là list số không rỗng; trả về list đã sắp xếp các khoá có tổng list dương; ví dụ {5:[2,-4], 2:[1,2,3], 1:[2]} cho [1, 2]."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1481,7 +1629,13 @@
         {
           "title": "Finger Exercise Lecture 15",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-15-recursion/",
-          "part": "Finger Exercise của Lecture 15, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 15, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết hàm đệ quy recur_power(base, exp) trả về base mũ exp với exp là số nguyên không âm; trường hợp cơ sở exp = 0, còn lại nhân base với base mũ (exp − 1). recur_power(2, 5) cho 32."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1572,12 +1726,36 @@
         {
           "title": "Finger Exercise Lecture 16",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
-          "part": "Finger Exercise của Lecture 16, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 16, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết flatten(L) trả về list mới chứa mọi phần tử của list lồng nhau ở độ sâu bất kỳ, giữ nguyên thứ tự, không sửa list gốc; ví dụ [[1,4,[6],2],[[[3]],2],4,5] cho [1,4,6,2,3,2,4,5]."
+            }
+          ]
         },
         {
           "title": "Problem Set 4",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
-          "part": "Problem Set 4 và file code kèm theo"
+          "part": "Problem Set 4 và file code kèm theo",
+          "picks": [
+            {
+              "label": "Phần A 1.2 và 1.3: cây",
+              "task": "Viết find_tree_height đệ quy trả về số cạnh từ gốc tới lá sâu nhất; viết is_heap kiểm tra cây là heap lớn hay heap nhỏ theo hàm so sánh truyền vào."
+            },
+            {
+              "label": "Phần B 2.2: lớp Message",
+              "task": "Hoàn thiện constructor, get_text, shift_char dịch mã ASCII của một ký tự có quay vòng trong khoảng 32 đến 126, và apply_pad áp một list độ dịch lên cả chuỗi."
+            },
+            {
+              "label": "Phần B 2.3 và 2.4: hai lớp con",
+              "task": "PlaintextMessage sinh pad ngẫu nhiên (độ dịch trong [0, 110)), trả bản sao pad, mã hoá và đổi pad; EncryptedMessage giải mã bằng cách đảo dấu từng độ dịch và dùng lại mã của lớp cha."
+            },
+            {
+              "label": "Phần C 3.1: đoán pad",
+              "task": "decrypt_message_try_pads thử từng pad ứng viên, đếm số từ tiếng Anh hợp lệ trong kết quả và trả về bản giải mã tốt nhất (hoà thì lấy pad thử sau cùng); decode_story dùng các hàm có sẵn để lấy bản mã và pad rồi khôi phục câu chuyện."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1668,7 +1846,13 @@
         {
           "title": "Finger Exercise Lecture 17",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-17-python-classes/",
-          "part": "Finger Exercise của Lecture 17, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 17, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết lớp Circle với sáu phương thức: khởi tạo lưu bán kính; lấy và đặt bán kính; tính diện tích với pi = 3.14; equal so bán kính với một Circle khác; bigger trả về hình có bán kính lớn hơn."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1759,7 +1943,13 @@
         {
           "title": "Finger Exercise Lecture 18",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-18-more-python-class-methods/",
-          "part": "Finger Exercise của Lecture 18, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 18, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết lớp Circle với __init__(radius), get_radius, __add__ trả về Circle mới có bán kính bằng tổng hai bán kính, và __str__ trả về bán kính dưới dạng chuỗi."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1850,7 +2040,13 @@
         {
           "title": "Finger Exercise Lecture 19",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-19-inheritance/",
-          "part": "Finger Exercise 19, có file lời giải của nguồn"
+          "part": "Finger Exercise 19, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết Container giữ list rỗng self.myList với size() và add(elem) luôn thêm vào cùng một đầu; viết Stack kế thừa Container, thêm remove() lấy ra và trả về phần tử mới thêm nhất, list rỗng thì trả None."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1941,12 +2137,36 @@
         {
           "title": "Finger Exercise Lecture 20",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
-          "part": "Finger Exercise của Lecture 20, có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 20, có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Bài duy nhất",
+              "task": "Viết Container như bài trước; viết Queue kế thừa Container với remove() lấy ra và trả về phần tử cũ nhất (vào trước ra trước), rỗng thì None; quyết định đầu nào của list giữ phần tử cũ nhất."
+            }
+          ]
         },
         {
           "title": "Problem Set 5",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
-          "part": "Problem Set 5 và file code kèm theo"
+          "part": "Problem Set 5 và file code kèm theo",
+          "picks": [
+            {
+              "label": "Bài 1.1.1 và 1.1.2",
+              "task": "img_to_pix mở tệp ảnh bằng PIL và trả về list pixel (bộ ba RGB hoặc số nguyên với ảnh đen trắng); pix_to_img dựng lại ảnh PIL từ list pixel, kích thước và mode cho trước."
+            },
+            {
+              "label": "Bài 1.1.3: bộ lọc mù màu",
+              "task": "filter(pixels_list, color) nhân từng pixel RGB với ma trận do make_matrix sinh cho red, green, blue hoặc none qua matrix_multiply (ma trận đứng trước), trả về pixel số nguyên."
+            },
+            {
+              "label": "Bài 2.2: bit thấp",
+              "task": "extract_end_bits(num_end_bits, pixel) trả về giá trị thập phân của n bit thấp nhất của pixel mà không đổi sang chuỗi nhị phân; phép chia lấy dư giúp ích."
+            },
+            {
+              "label": "Bài 2.3 và 2.4: ảnh giấu",
+              "task": "reveal_bw_image lấy ảnh ẩn từ bit thấp nhất của từng pixel ảnh xám 8 bit rồi kéo giãn về đủ thang sáng; reveal_color_image làm tương tự với ba bit thấp của mỗi kênh RGB; lưu kết quả từ hidden1.bmp và hidden2.bmp."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2122,7 +2342,21 @@
         {
           "title": "Finger Exercise Lecture 22",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-22-big-oh-and-theta/",
-          "part": "Trang liệt kê file lời giải Finger Exercise của Lecture 22"
+          "part": "Trang liệt kê file lời giải Finger Exercise của Lecture 22",
+          "picks": [
+            {
+              "label": "Câu 1",
+              "task": "Rút gọn n·n + log(n) + 2**a và nêu cận Theta theo n."
+            },
+            {
+              "label": "Câu 2",
+              "task": "Rút gọn 2**n + n·log(n) + n**2 và nêu cận Theta theo n."
+            },
+            {
+              "label": "Câu 3",
+              "task": "Rút gọn f·log(f) + 100000 + 300·a + x·y·z và nêu cận Theta theo biến lớn nhất (đề ghi theo n dù biểu thức không có n)."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2213,7 +2447,21 @@
         {
           "title": "Finger Exercise Lecture 23",
           "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-23-complexity-classes-examples/",
-          "part": "Finger Exercise của Lecture 23 (ba câu), có file lời giải của nguồn"
+          "part": "Finger Exercise của Lecture 23 (ba câu), có file lời giải của nguồn",
+          "picks": [
+            {
+              "label": "Câu 1",
+              "task": "running_product(a) nhân dần các số nguyên liên tiếp từ 5 và trả về True nếu tích chạy có lúc bằng a; nêu bậc tăng trưởng xấu nhất theo n = a."
+            },
+            {
+              "label": "Câu 2",
+              "task": "tricky_f(L, L2) với hai list cùng độ dài n, trả về True khi có phần tử của L nằm trong L2 và có phần tử của L2 nằm trong L; nêu cận trên và cận dưới xấu nhất."
+            },
+            {
+              "label": "Câu 3",
+              "task": "sum_f(n) cộng các chữ số thập phân của n, mỗi vòng lấy dư cho 10 rồi chia 10; nêu bậc tăng trưởng theo n."
+            }
+          ]
         }
       ],
       "exercises": [

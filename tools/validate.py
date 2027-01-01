@@ -26,7 +26,8 @@ EXERCISE_KEYS = {"id": str, "level": str, "type": str, "prompt": str, "hint": st
 
 
 # Khoá tuỳ chọn, thêm theo yêu cầu ngày 21/12/2026: mã video YouTube của bài giảng để nhúng vào trang bài học.
-OPTIONAL_KEYS = {id(SOURCE_KEYS): ("youtube_id",)}
+SRC_EX_KEYS = {"title": str, "url": str, "part": str}
+OPTIONAL_KEYS = {id(SOURCE_KEYS): ("youtube_id",), id(SRC_EX_KEYS): ("picks",)}
 
 
 def check_keys(obj, spec, where, errors):
@@ -86,7 +87,17 @@ def validate_module(path, errors, warnings):
         if not les.get("primary_source", {}).get("verified"):
             warnings.append(f"{lid}: primary_source chưa xác minh")
         for s in les.get("source_exercises", []):
-            check_keys(s, {"title": str, "url": str, "part": str}, f"{lid} source_exercises", errors)
+            check_keys(s, SRC_EX_KEYS, f"{lid} source_exercises", errors)
+            # picks: 3-4 bài chọn lọc từ nguồn, tóm tắt bằng lời của người soạn (không chép đề), hiện thẳng trên trang.
+            picks = s.get("picks")
+            if picks is not None:
+                if not isinstance(picks, list) or not (1 <= len(picks) <= 5):
+                    errors.append(f"{lid} source_exercises: picks phải là danh sách 1 đến 5 mục")
+                else:
+                    for pk in picks:
+                        check_keys(pk, {"label": str, "task": str}, f"{lid} picks", errors)
+                        if len(pk.get("task", "")) < 20:
+                            errors.append(f"{lid} picks: mô tả quá ngắn: {pk.get('label')}")
         exs = les.get("exercises", [])
         if not 3 <= len(exs) <= 5:
             errors.append(f"{lid}: cần 3 đến 5 bài tập tự soạn")

@@ -670,11 +670,11 @@ function answerBlock(ex, check, doneBox) {
 
   const showRun = (run) => {
     outBox.hidden = false;
-    outBox.replaceChildren(
+    outBox.replaceChildren(...[
       el("h4", null, "Kết quả chạy"),
       run.stdout ? el("pre", { tabindex: "0" }, el("code", null, run.stdout)) : el("p", { class: "meta" }, "Không in gì."),
       run.error ? el("pre", { class: "err", tabindex: "0" }, el("code", null, run.error)) : null,
-      run.stderr && !run.error ? el("pre", { class: "err", tabindex: "0" }, el("code", null, run.stderr)) : null);
+      run.stderr && !run.error ? el("pre", { class: "err", tabindex: "0" }, el("code", null, run.stderr)) : null].filter(Boolean));
   };
 
   const runBtn = isCode && pythonAvailable() ? el("button", { class: "btn btn-line", type: "button" }, "Chạy mã") : null;
@@ -706,11 +706,11 @@ function answerBlock(ex, check, doneBox) {
     });
     const [verdict, ...more] = summarize(result);
     const notes = [...more, ...result.notes];
-    resultBox.replaceChildren(
+    resultBox.replaceChildren(...[
       el("p", { class: result.passed ? "verdict" : "verdict bad" }, verdict),
       notes.length ? el("ul", { class: "notes" }, notes.map((t) => el("li", null, t))) : null,
       rows.length ? el("ol", { class: "crits" }, rows) : null,
-      el("p", { class: "meta" }, "Chấm bằng mã: đối chiếu đáp số, từ khoá, kết quả chạy; không đánh giá lập luận. Tiêu chí dấu ? cần bạn đối chiếu lời giải."));
+      el("p", { class: "meta" }, "Chấm bằng mã: đối chiếu đáp số, từ khoá, kết quả chạy; không đánh giá lập luận. Tiêu chí dấu ? cần bạn đối chiếu lời giải.")].filter(Boolean));
   };
   const doGrade = () => {
     if (!check) { resultBox.replaceChildren(el("p", { class: "meta" }, "Bài này chưa có dữ liệu chấm.")); return; }
@@ -785,8 +785,11 @@ async function renderLesson(lessonId) {
       f.verified ? null : el("div", { class: "tags" }, el("span", { class: "tag tag-pencil" }, "Link chưa xác minh"))))))),
     el("h2", null, "Bài tập của nguồn"),
     lesson.source_exercises.length
-      ? el("ul", null, lesson.source_exercises.map((s) => el("li", null, extLink(s.url, s.title),
-          wordCount(s.part) <= 12 ? [": ", rich(s.part)] : folded("Mô tả", el("p", null, rich(s.part))))))
+      ? el("ul", { class: "src-ex" }, lesson.source_exercises.map((s) => el("li", null,
+          el("div", null, extLink(s.url, s.title), wordCount(s.part) <= 12 ? [": ", rich(s.part)] : null),
+          wordCount(s.part) > 12 && !(s.picks && s.picks.length) ? folded("Mô tả", el("p", null, rich(s.part))) : null,
+          // Bài chọn lọc: 3–4 bài của nguồn, tóm tắt yêu cầu bằng lời của người soạn; đề gốc xem theo link.
+          s.picks && s.picks.length ? el("ol", { class: "picks" }, s.picks.map((pk) => el("li", null, el("strong", null, pk.label, ". "), rich(pk.task)))) : null)))
       : el("p", null, "Nguồn không có bài tập riêng."),
     el("h2", null, "Bài tập tự soạn"),
     lesson.exercises.map((ex, i) => exerciseBlock(ex, i + 1, checks ? checks[ex.id] : null)),

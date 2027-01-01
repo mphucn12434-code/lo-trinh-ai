@@ -356,3 +356,9 @@ textarea.answer:focus-visible { outline: 2px solid var(--color-line); outline-of
 .crit.bad .mark { color: var(--color-mark); }
 .crit.ask .mark { color: var(--color-pencil); }
 .check.small { min-height: 2.25rem; font-size: var(--step--1); }
+
+/* Bài chọn lọc từ nguồn, hiện thẳng dưới link nguồn. */
+.src-ex > li + li { margin-top: var(--space-3); }
+.picks { margin: var(--space-2) 0 0; padding-left: 1.4em; }
+.picks li { margin-top: var(--space-1); }
+.picks strong { font-family: var(--font-ui); font-weight: 600; }

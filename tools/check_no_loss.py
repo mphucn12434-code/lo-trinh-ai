@@ -36,7 +36,7 @@ def main():
             ps = les["primary_source"]
             need = [les["objective"], ps["part"], ps["note"], *les["key_points"], *les["self_check"],
                     *[x for f in les["further_reading"] for x in (f["title"], f["part"], f["why"])],
-                    *[x for s in les["source_exercises"] for x in (s["title"], s["part"])],
+                    *[x for s in les["source_exercises"] for x in (s["title"], s["part"], *[pk["task"] for pk in s.get("picks", [])])],
                     *[e["prompt"] for e in les["exercises"]]]
             for t in need:
                 if t and squash(t) not in page:

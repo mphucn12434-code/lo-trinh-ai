@@ -51,6 +51,7 @@ export function grade(check, answer, run, confirmed) {
   const out = run ? `${run.stdout || ""}\n${run.stderr || ""}` : "";
   const hay = norm(text + "\n" + out);
   const hayOut = norm(out);
+  if (isCode && run === null) notes.push("Chưa chạy mã: kết quả in ra chưa được đối chiếu.");
   const isCode = check.type === "code";
   const ok = new Set((confirmed || []).map(Number));
   const items = [];
@@ -76,9 +77,9 @@ export function grade(check, answer, run, confirmed) {
       if (ok.has(i)) { item.status = "xac_nhan"; item.got = c.points; }
       else { item.status = "tu_xac_nhan"; item.detail = "Mã không đo được tiêu chí này; đối chiếu lời giải rồi xác nhận."; }
     } else if (c.numbers && c.numbers.length) {
-      const where = isCode && hayOut.trim() ? hayOut : hay;
-      const found = c.numbers.filter((n) => hasNumber(where, n));
-      const missing = c.numbers.filter((n) => !hasNumber(where, n));
+      // Bài lập trình: đáp số có thể nằm trong kết quả chạy hoặc ngay trong mã (dữ liệu vào, hằng số).
+      const found = c.numbers.filter((n) => hasNumber(hay, n));
+      const missing = c.numbers.filter((n) => !hasNumber(hay, n));
       const ratio = found.length / c.numbers.length;
       item.got = Math.round(c.points * ratio * 100) / 100;
       if (missing.length === 0) { item.status = "dat"; item.detail = `Có đủ ${c.numbers.join(", ")}.`; }
@@ -107,8 +108,7 @@ export function grade(check, answer, run, confirmed) {
 
   // Đáp số trong lời giải mà bài làm chưa có (chỉ báo, không trừ điểm).
   if (check.values && check.values.length) {
-    const where = isCode && hayOut.trim() ? hayOut : hay;
-    const missing = check.values.filter((v) => !hasNumber(where, v));
+    const missing = check.values.filter((v) => !hasNumber(hay, v));
     if (missing.length && missing.length < check.values.length) notes.push(`Đáp số trong lời giải chưa thấy ở bài bạn: ${missing.join(", ")}.`);
     else if (missing.length === check.values.length) notes.push(`Không thấy đáp số nào của lời giải (${check.values.slice(0, 6).join(", ")}${check.values.length > 6 ? ", …" : ""}).`);
   }
