@@ -1,0 +1,5297 @@
+{
+ "summary": {
+  "checked_on": "2027-01-01",
+  "links": 378,
+  "bad_links": 32,
+  "videos": 79,
+  "bad_videos": 0,
+  "bad_uses": 59
+ },
+ "rows": [
+  {
+   "where": "K1-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B01",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/introduction.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B01",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B01",
+   "kind": "youtube",
+   "url": "xAcTmDO6NTI",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B02",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B02",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/introduction.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B02",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B02",
+   "kind": "youtube",
+   "url": "UdEX0E9lIQM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B03",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-3-iteration/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B03",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B03",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/introduction.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B03",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-3-iteration/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B03",
+   "kind": "youtube",
+   "url": "lzYrMcI92kw",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B04",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-4-loops-over-strings-guess-and-check-binary/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B04",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B04",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/chap07.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B04",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-4-loops-over-strings-guess-and-check-binary/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B04",
+   "kind": "youtube",
+   "url": "fWNZAw5Bmco",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B05",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B05",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/floatingpoint.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B05",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B05",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B05",
+   "kind": "youtube",
+   "url": "OF2sr5e7PrY",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B06",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-6-bisection-search/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B06",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B06",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/chap07.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B06",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-6-bisection-search/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B06",
+   "kind": "youtube",
+   "url": "PJ_5VNvJGtA",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B07",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-7-decomposition-abstraction-functions/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B07",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B07",
+   "kind": "further_reading",
+   "url": "https://www.kaggle.com/learn/python",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K1-B07",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-7-decomposition-abstraction-functions/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B07",
+   "kind": "youtube",
+   "url": "Qf6OVR8MLnU",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B08",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-8-functions-as-objects/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B08",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B08",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B08",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-8-functions-as-objects/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B08",
+   "kind": "youtube",
+   "url": "0fEJFRKJN4U",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B09",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B09",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B09",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B09",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B09",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B09",
+   "kind": "youtube",
+   "url": "h5abkZ_Ch6c",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B10",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-10-lists-mutability/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B10",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B10",
+   "kind": "further_reading",
+   "url": "https://www.kaggle.com/learn/python",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K1-B10",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-10-lists-mutability/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B10",
+   "kind": "youtube",
+   "url": "Z4bm7xzYpKM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B11",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-11-aliasing-cloning/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B11",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B11",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B11",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-11-aliasing-cloning/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B11",
+   "kind": "youtube",
+   "url": "hpsp-LQurco",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B12",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B12",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B12",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B12",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B12",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B12",
+   "kind": "youtube",
+   "url": "AZBxs3OvFrY",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B13",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-13-exceptions-assertions/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B13",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/errors.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B13",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B13",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-13-exceptions-assertions/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B13",
+   "kind": "youtube",
+   "url": "qT3_7FMuv-U",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B14",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B14",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B14",
+   "kind": "further_reading",
+   "url": "https://www.kaggle.com/learn/python",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K1-B14",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B14",
+   "kind": "youtube",
+   "url": "lTgLOuaQsvk",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B15",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-15-recursion/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B15",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/chap05.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B15",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/chap06.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B15",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-15-recursion/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B15",
+   "kind": "youtube",
+   "url": "Bbyp4VRbmyY",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B16",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B16",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/chap06.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B16",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B16",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B16",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B16",
+   "kind": "youtube",
+   "url": "2XxGplWqXVQ",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B17",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-17-python-classes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B17",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B17",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B17",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-17-python-classes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B17",
+   "kind": "youtube",
+   "url": "tsMrUdynbQQ",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B18",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-18-more-python-class-methods/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B18",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B18",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B18",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-18-more-python-class-methods/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B18",
+   "kind": "youtube",
+   "url": "gLnCmUkgUQk",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B19",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-19-inheritance/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B19",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B19",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B19",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-19-inheritance/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B19",
+   "kind": "youtube",
+   "url": "rgM7Z9BNm1s",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B20",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B20",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/classes.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B20",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B20",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B20",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B20",
+   "kind": "youtube",
+   "url": "-wyc5FwzkcM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B21",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-21-timing-programs-counting-operations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B21",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/timeit.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B21",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B21",
+   "kind": "youtube",
+   "url": "lvp4NfED6K4",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B22",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-22-big-oh-and-theta/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B22",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B22",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B22",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-22-big-oh-and-theta/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B22",
+   "kind": "youtube",
+   "url": "RJhoT5PEf_0",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B23",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-23-complexity-classes-examples/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B23",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B23",
+   "kind": "further_reading",
+   "url": "https://allendowney.github.io/ThinkPython/chap07.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B23",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-23-complexity-classes-examples/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B23",
+   "kind": "youtube",
+   "url": "loX34ct0hxs",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B24",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-24-sorting-algorithms/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B24",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/howto/sorting.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B24",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B24",
+   "kind": "youtube",
+   "url": "R8Rw9mIa7JQ",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B25",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-25-plotting/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B25",
+   "kind": "further_reading",
+   "url": "https://matplotlib.org/stable/tutorials/pyplot.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B25",
+   "kind": "youtube",
+   "url": "Jov7G7IpuLo",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B26",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-26-list-access-hashing-simulations-and-wrap-up/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B26",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/datastructures.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B26",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/lecture-slides-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B26",
+   "kind": "youtube",
+   "url": "4H0GXzQ41t0",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K1-B27",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/material-by-lecture/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B27",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/tutorial/inputoutput.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K1-B27",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/csv.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B01",
+   "kind": "primary_source",
+   "url": "https://missing.csail.mit.edu/2026/course-shell/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B01",
+   "kind": "further_reading",
+   "url": "https://learn.microsoft.com/en-us/windows/wsl/install",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B01",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2020/shell-tools/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B01",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/course-shell/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B01",
+   "kind": "youtube",
+   "url": "MSgoeuMqUmU",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K2-B02",
+   "kind": "primary_source",
+   "url": "https://missing.csail.mit.edu/2026/command-line-environment/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B02",
+   "kind": "further_reading",
+   "url": "https://www.gnu.org/software/bash/manual/bash.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B02",
+   "kind": "further_reading",
+   "url": "https://docs.github.com/en/authentication/connecting-to-github-with-ssh",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B02",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/command-line-environment/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B02",
+   "kind": "youtube",
+   "url": "ccBGsPedE9Q",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K2-B03",
+   "kind": "primary_source",
+   "url": "https://missing.csail.mit.edu/2026/development-environment/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B03",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2020/editors/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B03",
+   "kind": "further_reading",
+   "url": "https://code.visualstudio.com/docs/remote/wsl",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B03",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/development-environment/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B03",
+   "kind": "youtube",
+   "url": "QnM1nVzrkx8",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K2-B04",
+   "kind": "primary_source",
+   "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B04",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/pdb.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B04",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/profile.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B04",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B04",
+   "kind": "youtube",
+   "url": "8VYT9TcUmKs",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K2-B05",
+   "kind": "primary_source",
+   "url": "https://missing.csail.mit.edu/2026/version-control/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B05",
+   "kind": "further_reading",
+   "url": "https://git-scm.com/docs/gittutorial",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B05",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/version-control/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B05",
+   "kind": "youtube",
+   "url": "9K8lB61dl3Y",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K2-B06",
+   "kind": "primary_source",
+   "url": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B06",
+   "kind": "further_reading",
+   "url": "https://docs.github.com/en/get-started/git-basics/set-up-git",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B07",
+   "kind": "primary_source",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B07",
+   "kind": "further_reading",
+   "url": "https://git-scm.com/docs/gitignore",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B08",
+   "kind": "primary_source",
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B08",
+   "kind": "further_reading",
+   "url": "https://docs.github.com/en/pull-requests/reference/pull-requests",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B09",
+   "kind": "primary_source",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B09",
+   "kind": "further_reading",
+   "url": "https://docs.github.com/en/get-started/using-github/hello-world",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K2-B09",
+   "kind": "further_reading",
+   "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-1-introduction-and-optimization-problems/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B01",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/itertools.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B01",
+   "kind": "youtube",
+   "url": "C1lhuz6pZC0",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B02",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-2-optimization-problems/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B02",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/functools.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B02",
+   "kind": "youtube",
+   "url": "uK5yvoXnkSk",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B03",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-3-graph-theoretic-models/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B03",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/collections.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B03",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B03",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B03",
+   "kind": "youtube",
+   "url": "V_TulH374hw",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B04",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-4-stochastic-thinking/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B04",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/random.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B04",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B04",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B04",
+   "kind": "youtube",
+   "url": "-1BnXEwHUok",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B05",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-5-random-walks/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B05",
+   "kind": "further_reading",
+   "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B05",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B05",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B05",
+   "kind": "youtube",
+   "url": "6wUD_gp5WeE",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B06",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-6-monte-carlo-simulation/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B06",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/statistics.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B06",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B06",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B06",
+   "kind": "youtube",
+   "url": "OgO1gpXSUzU",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B07",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-7-confidence-intervals/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B07",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/statistics.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B07",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B07",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B07",
+   "kind": "youtube",
+   "url": "rUxP7TM8-wo",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B08",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-8-sampling-and-standard-error/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B08",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/random.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B08",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B08",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B08",
+   "kind": "youtube",
+   "url": "soZv_KKax3E",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B09",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-9-understanding-experimental-data/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B09",
+   "kind": "further_reading",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B09",
+   "kind": "further_reading",
+   "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B09",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B09",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B09",
+   "kind": "youtube",
+   "url": "vIFKGFl1Cn8",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B10",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/resources/lecture-10-understanding-experimental-data-cont/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B10",
+   "kind": "further_reading",
+   "url": "https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B10",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B10",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B10",
+   "kind": "youtube",
+   "url": "fQvg-hh9dUw",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K3-B11",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/learn/pandas",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B11",
+   "kind": "further_reading",
+   "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B11",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/pandas",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B12",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/learn/pandas",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B12",
+   "kind": "further_reading",
+   "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B12",
+   "kind": "further_reading",
+   "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B12",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/pandas",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B13",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B13",
+   "kind": "further_reading",
+   "url": "https://seaborn.pydata.org/tutorial/introduction.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B13",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B14",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B14",
+   "kind": "further_reading",
+   "url": "https://seaborn.pydata.org/tutorial/introduction.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B14",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B15",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K3-B15",
+   "kind": "further_reading",
+   "url": "https://data.giss.nasa.gov/gistemp/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B15",
+   "kind": "further_reading",
+   "url": "https://jupyterlab.readthedocs.io/en/stable/getting_started/installation.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K3-B15",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K4-B01",
+   "kind": "primary_source",
+   "url": "https://web.mit.edu/6.102/www/sp25/classes/04-specifications/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B01",
+   "kind": "further_reading",
+   "url": "https://peps.python.org/pep-0257/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B01",
+   "kind": "source_exercises",
+   "url": "https://web.mit.edu/6.102/www/sp25/classes/04-specifications/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B02",
+   "kind": "primary_source",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B02",
+   "kind": "further_reading",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B02",
+   "kind": "further_reading",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B02",
+   "kind": "source_exercises",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B03",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B03",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B03",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/deployment/concepts/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B03",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B04",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B04",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B04",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B04",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B05",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/body/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B05",
+   "kind": "further_reading",
+   "url": "https://docs.pydantic.dev/latest/concepts/models/",
+   "ok": true,
+   "detail": "HTTP 200 -> https://pydantic.dev/docs/validation/latest/concepts/models/"
+  },
+  {
+   "where": "K4-B05",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/body/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B06",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B06",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B06",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B07",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B07",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-fields/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B07",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B07",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B07",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B08",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/schema-extra-example/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B08",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/extra-data-types/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B08",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/header-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B08",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/schema-extra-example/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B08",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/header-params/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B09",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B09",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/extra-models/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B09",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/response-status-code/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B09",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B10",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/request-forms/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B10",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B10",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B11",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B11",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B11",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/path-operation-configuration/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B11",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B11",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B12",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B12",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B12",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/dependencies/classes-as-dependencies/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B12",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B13",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B13",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/security/first-steps/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B13",
+   "kind": "further_reading",
+   "url": "https://pyjwt.readthedocs.io/en/stable/usage.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B13",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B14",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/middleware/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B14",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/cors/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B14",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/middleware/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B15",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B15",
+   "kind": "further_reading",
+   "url": "https://sqlmodel.tiangolo.com/tutorial/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B15",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B16",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B16",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B16",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/metadata/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B16",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B17",
+   "kind": "primary_source",
+   "url": "https://web.mit.edu/6.102/www/sp25/classes/02-testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B17",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B17",
+   "kind": "further_reading",
+   "url": "https://docs.pytest.org/en/stable/getting-started.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B17",
+   "kind": "source_exercises",
+   "url": "https://web.mit.edu/6.102/www/sp25/classes/02-testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B17",
+   "kind": "source_exercises",
+   "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B18",
+   "kind": "primary_source",
+   "url": "https://web.mit.edu/6.102/www/sp25/classes/13-debugging/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B18",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2020/debugging-profiling/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B18",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/debugging/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B18",
+   "kind": "source_exercises",
+   "url": "https://web.mit.edu/6.102/www/sp25/classes/13-debugging/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B18",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2020/debugging-profiling/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B19",
+   "kind": "primary_source",
+   "url": "https://docs.streamlit.io/get-started/fundamentals/main-concepts",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B19",
+   "kind": "further_reading",
+   "url": "https://docs.streamlit.io/get-started/tutorials/create-an-app",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B19",
+   "kind": "further_reading",
+   "url": "https://docs.streamlit.io/get-started/tutorials/create-a-multipage-app",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B19",
+   "kind": "source_exercises",
+   "url": "https://docs.streamlit.io/get-started/tutorials/create-an-app",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B19",
+   "kind": "source_exercises",
+   "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B20",
+   "kind": "primary_source",
+   "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B20",
+   "kind": "further_reading",
+   "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B20",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/deployment/concepts/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K4-B20",
+   "kind": "source_exercises",
+   "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B01",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class01-prep-b_pdf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B01",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class03-prep_pdf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B02",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B02",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B03",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@intro_ml",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week1/intro_ml/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40intro_ml"
+  },
+  {
+   "where": "K5-B03",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B03",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week1/week1_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week1_homework"
+  },
+  {
+   "where": "K5-B03",
+   "kind": "youtube",
+   "url": "kXOsRyIVAdo",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B04",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week1/week1_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week1_homework"
+  },
+  {
+   "where": "K5-B04",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/classification.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B04",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/regression.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B04",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week1/week1_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week1_homework"
+  },
+  {
+   "where": "K5-B05",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@perceptron",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week2/perceptron/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40perceptron"
+  },
+  {
+   "where": "K5-B05",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/classification.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B05",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week2/week2_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week2_homework"
+  },
+  {
+   "where": "K5-B05",
+   "kind": "youtube",
+   "url": "Rn_x12VHplM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B06",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week2/week2_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week2_homework"
+  },
+  {
+   "where": "K5-B06",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/regression.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B06",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week2/week2_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week2_homework"
+  },
+  {
+   "where": "K5-B07",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@feature_representation",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week3/feature_representation/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40feature_representation"
+  },
+  {
+   "where": "K5-B07",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/feature_representation.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B07",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week3/week3_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week3_homework"
+  },
+  {
+   "where": "K5-B07",
+   "kind": "youtube",
+   "url": "5TW1A1ToaXg",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B08",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week3/week3_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week3_homework"
+  },
+  {
+   "where": "K5-B08",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/feature_representation.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B08",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week3/week3_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week3_homework"
+  },
+  {
+   "where": "K5-B09",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@logistic_regression",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week4/logistic_regression/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40logistic_regression"
+  },
+  {
+   "where": "K5-B09",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/classification.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B09",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/gradient_descent.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B09",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week4/week4_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week4_homework"
+  },
+  {
+   "where": "K5-B09",
+   "kind": "youtube",
+   "url": "ajjRNuYS_aM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B10",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week4/week4_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week4_homework"
+  },
+  {
+   "where": "K5-B10",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/classification.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B10",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week4/week4_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week4_homework"
+  },
+  {
+   "where": "K5-B11",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@regression",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week5/regression/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40regression"
+  },
+  {
+   "where": "K5-B11",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/regression.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B11",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week5/week5_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week5_homework"
+  },
+  {
+   "where": "K5-B11",
+   "kind": "youtube",
+   "url": "GYY_VzamnaY",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B12",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week5/week5_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week5_homework"
+  },
+  {
+   "where": "K5-B12",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/gradient_descent.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B12",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week5/week5_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week5_homework"
+  },
+  {
+   "where": "K5-B13",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week6/neural_networks/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40neural_networks"
+  },
+  {
+   "where": "K5-B13",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/neural_networks.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B13",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week6/week6_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week6_homework"
+  },
+  {
+   "where": "K5-B13",
+   "kind": "youtube",
+   "url": "jUcdIVQyXow",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B14",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week6/week6_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week6_homework"
+  },
+  {
+   "where": "K5-B14",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/neural_networks.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B14",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week6/week6_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week6_homework"
+  },
+  {
+   "where": "K5-B15",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week7/neural_networks_2/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40neural_networks_2"
+  },
+  {
+   "where": "K5-B15",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/neural_network_appendix.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B15",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/neural_networks.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B15",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week7/week7_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week7_homework"
+  },
+  {
+   "where": "K5-B15",
+   "kind": "youtube",
+   "url": "S4l7XuMVxwA",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K5-B16",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week7/week7_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week7_homework"
+  },
+  {
+   "where": "K5-B16",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/nutshell.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B16",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week7/week7_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week7_homework"
+  },
+  {
+   "where": "K5-B17",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B17",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/regression.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B17",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B17",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B18",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B18",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/classification.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B18",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B19",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B19",
+   "kind": "further_reading",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B19",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/programming-exercise",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B19",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B20",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/numerical-data",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B20",
+   "kind": "further_reading",
+   "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B20",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B20",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B21",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/categorical-data",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B21",
+   "kind": "further_reading",
+   "url": "https://pandas.pydata.org/docs/reference/api/pandas.get_dummies.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B21",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-cross-exercises",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B21",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/categorical-data/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B22",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/overfitting",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B22",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/regression.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B22",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/overfitting/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B23",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/neural-networks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B23",
+   "kind": "further_reading",
+   "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B23",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B23",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B24",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/embeddings",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B24",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/representation.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B24",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/embeddings/interactive-exercises",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B24",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/embeddings/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B25",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B25",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B25",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B26",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/fairness",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B26",
+   "kind": "further_reading",
+   "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B26",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/fairness/programming-exercise",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B26",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/fairness/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B27",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B27",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B27",
+   "kind": "further_reading",
+   "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K5-B27",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B01",
+   "kind": "primary_source",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B01",
+   "kind": "further_reading",
+   "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+   "ok": true,
+   "detail": "HTTP 200 -> https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  {
+   "where": "K6-B01",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B01",
+   "kind": "youtube",
+   "url": "II4giR4vOOo",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B02",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@convolutional_neural_networks",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week8/convolutional_neural_networks/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40convolutional_neural_networks"
+  },
+  {
+   "where": "K6-B02",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/convolutional_neural_networks.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B02",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week8_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week8/week8_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week8_homework"
+  },
+  {
+   "where": "K6-B02",
+   "kind": "youtube",
+   "url": "hm7lfUg3obs",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B03",
+   "kind": "primary_source",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B03",
+   "kind": "further_reading",
+   "url": "https://pytorch.org/vision/stable/transforms.html",
+   "ok": true,
+   "detail": "HTTP 200 -> https://docs.pytorch.org/vision/stable/transforms.html"
+  },
+  {
+   "where": "K6-B03",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B03",
+   "kind": "youtube",
+   "url": "pqIcoskUuWs",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B04",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@rnn",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week11/rnn/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40rnn"
+  },
+  {
+   "where": "K6-B04",
+   "kind": "further_reading",
+   "url": "https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html",
+   "ok": true,
+   "detail": "HTTP 200 -> https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html"
+  },
+  {
+   "where": "K6-B04",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week11_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week11/week11_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week11_homework"
+  },
+  {
+   "where": "K6-B04",
+   "kind": "youtube",
+   "url": "BIZRv1goajo",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B05",
+   "kind": "primary_source",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B05",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/transformers.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B05",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B05",
+   "kind": "youtube",
+   "url": "d02VkQ9MP44",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B06",
+   "kind": "primary_source",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B06",
+   "kind": "further_reading",
+   "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L2.pdf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B06",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B07",
+   "kind": "primary_source",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B07",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/representation.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B07",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B07",
+   "kind": "youtube",
+   "url": "R8V8CbuxryI",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B08",
+   "kind": "primary_source",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B08",
+   "kind": "further_reading",
+   "url": "https://introtodeeplearning.com/2026/AAAI_MitigatingAlgorithmicBias.pdf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B08",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B09",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@state_machines",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week9/state_machines/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40state_machines"
+  },
+  {
+   "where": "K6-B09",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/mdp.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B09",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week9_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week9/week9_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week9_homework"
+  },
+  {
+   "where": "K6-B09",
+   "kind": "youtube",
+   "url": "tocmxrAmfAs",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B10",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@reinforcement_learning",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week10/reinforcement_learning/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40reinforcement_learning"
+  },
+  {
+   "where": "K6-B10",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/reinforcement_learning.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B10",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week10_homework",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week10/week10_homework/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40week10_homework"
+  },
+  {
+   "where": "K6-B10",
+   "kind": "youtube",
+   "url": "RD8c9atplDU",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B11",
+   "kind": "primary_source",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B11",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/reinforcement_learning.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B11",
+   "kind": "source_exercises",
+   "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L5.pdf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B11",
+   "kind": "youtube",
+   "url": "1ij3dweHu-0",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B12",
+   "kind": "primary_source",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B12",
+   "kind": "further_reading",
+   "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L6.pdf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B12",
+   "kind": "source_exercises",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B12",
+   "kind": "youtube",
+   "url": "ev7cLSd-ySE",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K6-B13",
+   "kind": "primary_source",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B13",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B13",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B14",
+   "kind": "primary_source",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K6-B14",
+   "kind": "further_reading",
+   "url": "https://pytorch.org/docs/stable/amp.html",
+   "ok": true,
+   "detail": "HTTP 200 -> https://docs.pytorch.org/docs/stable/amp.html"
+  },
+  {
+   "where": "K6-B14",
+   "kind": "further_reading",
+   "url": "https://pytorch.org/tutorials/beginner/saving_loading_models.html",
+   "ok": true,
+   "detail": "HTTP 200 -> https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html"
+  },
+  {
+   "where": "K6-B14",
+   "kind": "source_exercises",
+   "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B01",
+   "kind": "primary_source",
+   "url": "https://introml.mit.edu/notes/transformers.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B01",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/4",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B01",
+   "kind": "source_exercises",
+   "url": "https://introml.mit.edu/notes/transformers.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B02",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B02",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/transformers/main_classes/pipelines",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B02",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/3",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B03",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/5",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B03",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/transformers.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B03",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter1/7",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B04",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/llm-course/chapter2/1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B04",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/tokenizers/quicktour",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B04",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter2/2",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B05",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/llm-course/chapter2/5",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B05",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/transformers/pad_truncation",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B05",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter2/9",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B06",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/llm-course/chapter3/1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B06",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/datasets/process",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B06",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter3/3",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B07",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/llm-course/chapter3/4",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B07",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/hub/model-cards",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B07",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter3/7",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B07",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/llm-course/chapter4/6",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B08",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit1/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B08",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/transformers/chat_templating",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B08",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit1/quiz1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B09",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B09",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/smolagents/guided_tour",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B09",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit1/final-quiz",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B10",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit2/smolagents/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B10",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/smolagents/tutorials/secure_code_execution",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B10",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit2/smolagents/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B11",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit2/llama-index/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B11",
+   "kind": "further_reading",
+   "url": "https://docs.llamaindex.ai/en/stable/getting_started/concepts/",
+   "ok": true,
+   "detail": "HTTP 200 -> https://developers.llamaindex.ai/python/framework/getting_started/concepts/"
+  },
+  {
+   "where": "K7-B11",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit2/llama-index/quiz1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B12",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit2/langgraph/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B12",
+   "kind": "further_reading",
+   "url": "https://langchain-ai.github.io/langgraph/concepts/low_level/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B12",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit2/langgraph/quiz1",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B13",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B13",
+   "kind": "further_reading",
+   "url": "https://docs.llamaindex.ai/en/stable/getting_started/concepts/",
+   "ok": true,
+   "detail": "HTTP 200 -> https://developers.llamaindex.ai/python/framework/getting_started/concepts/"
+  },
+  {
+   "where": "K7-B13",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B14",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit4/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B14",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/learn/agents-course/unit4/what-is-gaia",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B14",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit4/hands-on",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B15",
+   "kind": "primary_source",
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/get-started?auto_signin=false"
+  },
+  {
+   "where": "K7-B15",
+   "kind": "further_reading",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/pricing?auto_signin=false"
+  },
+  {
+   "where": "K7-B15",
+   "kind": "source_exercises",
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/get-started?auto_signin=false"
+  },
+  {
+   "where": "K7-B16",
+   "kind": "primary_source",
+   "url": "https://huggingface.co/learn/agents-course/unit4/hands-on",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B16",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/smolagents/tutorials/secure_code_execution",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K7-B16",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K7-B16",
+   "kind": "source_exercises",
+   "url": "https://huggingface.co/learn/agents-course/unit4/hands-on",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/effective-presentations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B01",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/success-at-conferences/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/effective-presentations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B01",
+   "kind": "youtube",
+   "url": "BUb-a2Mly0o",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K8-B02",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/figure-design/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B02",
+   "kind": "further_reading",
+   "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/figure-design/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B02",
+   "kind": "youtube",
+   "url": "amKfmKpKsMM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K8-B03",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/websites-and-portfolios/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B03",
+   "kind": "further_reading",
+   "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B03",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/websites-and-portfolios/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B03",
+   "kind": "youtube",
+   "url": "MNPiVPq-T0g",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "K8-B04",
+   "kind": "primary_source",
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B04",
+   "kind": "further_reading",
+   "url": "https://portswigger.net/web-security/llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B04",
+   "kind": "source_exercises",
+   "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B05",
+   "kind": "primary_source",
+   "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B05",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B05",
+   "kind": "source_exercises",
+   "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B06",
+   "kind": "primary_source",
+   "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B06",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B06",
+   "kind": "source_exercises",
+   "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B07",
+   "kind": "primary_source",
+   "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B07",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B07",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B07",
+   "kind": "source_exercises",
+   "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B08",
+   "kind": "primary_source",
+   "url": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B08",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B08",
+   "kind": "source_exercises",
+   "url": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "K8-B09",
+   "kind": "primary_source",
+   "url": "https://portswigger.net/web-security/llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B09",
+   "kind": "further_reading",
+   "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K8-B09",
+   "kind": "source_exercises",
+   "url": "https://portswigger.net/web-security/llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B10",
+   "kind": "primary_source",
+   "url": "https://portswigger.net/web-security/llm-attacks/lab-exploiting-llm-apis-with-excessive-agency",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B10",
+   "kind": "further_reading",
+   "url": "https://portswigger.net/web-security/llm-attacks/lab-exploiting-vulnerabilities-in-llm-apis",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B10",
+   "kind": "further_reading",
+   "url": "https://portswigger.net/web-security/llm-attacks/lab-indirect-prompt-injection",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B10",
+   "kind": "source_exercises",
+   "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "K8-B11",
+   "kind": "primary_source",
+   "url": "https://portswigger.net/web-security/llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B11",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/effective-presentations/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "K8-B11",
+   "kind": "source_exercises",
+   "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R1-B01",
+   "kind": "primary_source",
+   "url": "https://earthdata.nasa.gov/learn/earth-observation-data-basics/remote-sensing",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B01",
+   "kind": "further_reading",
+   "url": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-levels",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B01",
+   "kind": "further_reading",
+   "url": "https://www.earthdata.nasa.gov/data/tools/earthdata-search",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B01",
+   "kind": "source_exercises",
+   "url": "https://www.earthdata.nasa.gov/topics",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B02",
+   "kind": "primary_source",
+   "url": "https://earthaccess.readthedocs.io/en/latest/user/quick-start/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B02",
+   "kind": "further_reading",
+   "url": "https://docs.xarray.dev/en/stable/getting-started-guide/quick-overview.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B02",
+   "kind": "further_reading",
+   "url": "https://www.earthdata.nasa.gov/learn/earth-observation-data-basics/data-processing-interpretation-analysis",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B02",
+   "kind": "source_exercises",
+   "url": "https://earthaccess.readthedocs.io/en/latest/user/howto/download-to-local-machine/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B03",
+   "kind": "primary_source",
+   "url": "https://climateprimer.mit.edu/climate-science",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B03",
+   "kind": "further_reading",
+   "url": "https://climateprimer.mit.edu/climate-change",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B03",
+   "kind": "further_reading",
+   "url": "https://climate.mit.edu/explainers/climate-change-attribution",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B03",
+   "kind": "source_exercises",
+   "url": "https://climateprimer.mit.edu/climate-science",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B04",
+   "kind": "primary_source",
+   "url": "https://climateprimer.mit.edu/risks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B04",
+   "kind": "further_reading",
+   "url": "https://climate.mit.edu/explainers/climate-scenarios",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B04",
+   "kind": "further_reading",
+   "url": "https://climateprimer.mit.edu/solutions",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B04",
+   "kind": "source_exercises",
+   "url": "https://climate.mit.edu/explainers/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B05",
+   "kind": "primary_source",
+   "url": "https://earthaccess.readthedocs.io/en/latest/user/howto/download-to-local-machine/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R1-B05",
+   "kind": "further_reading",
+   "url": "https://www.earthdata.nasa.gov/learn/data-recipes",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R1-B05",
+   "kind": "source_exercises",
+   "url": "https://www.earthdata.nasa.gov/data/tools/earthdata-search",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R2-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-1/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B01",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-2/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B01",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/syllabus/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B01",
+   "kind": "youtube",
+   "url": "Xcsp0486olY",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R2-B02",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-3/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B02",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-4/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B02",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-5/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B02",
+   "kind": "youtube",
+   "url": "1mw_Uo5ba58",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R2-B03",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-6/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B03",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-7/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B03",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B03",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B03",
+   "kind": "youtube",
+   "url": "JyYoXu0cJwA",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R2-B04",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-9/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B04",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-10/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B04",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-8/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B04",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B05",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-11/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B05",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/lecture-12/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B05",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B05",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B05",
+   "kind": "youtube",
+   "url": "NS0pxSF0Kmo",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R2-B06",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B06",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B06",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B07",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B07",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R2-B07",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B01",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/instructor-insights-1/what-is-fintech/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B01",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B01",
+   "kind": "youtube",
+   "url": "90JWoR9MfYU",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B02",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B02",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B02",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B02",
+   "kind": "youtube",
+   "url": "nq8la9qknx8",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B03",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B03",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B03",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B03",
+   "kind": "youtube",
+   "url": "OUAMdi281mQ",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B04",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B04",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B04",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B04",
+   "kind": "youtube",
+   "url": "LaP0Ut84GzI",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B05",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B05",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B05",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B05",
+   "kind": "youtube",
+   "url": "4FGNLl9Btfw",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B06",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-7-credit-lending/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B06",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B06",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-7-credit-lending/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B06",
+   "kind": "youtube",
+   "url": "JuKKBf-uSDI",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B07",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-8-challenger-banks/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B07",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B07",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-8-challenger-banks/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B07",
+   "kind": "youtube",
+   "url": "oYR6xdcFNwc",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R3-B08",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B08",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/instructor-insights-1/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R3-B08",
+   "kind": "source_exercises",
+   "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/assignments/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R4-B01",
+   "kind": "primary_source",
+   "url": "https://developers.google.com/machine-learning/crash-course/llm",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R4-B01",
+   "kind": "further_reading",
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R4-B01",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/transformers.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R4-B01",
+   "kind": "source_exercises",
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/test-your-knowledge",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R4-B02",
+   "kind": "primary_source",
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/get-started?auto_signin=false"
+  },
+  {
+   "where": "R4-B02",
+   "kind": "further_reading",
+   "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/prompting-strategies?auto_signin=false"
+  },
+  {
+   "where": "R4-B02",
+   "kind": "further_reading",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/pricing?auto_signin=false"
+  },
+  {
+   "where": "R4-B02",
+   "kind": "source_exercises",
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/get-started?auto_signin=false"
+  },
+  {
+   "where": "R4-B03",
+   "kind": "primary_source",
+   "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/prompting-strategies?auto_signin=false"
+  },
+  {
+   "where": "R4-B03",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/learn/agents-course/unit4/introduction",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R4-B03",
+   "kind": "source_exercises",
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart",
+   "ok": true,
+   "detail": "HTTP 200 -> https://aistudio.google.com/docs/get-started?auto_signin=false"
+  },
+  {
+   "where": "R5-B01",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-1-introduction-threat-models/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B01",
+   "kind": "further_reading",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B01",
+   "kind": "further_reading",
+   "url": "https://learn.cylabacademy.org/get-started",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B01",
+   "kind": "source_exercises",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B01",
+   "kind": "youtube",
+   "url": "GqmQg-cszw4",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R5-B02",
+   "kind": "primary_source",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B02",
+   "kind": "further_reading",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B02",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B02",
+   "kind": "source_exercises",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B03",
+   "kind": "primary_source",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B03",
+   "kind": "further_reading",
+   "url": "https://docs.python.org/3/library/hashlib.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B03",
+   "kind": "source_exercises",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B04",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-8-web-security-model/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B04",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-9-securing-web-applications/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B04",
+   "kind": "further_reading",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B04",
+   "kind": "source_exercises",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B04",
+   "kind": "youtube",
+   "url": "eRJ_r8WF1Y0",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R5-B05",
+   "kind": "primary_source",
+   "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-2-control-hijacking-attacks/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B05",
+   "kind": "further_reading",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B05",
+   "kind": "further_reading",
+   "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B05",
+   "kind": "source_exercises",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B05",
+   "kind": "youtube",
+   "url": "r4KjHEgg9Wg",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R5-B06",
+   "kind": "primary_source",
+   "url": "https://learn.cylabacademy.org/library",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B06",
+   "kind": "further_reading",
+   "url": "https://learn.cylabacademy.org/get-started",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B06",
+   "kind": "source_exercises",
+   "url": "https://learn.cylabacademy.org/library",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B07",
+   "kind": "primary_source",
+   "url": "https://learn.cylabacademy.org/library",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B07",
+   "kind": "further_reading",
+   "url": "https://primer.cylabacademy.org/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B07",
+   "kind": "source_exercises",
+   "url": "https://learn.cylabacademy.org/library",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B08",
+   "kind": "primary_source",
+   "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R5-B08",
+   "kind": "further_reading",
+   "url": "https://portswigger.net/web-security/llm-attacks/ai-powered-scanner-vulnerabilities",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B08",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R5-B08",
+   "kind": "source_exercises",
+   "url": "https://portswigger.net/web-security/all-labs#web-llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B09",
+   "kind": "primary_source",
+   "url": "https://portswigger.net/web-security/llm-attacks/ai-powered-scanner-vulnerabilities",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B09",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-12-network-security/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B09",
+   "kind": "further_reading",
+   "url": "https://portswigger.net/web-security/host-header/exploiting/lab-host-header-routing-based-ssrf",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B09",
+   "kind": "source_exercises",
+   "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R5-B10",
+   "kind": "primary_source",
+   "url": "https://portswigger.net/web-security/llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B10",
+   "kind": "further_reading",
+   "url": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/resources/lecture-1-introduction-threat-models/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R5-B10",
+   "kind": "further_reading",
+   "url": "https://genai.owasp.org/llm-top-10/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "R5-B10",
+   "kind": "source_exercises",
+   "url": "https://portswigger.net/web-security/llm-attacks",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B01",
+   "kind": "primary_source",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B01",
+   "kind": "further_reading",
+   "url": "https://docs.docker.com/learn/content/what-is-a-container/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B01",
+   "kind": "further_reading",
+   "url": "https://docs.docker.com/build/building/best-practices/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B01",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B01",
+   "kind": "youtube",
+   "url": "KBMiB-8P4Ns",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R6-B02",
+   "kind": "primary_source",
+   "url": "https://docs.docker.com/learn/content/run-your-first-container/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B02",
+   "kind": "further_reading",
+   "url": "https://docs.docker.com/learn/content/what-is-a-container/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B02",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B02",
+   "kind": "source_exercises",
+   "url": "https://docs.docker.com/learn/content/run-your-first-container/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B03",
+   "kind": "primary_source",
+   "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B03",
+   "kind": "further_reading",
+   "url": "https://docs.docker.com/build/building/best-practices/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B03",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B03",
+   "kind": "source_exercises",
+   "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B04",
+   "kind": "primary_source",
+   "url": "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B04",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B04",
+   "kind": "further_reading",
+   "url": "https://fastapi.tiangolo.com/deployment/docker/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B04",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B04",
+   "kind": "source_exercises",
+   "url": "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/?path=get-started-with-docker-containers",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B05",
+   "kind": "primary_source",
+   "url": "https://fastapi.tiangolo.com/deployment/docker/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B05",
+   "kind": "further_reading",
+   "url": "https://docs.docker.com/build/building/best-practices/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B05",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R6-B05",
+   "kind": "source_exercises",
+   "url": "https://missing.csail.mit.edu/2026/shipping-code",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B01",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/code/alexisbcook/missing-values",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R7-B01",
+   "kind": "further_reading",
+   "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R7-B01",
+   "kind": "further_reading",
+   "url": "https://scikit-learn.org/stable/modules/compose.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B01",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R7-B02",
+   "kind": "primary_source",
+   "url": "https://www.kaggle.com/code/alexisbcook/cross-validation",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R7-B02",
+   "kind": "further_reading",
+   "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B02",
+   "kind": "further_reading",
+   "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R7-B02",
+   "kind": "source_exercises",
+   "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+   "ok": false,
+   "detail": "HTTP 404"
+  },
+  {
+   "where": "R7-B03",
+   "kind": "primary_source",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week7/neural_networks_2/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40neural_networks_2"
+  },
+  {
+   "where": "R7-B03",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/neural_networks.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B03",
+   "kind": "further_reading",
+   "url": "https://introml.mit.edu/notes/neural_network_appendix.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B03",
+   "kind": "source_exercises",
+   "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
+   "ok": true,
+   "detail": "HTTP 200 -> https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/courseware/Week7/neural_networks_2/?activate_block_id=block-v1%3AMITx%2B6.036%2B1T2019%2Btype%40sequential%2Bblock%40neural_networks_2"
+  },
+  {
+   "where": "R7-B03",
+   "kind": "youtube",
+   "url": "S4l7XuMVxwA",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R7-B04",
+   "kind": "primary_source",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B04",
+   "kind": "further_reading",
+   "url": "https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B04",
+   "kind": "further_reading",
+   "url": "https://introtodeeplearning.com/2026/index.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B04",
+   "kind": "source_exercises",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B04",
+   "kind": "youtube",
+   "url": "EjsB0WgIfUM",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R7-B05",
+   "kind": "primary_source",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B05",
+   "kind": "further_reading",
+   "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B05",
+   "kind": "further_reading",
+   "url": "https://youtu.be/wrcgWm_nUeE",
+   "ok": true,
+   "detail": "HTTP 200 -> https://www.youtube.com/watch?v=wrcgWm_nUeE&feature=youtu.be"
+  },
+  {
+   "where": "R7-B05",
+   "kind": "source_exercises",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B05",
+   "kind": "youtube",
+   "url": "ymAzUz3qlIA",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R7-B06",
+   "kind": "primary_source",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B06",
+   "kind": "further_reading",
+   "url": "https://docs.pytorch.org/tutorials/beginner/knowledge_distillation_tutorial.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B06",
+   "kind": "further_reading",
+   "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B06",
+   "kind": "source_exercises",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B06",
+   "kind": "youtube",
+   "url": "Ubj3QXv4rjw",
+   "ok": true,
+   "detail": "oEmbed OK, không đọc được playabilityStatus"
+  },
+  {
+   "where": "R7-B07",
+   "kind": "primary_source",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B07",
+   "kind": "further_reading",
+   "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B07",
+   "kind": "further_reading",
+   "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "R7-B07",
+   "kind": "source_exercises",
+   "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/nasa-space-apps",
+   "kind": "channel",
+   "url": "https://www.spaceappschallenge.org/",
+   "ok": false,
+   "detail": "URLError"
+  },
+  {
+   "where": "cuoc-thi/se-haui",
+   "kind": "channel",
+   "url": "https://se.haui.edu.vn/vn/thong-bao/thong-bao-to-chuc-cuoc-thi-sang-tao-khoi-nghiep-vi-tuong-lai-ben-vung-se-hackathon-challenge-2026/917",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/gdgoc",
+   "kind": "channel",
+   "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-hanoi-university-of-science-technology-hanoi-vietnam-presents-demo-day-gdgoc-hackathon-vietnam-2026/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/gdgoc",
+   "kind": "channel",
+   "url": "https://gdgochackathon.com",
+   "ok": false,
+   "detail": "URLError"
+  },
+  {
+   "where": "cuoc-thi/gdgoc",
+   "kind": "channel",
+   "url": "https://www.facebook.com/gdgochackathonvietnam",
+   "ok": false,
+   "detail": "HTTP 400"
+  },
+  {
+   "where": "cuoc-thi/swin",
+   "kind": "channel",
+   "url": "https://hackathon.swin.edu.vn/",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/swin",
+   "kind": "channel",
+   "url": "https://swinburne-vn.edu.vn/list-news/international-contests/hackathon/",
+   "ok": false,
+   "detail": "HTTP 403"
+  },
+  {
+   "where": "cuoc-thi/hack-cx",
+   "kind": "channel",
+   "url": "https://fintech.hust.edu.vn/news/launch-of-hack-cx-in-banking-together-2026",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/rmit",
+   "kind": "channel",
+   "url": "https://www.rmit.edu.vn/vi/tin-tuc/tat-ca-tin-tuc/2026/oct/rmit-hackathon-2026-tim-giai-phap-ai-an-toan-hon-cho-ngon-ngu-it-du-lieu",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/bk-fintech-hackday",
+   "kind": "channel",
+   "url": "https://fintech.hust.edu.vn/news/bk-fintech-hackday-season-5-pitching-day-ends-with-high-energy-and-excitement",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "where": "cuoc-thi/hackaithon-a",
+   "kind": "channel",
+   "url": "https://hackaithon.vsds.vn/",
+   "ok": false,
+   "detail": "URLError"
+  },
+  {
+   "where": "cuoc-thi/hackaithon-b",
+   "kind": "channel",
+   "url": "https://hackaithon.vsds.vn/",
+   "ok": false,
+   "detail": "URLError"
+  },
+  {
+   "where": "cuoc-thi/hackaithon-c",
+   "kind": "channel",
+   "url": "https://hackaithon.vsds.vn/",
+   "ok": false,
+   "detail": "URLError"
+  },
+  {
+   "where": "cuoc-thi/green-future",
+   "kind": "channel",
+   "url": "https://foundationforgreenfuture.com/en/program/launch-of-the-asian-hackathon-for-green-future-2026-with-a-total-prize-pool-of-usd-24000/",
+   "ok": true,
+   "detail": "HTTP 200"
+  }
+ ]
+}
