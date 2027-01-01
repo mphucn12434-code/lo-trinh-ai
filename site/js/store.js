@@ -5,7 +5,7 @@ const KEY = "lo-trinh-ai.tien-do.v1"; // gitleaks:allow (tên khoá localStorage
 const listeners = new Set();
 
 export function emptyState() {
-  return { v: 1, lessons: {}, exercises: {}, branches: {}, contests: {}, quizzes: {}, last: null };
+  return { v: 1, lessons: {}, exercises: {}, branches: {}, contests: {}, quizzes: {}, answers: {}, grades: {}, last: null };
 }
 
 function read() {
@@ -28,6 +28,16 @@ export function normalize(obj) {
   }
   for (const [id, q] of Object.entries(obj.quizzes || {})) {
     if (q && Number.isFinite(q.score) && Number.isFinite(q.total) && Number.isFinite(q.ts)) s.quizzes[id] = { score: q.score, total: q.total, ts: q.ts };
+  }
+  // Bài làm tự luận và mã: [văn bản, thời điểm]. Giới hạn 20 000 ký tự mỗi bài để bản lưu không phình.
+  for (const [id, a] of Object.entries(obj.answers || {})) {
+    if (Array.isArray(a) && typeof a[0] === "string" && Number.isFinite(a[1])) s.answers[id] = [a[0].slice(0, 20000), a[1]];
+  }
+  // Kết quả chấm bằng mã: điểm, tổng, ngưỡng đạt, tiêu chí đã tự xác nhận, thời điểm.
+  for (const [id, g] of Object.entries(obj.grades || {})) {
+    if (g && Number.isFinite(g.score) && Number.isFinite(g.total) && Number.isFinite(g.ts)) {
+      s.grades[id] = { score: g.score, total: g.total, pass: Number.isFinite(g.pass) ? g.pass : Math.round(g.total * 0.6 * 100) / 100, ok: Array.isArray(g.ok) ? g.ok.map(Number) : [], ts: g.ts };
+    }
   }
   if (Array.isArray(obj.last) && typeof obj.last[0] === "string" && Number.isFinite(obj.last[1])) s.last = [obj.last[0], obj.last[1]];
   return s;
@@ -63,6 +73,27 @@ export function setQuiz(moduleId, score, total) {
   emit("local");
 }
 
+export function getAnswer(exId) {
+  const a = state.answers[exId];
+  return a ? a[0] : "";
+}
+
+export function setAnswer(exId, text) {
+  const cur = state.answers[exId];
+  if (cur && cur[0] === text) return;
+  state.answers[exId] = [String(text).slice(0, 20000), Date.now()];
+  persist();
+  emit("local");
+}
+
+export function getGrade(exId) { return state.grades[exId] || null; }
+
+export function setGrade(exId, grade) {
+  state.grades[exId] = { score: grade.score, total: grade.total, pass: grade.pass, ok: grade.ok || [], ts: Date.now() };
+  persist();
+  emit("local");
+}
+
 export function setLast(lessonId) {
   if (state.last && state.last[0] === lessonId) return;
   state.last = [lessonId, Date.now()];
@@ -84,6 +115,14 @@ export function merge(a, b) {
   for (const id of qids) {
     const x = a.quizzes[id], y = b.quizzes[id];
     out.quizzes[id] = !y || (x && x.ts >= y.ts) ? x : y;
+  }
+  for (const id of new Set([...Object.keys(a.answers), ...Object.keys(b.answers)])) {
+    const x = a.answers[id], y = b.answers[id];
+    out.answers[id] = !y || (x && x[1] >= y[1]) ? x : y;
+  }
+  for (const id of new Set([...Object.keys(a.grades), ...Object.keys(b.grades)])) {
+    const x = a.grades[id], y = b.grades[id];
+    out.grades[id] = !y || (x && x.ts >= y.ts) ? x : y;
   }
   out.last = !b.last || (a.last && a.last[1] >= b.last[1]) ? a.last : b.last;
   return out;

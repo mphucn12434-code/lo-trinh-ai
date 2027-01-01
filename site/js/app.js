@@ -2,6 +2,8 @@ import { getIndex, getModule, getSolutionCode, getExtra } from "./data.js";
 import * as store from "./store.js";
 import * as cloud from "./cloud.js";
 import { moHopEmail, xuLyLinkDatLai } from "./mat-khau.js";
+import { grade, summarize } from "./cham.js";
+import { runPython, available as pythonAvailable } from "./chay-python.js";
 
 const main = document.getElementById("main");
 const accountBox = document.getElementById("account");
@@ -588,7 +590,7 @@ function steps(text) {
   return el("ol", { class: "steps" }, parts.map((part, i) => el("li", null, el("strong", null, `Bước ${i + 1}: `), rich(part))));
 }
 
-function exerciseBlock(ex, n) {
+function exerciseBlock(ex, n, check) {
   const hintBox = el("div", { hidden: true });
   const solutionBox = el("div", { hidden: true });
   let codeLoaded = false;
@@ -628,14 +630,113 @@ function exerciseBlock(ex, n) {
   }));
 
   const checkId = `xong-${ex.id}`;
-  return el("article", { class: "exercise" },
+  const doneBox = el("input", { type: "checkbox", id: checkId, checked: store.isOn("exercises", ex.id), onchange: (e) => store.setOn("exercises", ex.id, e.target.checked) });
+
+  return el("article", { class: "exercise", id: `bt-${ex.id}` },
     el("div", { class: "exercise-head" }, el("h3", null, `Bài tập ${n}`), el("span", { class: "tag" }, LEVELS[ex.level] || ex.level), el("span", { class: "tag" }, TYPES[ex.type] || ex.type)),
     promptBlock(ex.prompt),
+    answerBlock(ex, check, doneBox),
     el("div", { class: "row-actions" }, hintBtn, solBtn,
-      el("label", { class: "check", for: checkId },
-        el("input", { type: "checkbox", id: checkId, checked: store.isOn("exercises", ex.id), onchange: (e) => store.setOn("exercises", ex.id, e.target.checked) }),
-        "Đã làm")),
+      el("label", { class: "check", for: checkId }, doneBox, "Đã làm")),
     hintBox, solutionBox);
+}
+
+// Ô làm bài ngay trên trang + chấm bằng mã. Bài làm tự lưu (localStorage, đồng bộ lên tài khoản khi đăng nhập).
+function answerBlock(ex, check, doneBox) {
+  const isCode = ex.type === "code";
+  const areaId = `bai-lam-${ex.id}`;
+  const area = el("textarea", { id: areaId, class: isCode ? "answer code" : "answer", rows: isCode ? 12 : 7, spellcheck: isCode ? "false" : "true",
+    placeholder: isCode ? "# Dán hoặc gõ mã Python của bạn vào đây" : "Viết bài làm của bạn vào đây" });
+  area.value = store.getAnswer(ex.id);
+  let saveTimer = null;
+  const savedNote = el("span", { class: "meta", "aria-live": "polite" }, area.value ? "Đã lưu." : "");
+  area.addEventListener("input", () => {
+    clearTimeout(saveTimer);
+    savedNote.textContent = "Đang lưu…";
+    saveTimer = setTimeout(() => { store.setAnswer(ex.id, area.value); savedNote.textContent = "Đã lưu."; }, 500);
+  });
+  area.addEventListener("blur", () => { clearTimeout(saveTimer); store.setAnswer(ex.id, area.value); savedNote.textContent = area.value ? "Đã lưu." : ""; });
+  // Tab trong ô mã: thụt 4 khoảng trắng thay vì nhảy tiêu điểm.
+  if (isCode) area.addEventListener("keydown", (e) => {
+    if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); const a = area.selectionStart, b = area.selectionEnd; area.setRangeText("    ", a, b, "end"); area.dispatchEvent(new Event("input")); }
+  });
+
+  const outBox = el("div", { class: "run-out", hidden: true });
+  const resultBox = el("div", { class: "grade", "aria-live": "polite" });
+  let lastRun = null;
+  const saved = store.getGrade(ex.id);
+  const confirmed = new Set(saved ? saved.ok : []);
+  if (saved) resultBox.append(el("p", { class: "meta" }, `Lần chấm gần nhất: ${saved.score}/${saved.total} điểm${saved.score >= saved.pass ? ", đạt" : ""}.`));
+
+  const showRun = (run) => {
+    outBox.hidden = false;
+    outBox.replaceChildren(
+      el("h4", null, "Kết quả chạy"),
+      run.stdout ? el("pre", { tabindex: "0" }, el("code", null, run.stdout)) : el("p", { class: "meta" }, "Không in gì."),
+      run.error ? el("pre", { class: "err", tabindex: "0" }, el("code", null, run.error)) : null,
+      run.stderr && !run.error ? el("pre", { class: "err", tabindex: "0" }, el("code", null, run.stderr)) : null);
+  };
+
+  const runBtn = isCode && pythonAvailable() ? el("button", { class: "btn btn-line", type: "button" }, "Chạy mã") : null;
+  const status = el("span", { class: "meta", "aria-live": "polite" });
+  if (runBtn) runBtn.addEventListener("click", async () => {
+    store.setAnswer(ex.id, area.value);
+    runBtn.disabled = true;
+    lastRun = await runPython(area.value, "", (t) => { status.textContent = t; });
+    status.textContent = "";
+    runBtn.disabled = false;
+    showRun(lastRun);
+  });
+
+  const gradeBtn = el("button", { class: "btn", type: "button" }, "Chấm bài");
+  const render = (result) => {
+    const rows = result.items.map((it) => {
+      const cls = it.status === "dat" || it.status === "xac_nhan" ? "ok" : (it.status === "chua" ? "bad" : "ask");
+      const mark = it.status === "dat" ? "✓" : it.status === "xac_nhan" ? "✓" : it.status === "chua" ? "✗" : "?";
+      const confirmId = `xn-${ex.id}-${it.i}`;
+      const canConfirm = it.status !== "dat";
+      return el("li", { class: `crit ${cls}` },
+        el("span", { class: "mark", "aria-hidden": "true" }, mark),
+        el("div", null,
+          el("div", null, rich(it.text), el("span", { class: "meta" }, ` ${it.got}/${it.points} điểm`)),
+          it.detail ? el("div", { class: "meta" }, it.detail) : null,
+          canConfirm ? el("label", { class: "check small", for: confirmId },
+            el("input", { type: "checkbox", id: confirmId, checked: confirmed.has(it.i), onchange: (e) => { if (e.target.checked) confirmed.add(it.i); else confirmed.delete(it.i); doGrade(); } }),
+            "Đã đối chiếu, đạt") : null));
+    });
+    const [verdict, ...more] = summarize(result);
+    const notes = [...more, ...result.notes];
+    resultBox.replaceChildren(
+      el("p", { class: result.passed ? "verdict" : "verdict bad" }, verdict),
+      notes.length ? el("ul", { class: "notes" }, notes.map((t) => el("li", null, t))) : null,
+      rows.length ? el("ol", { class: "crits" }, rows) : null,
+      el("p", { class: "meta" }, "Chấm bằng mã: đối chiếu đáp số, từ khoá, kết quả chạy; không đánh giá lập luận. Tiêu chí dấu ? cần bạn đối chiếu lời giải."));
+  };
+  const doGrade = () => {
+    if (!check) { resultBox.replaceChildren(el("p", { class: "meta" }, "Bài này chưa có dữ liệu chấm.")); return; }
+    store.setAnswer(ex.id, area.value);
+    const result = grade(check, area.value, lastRun, [...confirmed]);
+    render(result);
+    if (!result.empty) {
+      store.setGrade(ex.id, { score: result.score, total: result.total, pass: result.pass, ok: [...confirmed] });
+      if (result.passed && !store.isOn("exercises", ex.id)) { store.setOn("exercises", ex.id, true); doneBox.checked = true; }
+    }
+  };
+  gradeBtn.addEventListener("click", async () => {
+    if (isCode && runBtn && !lastRun && area.value.trim()) {
+      runBtn.disabled = true; gradeBtn.disabled = true;
+      lastRun = await runPython(area.value, "", (t) => { status.textContent = t; });
+      status.textContent = ""; runBtn.disabled = false; gradeBtn.disabled = false;
+      showRun(lastRun);
+    }
+    doGrade();
+  });
+
+  return el("div", { class: "answer-wrap" },
+    el("label", { class: "answer-label", for: areaId }, isCode ? "Mã của bạn" : "Bài làm của bạn"),
+    area,
+    el("div", { class: "row-actions" }, runBtn, gradeBtn, status, savedNote),
+    outBox, resultBox);
 }
 
 async function renderLesson(lessonId) {
@@ -646,6 +747,8 @@ async function renderLesson(lessonId) {
   const lesson = mod ? mod.lessons.find((l) => l.id === lessonId) : null;
   if (!lesson) return renderMissing(`Bài ${lessonId} nằm trong dàn bài dự kiến của ${found.mod.id}, chưa có nội dung.`, `#/module/${found.mod.id}`, "Bài này chưa soạn");
   store.setLast(lessonId);
+  const checksData = await getExtra("checks");
+  const checks = checksData ? checksData.checks : null;
 
   const doneBtn = el("button", { class: "btn", type: "button" });
   const paintDone = () => {
@@ -686,7 +789,7 @@ async function renderLesson(lessonId) {
           wordCount(s.part) <= 12 ? [": ", rich(s.part)] : folded("Mô tả", el("p", null, rich(s.part))))))
       : el("p", null, "Nguồn không có bài tập riêng."),
     el("h2", null, "Bài tập tự soạn"),
-    lesson.exercises.map((ex, i) => exerciseBlock(ex, i + 1)),
+    lesson.exercises.map((ex, i) => exerciseBlock(ex, i + 1, checks ? checks[ex.id] : null)),
     el("h2", null, "Tự kiểm tra"),
     el("ul", null, lesson.self_check.map((q) => el("li", null, rich(q)))),
     el("div", { class: "next" }, doneBtn, nextLink),
@@ -893,6 +996,9 @@ service cloud.firestore {
     match /progress/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    match /answers/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
   }
 }`;
 
@@ -989,7 +1095,16 @@ store.onChange((state, origin) => {
 
 /* ---------- Điều hướng ---------- */
 
-async function route() {
+// Các lượt vẽ chạy nối tiếp: đổi địa chỉ khi trang trước còn đang chờ dữ liệu thì lượt mới đợi lượt cũ xong,
+// nên trang vẽ sau cùng luôn là địa chỉ hiện tại.
+let routing = Promise.resolve();
+function route() {
+  const run = routing.then(() => routeNow());
+  routing = run.catch(() => {});
+  return run;
+}
+
+async function routeNow() {
   const raw = location.hash.replace(/^#\/?/, "");
   const [path, query = ""] = raw.split("?");
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);

@@ -18,11 +18,14 @@ Trạng thái ngày 21/12/2026: mã đăng nhập và đồng bộ đã viết x
        match /progress/{uid} {
          allow read, write: if request.auth != null && request.auth.uid == uid;
        }
+       match /answers/{uid} {
+         allow read, write: if request.auth != null && request.auth.uid == uid;
+       }
      }
    }
    ```
 
-   Quy tắc này chỉ cho mỗi tài khoản đọc và ghi đúng một tài liệu của chính nó.
+   Quy tắc này chỉ cho mỗi tài khoản đọc và ghi hai tài liệu của chính nó: `progress` (tiến độ, điểm) và `answers` (bài làm).
 5. Ở trang tổng quan project, thêm một **ứng dụng web**. Firebase hiện đoạn `firebaseConfig`.
 6. Mở `site/config.js`, thay dòng `export const firebaseConfig = null;` bằng:
 

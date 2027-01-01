@@ -42,7 +42,7 @@ def main():
     embed = {"index.json": (ROOT / "content/index.json").read_text(encoding="utf-8")}
     for path in sorted((ROOT / "content/modules").glob("*.json")):
         embed[f"modules/{path.name}"] = path.read_text(encoding="utf-8")
-    for name in ("contests.json", "guide.json"):
+    for name in ("contests.json", "guide.json", "checks.json"):
         if (ROOT / "content" / name).exists():
             embed[name] = (ROOT / "content" / name).read_text(encoding="utf-8")
     for path in sorted((ROOT / "content/solutions").glob("*/e*")):
@@ -69,8 +69,11 @@ def main():
         + wrap("cloud", read("cloud.js"), prefix=file_config())
         + wrap("data", read("data.js").replace("fetch(", "__fetch("))
         + wrap("matKhau", read("mat-khau.js"))
+        + wrap("cham", read("cham.js"))
+        + wrap("chayPython", read("chay-python.js"))
         + "(() => {\nconst { getIndex, getModule, getSolutionCode, getExtra } = data;\n"
         + "const { moHopEmail, xuLyLinkDatLai } = matKhau;\n"
+        + "const { grade, summarize } = cham;\nconst { runPython, available: pythonAvailable } = chayPython;\n"
         + re.sub(r"^import .*?;[ \t]*$", "", read("app.js"), flags=re.M)
         + "\n})();\n"
     )

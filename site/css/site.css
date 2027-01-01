@@ -334,3 +334,25 @@ ol.sub-items { list-style: lower-alpha; margin-top: 0; }
 @media (max-width: 40rem) {
   .branch-line { grid-template-columns: 1fr; }
 }
+
+/* Làm bài và chấm bằng mã ngay trên trang. */
+.answer-wrap { margin: var(--space-3) 0 var(--space-3); max-width: calc(var(--measure) + 2 * var(--space-4)); }
+.answer-label { display: block; font-family: var(--font-ui); font-weight: 600; margin-bottom: var(--space-2); }
+textarea.answer { display: block; width: 100%; box-sizing: border-box; padding: var(--space-3); border: 1px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); font-size: 1rem; line-height: 1.5; resize: vertical; }
+textarea.answer.code { font-family: var(--font-code); font-size: var(--step--1); tab-size: 4; white-space: pre; }
+textarea.answer:focus-visible { outline: 2px solid var(--color-line); outline-offset: 2px; }
+.run-out { margin-top: var(--space-3); }
+.run-out h4, .grade h4 { font-family: var(--font-ui); font-size: 1rem; font-weight: 600; margin: 0 0 var(--space-2); }
+.run-out pre.err { color: var(--color-mark); }
+.grade { margin-top: var(--space-3); }
+.grade .verdict { font-family: var(--font-ui); font-weight: 600; margin: 0 0 var(--space-2); }
+.grade .verdict.bad { color: var(--color-mark); }
+.grade .notes { font-family: var(--font-ui); margin: 0 0 var(--space-3); padding-left: 1.2em; }
+.crits { list-style: none; padding: 0; margin: 0 0 var(--space-2); border-top: 1px solid var(--color-rule); }
+.crits li + li { margin-top: 0; }
+.crit { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--color-rule); font-family: var(--font-ui); }
+.crit .mark { font-weight: 600; text-align: center; }
+.crit.ok .mark { color: var(--color-line); }
+.crit.bad .mark { color: var(--color-mark); }
+.crit.ask .mark { color: var(--color-pencil); }
+.check.small { min-height: 2.25rem; font-size: var(--step--1); }

@@ -94,6 +94,8 @@ export async function signOut() {
 }
 
 function ref(uid) { return fb.doc(db, "progress", uid); }
+// Bài làm (văn bản dài) để ở tài liệu riêng để tài liệu tiến độ không vượt giới hạn 1 MiB của Firestore.
+function refAnswers(uid) { return fb.doc(db, "answers", uid); }
 
 // Trả về state đã lưu trên tài khoản, hoặc null nếu chưa có.
 export async function pull() {
@@ -101,10 +103,19 @@ export async function pull() {
   const snap = await fb.getDoc(ref(currentUser.uid));
   if (!snap.exists()) return null;
   const data = snap.data();
-  return data && typeof data.json === "string" ? JSON.parse(data.json) : null;
+  const state = data && typeof data.json === "string" ? JSON.parse(data.json) : null;
+  if (!state) return null;
+  try {
+    const a = await fb.getDoc(refAnswers(currentUser.uid));
+    const ad = a.exists() ? a.data() : null;
+    if (ad && typeof ad.json === "string") state.answers = JSON.parse(ad.json);
+  } catch { /* chưa có quyền hoặc chưa có tài liệu: giữ bài làm trên máy */ }
+  return state;
 }
 
 export async function push(state) {
   if (!currentUser) return;
-  await fb.setDoc(ref(currentUser.uid), { json: JSON.stringify(state), updatedAt: fb.serverTimestamp() });
+  const { answers, ...rest } = state;
+  await fb.setDoc(ref(currentUser.uid), { json: JSON.stringify({ ...rest, answers: {} }), updatedAt: fb.serverTimestamp() });
+  await fb.setDoc(refAnswers(currentUser.uid), { json: JSON.stringify(answers || {}), updatedAt: fb.serverTimestamp() });
 }
