@@ -182,7 +182,17 @@
         {
           "title": "The Missing Semester: Packaging and Shipping Code, Exercises",
           "url": "https://missing.csail.mit.edu/2026/shipping-code",
-          "part": "Bài 3 (cài Docker, dựng trang web của khoá bằng docker compose) và bài 4 (Dockerfile cho app Python chạy cùng Redis)"
+          "part": "Bài 3 (cài Docker, dựng trang web của khoá bằng docker compose) và bài 4 (Dockerfile cho app Python chạy cùng Redis)",
+          "picks": [
+            {
+              "label": "Bài 1 và 2",
+              "task": "So sánh biến môi trường trước và sau khi kích hoạt venv bằng printenv và diff, giải thích deactivate; tạo gói Python có pyproject.toml, cài vào venv và sinh lockfile."
+            },
+            {
+              "label": "Bài 3",
+              "task": "Cài Docker, dựng trang web của khoá tại chỗ bằng Docker Compose và mở được trong trình duyệt."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -270,7 +280,17 @@
         {
           "title": "Docker: Run your first container",
           "url": "https://docs.docker.com/learn/content/run-your-first-container/?path=get-started-with-docker-containers",
-          "part": "Step 3 (chạy bản thứ hai ở cổng khác) và Step 6 (biến môi trường)"
+          "part": "Step 3 (chạy bản thứ hai ở cổng khác) và Step 6 (biến môi trường)",
+          "picks": [
+            {
+              "label": "Bước 1 đến 3",
+              "task": "Dựng image ứng dụng to-do từ kho git, chạy container có tên ở nền, xem trạng thái và log; công bố cổng rồi chạy bản thứ hai ở cổng khác."
+            },
+            {
+              "label": "Bước 4 đến 7",
+              "task": "Thêm việc ở một container và xác nhận container kia có danh sách riêng; dùng docker exec xem tiến trình và tệp; đặt biến môi trường đổi chỗ cơ sở dữ liệu; dừng, khởi động lại và xoá để thấy dữ liệu mất."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -360,7 +380,17 @@
         {
           "title": "Docker: Keep data with volumes and bind mounts",
           "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/?path=get-started-with-docker-containers",
-          "part": "Step 2 và Step 4: volume có tên, rồi gắn chỉ đọc và quan sát ứng dụng lỗi khi cần ghi"
+          "part": "Step 2 và Step 4: volume có tên, rồi gắn chỉ đọc và quan sát ứng dụng lỗi khi cần ghi",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Chạy app, thêm việc, thay container để thấy mất dữ liệu; rồi đặt cơ sở dữ liệu vào volume có tên và xác nhận dữ liệu còn sau khi thay container."
+            },
+            {
+              "label": "Bước 3 đến 5",
+              "task": "Bind mount một thư mục trên máy để thấy tệp cơ sở dữ liệu; gắn chỉ đọc bằng :ro và quan sát lỗi ghi; ghi quy tắc khi nào dùng volume, khi nào dùng bind mount."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -450,12 +480,28 @@
         {
           "title": "The Missing Semester: Packaging and Shipping Code, Exercises",
           "url": "https://missing.csail.mit.edu/2026/shipping-code",
-          "part": "Bài 4: docker-compose.yml chạy app Python cùng Redis"
+          "part": "Bài 4: docker-compose.yml chạy app Python cùng Redis",
+          "picks": [
+            {
+              "label": "Bài 4",
+              "task": "Viết Dockerfile cho một app Python nhỏ, rồi docker-compose.yml chạy app cùng Redis; kiểm app ghi và đọc được từ Redis."
+            }
+          ]
         },
         {
           "title": "Docker: Run a multi-container app with Compose",
           "url": "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/?path=get-started-with-docker-containers",
-          "part": "Step 3, mục What happens if you forget the network"
+          "part": "Step 3, mục What happens if you forget the network",
+          "picks": [
+            {
+              "label": "Bước 3 và 4",
+              "task": "Tạo mạng do người dùng định nghĩa, chạy MySQL trên mạng đó rồi chạy app với cấu hình cơ sở dữ liệu; thử bỏ mạng để thấy app không phân giải được tên mysql và thoát."
+            },
+            {
+              "label": "Bước 5 đến 7",
+              "task": "Chuyển cấu hình vào compose.yaml (services, volume, health check), chạy bằng một lệnh, xoá rồi dựng lại và kiểm dữ liệu còn."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -545,7 +591,17 @@
         {
           "title": "The Missing Semester: Packaging and Shipping Code, Exercises",
           "url": "https://missing.csail.mit.edu/2026/shipping-code",
-          "part": "Bài 5: dựng image và đẩy lên ghcr.io (cần tài khoản GitHub)"
+          "part": "Bài 5: dựng image và đẩy lên ghcr.io (cần tài khoản GitHub)",
+          "picks": [
+            {
+              "label": "Bài 5",
+              "task": "Đẩy gói Python lên TestPyPI, dựng image Docker có chứa gói đó và đẩy image lên ghcr.io (cần tài khoản GitHub; dùng token có phạm vi tối thiểu, không ghi vào mã)."
+            },
+            {
+              "label": "Bài 6",
+              "task": "Dựng một trang trên GitHub Pages cho sản phẩm; tuỳ chọn gắn tên miền riêng."
+            }
+          ]
         }
       ],
       "exercises": [

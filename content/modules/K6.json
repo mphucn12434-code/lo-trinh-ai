@@ -177,7 +177,21 @@
         {
           "title": "6.S191 Software Lab 1, Part 1: Intro",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
-          "part": "Notebook PT_Part1_Intro.ipynb trên Colab; thư mục solutions có bản lời giải"
+          "part": "Notebook PT_Part1_Intro.ipynb trên Colab; thư mục solutions có bản lời giải",
+          "picks": [
+            {
+              "label": "Mục 1.1 và 1.2",
+              "task": "Điền các ô TODO: tạo tensor 2 chiều và 4 chiều (ảnh), rồi viết các phép tính c, d, e từ hai tensor cho trước và kiểm tra kết quả in ra."
+            },
+            {
+              "label": "Mục 1.3",
+              "task": "Viết phép tính z = x·W + b và đầu ra qua sigmoid; dựng cùng một lớp tuyến tính bằng nn.Sequential và bằng lớp con của nn.Module có tuỳ chọn trả thẳng đầu vào."
+            },
+            {
+              "label": "Mục 1.4",
+              "task": "Định nghĩa hàm mất mát (x − x_f)² trong vòng lặp gradient descent, chạy và vẽ x tiến về x_f."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -259,7 +273,13 @@
         {
           "title": "6.036 Week 8 Exercises, Lab, Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week8_homework",
-          "part": "Cần đăng nhập Open Learning Library"
+          "part": "Cần đăng nhập Open Learning Library",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Exercises, Lab và Homework tuần 8 (mạng nơ-ron, backprop) chấm tự động trên trang sau khi đăng nhập Open Learning Library."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -343,7 +363,17 @@
         {
           "title": "6.S191 Software Lab 2, Part 1: MNIST",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
-          "part": "Notebook PT_Part1_MNIST.ipynb trên Colab"
+          "part": "Notebook PT_Part1_MNIST.ipynb trên Colab",
+          "picks": [
+            {
+              "label": "Mục 1.2",
+              "task": "Hoàn thành mạng kết nối đầy đủ cho MNIST (hai lớp Linear, ReLU), thử vài optimizer và learning rate, chạy huấn luyện rồi viết vòng đánh giá trên tập test: tính loss, argmax dự đoán và độ chính xác."
+            },
+            {
+              "label": "Mục 1.3",
+              "task": "Định nghĩa CNN với hai khối conv và pool, lớp phân loại cuối; viết loss, logits, backward và bước cập nhật trong vòng huấn luyện, đánh giá và dự đoán ảnh đầu tiên của tập test."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -427,7 +457,13 @@
         {
           "title": "6.036 Week 11 Exercises, Lab, Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week11_homework",
-          "part": "Cần đăng nhập Open Learning Library"
+          "part": "Cần đăng nhập Open Learning Library",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Exercises, Lab và Homework tuần 11 (mạng tích chập) chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -511,7 +547,13 @@
         {
           "title": "6.S191 Software Lab 1, Part 2: Music Generation",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
-          "part": "Notebook PT_Part2_Music_Generation.ipynb, làm ở bài 6"
+          "part": "Notebook PT_Part2_Music_Generation.ipynb, làm ở bài 6",
+          "picks": [
+            {
+              "label": "Đọc trước",
+              "task": "Mở notebook, đọc mục 2.2 và 2.3: bộ dữ liệu bài hát dạng ABC và cách chuyển chuỗi ký tự thành số; chưa cần điền TODO, để dành cho bài 6."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -594,7 +636,21 @@
         {
           "title": "6.S191 Lab 1",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab1",
-          "part": "Các ô TODO trong hai notebook; thư mục solutions có bản hoàn chỉnh"
+          "part": "Các ô TODO trong hai notebook; thư mục solutions có bản hoàn chỉnh",
+          "picks": [
+            {
+              "label": "Mục 2.3",
+              "task": "Viết hàm vector hoá chuỗi bài hát thành mảng số và hàm tạo batch: mỗi ví dụ là dãy đầu vào và dãy đích lệch một ký tự."
+            },
+            {
+              "label": "Mục 2.4 và 2.5",
+              "task": "Khai báo lớp LSTM và lớp Linear trong mô hình; gộp logits về dạng (B·L, V), tính cross-entropy, khởi tạo mô hình và optimizer, hoàn thành vòng huấn luyện với bước backward và update."
+            },
+            {
+              "label": "Mục 2.6 và 2.7",
+              "task": "Viết hàm sinh nhạc: vector hoá chuỗi khởi đầu, lấy dự đoán từng bước, lấy mẫu multinomial, ghép ký tự; sinh 1000 ký tự ABC, phát thử và đổi siêu tham số để được bài hay hơn."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -678,7 +734,13 @@
         {
           "title": "6.S191 Software Lab 2, Part 2: Debiasing",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
-          "part": "Notebook dùng VAE, làm ở bài 8"
+          "part": "Notebook dùng VAE, làm ở bài 8",
+          "picks": [
+            {
+              "label": "Đọc trước",
+              "task": "Đọc mục 2.1 đến 2.3: hai bộ dữ liệu khuôn mặt, CNN phát hiện mặt và vì sao độ chính xác lệch giữa các nhóm; các TODO về VAE để dành cho bài 8."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -761,7 +823,21 @@
         {
           "title": "6.S191 Lab 2",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab2",
-          "part": "Các ô TODO trong hai notebook; thư mục solutions có bản hoàn chỉnh"
+          "part": "Các ô TODO trong hai notebook; thư mục solutions có bản hoàn chỉnh",
+          "picks": [
+            {
+              "label": "Mục 2.4",
+              "task": "Viết hàm mất mát VAE (KL của latent và lỗi tái tạo, có trọng số) và bước reparameterization z = μ + σ·ε."
+            },
+            {
+              "label": "Mục 2.5",
+              "task": "Hoàn thành DB-VAE: loss tổng gồm loss phân loại và loss VAE chỉ cho ảnh mặt, hàm encode, decode, forward; viết hàm tính xác suất lấy mẫu lại theo histogram của latent."
+            },
+            {
+              "label": "Mục 2.5 và 2.6",
+              "task": "Gọi loss trong vòng huấn luyện, tính lại xác suất lấy mẫu mỗi epoch, rồi so độ chính xác của DB-VAE với CNN thường trên từng nhóm của tập test."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -845,7 +921,13 @@
         {
           "title": "6.036 Week 9 Exercises, Lab, Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week9_homework",
-          "part": "Cần đăng nhập Open Learning Library"
+          "part": "Cần đăng nhập Open Learning Library",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Exercises, Lab và Homework tuần 9 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -929,7 +1011,13 @@
         {
           "title": "6.036 Week 10 Exercises, Lab, Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week10_homework",
-          "part": "Cần đăng nhập Open Learning Library"
+          "part": "Cần đăng nhập Open Learning Library",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Exercises, Lab và Homework tuần 10 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1013,7 +1101,13 @@
         {
           "title": "6.S191 Lecture 5 slide",
           "url": "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L5.pdf",
-          "part": "Đọc lại các slide về policy gradient trước khi làm bài tập"
+          "part": "Đọc lại các slide về policy gradient trước khi làm bài tập",
+          "picks": [
+            {
+              "label": "Tự kiểm",
+              "task": "Slide không có bài tập: sau khi xem, tự viết lại công thức policy gradient và giải thích từng thừa số, rồi làm bài tập tự soạn bên dưới."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1096,7 +1190,13 @@
         {
           "title": "6.S191 Lecture 6",
           "url": "https://introtodeeplearning.com/2026/index.html",
-          "part": "Không có bài tập kèm; làm bài tập tự soạn bên dưới"
+          "part": "Không có bài tập kèm; làm bài tập tự soạn bên dưới",
+          "picks": [
+            {
+              "label": "Tự kiểm",
+              "task": "Không có bài tập kèm bài giảng; ghi ba ý chính bạn rút ra và làm bài tập tự soạn bên dưới."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1179,7 +1279,21 @@
         {
           "title": "6.S191 Lab 3",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
-          "part": "Các ô TODO trong notebook; thư mục solutions có bản hoàn chỉnh"
+          "part": "Các ô TODO trong notebook; thư mục solutions có bản hoàn chỉnh",
+          "picks": [
+            {
+              "label": "Mục 1.2 và 1.3.1",
+              "task": "Điền TODO: tạo prompt theo template, lấy đầu ra và token kế tiếp của mô hình; viết hàm chat gồm tokenize, generate và decode."
+            },
+            {
+              "label": "Mục 1.3.4 và 2.1",
+              "task": "Hoàn thành vòng fine-tune tham số hiệu quả (LoRA): chọn mô hình, dựng text có đáp án từ template, gọi forward_and_compute_loss và train; thử các system prompt khác nhau."
+            },
+            {
+              "label": "Mục 2.2 đến 2.5",
+              "task": "Cấu hình LLM giám khảo (cần khoá API riêng, không dán khoá vào notebook công khai), viết prompt chấm và đo điểm phong cách của mô hình trước và sau fine-tune."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1269,7 +1383,13 @@
         {
           "title": "6.S191 Lab 3",
           "url": "https://github.com/MITDeepLearning/introtodeeplearning/tree/master/lab3",
-          "part": "Làm lại trên máy cá nhân thay vì Colab"
+          "part": "Làm lại trên máy cá nhân thay vì Colab",
+          "picks": [
+            {
+              "label": "Chạy trên máy cá nhân",
+              "task": "Tải notebook Lab 3 về, tạo môi trường Python riêng, chạy lại phần fine-tune trên GPU của bạn và ghi lại thời gian, bộ nhớ dùng so với Colab."
+            }
+          ]
         }
       ],
       "exercises": [

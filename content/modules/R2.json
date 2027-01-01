@@ -187,7 +187,17 @@
         {
           "title": "15.390 Assignments 1A và 1B",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
-          "part": "Nộp ba ý tưởng và một elevator pitch theo mẫu của khoá"
+          "part": "Nộp ba ý tưởng và một elevator pitch theo mẫu của khoá",
+          "picks": [
+            {
+              "label": "1A: ba ý tưởng",
+              "task": "Viết ba ý tưởng sản phẩm, mỗi ý một đoạn: vấn đề, ai gặp, mức phổ biến và cấp bách, điểm mới của cách làm; ý tưởng phải dựa trên công nghệ."
+            },
+            {
+              "label": "1B: elevator pitch",
+              "task": "Chọn ý mạnh nhất và chuẩn bị bài nói 60 giây nêu vấn đề và giải pháp như đang nói với nhà đầu tư; thu âm và tự nghe lại."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -276,7 +286,13 @@
         {
           "title": "15.390 Lecture Notes session 2 và 3",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
-          "part": "Generating ideas; Filtering ideas with a sanity check"
+          "part": "Generating ideas; Filtering ideas with a sanity check",
+          "picks": [
+            {
+              "label": "Tự làm",
+              "task": "Slide không có bài tập: dùng khung sinh ý tưởng của session 2 để thêm 5 ý mới, rồi áp sanity check của session 3 để loại còn 1 đến 2 ý, ghi lý do loại từng ý."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -367,7 +383,21 @@
         {
           "title": "15.390 Assignment 3 và 4",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
-          "part": "Description of Target Customer & Value Proposition; Market Definition Section"
+          "part": "Description of Target Customer & Value Proposition; Market Definition Section",
+          "picks": [
+            {
+              "label": "Assignment 3: chân dung khách hàng",
+              "task": "Viết 1 đến 2 trang mô tả khách hàng mục tiêu: một thị trường đầu đủ hẹp, nỗi đau rõ, 10 khách hàng cụ thể có tên, ai quyết định mua và mua thế nào, họ có trả được không, ước lượng TAM cho thị trường đầu và thị trường mở rộng."
+            },
+            {
+              "label": "Assignment 3: value proposition",
+              "task": "Tối đa 3 slide: ba ưu tiên hàng đầu của khách và tình trạng hiện tại qua một use case thật, giải pháp và tình trạng sau, lượng hoá cải thiện ở một chỉ số chính, giá trị chính và phụ, điểm bán độc nhất."
+            },
+            {
+              "label": "Assignment 4: định nghĩa thị trường",
+              "task": "Kết hợp phỏng vấn với nguồn từ trên xuống để ước lượng khách đang chi tiền, thời gian vào đâu; phân khúc theo ngành, loại sản phẩm, địa lý hoặc đối thủ; ghi rõ không làm gì cũng là một lựa chọn của khách."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -457,7 +487,13 @@
         {
           "title": "15.390 Lecture Notes session 8 và 9",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/lecture-notes/",
-          "part": "What your business can offer customers; What makes your offering distinctive"
+          "part": "What your business can offer customers; What makes your offering distinctive",
+          "picks": [
+            {
+              "label": "Tự làm",
+              "task": "Slide không có bài tập: viết một trang trả lời hai câu của session 8 và 9 cho sản phẩm của bạn: bạn mang lại gì cho khách, và điều gì khiến sản phẩm khác biệt so với 3 lựa chọn thay thế."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -548,7 +584,21 @@
         {
           "title": "15.390 Assignment 3 và 7",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
-          "part": "Value Proposition; Go To Market Section (Sales, Marketing, Pricing)"
+          "part": "Value Proposition; Go To Market Section (Sales, Marketing, Pricing)",
+          "picks": [
+            {
+              "label": "Assignment 7: mô hình kinh doanh và LTV",
+              "task": "Chọn mô hình kinh doanh hợp khách và đối tác, giải thích giá và ưu đãi ban đầu, tính giá trị vòng đời khách hàng (LTV) với giả định ghi rõ."
+            },
+            {
+              "label": "Assignment 7: bán hàng và COCA",
+              "task": "Vẽ phễu từ lead tới thanh toán với tỉ lệ chuyển đổi từng bước, tính chi phí có được một khách (COCA) kể cả chi cho người không mua, so COCA với LTV."
+            },
+            {
+              "label": "Assignment 7: kênh và lịch bán",
+              "task": "Mô tả kênh bán, chiết khấu, quảng cáo và cách đo hiệu quả; lập lịch bán hàng và ngân sách bán, quảng cáo, dịch vụ cho 12 tháng."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -631,7 +681,21 @@
         {
           "title": "15.390 Assignment 5, 6, 9",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
-          "part": "Ba mục của kế hoạch kinh doanh"
+          "part": "Ba mục của kế hoạch kinh doanh",
+          "picks": [
+            {
+              "label": "Assignment 5: lợi thế cạnh tranh",
+              "task": "Trả lời: điểm độc nhất của sản phẩm, lựa chọn thay thế của khách, đối thủ hiện tại và tương lai so với bạn ra sao, phần lõi nào bạn giữ và bảo vệ, phần nào không lõi, rào cản với đối thủ sau này."
+            },
+            {
+              "label": "Assignment 6: thu hút khách hàng",
+              "task": "Phân tích quy trình khách biết, thử, mua và giới thiệu sản phẩm; ghi kênh và chi phí cho từng bước (chi tiết đề nằm trong phiếu đánh giá PDF trên trang)."
+            },
+            {
+              "label": "Assignment 9: tài chính và nhân sự",
+              "task": "Dự phóng doanh thu và dòng tiền 3 năm với ba kịch bản, điểm hoà vốn, vốn cần và khi nào cần, bảng vốn hoá; đội ngũ sáng lập, cố vấn, vị trí cần tuyển theo thời gian."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -714,7 +778,17 @@
         {
           "title": "15.390 Assignment 12: Final Paper",
           "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/",
-          "part": "Bài cuối của khoá, tương đương hồ sơ của bạn"
+          "part": "Bài cuối của khoá, tương đương hồ sơ của bạn",
+          "picks": [
+            {
+              "label": "Ghép hồ sơ",
+              "task": "Ghép các phần đã viết (thị trường và cạnh tranh, sản phẩm, bán hàng, tài chính, marketing) thành một kế hoạch tối đa 20 trang kể cả phụ lục và hình, các mốc tài chính gắn với dòng thời gian."
+            },
+            {
+              "label": "Sáu câu tự kiểm",
+              "task": "Kiểm: mạch lập luận có liền không, doanh nghiệp mở rộng được tới đâu, rủi ro và cách giảm, cơ hội hợp vốn mạo hiểm hay vốn thận trọng, thời điểm có đúng không, trình bày có dễ theo dõi không."
+            }
+          ]
         }
       ],
       "exercises": [

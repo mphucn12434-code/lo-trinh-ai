@@ -51,11 +51,11 @@ export function grade(check, answer, run, confirmed) {
   const out = run ? `${run.stdout || ""}\n${run.stderr || ""}` : "";
   const hay = norm(text + "\n" + out);
   const hayOut = norm(out);
-  if (isCode && run === null) notes.push("Chưa chạy mã: kết quả in ra chưa được đối chiếu.");
   const isCode = check.type === "code";
   const ok = new Set((confirmed || []).map(Number));
   const items = [];
   const notes = [];
+  if (isCode && run === null && text.trim()) notes.push("Chưa chạy mã: kết quả in ra chưa được đối chiếu.");
   let score = 0;
 
   if (!text.trim()) {

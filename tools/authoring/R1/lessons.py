@@ -192,7 +192,7 @@ lesson("R1", 3, "MIT Climate Primer: Climate Science và Climate Change", 3,
         "Phần 2 là nguồn chính thứ hai của bài, gồm mục về mô hình và độ bất định."),
      fr("MIT Climate Portal Explainer: Climate Change Attribution", EX + "climate-change-attribution", "Toàn bộ bài",
         "Cách gán một sự kiện cực đoan cho biến đổi khí hậu, nối với dữ liệu bài 2.")],
-    [("MIT Climate Primer, câu đố tương tác trong Chapter 02 và 05", CP + "climate-science", "Làm các câu đố và ô kéo dự đoán trên trang")],
+    [("MIT Climate Primer, ô kéo dự đoán và câu hỏi trong Chapter 01 đến 03", CP + "climate-science", "Ô kéo đoán nồng độ CO2 và ba câu hỏi trắc nghiệm trên trang")],
     [
     ex("nhan_biet", "ly_thuyet",
        "Sau khi đọc Phần 1 và 2: (a) nêu bốn dòng bằng chứng độc lập cho thấy Trái đất ấm lên và CO2 tăng là do con người; (b) giải thích vì sao \"khí hậu luôn thay đổi\" không bác bỏ nguyên nhân con người hiện nay; (c) phân biệt bất định trong mô hình (độ nhạy khí hậu) với bất định về kịch bản phát thải; (d) chọn một đồ hoạ tương tác trên trang và mô tả nó cho người chưa học bằng 3 câu.",

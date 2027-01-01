@@ -184,12 +184,32 @@
         {
           "title": "Problem Set 1: Space Cows Transportation",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần dùng thuật toán tham lam. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần dùng thuật toán tham lam. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần A.1",
+              "task": "Viết load_cows(filename) đọc tệp mỗi dòng một cặp tên bò và cân nặng, trả về dict tên → cân nặng."
+            },
+            {
+              "label": "Phần A.2",
+              "task": "Viết greedy_cow_transport(cows, limit=10): mỗi chuyến chọn tham lam con nặng nhất còn vừa sức chở, lặp tới khi hết bò; trả về list các chuyến, mỗi chuyến là list tên bò."
+            },
+            {
+              "label": "Phần A.3",
+              "task": "Viết brute_force_cow_transport dùng hàm get_partitions có sẵn để duyệt mọi cách chia đàn thành các chuyến và trả về cách ít chuyến nhất mà không chuyến nào quá tải."
+            }
+          ]
         },
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 1: slide và Additional Files for Lecture 1; chạy lại ví dụ trong file .py"
+          "part": "Dòng SES 1: slide và Additional Files for Lecture 1; chạy lại ví dụ trong file .py",
+          "picks": [
+            {
+              "label": "Mã bài giảng 1",
+              "task": "Chạy lại các hàm knapsack tham lam trong file kèm bài giảng với ba tiêu chí chọn (giá trị, cân nặng, tỉ số) và so sánh kết quả trên cùng bộ dữ liệu."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -271,12 +291,28 @@
         {
           "title": "Problem Set 1: Space Cows Transportation",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần so sánh lời giải tham lam với lời giải tối ưu. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần so sánh lời giải tham lam với lời giải tối ưu. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần A.4",
+              "task": "Viết compare_cow_transport_algorithms: đo thời gian chạy và số chuyến của lời giải tham lam và lời giải vét cạn trên cùng dữ liệu, rồi giải thích chênh lệch về tốc độ và chất lượng."
+            },
+            {
+              "label": "Phần B",
+              "task": "Viết dp_make_weight(egg_weights, target_weight, memo) bằng quy hoạch động: số trứng ít nhất (mỗi loại dùng không giới hạn) để đạt đúng khối lượng đích; dùng memo để tránh tính lại."
+            }
+          ]
         },
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 2: slide và Additional Files for Lecture 2"
+          "part": "Dòng SES 2: slide và Additional Files for Lecture 2",
+          "picks": [
+            {
+              "label": "Mã bài giảng 2",
+              "task": "Chạy lại cây quyết định và bản có memo của bài toán knapsack trong file kèm bài giảng; đếm số lời gọi hàm khi có và không có memo."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -360,12 +396,32 @@
         {
           "title": "Problem Set 2: Fastest Way to Get Around MIT",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Toàn bộ problem set. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Toàn bộ problem set. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần 1: dựng đồ thị",
+              "task": "Viết load_map(map_filename): mỗi dòng tệp là hai toà nhà, tổng quãng đường và quãng đường ngoài trời; dựng Digraph với node là toà nhà và cạnh có hai trọng số."
+            },
+            {
+              "label": "Phần 2: tìm đường",
+              "task": "Viết get_best_path tìm kiếm theo chiều sâu đường đi từ toà nhà đầu tới toà nhà cuối với tổng quãng đường nhỏ nhất, loại bỏ mọi đường có quãng ngoài trời vượt giới hạn cho trước."
+            },
+            {
+              "label": "Phần 3: bao ngoài",
+              "task": "Viết directed_dfs(digraph, start, end, max_total_dist, max_dist_outdoors) gọi hàm trên, trả về list tên toà nhà theo thứ tự đi, và ném ValueError khi không có đường thoả điều kiện."
+            }
+          ]
         },
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 3: slide và Code File for Lecture 3"
+          "part": "Dòng SES 3: slide và Code File for Lecture 3",
+          "picks": [
+            {
+              "label": "Mã bài giảng 3",
+              "task": "Chạy lại ví dụ đồ thị và các thuật toán DFS, BFS trong file kèm bài giảng, in đường đi tìm được cho vài cặp node."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -449,12 +505,24 @@
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 4: slide và Code File for Lecture 4; chạy lại các mô phỏng trong file"
+          "part": "Dòng SES 4: slide và Code File for Lecture 4; chạy lại các mô phỏng trong file",
+          "picks": [
+            {
+              "label": "Mã bài giảng 4",
+              "task": "Chạy lại mô phỏng ném xúc xắc và roulette trong file kèm bài giảng; đổi số lần thử và quan sát kết quả dao động thế nào."
+            }
+          ]
         },
         {
           "title": "Problem Set 3: Robot Simulation",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Đọc đề để chuẩn bị; problem set dùng kiến thức của bài 4 đến bài 6. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Đọc đề để chuẩn bị; problem set dùng kiến thức của bài 4 đến bài 6. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Đọc trước",
+              "task": "Đọc phần mô tả lớp Position, RectangularRoom và Robot trong đề để hình dung mô hình căn phòng chia ô và rô bốt lau nhà trước khi học bài 5 và 6."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -538,12 +606,32 @@
         {
           "title": "Problem Set 3: Robot Simulation",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Toàn bộ problem set: mô phỏng nhiều bước có tác nhân di chuyển. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Toàn bộ problem set: mô phỏng nhiều bước có tác nhân di chuyển. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần 1: căn phòng",
+              "task": "Hoàn thiện RectangularRoom (lượng bụi từng ô, lau một ô theo sức lau, đếm ô sạch, kiểm vị trí hợp lệ) và hai lớp con EmptyRoom, FurnishedRoom (có đồ đạc chiếm ô, không đi vào được)."
+            },
+            {
+              "label": "Phần 2: rô bốt",
+              "task": "Hoàn thiện lớp Robot (vị trí, hướng, tốc độ, sức lau) và StandardRobot: mỗi bước đi thẳng theo hướng hiện tại, chạm tường hay đồ đạc thì chọn hướng ngẫu nhiên mới, lau ô đang đứng."
+            },
+            {
+              "label": "Phần 3: mô phỏng",
+              "task": "Viết run_simulation chạy nhiều lần thử với số rô bốt, tốc độ, sức lau, kích thước phòng, lượng bụi, tỉ lệ sạch tối thiểu và loại rô bốt; trả về số bước trung bình để đạt tỉ lệ sạch."
+            }
+          ]
         },
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 5: slide và Code File for Lecture 5"
+          "part": "Dòng SES 5: slide và Code File for Lecture 5",
+          "picks": [
+            {
+              "label": "Mã bài giảng 5",
+              "task": "Chạy lại mô phỏng bước đi ngẫu nhiên (random walk) trong file kèm bài giảng với các kiểu say rượu khác nhau và vẽ quãng đường trung bình theo số bước."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -627,12 +715,28 @@
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 6: slide và Code File for Lecture 6; chạy lại mô phỏng trong file với số lần thử tăng dần"
+          "part": "Dòng SES 6: slide và Code File for Lecture 6; chạy lại mô phỏng trong file với số lần thử tăng dần",
+          "picks": [
+            {
+              "label": "Mã bài giảng 6",
+              "task": "Chạy lại mô phỏng trong file kèm bài giảng với nhiều lần thử, vẽ phân bố kết quả và quan sát phương sai giảm khi tăng số lần."
+            }
+          ]
         },
         {
           "title": "Problem Set 3: Robot Simulation",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần chạy nhiều lần thử và lấy trung bình. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần chạy nhiều lần thử và lấy trung bình. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần 4: rô bốt khác",
+              "task": "Viết FaultyRobot (thỉnh thoảng không lau mà đổi hướng ngẫu nhiên theo xác suất cho trước) và so với StandardRobot bằng cùng hàm mô phỏng."
+            },
+            {
+              "label": "Phần 5: đồ thị",
+              "task": "Dùng hai hàm vẽ có sẵn để vẽ thời gian lau theo số rô bốt và theo tỉ lệ cạnh phòng; ghi nhận xét về xu hướng và lý do."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -716,12 +820,28 @@
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 7: slide và Code File for Lecture 7"
+          "part": "Dòng SES 7: slide và Code File for Lecture 7",
+          "picks": [
+            {
+              "label": "Mã bài giảng 7",
+              "task": "Chạy lại ví dụ khoảng tin cậy và luật thực nghiệm trong file kèm bài giảng; đổi cỡ mẫu và xem độ rộng khoảng thay đổi."
+            }
+          ]
         },
         {
           "title": "Problem Set 4: Simulating the Spread of Disease and Bacteria Population",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần tính khoảng tin cậy từ nhiều lần mô phỏng. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần tính khoảng tin cậy từ nhiều lần mô phỏng. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần 2: không kháng sinh",
+              "task": "Viết SimpleBacteria (chết theo xác suất, sinh sản theo xác suất giảm khi quần thể gần ngưỡng) và Patient (cập nhật quần thể mỗi bước); chạy simulation_without_antibiotic nhiều lần và vẽ quần thể trung bình theo bước."
+            },
+            {
+              "label": "Phần 3: khoảng tin cậy",
+              "task": "Viết calc_pop_avg, calc_pop_std và calc_95_ci từ ma trận kết quả các lần thử; báo khoảng tin cậy 95% của quần thể tại một bước thời gian."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -805,12 +925,28 @@
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 8: slide và Additional Files for Lecture 8; chạy lại ví dụ lấy mẫu trên file .csv đi kèm"
+          "part": "Dòng SES 8: slide và Additional Files for Lecture 8; chạy lại ví dụ lấy mẫu trên file .csv đi kèm",
+          "picks": [
+            {
+              "label": "Mã bài giảng 8",
+              "task": "Chạy lại ví dụ lấy mẫu và định lý giới hạn trung tâm trong file kèm bài giảng; so sánh sai số chuẩn ước lượng với độ lệch chuẩn của các trung bình mẫu."
+            }
+          ]
         },
         {
           "title": "Problem Set 4: Simulating the Spread of Disease and Bacteria Population",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần ước lượng trung bình và khoảng tin cậy. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần ước lượng trung bình và khoảng tin cậy. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần 4: có kháng sinh",
+              "task": "Viết ResistantBacteria (có thể kháng thuốc, đột biến với xác suất cho trước, chết khi có thuốc nếu không kháng) và TreatedPatient (bật kháng sinh từ một bước); chạy simulation_with_antibiotic."
+            },
+            {
+              "label": "Phần 5: phân tích",
+              "task": "Vẽ tổng quần thể và quần thể kháng thuốc theo thời gian cho hai bộ tham số đề cho; tính khoảng tin cậy 95% tại các bước đề yêu cầu và giải thích sự khác nhau."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -901,12 +1037,32 @@
         {
           "title": "Problem Set 5: Modeling Global Warming",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần khớp mô hình tuyến tính và tính R². Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần khớp mô hình tuyến tính và tính R². Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần A",
+              "task": "Dùng lớp Climate có sẵn để lấy nhiệt độ của một thành phố; viết generate_models(x, y, degs) khớp đa thức từng bậc bằng numpy và r_squared(y, estimated) để đánh giá."
+            },
+            {
+              "label": "Phần A, vẽ",
+              "task": "Viết evaluate_models_on_training vẽ dữ liệu và từng mô hình, ghi R² và với mô hình bậc 1 ghi thêm tỉ số hệ số góc trên sai số chuẩn; khớp nhiệt độ ngày 10/1 và trung bình năm của New York."
+            },
+            {
+              "label": "Phần B",
+              "task": "Viết gen_cities_avg lấy trung bình nhiệt độ năm của nhiều thành phố và khớp lại mô hình bậc 1; so R² với mô hình một thành phố."
+            }
+          ]
         },
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 9: slide và Additional Files for Lecture 9; chạy lại ví dụ với các file .txt đi kèm"
+          "part": "Dòng SES 9: slide và Additional Files for Lecture 9; chạy lại ví dụ với các file .txt đi kèm",
+          "picks": [
+            {
+              "label": "Mã bài giảng 9",
+              "task": "Chạy lại ví dụ khớp đường cong cho dữ liệu lò xo và đạn trong file kèm bài giảng; tính R² cho từng bậc đa thức."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -990,12 +1146,28 @@
         {
           "title": "Problem Set 5: Modeling Global Warming",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/assignments/",
-          "part": "Phần so sánh các mô hình bậc khác nhau trên dữ liệu huấn luyện và dữ liệu kiểm tra. Trang Assignments ghi nguồn không cung cấp lời giải cho các problem set. Việc ghép problem set với bài này dựa trên chủ đề ở tên problem set, vì trang Calendar của khoá không mở được ngày 21/12/2026."
+          "part": "Phần so sánh các mô hình bậc khác nhau trên dữ liệu huấn luyện và dữ liệu kiểm tra. Đề đầy đủ nằm trong PDF bên trong ZIP, nguồn không cung cấp lời giải; ghép với bài này theo chủ đề ở tên problem set vì trang Calendar không mở được ngày 21/12/2026.",
+          "picks": [
+            {
+              "label": "Phần C và D",
+              "task": "Viết moving_average(y, window_length) làm mượt chuỗi nhiệt độ và khớp lại mô hình; viết rmse(y, estimated) và gen_std_devs để nghiên cứu độ lệch chuẩn nhiệt độ trong năm theo thời gian."
+            },
+            {
+              "label": "Phần E",
+              "task": "Khớp mô hình bậc 1, 2 và 20 trên dữ liệu huấn luyện (1961 đến 2009), rồi viết evaluate_models_on_testing dùng RMSE trên dữ liệu kiểm tra (2010 đến 2015) để thấy mô hình bậc cao khớp tốt nhưng dự báo kém."
+            }
+          ]
         },
         {
           "title": "Lecture Slides and Files",
           "url": "https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/pages/lecture-slides-and-files/",
-          "part": "Dòng SES 10: slide và Additional Files for Lecture 10"
+          "part": "Dòng SES 10: slide và Additional Files for Lecture 10",
+          "picks": [
+            {
+              "label": "Mã bài giảng 10",
+              "task": "Chạy lại ví dụ overfitting và cross-validation trong file kèm bài giảng; đổi bậc đa thức và cỡ tập kiểm tra rồi ghi lại sai số."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1079,7 +1251,21 @@
         {
           "title": "Exercise của Kaggle Learn Pandas, bài 1 đến 3",
           "url": "https://www.kaggle.com/learn/pandas",
-          "part": "Phần Exercise của ba bài đầu; Kaggle chấm tự động từng câu trong notebook"
+          "part": "Phần Exercise của ba bài đầu; Kaggle chấm tự động từng câu trong notebook",
+          "picks": [
+            {
+              "label": "Bài 1: tạo và đọc",
+              "task": "Tự tạo DataFrame fruits và fruit_sales theo bảng mẫu, tạo Series ingredients có tên, đọc tệp CSV đánh giá rượu vang vào reviews với cột đầu làm index, rồi ghi một DataFrame ra cows_and_goats.csv."
+            },
+            {
+              "label": "Bài 2: chọn dữ liệu",
+              "task": "Từ reviews: lấy cột description, giá trị đầu tiên của nó, hàng đầu tiên, 10 mô tả đầu; chọn các hàng theo danh sách chỉ số và vài cột bằng iloc và loc; lọc rượu Ý và rượu điểm cao từ hai nước châu Đại Dương."
+            },
+            {
+              "label": "Bài 3: tóm tắt và map",
+              "task": "Tính trung vị điểm, danh sách nước không trùng, số đánh giá mỗi nước, cột giá đã trừ trung bình, rượu có tỉ số điểm trên giá cao nhất, đếm từ tropical và fruity trong mô tả, và đổi điểm sang sao theo quy tắc đề cho (rượu Canada luôn 3 sao)."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1170,7 +1356,21 @@
         {
           "title": "Exercise của Kaggle Learn Pandas, bài 4 đến 6",
           "url": "https://www.kaggle.com/learn/pandas",
-          "part": "Phần Exercise của ba bài cuối; Kaggle chấm tự động từng câu trong notebook"
+          "part": "Phần Exercise của ba bài cuối; Kaggle chấm tự động từng câu trong notebook",
+          "picks": [
+            {
+              "label": "Bài 4: gom nhóm và sắp xếp",
+              "task": "Đếm số đánh giá theo từng người chấm, điểm cao nhất theo từng mức giá (sắp theo giá tăng), giá nhỏ nhất và lớn nhất theo giống nho rồi sắp giảm dần, điểm trung bình theo người chấm, và đếm cặp (nước, giống nho) phổ biến nhất bằng MultiIndex."
+            },
+            {
+              "label": "Bài 5: kiểu dữ liệu và thiếu",
+              "task": "Xem dtype của cột points, đổi nó sang chuỗi, đếm số giá bị thiếu, rồi điền vùng thiếu bằng Unknown và đếm số đánh giá theo vùng."
+            },
+            {
+              "label": "Bài 6: đổi tên và ghép",
+              "task": "Đổi tên cột points thành score, đặt tên cho index, ghép hai bảng sản phẩm từ hai diễn đàn bằng concat, và nối bảng cuộc thi với bảng vận động viên cử tạ bằng join theo khoá chung."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1253,7 +1453,21 @@
         {
           "title": "Exercise của Kaggle Learn Data Visualization, bài 1 đến 3",
           "url": "https://www.kaggle.com/learn/data-visualization",
-          "part": "Phần Exercise của ba bài đầu"
+          "part": "Phần Exercise của ba bài đầu",
+          "picks": [
+            {
+              "label": "Bài 1: Hello Seaborn",
+              "task": "Đọc tệp xếp hạng bóng đá theo thời gian với cột ngày làm index, xem vài dòng đầu và vẽ biểu đồ đường cho cả bảng."
+            },
+            {
+              "label": "Bài 2: biểu đồ đường",
+              "task": "Đọc dữ liệu khách tham quan bảo tàng theo tháng, trả lời vài câu hỏi đọc số từ bảng, vẽ đường cho mọi bảo tàng rồi vẽ riêng một bảo tàng và nhận xét mùa cao điểm."
+            },
+            {
+              "label": "Bài 3: cột và nhiệt",
+              "task": "Đọc bảng điểm game theo nền tảng và thể loại; vẽ biểu đồ cột điểm trung bình của một thể loại theo nền tảng, vẽ heatmap toàn bảng và chỉ ra ô cao nhất, thấp nhất."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1336,7 +1550,21 @@
         {
           "title": "Exercise của Kaggle Learn Data Visualization, bài 4 đến 6",
           "url": "https://www.kaggle.com/learn/data-visualization",
-          "part": "Phần Exercise của ba bài"
+          "part": "Phần Exercise của ba bài",
+          "picks": [
+            {
+              "label": "Bài 4: phân tán",
+              "task": "Với dữ liệu kẹo: vẽ scatter giữa tỉ lệ đường và tỉ lệ thắng, thêm đường hồi quy, tô màu theo có sô cô la hay không, dùng lmplot theo nhóm và swarmplot; trả lời xu hướng nhìn thấy."
+            },
+            {
+              "label": "Bài 5: phân phối",
+              "task": "Với dữ liệu u lành và ác: vẽ histogram và KDE của một đặc trưng cho hai nhóm trên cùng trục, nhận xét đặc trưng nào tách hai nhóm rõ."
+            },
+            {
+              "label": "Bài 6: chọn loại biểu đồ",
+              "task": "Đọc dữ liệu điểm spotlight; với từng câu hỏi trong đề chọn loại biểu đồ phù hợp (đường, cột, heatmap, scatter, phân phối), vẽ và giải thích vì sao chọn."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1427,7 +1655,21 @@
         {
           "title": "Final Project của Kaggle Learn Data Visualization",
           "url": "https://www.kaggle.com/learn/data-visualization",
-          "part": "Bài 7 Final Project: phần Exercise hướng dẫn tự chọn dữ liệu và vẽ đồ thị đầu tiên"
+          "part": "Bài 7 Final Project: phần Exercise hướng dẫn tự chọn dữ liệu và vẽ đồ thị đầu tiên",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Chọn một bộ dữ liệu trên Kaggle, thêm vào notebook và đọc vào DataFrame; kiểm tra tên cột và kiểu dữ liệu."
+            },
+            {
+              "label": "Bước 3",
+              "task": "Vẽ ít nhất một biểu đồ phù hợp với câu hỏi bạn đặt ra cho dữ liệu đó, có tiêu đề và nhãn trục."
+            },
+            {
+              "label": "Bước 4",
+              "task": "Viết nhận xét ngắn về điều biểu đồ cho thấy và điều còn chưa kết luận được; lưu notebook công khai."
+            }
+          ]
         }
       ],
       "exercises": [

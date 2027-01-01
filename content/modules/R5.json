@@ -182,7 +182,17 @@
         {
           "title": "picoPrimer chương 2, thử thách cuối chương",
           "url": "https://primer.cylabacademy.org/",
-          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ); làm trong webshell"
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ); làm trong webshell",
+          "picks": [
+            {
+              "label": "Chương 2: The Shell",
+              "task": "Làm các bài điều hướng thư mục trong chương rồi mở thử thách được link: di chuyển, liệt kê, đọc tệp bằng dòng lệnh để tìm cờ (flag)."
+            },
+            {
+              "label": "Ghi lại",
+              "task": "Ghi mỗi lệnh đã dùng và vì sao; thử thách chạy trong webshell của CyLab Security Academy, cần tài khoản miễn phí."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -270,7 +280,17 @@
         {
           "title": "picoPrimer chương 3 và 4, thử thách cuối chương",
           "url": "https://primer.cylabacademy.org/",
-          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)",
+          "picks": [
+            {
+              "label": "Chương 3: Forensics",
+              "task": "Làm các thử thách được link trong phần tìm kiếm tệp, phân tích đĩa và phân tích gói tin: dùng grep, strings, file và Wireshark để tìm cờ."
+            },
+            {
+              "label": "Chương 4: Programming in Python",
+              "task": "Làm các bài thực hành Python trong chương, rồi viết lại một lời giải forensics bằng Python thay vì lệnh shell."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -353,7 +373,17 @@
         {
           "title": "picoPrimer chương 6, thử thách cuối chương",
           "url": "https://primer.cylabacademy.org/",
-          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)",
+          "picks": [
+            {
+              "label": "Chương 6: Cryptography",
+              "task": "Làm các thử thách mã hoá cổ điển trong chương (dịch chuyển, thay thế, XOR, mã hoá base) bằng Python."
+            },
+            {
+              "label": "Tự kiểm",
+              "task": "Với mỗi thử thách giải được, ghi vì sao hệ mã đó yếu và hệ hiện đại khắc phục thế nào."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -444,7 +474,17 @@
         {
           "title": "picoPrimer chương 5 và 8, thử thách cuối chương",
           "url": "https://primer.cylabacademy.org/",
-          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)",
+          "picks": [
+            {
+              "label": "Chương 5: Web Exploits",
+              "task": "Làm thử thách JavaScript trong chương và đọc tiếp phần mã phía máy chủ, XSS; dùng công cụ dành cho nhà phát triển của trình duyệt để xem nguồn và cookie."
+            },
+            {
+              "label": "Chương 8: Infiltrating in a Database",
+              "task": "Làm thử thách SQL injection của chương trên môi trường của khoá; ghi truy vấn đã dùng và cách chặn bằng tham số hoá."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -535,7 +575,17 @@
         {
           "title": "picoPrimer chương 9 đến 12, thử thách cuối chương",
           "url": "https://primer.cylabacademy.org/",
-          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)",
+          "picks": [
+            {
+              "label": "Chương 9 và 10",
+              "task": "Đọc Levels of Code và A Little About C Language; biên dịch một chương trình C nhỏ, xem mã máy bằng objdump."
+            },
+            {
+              "label": "Chương 11 và 12",
+              "task": "Làm thử thách binary exploitation và assembly trong chương trên webshell: đọc stack, tìm tràn bộ đệm đơn giản."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -618,7 +668,13 @@
         {
           "title": "picoGym, hạng mục General Skills và Forensics",
           "url": "https://learn.cylabacademy.org/library",
-          "part": "Từ 6 bài mỗi hạng mục, mức dễ"
+          "part": "Từ 6 bài mỗi hạng mục, mức dễ",
+          "picks": [
+            {
+              "label": "6 + 6 bài",
+              "task": "Trong Challenge Library (cần đăng nhập) lọc theo General Skills rồi Forensics, mức dễ, làm ít nhất 6 bài mỗi hạng mục; với mỗi bài ghi công cụ và ý tưởng chính."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -701,7 +757,13 @@
         {
           "title": "picoGym, hạng mục Cryptography và Web Exploitation",
           "url": "https://learn.cylabacademy.org/library",
-          "part": "Từ 6 bài mỗi hạng mục"
+          "part": "Từ 6 bài mỗi hạng mục",
+          "picks": [
+            {
+              "label": "6 + 6 bài",
+              "task": "Lọc theo Cryptography rồi Web Exploitation, làm ít nhất 6 bài mỗi hạng mục; ghi lỗ hổng từng bài thuộc loại nào và cách phòng."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -791,7 +853,17 @@
         {
           "title": "PortSwigger Web LLM attacks labs",
           "url": "https://portswigger.net/web-security/all-labs#web-llm-attacks",
-          "part": "Các lab còn lại sau ba lab của K8"
+          "part": "Các lab còn lại sau ba lab của K8",
+          "picks": [
+            {
+              "label": "Lab Apprentice",
+              "task": "Exploiting AI agents to perform destructive actions; Exploiting AI agents to exfiltrate sensitive information. Với mỗi lab ghi nguyên nhân gốc và bản sửa."
+            },
+            {
+              "label": "Lab Practitioner",
+              "task": "Bypassing AI scanner defenses to exfiltrate sensitive information; Exploiting AI agents to trigger secondary vulnerabilities (SSRF qua định tuyến)."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -881,7 +953,17 @@
         {
           "title": "PortSwigger learning path, mục 18 đến 30",
           "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
-          "part": "Lý thuyết và lab về scanner"
+          "part": "Lý thuyết và lab về scanner",
+          "picks": [
+            {
+              "label": "Phần scanner",
+              "task": "Đọc các mục về AI-powered scanner: khác gì scanner truyền thống, injection gián tiếp qua nội dung bị quét, rò rỉ dữ liệu, SSRF qua định tuyến, và phần phòng thủ, nguyên tắc thiết kế an toàn."
+            },
+            {
+              "label": "Tự kiểm",
+              "task": "Viết một trang: ba điểm khác giữa tấn công chatbot và tấn công scanner, và ba biện pháp thiết kế an toàn bạn sẽ áp dụng."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -971,7 +1053,13 @@
         {
           "title": "K8 bài 11 và R5 bài 8, 9",
           "url": "https://portswigger.net/web-security/llm-attacks",
-          "part": "Tái dùng bộ 10 ca injection và lớp phòng thủ agent"
+          "part": "Tái dùng bộ 10 ca injection và lớp phòng thủ agent",
+          "picks": [
+            {
+              "label": "Tái dùng",
+              "task": "Lấy bộ 10 ca injection của K8 bài 11 và các phát hiện từ lab R5, viết báo cáo: mô hình đe doạ, phương pháp, phát hiện kèm mức độ, bản sửa và kết quả chạy lại."
+            }
+          ]
         }
       ],
       "exercises": [

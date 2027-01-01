@@ -186,7 +186,21 @@
         {
           "title": "18.05 Problem Set 1",
           "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
-          "part": "Problem Set 1 (có lời giải mit18_05_s22_pset01_sol_pdf trên cùng trang)"
+          "part": "Problem Set 1 (có lời giải mit18_05_s22_pset01_sol_pdf trên cùng trang)",
+          "picks": [
+            {
+              "label": "Bài 1: poker 6 lá",
+              "task": "Tính xác suất một tay 6 lá là hai đôi và là bộ ba, rồi nói tay nào dễ gặp hơn."
+            },
+            {
+              "label": "Bài 2: xúc xắc không bắc cầu",
+              "task": "Với ba con xúc xắc xanh, cam, trắng có mặt số đặc biệt, tính xác suất con này thắng con kia, xếp hạng ba con, rồi tính xác suất tổng hai con trắng thắng tổng hai con xanh."
+            },
+            {
+              "label": "Bài 3: sinh nhật",
+              "task": "Mô tả không gian xác suất sinh nhật của n người, ba biến cố (có người trùng sinh nhật với bạn, hai người trùng, ba người trùng); tìm công thức và ngưỡng n cho biến cố đầu, giải thích vì sao ngưỡng vượt 365, rồi mô phỏng để ước lượng ngưỡng cho hai biến cố còn lại."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -267,7 +281,25 @@
         {
           "title": "18.05 Problem Set 2 và 3",
           "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/problem-sets/",
-          "part": "Các bài về biến ngẫu nhiên rời rạc, kỳ vọng, phương sai; lời giải trên cùng trang"
+          "part": "Các bài về biến ngẫu nhiên rời rạc, kỳ vọng, phương sai; lời giải trên cùng trang",
+          "picks": [
+            {
+              "label": "PS2 bài 1 và 4",
+              "task": "Hai câu đố xác suất có điều kiện về giới tính chó con, mèo con; chọn ngẫu nhiên một trong bốn con xúc xắc rồi dùng Bayes tìm con nào khả dĩ nhất sau khi tung được 3, 6 hoặc 7 và viết pmf của số mặt."
+            },
+            {
+              "label": "PS2 bài 3 và 5",
+              "task": "Rút bài từ mũ tám lá với số lần rút thêm phụ thuộc quân rút được, tính kỳ vọng tổng; người ngồi ngẫu nhiên quanh bàn tròn, tính kỳ vọng số người thấp hơn cả hai hàng xóm."
+            },
+            {
+              "label": "PS3 bài 3 và 4",
+              "task": "Độ lệch chuẩn và pmf, cdf của trung bình một xúc xắc 4 mặt và một 6 mặt rồi kỳ vọng tiền thắng sau 60 ván; mô hình mật độ nho khô giảm theo chiều cao hộp ngũ cốc, tính tổng số nho, pdf và cdf của chiều cao, xác suất nằm ở một phần ba dưới."
+            },
+            {
+              "label": "PS3 bài 5 và 6",
+              "task": "Tính xác suất chuẩn tắc và chuẩn tổng quát bằng R, suy ra cdf của phân phối mũ và tính tại 1/λ; mô hình thời gian mang thai chuẩn để tính xác suất ngày sinh so với ngày thi và chọn ngày thi có 95% khả năng sinh sau đó."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -351,7 +383,13 @@
         {
           "title": "6.036 Week 1 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
-          "part": "Week 1 Exercises và Homework 1 cần đăng nhập Open Learning Library (miễn phí)"
+          "part": "Week 1 Exercises và Homework 1 cần đăng nhập Open Learning Library (miễn phí)",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Đề bài chỉ hiện sau khi đăng nhập Open Learning Library (tài khoản miễn phí); phần Exercises của tuần 1 là các câu hỏi ngắn chấm tự động về học có giám sát, giả thuyết và hàm mất mát. Làm hết rồi xem giải thích của nguồn cho từng câu."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -441,7 +479,13 @@
         {
           "title": "6.036 Homework 1",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week1_homework",
-          "part": "Toàn bộ Homework 1, chấm tự động trên trang, cần đăng nhập"
+          "part": "Toàn bộ Homework 1, chấm tự động trên trang, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Homework 1 chấm tự động trên trang sau khi đăng nhập; làm theo thứ tự câu, dùng ô nhập mã Python của trang và đối chiếu với bài tập tự soạn bên dưới về perceptron."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -525,7 +569,13 @@
         {
           "title": "6.036 Week 2 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
-          "part": "Week 2 Exercises, cần đăng nhập"
+          "part": "Week 2 Exercises, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Các câu hỏi ngắn chấm tự động của tuần 2 về biểu diễn đặc trưng; chỉ hiện sau khi đăng nhập Open Learning Library."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -607,7 +657,13 @@
         {
           "title": "6.036 Week 2 Lab và Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week2_homework",
-          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Lab và Homework tuần 2 chấm tự động trên trang sau khi đăng nhập; lab có mã khung để chạy ngay trong trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -691,7 +747,13 @@
         {
           "title": "6.036 Week 3 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
-          "part": "Week 3 Exercises, cần đăng nhập"
+          "part": "Week 3 Exercises, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Các câu hỏi ngắn chấm tự động của tuần 3 về hồi quy logistic và gradient descent; chỉ hiện sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -773,7 +835,13 @@
         {
           "title": "6.036 Week 3 Lab và Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week3_homework",
-          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Lab và Homework tuần 3 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -864,7 +932,13 @@
         {
           "title": "6.036 Week 4 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
-          "part": "Week 4 Exercises, cần đăng nhập"
+          "part": "Week 4 Exercises, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Các câu hỏi ngắn chấm tự động của tuần 4 về hồi quy tuyến tính và regularization; chỉ hiện sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -946,7 +1020,13 @@
         {
           "title": "6.036 Week 4 Lab và Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week4_homework",
-          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Lab và Homework tuần 4 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1030,7 +1110,13 @@
         {
           "title": "6.036 Week 5 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
-          "part": "Week 5 Exercises, cần đăng nhập"
+          "part": "Week 5 Exercises, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Các câu hỏi ngắn chấm tự động của tuần 5 về mạng nơ-ron; chỉ hiện sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1112,7 +1198,13 @@
         {
           "title": "6.036 Week 5 Lab và Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week5_homework",
-          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Lab và Homework tuần 5 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1196,7 +1288,13 @@
         {
           "title": "6.036 Week 6 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
-          "part": "Week 6 Exercises, cần đăng nhập"
+          "part": "Week 6 Exercises, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Các câu hỏi ngắn chấm tự động của tuần 6; chỉ hiện sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1278,7 +1376,13 @@
         {
           "title": "6.036 Week 6 Lab và Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week6_homework",
-          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Lab và Homework tuần 6 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1369,7 +1473,13 @@
         {
           "title": "6.036 Week 7 Exercises",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
-          "part": "Week 7 Exercises, cần đăng nhập"
+          "part": "Week 7 Exercises, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Các câu hỏi ngắn chấm tự động của tuần 7; chỉ hiện sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1451,7 +1561,13 @@
         {
           "title": "6.036 Week 7 Homework",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@week7_homework",
-          "part": "Toàn bộ, chấm tự động, cần đăng nhập"
+          "part": "Toàn bộ, chấm tự động, cần đăng nhập",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Homework tuần 7 chấm tự động trên trang sau khi đăng nhập."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1533,12 +1649,32 @@
         {
           "title": "ML Crash Course: Linear regression, Programming exercise",
           "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise",
-          "part": "Notebook Colab của module; có đáp án gợi ý trong notebook"
+          "part": "Notebook Colab của module; có đáp án gợi ý trong notebook",
+          "picks": [
+            {
+              "label": "Phần 1 và 2",
+              "task": "Nạp dữ liệu chuyến taxi Chicago vào DataFrame, xem thống kê mô tả, ma trận tương quan và biểu đồ cặp để đoán đặc trưng nào dự báo tốt giá cước."
+            },
+            {
+              "label": "Phần 3",
+              "task": "Dùng các hàm dựng và huấn luyện mô hình Keras có sẵn: huấn luyện với một đặc trưng, thử đổi learning rate, epochs, batch size rồi huấn luyện với hai đặc trưng và so sánh các thí nghiệm."
+            },
+            {
+              "label": "Phần 4",
+              "task": "Dùng mô hình đã huấn luyện dự đoán giá cước cho vài chuyến và so với giá thật."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Linear regression, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Năm câu trắc nghiệm về hồi quy tuyến tính, mất mát và gradient descent, chấm ngay trên trang (bấm Open quiz)."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1620,7 +1756,13 @@
         {
           "title": "ML Crash Course: Logistic regression, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về sigmoid, log loss và regularization của hồi quy logistic, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1703,12 +1845,32 @@
         {
           "title": "ML Crash Course: Classification, Programming exercise",
           "url": "https://developers.google.com/machine-learning/crash-course/classification/programming-exercise",
-          "part": "Notebook Colab của module"
+          "part": "Notebook Colab của module",
+          "picks": [
+            {
+              "label": "Task 1 và 2",
+              "task": "Mô tả dữ liệu hạt gạo (hai giống) bằng thống kê và vẽ mẫu trong không gian 3 chiều của ba đặc trưng."
+            },
+            {
+              "label": "Huấn luyện",
+              "task": "Chuẩn hoá, gán nhãn, chia tập; chọn đặc trưng đầu vào, huấn luyện mô hình phân loại nhị phân Keras và vẽ độ chính xác, precision, recall, AUC theo epoch."
+            },
+            {
+              "label": "So sánh",
+              "task": "Huấn luyện mô hình đủ đặc trưng, đánh giá trên tập validation, so với mô hình ít đặc trưng rồi tính chỉ số cuối trên tập test."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Classification, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/classification/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về ngưỡng phân loại, ma trận nhầm lẫn, precision, recall và ROC, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1791,12 +1953,28 @@
         {
           "title": "ML Crash Course: Working with numerical data, Programming exercises",
           "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises",
-          "part": "Hai notebook Colab của module"
+          "part": "Hai notebook Colab của module",
+          "picks": [
+            {
+              "label": "Notebook 1: thống kê",
+              "task": "Lấy thống kê cơ bản của một bộ dữ liệu nhà ở và chỉ ra các đặc trưng có thể có ngoại lệ từ max, min và các phân vị."
+            },
+            {
+              "label": "Notebook 2: tìm phần dữ liệu hỏng",
+              "task": "Với dữ liệu theo ngày: xem thống kê, vẽ theo thời gian, tính thống kê theo tuần và theo thứ trong tuần rồi dùng số liệu để xác nhận đoạn dữ liệu bất thường."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Working with numerical data, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/numerical-data/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về chuẩn hoá, binning, ngoại lệ và dữ liệu số, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1879,12 +2057,24 @@
         {
           "title": "ML Crash Course: Working with categorical data, Feature cross exercises",
           "url": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-cross-exercises",
-          "part": "Bài tập trên trang"
+          "part": "Bài tập trên trang",
+          "picks": [
+            {
+              "label": "Bài tập trên trang",
+              "task": "Các câu hỏi tương tác chọn cặp đặc trưng nên lai (feature cross) cho vài tình huống và giải thích vì sao lai đặc trưng giúp mô hình tuyến tính học được quan hệ phi tuyến."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Working with categorical data, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/categorical-data/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về one-hot, từ vựng, nhãn hiếm và lai đặc trưng, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1967,7 +2157,13 @@
         {
           "title": "ML Crash Course: Datasets, generalization, and overfitting, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/overfitting/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về chia tập train, validation, test, rò rỉ dữ liệu và dấu hiệu overfitting, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2049,12 +2245,24 @@
         {
           "title": "ML Crash Course: Neural networks, Interactive exercises",
           "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises",
-          "part": "Bài tập tương tác trên trang"
+          "part": "Bài tập tương tác trên trang",
+          "picks": [
+            {
+              "label": "Bài tập tương tác",
+              "task": "Dùng công cụ trực quan trên trang: thêm lớp ẩn và nút, đổi hàm kích hoạt để mô hình tách được dữ liệu phi tuyến; ghi lại cấu hình nhỏ nhất làm được."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Neural networks, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về lớp ẩn, hàm kích hoạt và lan truyền ngược, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2136,12 +2344,24 @@
         {
           "title": "ML Crash Course: Embeddings, Interactive exercises",
           "url": "https://developers.google.com/machine-learning/crash-course/embeddings/interactive-exercises",
-          "part": "Bài tập tương tác trên trang"
+          "part": "Bài tập tương tác trên trang",
+          "picks": [
+            {
+              "label": "Bài tập tương tác",
+              "task": "Các câu hỏi trên trang về việc xếp các món ăn lên trục một chiều rồi hai chiều để thấy embedding mã hoá độ giống nhau."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Embeddings, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/embeddings/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về embedding, số chiều và cách học embedding, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2224,7 +2444,13 @@
         {
           "title": "ML Crash Course: Production ML systems, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về huấn luyện tĩnh và động, suy luận tĩnh và động, giám sát mô hình, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2307,12 +2533,32 @@
         {
           "title": "ML Crash Course: Fairness, Programming exercise",
           "url": "https://developers.google.com/machine-learning/crash-course/fairness/programming-exercise",
-          "part": "Notebook Colab của module"
+          "part": "Notebook Colab của module",
+          "picks": [
+            {
+              "label": "Task 1",
+              "task": "Sau khi huấn luyện mô hình cơ sở trên dữ liệu thu nhập và chạy Fairness Indicators, chỉ ra chỉ số nào đều giữa các nhóm và chỉ số nào chênh lệch dù kết quả chung có vẻ tốt."
+            },
+            {
+              "label": "Task 2 và 3",
+              "task": "Tạo hai tập con ví dụ dương của nhóm nữ và nhóm nam, đóng gói thành dữ liệu cho MinDiff rồi huấn luyện mô hình MinDiff."
+            },
+            {
+              "label": "Task 4",
+              "task": "So AUC và tỉ lệ âm tính giả của mô hình MinDiff với mô hình cơ sở, kết luận việc phạt chênh lệch ảnh hưởng thế nào."
+            }
+          ]
         },
         {
           "title": "ML Crash Course: Fairness, Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/fairness/test-your-knowledge",
-          "part": "Bài kiểm tra chấm trên trang"
+          "part": "Bài kiểm tra chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về các loại thiên lệch và chỉ số công bằng, chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -2401,7 +2647,13 @@
         {
           "title": "ML Crash Course: Dividing the original dataset",
           "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
-          "part": "Đọc lại và tự kiểm quy trình chia tập"
+          "part": "Đọc lại và tự kiểm quy trình chia tập",
+          "picks": [
+            {
+              "label": "Tự kiểm",
+              "task": "Đọc lại và tự trả lời: tập validation dùng để làm gì, vì sao không chạm vào tập test cho tới cuối, và chia theo thời gian khác chia ngẫu nhiên ở đâu."
+            }
+          ]
         }
       ],
       "exercises": [

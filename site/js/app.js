@@ -787,7 +787,7 @@ async function renderLesson(lessonId) {
     lesson.source_exercises.length
       ? el("ul", { class: "src-ex" }, lesson.source_exercises.map((s) => el("li", null,
           el("div", null, extLink(s.url, s.title), wordCount(s.part) <= 12 ? [": ", rich(s.part)] : null),
-          wordCount(s.part) > 12 && !(s.picks && s.picks.length) ? folded("Mô tả", el("p", null, rich(s.part))) : null,
+          wordCount(s.part) > 12 ? (s.picks && s.picks.length ? el("p", { class: "meta" }, rich(s.part)) : folded("Mô tả", el("p", null, rich(s.part)))) : null,
           // Bài chọn lọc: 3–4 bài của nguồn, tóm tắt yêu cầu bằng lời của người soạn; đề gốc xem theo link.
           s.picks && s.picks.length ? el("ol", { class: "picks" }, s.picks.map((pk) => el("li", null, el("strong", null, pk.label, ". "), rich(pk.task)))) : null)))
       : el("p", null, "Nguồn không có bài tập riêng."),

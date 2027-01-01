@@ -177,7 +177,17 @@
         {
           "title": "15.S08 Class 1, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/intro-and-key-trends/",
-          "part": "Trả lời bốn câu hỏi chuẩn bị bằng ví dụ Việt Nam"
+          "part": "Trả lời bốn câu hỏi chuẩn bị bằng ví dụ Việt Nam",
+          "picks": [
+            {
+              "label": "Câu 1 và 2",
+              "task": "Nêu các xu hướng công nghệ đang thay đổi cách cung cấp dịch vụ tài chính, và cạnh tranh giữa các thị trường ảnh hưởng thế nào tới tốc độ áp dụng; lấy ví dụ Việt Nam (ví điện tử, QR, ngân hàng số)."
+            },
+            {
+              "label": "Câu 3 và 4",
+              "task": "Fintech và big tech vừa cạnh tranh vừa hợp tác với ngân hàng truyền thống ra sao, ngân hàng phản ứng thế nào; và bạn muốn rút ra gì từ nhánh này cho sản phẩm của mình."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -259,7 +269,17 @@
         {
           "title": "15.S08 Class 2, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/ai-machine-learning/",
-          "part": "Ba câu hỏi chuẩn bị"
+          "part": "Ba câu hỏi chuẩn bị",
+          "picks": [
+            {
+              "label": "Câu 1",
+              "task": "Phân biệt AI, học máy, học sâu và chỉ ra chúng được dùng để nhận dạng mẫu và ra quyết định ở đâu trong tài chính."
+            },
+            {
+              "label": "Câu 2 và 3",
+              "task": "NLP đã cải thiện giao diện tài chính thế nào và chatbot, trợ lý giọng nói có thể thay đổi gì; mảng nào áp dụng AI nhiều nhất và AI tăng cường tuân thủ, quản trị rủi ro, thẩm định, đầu tư ra sao."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -343,7 +363,13 @@
         {
           "title": "15.S08 Class 3, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-3-artificial-intelligence-in-finance/",
-          "part": "Câu hỏi 3 về công bằng, giải thích, riêng tư"
+          "part": "Câu hỏi 3 về công bằng, giải thích, riêng tư",
+          "picks": [
+            {
+              "label": "Câu 3",
+              "task": "Liệt kê vấn đề chính sách mới mà AI đặt ra về công bằng, minh bạch, riêng tư, độ tin cậy và khả năng chống chịu trong tài chính; đề xuất cách đưa các công cụ này vào khung quản lý hiện có, có ví dụ về mô hình chấm điểm tín dụng của bạn."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -427,7 +453,13 @@
         {
           "title": "15.S08 Class 4, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-4-open-apis-marketing-channels/",
-          "part": "Câu hỏi 2 và 3 về open API, RPA, screen scraping"
+          "part": "Câu hỏi 2 và 3 về open API, RPA, screen scraping",
+          "picks": [
+            {
+              "label": "Câu 2 và 3",
+              "task": "Open API định hình kênh tiếp thị và quy trình khách hàng thế nào; RPA và screen scraping là gì, dùng ở đâu trong tài chính và có liên quan tới open API không. Đối chiếu với cách app của bạn lấy dữ liệu."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -511,7 +543,13 @@
         {
           "title": "15.S08 Class 6, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-6-payments/",
-          "part": "Câu hỏi 1 và 2 về kiến trúc và bài học big tech"
+          "part": "Câu hỏi 1 và 2 về kiến trúc và bài học big tech",
+          "picks": [
+            {
+              "label": "Câu 1 và 2",
+              "task": "Vẽ kiến trúc hệ thống thanh toán hiện tại và chỉ ra vấn đề, cơ hội; rút bài học từ sản phẩm thanh toán của big tech và fintech, và cách ngân hàng, mạng thẻ thích nghi."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -595,7 +633,13 @@
         {
           "title": "15.S08 Class 7, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-7-credit-lending/",
-          "part": "Câu hỏi 3 về dữ liệu thay thế và học máy"
+          "part": "Câu hỏi 3 về dữ liệu thay thế và học máy",
+          "picks": [
+            {
+              "label": "Câu 3",
+              "task": "Dữ liệu phi truyền thống và học máy đang thay đổi chấm điểm tín dụng và thẩm định khoản vay thế nào; nêu một loại dữ liệu bạn có thể dùng và rủi ro công bằng đi kèm."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -679,7 +723,13 @@
         {
           "title": "15.S08 Class 8, Study Questions",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/class-8-challenger-banks/",
-          "part": "Ba câu hỏi về neobank"
+          "part": "Ba câu hỏi về neobank",
+          "picks": [
+            {
+              "label": "Ba câu",
+              "task": "Challenger bank (neobank) là gì; chúng nhắm giải quyết thiếu sót nào của ngân hàng truyền thống và gặp khó khăn gì; chúng có thể thay đổi bức tranh ngân hàng ra sao. So với một ngân hàng số ở Việt Nam."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -762,7 +812,17 @@
         {
           "title": "15.S08 Group Research Paper",
           "url": "https://ocw.mit.edu/courses/15-s08-fintech-shaping-the-financial-world-spring-2020/pages/assignments/",
-          "part": "Khung khuyến nghị cho CEO về một mảng; thu gọn cho một hành trình"
+          "part": "Khung khuyến nghị cho CEO về một mảng; thu gọn cho một hành trình",
+          "picks": [
+            {
+              "label": "Khung gốc",
+              "task": "Bài gốc là memo 3000 đến 4000 từ khuyến nghị chiến lược kinh doanh và công nghệ cho CEO của một tổ chức về một mảng (thanh toán, cho vay, thị trường vốn, quản lý tài sản, bảo hiểm), có phân tích thị trường, điểm mạnh, cơ hội, rủi ro và bức tranh cạnh tranh."
+            },
+            {
+              "label": "Bản thu gọn",
+              "task": "Viết bản 800 đến 1000 từ cho một hành trình người dùng của sản phẩm R3: mảng, đối thủ gồm ngân hàng và fintech, dữ liệu và công nghệ dùng, khuyến nghị và rủi ro."
+            }
+          ]
         }
       ],
       "exercises": [

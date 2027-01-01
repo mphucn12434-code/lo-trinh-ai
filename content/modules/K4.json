@@ -183,7 +183,25 @@
         {
           "title": "Reading 4: Specifications",
           "url": "https://web.mit.edu/6.102/www/sp25/classes/04-specifications/",
-          "part": "Các ô reading exercises xen trong bài; nguồn chấm ngay trên trang, không công bố đáp án riêng"
+          "part": "Các ô reading exercises xen trong bài; nguồn chấm ngay trên trang, không công bố đáp án riêng",
+          "picks": [
+            {
+              "label": "Ô Best behavior và Logical implication",
+              "task": "Xét hai bản find khác nhau ở giá trị trả về khi không tìm thấy: chúng có tương đương hành vi không khi spec chỉ nói về trường hợp có đúng một lần, và khi spec nói cả trường hợp vắng mặt; từ cấu trúc tiền điều kiện và hậu điều kiện suy ra người cài đặt được phép làm gì."
+            },
+            {
+              "label": "Ô Concise TypeDoc specs và Back to Python",
+              "task": "Gắn nhãn từng phần của chữ ký và doc comment hàm endGame (tic-tac-toe) và docstring hàm guess (Python) là tiền điều kiện, hậu điều kiện, cả hai hay không phải."
+            },
+            {
+              "label": "Ô gcd 1, gcd 2 và Code review",
+              "task": "Quyết định Alice có nên thêm tiền điều kiện cho gcd không và Bob có cần thử a âm không; chọn những nhận xét review hợp lệ về một bản min_value vi phạm spec."
+            },
+            {
+              "label": "Ô Scrabble 1 và 2",
+              "task": "Phân loại các phát biểu về hàm scrabble thành tiền điều kiện và hậu điều kiện; chỉ ra phần nào của spec TypeScript kiểm tĩnh được và bản cài đặt có thoả spec không."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -271,7 +289,13 @@
         {
           "title": "MDN: Overview of HTTP",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
-          "part": "Trang không có bài tập; tự làm theo mục Bài tập tự soạn"
+          "part": "Trang không có bài tập; tự làm theo mục Bài tập tự soạn",
+          "picks": [
+            {
+              "label": "Tự làm",
+              "task": "Trang không có bài tập: mở tab Network của trình duyệt khi tải một trang, ghi lại method, status, vài header của một yêu cầu và phản hồi rồi đối chiếu với các khái niệm trong bài."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -361,7 +385,17 @@
         {
           "title": "FastAPI Tutorial: First Steps",
           "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
-          "part": "Trang không có bài tập riêng; làm lại ví dụ rồi mở /docs, /redoc, /openapi.json"
+          "part": "Trang không có bài tập riêng; làm lại ví dụ rồi mở /docs, /redoc, /openapi.json",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Tạo main.py với app FastAPI và một path operation GET / trả về JSON, chạy bằng fastapi dev và mở địa chỉ gốc."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Mở /docs và /redoc để xem tài liệu tự sinh, rồi mở /openapi.json và tìm path operation vừa viết trong đó."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -444,12 +478,32 @@
         {
           "title": "FastAPI Tutorial: Path Parameters",
           "url": "https://fastapi.tiangolo.com/tutorial/path-params/",
-          "part": "Làm lại ví dụ Enum và ví dụ Order matters, mở /docs xem dropdown"
+          "part": "Làm lại ví dụ Enum và ví dụ Order matters, mở /docs xem dropdown",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Viết GET /items/{item_id} khai báo item_id kiểu int; gọi với chữ thay vì số và đọc lỗi 422 trả về."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Viết một Enum các tên mô hình làm kiểu của tham số đường dẫn và xem /docs hiện dropdown; thêm /users/me trước /users/{user_id} để thấy thứ tự khai báo quyết định kết quả."
+            }
+          ]
         },
         {
           "title": "FastAPI Tutorial: Query Parameters",
           "url": "https://fastapi.tiangolo.com/tutorial/query-params/",
-          "part": "Làm lại ví dụ skip và limit, thử bỏ tham số bắt buộc để thấy lỗi 422"
+          "part": "Làm lại ví dụ skip và limit, thử bỏ tham số bắt buộc để thấy lỗi 422",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Viết GET /items/ nhận skip và limit có giá trị mặc định, gọi với và không có tham số để thấy cách chuyển kiểu."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Thêm một tham số truy vấn tuỳ chọn và một tham số bắt buộc không có mặc định; bỏ tham số bắt buộc và đọc lỗi 422."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -532,7 +586,17 @@
         {
           "title": "FastAPI Tutorial: Request Body",
           "url": "https://fastapi.tiangolo.com/tutorial/body/",
-          "part": "Làm lại ví dụ Item và thử gửi JSON thiếu trường bắt buộc trên /docs"
+          "part": "Làm lại ví dụ Item và thử gửi JSON thiếu trường bắt buộc trên /docs",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Khai báo model Item với Pydantic (trường bắt buộc và tuỳ chọn), viết POST /items/ nhận body kiểu Item và trả lại dict của nó."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Trên /docs gửi JSON thiếu trường bắt buộc và gửi sai kiểu để đọc thông báo lỗi; kết hợp tham số đường dẫn, truy vấn và body trong cùng một path operation."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -615,7 +679,17 @@
         {
           "title": "FastAPI Tutorial: Query Parameters and String Validations",
           "url": "https://fastapi.tiangolo.com/tutorial/query-params-str-validations/",
-          "part": "Làm lại ví dụ q với min_length và pattern, xem lỗi 422 trả về khi vi phạm"
+          "part": "Làm lại ví dụ q với min_length và pattern, xem lỗi 422 trả về khi vi phạm",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Dùng Annotated với Query để giới hạn min_length, max_length và pattern cho tham số q; gửi giá trị vi phạm và đọc lỗi 422."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Khai báo tham số truy vấn dạng danh sách (nhiều giá trị cùng tên), thêm title, description, alias và deprecated rồi xem chúng hiện trên /docs."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -705,12 +779,24 @@
         {
           "title": "FastAPI Tutorial: Body - Multiple Parameters",
           "url": "https://fastapi.tiangolo.com/tutorial/body-multiple-params/",
-          "part": "Làm lại ví dụ item và user cùng body, xem JSON mẫu trên /docs"
+          "part": "Làm lại ví dụ item và user cùng body, xem JSON mẫu trên /docs",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Viết PUT /items/{item_id} nhận đồng thời hai model item và user trong body, rồi thêm một giá trị đơn importance bằng Body; xem JSON mẫu trên /docs thay đổi ra sao, thử embed=True."
+            }
+          ]
         },
         {
           "title": "FastAPI Tutorial: Body - Nested Models",
           "url": "https://fastapi.tiangolo.com/tutorial/body-nested-models/",
-          "part": "Làm lại ví dụ Image lồng trong Item"
+          "part": "Làm lại ví dụ Image lồng trong Item",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Thêm trường tags kiểu set chuỗi và trường image là model Image lồng trong Item (có HttpUrl); gửi body lồng nhau và body có list các Image."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -800,12 +886,24 @@
         {
           "title": "FastAPI Tutorial: Declare Request Example Data",
           "url": "https://fastapi.tiangolo.com/tutorial/schema-extra-example/",
-          "part": "Làm lại ví dụ và nhìn mục Example Value trên /docs"
+          "part": "Làm lại ví dụ và nhìn mục Example Value trên /docs",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Khai báo ví dụ cho model bằng model_config json_schema_extra và bằng Field(examples=...), rồi nhìn mục Example Value trên /docs; thử thêm nhiều ví dụ cho Body."
+            }
+          ]
         },
         {
           "title": "FastAPI Tutorial: Header Parameters",
           "url": "https://fastapi.tiangolo.com/tutorial/header-params/",
-          "part": "Làm lại ví dụ user_agent và thử gửi header X-Token hai lần"
+          "part": "Làm lại ví dụ user_agent và thử gửi header X-Token hai lần",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Đọc header User-Agent bằng Header; khai báo X-Token kiểu list để nhận header lặp lại và gửi nó hai lần để xem kết quả."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -895,7 +993,17 @@
         {
           "title": "FastAPI Tutorial: Response Model - Return Type",
           "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
-          "part": "Làm lại ví dụ UserIn và UserOut, xác nhận mật khẩu không xuất hiện trong response"
+          "part": "Làm lại ví dụ UserIn và UserOut, xác nhận mật khẩu không xuất hiện trong response",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Viết model UserIn có password và UserOut không có; khai báo kiểu trả về là UserOut và xác nhận mật khẩu không xuất hiện trong phản hồi lẫn trong /docs."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Dùng response_model_exclude_unset để bỏ các trường mặc định chưa đặt, và thử response_model_include, response_model_exclude."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -978,7 +1086,17 @@
         {
           "title": "FastAPI Tutorial: Request Files",
           "url": "https://fastapi.tiangolo.com/tutorial/request-files/",
-          "part": "Làm lại ví dụ hai endpoint bytes và UploadFile, so sánh kích thước nhận được"
+          "part": "Làm lại ví dụ hai endpoint bytes và UploadFile, so sánh kích thước nhận được",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Viết hai endpoint nhận tệp: một dùng bytes, một dùng UploadFile; tải cùng một tệp lên cả hai và so sánh kích thước nhận được, tên tệp và content type."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Nhận nhiều tệp một lúc (list UploadFile) và dùng thẻ form HTML đơn giản trong bài để thử tải từ trình duyệt."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1068,12 +1186,24 @@
         {
           "title": "FastAPI Tutorial: Handling Errors",
           "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
-          "part": "Làm lại ví dụ UnicornException và handler ghi đè RequestValidationError"
+          "part": "Làm lại ví dụ UnicornException và handler ghi đè RequestValidationError",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Ném HTTPException 404 kèm detail và header tuỳ chỉnh khi không tìm thấy; định nghĩa UnicornException với exception handler riêng và ghi đè handler của RequestValidationError để trả thông báo dạng text."
+            }
+          ]
         },
         {
           "title": "FastAPI Tutorial: Body - Updates",
           "url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
-          "part": "Làm lại ví dụ PATCH và thử gửi body thiếu trường"
+          "part": "Làm lại ví dụ PATCH và thử gửi body thiếu trường",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Cài PUT thay toàn bộ bản ghi và PATCH cập nhật một phần bằng exclude_unset và model_copy(update=...); gửi body thiếu trường để thấy khác biệt giữa hai cách."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1163,7 +1293,17 @@
         {
           "title": "FastAPI Tutorial: Dependencies",
           "url": "https://fastapi.tiangolo.com/tutorial/dependencies/",
-          "part": "Làm lại ví dụ common_parameters và tạo kiểu CommonsDep bằng Annotated"
+          "part": "Làm lại ví dụ common_parameters và tạo kiểu CommonsDep bằng Annotated",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Viết hàm common_parameters(q, skip, limit) và dùng Depends trong hai path operation; xem /docs vẫn hiện đủ ba tham số."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Đặt kiểu CommonsDep = Annotated[dict, Depends(common_parameters)] để dùng lại, rồi thử dependency là lớp thay vì hàm."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1253,7 +1393,17 @@
         {
           "title": "FastAPI Tutorial: OAuth2 with Password (and hashing), Bearer with JWT tokens",
           "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
-          "part": "Làm lại toàn bộ ví dụ, đăng nhập trên /docs bằng nút Authorize"
+          "part": "Làm lại toàn bộ ví dụ, đăng nhập trên /docs bằng nút Authorize",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Chạy lại ví dụ: băm mật khẩu, endpoint /token trả JWT có hạn, hàm get_current_user giải mã token; tạo SECRET_KEY bằng openssl như hướng dẫn."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Trên /docs bấm Authorize, đăng nhập bằng tài khoản mẫu, gọi /users/me; rồi sửa token hoặc chờ hết hạn để thấy lỗi 401."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1336,7 +1486,13 @@
         {
           "title": "FastAPI Tutorial: Middleware",
           "url": "https://fastapi.tiangolo.com/tutorial/middleware/",
-          "part": "Làm lại ví dụ X-Process-Time và xem header trong tab Network của trình duyệt"
+          "part": "Làm lại ví dụ X-Process-Time và xem header trong tab Network của trình duyệt",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Viết middleware đo thời gian xử lý và gắn vào header X-Process-Time; xem header trong tab Network của trình duyệt, rồi thêm CORSMiddleware với danh sách origin cho phép."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1419,7 +1575,17 @@
         {
           "title": "FastAPI Tutorial: SQL (Relational) Databases",
           "url": "https://fastapi.tiangolo.com/tutorial/sql-databases/",
-          "part": "Làm lại toàn bộ ví dụ Hero, mở /docs tạo vài bản ghi rồi mở tệp database.db bằng một trình xem SQLite"
+          "part": "Làm lại toàn bộ ví dụ Hero, mở /docs tạo vài bản ghi rồi mở tệp database.db bằng một trình xem SQLite",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Tạo model Hero với SQLModel, engine SQLite, tạo bảng khi khởi động và session dependency; viết POST và GET danh sách có phân trang offset, limit."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Tách HeroBase, HeroCreate, HeroPublic, HeroUpdate để không lộ trường nội bộ; viết GET một bản ghi, PATCH và DELETE; mở /docs tạo vài bản ghi rồi mở tệp database bằng công cụ xem SQLite."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1509,7 +1675,17 @@
         {
           "title": "FastAPI Tutorial: Bigger Applications - Multiple Files",
           "url": "https://fastapi.tiangolo.com/tutorial/bigger-applications/",
-          "part": "Làm lại cấu trúc thư mục app/routers và chạy bằng fastapi dev"
+          "part": "Làm lại cấu trúc thư mục app/routers và chạy bằng fastapi dev",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Tạo gói app với main.py, dependencies.py và thư mục routers chứa users.py, items.py dùng APIRouter có prefix, tags và dependencies chung."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Include thêm một router với prefix và responses tuỳ chỉnh trong main.py, chạy bằng fastapi dev app/main.py và kiểm tra /docs gom đúng theo tag."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1599,12 +1775,36 @@
         {
           "title": "Reading 2: Testing",
           "url": "https://web.mit.edu/6.102/www/sp25/classes/02-testing/",
-          "part": "Các ô reading exercises trong bài, chấm ngay trên trang"
+          "part": "Các ô reading exercises trong bài, chấm ngay trên trang",
+          "picks": [
+            {
+              "label": "Ô Square root, gcd và Boundaries",
+              "task": "Kiểm ba tính chất rời nhau, đầy đủ, không rỗng của các cách phân hoạch miền vào cho hàm căn bậc hai và gcd; chọn các giá trị biên hợp lý cho hàm tỉ lệ thắng thua."
+            },
+            {
+              "label": "Ô Covering every subdomain vs. Cartesian product",
+              "task": "Đếm số giá trị của a cần để phủ từng miền con và để phủ tích Descartes của ba cách phân hoạch; đếm số ca thử khi phân hoạch theo đầu ra."
+            },
+            {
+              "label": "Ô Asserting equal, true, deep",
+              "task": "Điền assertion còn thiếu trong test Mocha của Math.abs, chọn assertion vừa đúng vừa giúp gỡ lỗi cho hàm chọn ngẫu nhiên, và chọn bộ assertion đủ để kiểm một Set chỉ chứa hello."
+            },
+            {
+              "label": "Ô Black box, glass box và Using a coverage tool",
+              "task": "Nhận ra ca thử nào sinh từ việc đọc mã cài đặt sắp xếp; dự đoán màu báo cáo độ phủ của mã hailstone và tìm giá trị đầu làm thân vòng lặp không bao giờ chạy."
+            }
+          ]
         },
         {
           "title": "FastAPI Tutorial: Testing",
           "url": "https://fastapi.tiangolo.com/tutorial/testing/",
-          "part": "Làm lại ví dụ tách test_main.py và chạy pytest"
+          "part": "Làm lại ví dụ tách test_main.py và chạy pytest",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Tách app ra main.py, viết test_main.py dùng TestClient kiểm GET và POST có header, chạy pytest; thêm một ca thử gửi header sai để nhận 400."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1694,12 +1894,40 @@
         {
           "title": "Reading 13: (Avoiding) Debugging",
           "url": "https://web.mit.edu/6.102/www/sp25/classes/13-debugging/",
-          "part": "Các ô reading exercises trong bài"
+          "part": "Các ô reading exercises trong bài",
+          "picks": [
+            {
+              "label": "Ô Assertions và Variable scope",
+              "task": "Chọn assertion hợp lý ở hai vị trí trong hàm quadraticRoots chưa hoàn chỉnh; xác định phạm vi của hai biến trong lớp Apartment và cách khai báo tốt nhất cho chúng và cho một hằng."
+            },
+            {
+              "label": "Ô Reducing a bug to a test case và Regression testing",
+              "task": "Chọn các đầu vào rút gọn đáng thử khi ví dụ chicken trả sai; chọn ca thử cần thêm vào bộ test sau khi sửa."
+            },
+            {
+              "label": "Ô Reading và Interpreting a stack trace",
+              "task": "Từ một stack trace chỉ ra dòng ném lỗi, dòng cuối trong mã của Ben và điểm vào mã của Ben; sắp bốn sự kiện của lần chạy test theo thứ tự thời gian."
+            },
+            {
+              "label": "Ô Probes và Premature fixes",
+              "task": "Chỉ ra những dòng in thăm dò cần xoá trước khi commit trong hàm đổi tiền; nhận ra các return trong isAnagram được thêm để che lỗi thay vì sửa lỗi."
+            }
+          ]
         },
         {
           "title": "Missing Semester: Debugging and Profiling",
           "url": "https://missing.csail.mit.edu/2020/debugging-profiling/",
-          "part": "Mục Exercises: phần Debugging và Profiling; nguồn không công bố lời giải"
+          "part": "Mục Exercises: phần Debugging và Profiling; nguồn không công bố lời giải",
+          "picks": [
+            {
+              "label": "Debugging bài 1",
+              "task": "Cài đặt bản merge sort có lỗi rồi dùng debugger (pdb hoặc của IDE) tìm và sửa lỗi chọn sai phần tử khi trộn."
+            },
+            {
+              "label": "Profiling bài 2 và 3",
+              "task": "Ghi profile một phép tính chậm, đọc kết quả và thử vẽ flame graph; đo hai cách cài đặt cùng một việc bằng hyperfine."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1789,12 +2017,28 @@
         {
           "title": "Streamlit docs: Create an app",
           "url": "https://docs.streamlit.io/get-started/tutorials/create-an-app",
-          "part": "Làm lại toàn bộ tutorial rồi đổi bộ dữ liệu sang notebook của K3"
+          "part": "Làm lại toàn bộ tutorial rồi đổi bộ dữ liệu sang notebook của K3",
+          "picks": [
+            {
+              "label": "Bước 1 đến 3",
+              "task": "Tạo app đọc dữ liệu chuyến xe theo giờ với hàm nạp dữ liệu có cache, hiện bảng thô trong ô gập và vẽ biểu đồ cột số chuyến theo giờ."
+            },
+            {
+              "label": "Bước 4 và 5",
+              "task": "Thêm bản đồ các điểm đón và một thanh trượt chọn giờ để lọc bản đồ; cuối cùng thay dữ liệu bằng bộ dữ liệu trong notebook K3 của bạn."
+            }
+          ]
         },
         {
           "title": "Streamlit docs: Advanced concepts",
           "url": "https://docs.streamlit.io/get-started/fundamentals/advanced-concepts",
-          "part": "Làm lại ví dụ counter với session_state"
+          "part": "Làm lại ví dụ counter với session_state",
+          "picks": [
+            {
+              "label": "Ví dụ session_state",
+              "task": "Làm bộ đếm tăng khi bấm nút bằng st.session_state, rồi thử bỏ session_state để thấy giá trị reset sau mỗi lần chạy lại; thêm một widget có key và đọc giá trị của nó từ session_state."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1884,7 +2128,17 @@
         {
           "title": "Streamlit docs: Prep and deploy your app on Community Cloud",
           "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app",
-          "part": "Làm theo bốn trang con để đưa app của bài 19 lên; nguồn không có bài tập, kết quả là link công khai"
+          "part": "Làm theo bốn trang con để đưa app của bài 19 lên; nguồn không có bài tập, kết quả là link công khai",
+          "picks": [
+            {
+              "label": "Trang 1 và 2",
+              "task": "Đưa app và requirements.txt lên một repo GitHub công khai, kiểm tra app chạy được từ bản sạch."
+            },
+            {
+              "label": "Trang 3 và 4",
+              "task": "Đăng nhập Community Cloud bằng GitHub, chọn repo, nhánh, tệp chính rồi deploy; đặt secrets trong bảng điều khiển nếu app cần khoá và chia sẻ link công khai."
+            }
+          ]
         }
       ],
       "exercises": [

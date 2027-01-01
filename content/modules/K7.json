@@ -181,7 +181,13 @@
         {
           "title": "6.390 notes, Chapter 9",
           "url": "https://introml.mit.edu/notes/transformers.html",
-          "part": "Các câu hỏi tự kiểm trong chương"
+          "part": "Chương không có câu hỏi riêng; tự kiểm theo gợi ý bên dưới",
+          "picks": [
+            {
+              "label": "Tự kiểm",
+              "task": "Chương không có câu hỏi riêng: sau khi đọc, tự viết lại công thức attention với query, key, value theo ký hiệu của chương và giải thích vì sao cần positional embedding và causal mask."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -262,7 +268,17 @@
         {
           "title": "LLM Course chương 1, mục 3",
           "url": "https://huggingface.co/learn/llm-course/chapter1/3",
-          "part": "Chạy thử các pipeline trong trang trên Colab (cần tải mô hình)"
+          "part": "Chạy thử các pipeline trong trang trên Colab (cần tải mô hình)",
+          "picks": [
+            {
+              "label": "Chạy thử",
+              "task": "Trên Colab chạy pipeline phân loại cảm xúc, zero-shot, sinh văn bản và điền từ với câu của bạn; ghi lại mô hình mặc định mỗi pipeline tải về."
+            },
+            {
+              "label": "Đổi mô hình",
+              "task": "Chọn một checkpoint khác trên Hub cho cùng pipeline và so sánh kết quả với mô hình mặc định."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -345,7 +361,13 @@
         {
           "title": "LLM Course chương 1, Quick quiz",
           "url": "https://huggingface.co/learn/llm-course/chapter1/7",
-          "part": "Bài quiz chấm trên trang"
+          "part": "Bài quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "11 câu",
+              "task": "Quiz chấm trên trang: nhận diện tác vụ của một checkpoint, đầu ra của pipeline NER và fill-mask, transfer learning, kiến trúc và trọng số, chọn loại mô hình cho sinh văn bản, tóm tắt, gán nhãn, và nguồn thiên lệch."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -428,7 +450,17 @@
         {
           "title": "LLM Course chương 2, mục 2",
           "url": "https://huggingface.co/learn/llm-course/chapter2/2",
-          "part": "Chạy lại ví dụ Behind the pipeline trên Colab"
+          "part": "Chạy lại ví dụ Behind the pipeline trên Colab",
+          "picks": [
+            {
+              "label": "Chạy lại",
+              "task": "Chạy từng bước của pipeline: tokenizer với padding và truncation, AutoModel trả hidden states, model có head trả logits, softmax và ánh xạ id2label."
+            },
+            {
+              "label": "Kiểm tra kích thước",
+              "task": "In shape của hidden states và logits cho hai câu, giải thích từng chiều."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -511,7 +543,13 @@
         {
           "title": "LLM Course chương 2, End-of-chapter quiz",
           "url": "https://huggingface.co/learn/llm-course/chapter2/9",
-          "part": "Bài quiz chấm trên trang"
+          "part": "Bài quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "10 câu",
+              "task": "Quiz chấm trên trang: thứ tự các bước của pipeline, ý nghĩa các chiều tensor đầu ra, subword tokenization, model head, AutoModel, batching dãy khác độ dài, softmax, phương thức chính của tokenizer, kết quả tokenize và tìm lỗi trong đoạn mã."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -594,7 +632,17 @@
         {
           "title": "LLM Course chương 3, mục 3",
           "url": "https://huggingface.co/learn/llm-course/chapter3/3",
-          "part": "Chạy lại ví dụ Trainer trên Colab (cần tải mô hình và dữ liệu)"
+          "part": "Chạy lại ví dụ Trainer trên Colab (cần tải mô hình và dữ liệu)",
+          "picks": [
+            {
+              "label": "Chạy lại",
+              "task": "Chạy fine-tune với Trainer trên tập MRPC: TrainingArguments, compute_metrics, trainer.train rồi trainer.predict."
+            },
+            {
+              "label": "Đổi một thứ",
+              "task": "Đổi learning rate hoặc số epoch và so độ chính xác, F1 với lần chạy đầu."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -677,12 +725,24 @@
         {
           "title": "LLM Course chương 3, End-of-chapter quiz",
           "url": "https://huggingface.co/learn/llm-course/chapter3/7",
-          "part": "Bài quiz chấm trên trang"
+          "part": "Bài quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "Quiz trắc nghiệm",
+              "task": "Quiz chấm trên trang về các bước fine-tune có giám sát: chuẩn bị dữ liệu, dynamic padding, Trainer và vòng huấn luyện tay."
+            }
+          ]
         },
         {
           "title": "LLM Course chương 4, End-of-chapter quiz",
           "url": "https://huggingface.co/learn/llm-course/chapter4/6",
-          "part": "Bài quiz chấm trên trang"
+          "part": "Bài quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "8 câu",
+              "task": "Quiz chấm trên trang: giới hạn mô hình trên Hub, cách quản lý, giao diện web, model card, đối tượng push được lên Hub, bước đăng nhập đầu tiên, đẩy mô hình kèm tokenizer, thao tác git của Repository."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -765,7 +825,13 @@
         {
           "title": "Agents Course Unit 1, Quick Quiz 1 và 2",
           "url": "https://huggingface.co/learn/agents-course/unit1/quiz1",
-          "part": "Hai quiz chấm trên trang"
+          "part": "Hai quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "6 + 5 câu",
+              "task": "Quiz 1: định nghĩa agent, vì sao cần lập kế hoạch, công cụ thêm gì, action khác tool thế nào, vai trò LLM, ví dụ thực tế. Quiz 2: tool là gì, agent dùng tool ra sao, LLM là gì, special token, cách chat model xử lý tin nhắn."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -848,7 +914,13 @@
         {
           "title": "Agents Course Unit 1, Final Quiz",
           "url": "https://huggingface.co/learn/agents-course/unit1/final-quiz",
-          "part": "Quiz chấm trên trang, cần đăng nhập để nhận chứng chỉ"
+          "part": "Quiz chấm trên trang, cần đăng nhập để nhận chứng chỉ",
+          "picks": [
+            {
+              "label": "Cần đăng nhập",
+              "task": "Quiz cuối Unit 1 chấm trên trang; đăng nhập Hugging Face để được ghi nhận và nhận chứng chỉ."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -931,7 +1003,17 @@
         {
           "title": "Agents Course Unit 2.1",
           "url": "https://huggingface.co/learn/agents-course/unit2/smolagents/introduction",
-          "part": "Các notebook của unit chạy trên Colab với Inference API, cần tài khoản"
+          "part": "Các notebook của unit chạy trên Colab với Inference API, cần tài khoản",
+          "picks": [
+            {
+              "label": "Notebook 1",
+              "task": "Chạy notebook đầu của unit: tạo CodeAgent với smolagents, gắn công cụ tìm kiếm và để agent giải một câu hỏi nhiều bước (cần token Hugging Face cho Inference API)."
+            },
+            {
+              "label": "Tự viết tool",
+              "task": "Viết một tool riêng bằng decorator @tool (ví dụ tra giờ hoặc tính toán) và cho agent dùng."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1014,7 +1096,13 @@
         {
           "title": "Agents Course Unit 2.2, Quick Quiz 1 và 2",
           "url": "https://huggingface.co/learn/agents-course/unit2/llama-index/quiz1",
-          "part": "Hai quiz chấm trên trang"
+          "part": "Hai quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "Quiz 1: 4 câu",
+              "task": "Quiz chấm trên trang về LlamaIndex: vai trò QueryEngine, vì sao cần FunctionTool, mục đích ToolSpec, thông tin bắt buộc khi tạo tool; làm tiếp Quiz 2 cùng unit."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1097,7 +1185,13 @@
         {
           "title": "Agents Course Unit 2.3, Quick Quiz 1",
           "url": "https://huggingface.co/learn/agents-course/unit2/langgraph/quiz1",
-          "part": "Quiz chấm trên trang"
+          "part": "Quiz chấm trên trang",
+          "picks": [
+            {
+              "label": "5 câu",
+              "task": "Quiz chấm trên trang về LangGraph: mục đích, vị trí trên trục kiểm soát và tự do, vai trò State, conditional edge, quan hệ với hallucination."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1180,7 +1274,17 @@
         {
           "title": "Agents Course Unit 3",
           "url": "https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction",
-          "part": "Notebook của unit chạy trên Colab, cần tài khoản"
+          "part": "Notebook của unit chạy trên Colab, cần tài khoản",
+          "picks": [
+            {
+              "label": "Notebook",
+              "task": "Chạy notebook agentic RAG của unit: nạp tài liệu, tạo retriever thành tool, để agent quyết định khi nào truy xuất (cần token Hugging Face)."
+            },
+            {
+              "label": "Đổi dữ liệu",
+              "task": "Thay bộ tài liệu bằng vài tệp của bạn và kiểm tra agent có trích đúng nguồn không."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1263,7 +1367,17 @@
         {
           "title": "Agents Course Unit 4, The Final Hands-On",
           "url": "https://huggingface.co/learn/agents-course/unit4/hands-on",
-          "part": "Bài thực hành nộp agent, cần tài khoản"
+          "part": "Bài thực hành nộp agent, cần tài khoản",
+          "picks": [
+            {
+              "label": "Dựng agent",
+              "task": "Nhân bản Space mẫu về tài khoản của bạn, sửa agent để trả lời 20 câu GAIA mức 1; mục tiêu tham khảo khoảng 30%."
+            },
+            {
+              "label": "Nộp",
+              "task": "Đăng nhập Hugging Face qua Gradio, gửi câu trả lời qua API của khoá học; chỉ trả đáp án, không kèm câu dẫn, vì chấm bằng so khớp chính xác."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1346,7 +1460,17 @@
         {
           "title": "Gemini API quickstart",
           "url": "https://ai.google.dev/gemini-api/docs/quickstart",
-          "part": "Chạy các ví dụ với khoá của bạn, đặt khoá trong biến môi trường, không ghi vào mã"
+          "part": "Chạy các ví dụ với khoá của bạn, đặt khoá trong biến môi trường, không ghi vào mã",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Tạo khoá trong AI Studio, đặt vào biến môi trường, chạy ví dụ sinh văn bản đầu tiên bằng SDK Python."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Gửi một yêu cầu có system instruction và một yêu cầu kèm ảnh; không dán khoá vào mã hay commit."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1436,7 +1560,13 @@
         {
           "title": "Agents Course Unit 4, The Final Hands-On",
           "url": "https://huggingface.co/learn/agents-course/unit4/hands-on",
-          "part": "Nộp agent nếu có tài khoản; nếu không, chạy bộ đánh giá của bài 14 trên câu hỏi tự soạn"
+          "part": "Nộp agent nếu có tài khoản; nếu không, chạy bộ đánh giá của bài 14 trên câu hỏi tự soạn",
+          "picks": [
+            {
+              "label": "Nộp hoặc tự đánh giá",
+              "task": "Nếu có tài khoản Hugging Face, nộp agent như bài 14; nếu không, chạy bộ đánh giá tự soạn của bài 14 trên máy và ghi điểm."
+            }
+          ]
         }
       ],
       "exercises": [

@@ -181,7 +181,21 @@
         {
           "title": "Kaggle: Intermediate Machine Learning, Exercise của bài 2, 3, 4",
           "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
-          "part": "Cột Exercise ở hàng Missing Values, Categorical Variables, Pipelines (cần đăng nhập)"
+          "part": "Cột Exercise ở hàng Missing Values, Categorical Variables, Pipelines (cần đăng nhập)",
+          "picks": [
+            {
+              "label": "Exercise Missing Values: 4 bước",
+              "task": "Khảo sát số cột và ô thiếu, so MAE khi bỏ cột thiếu với khi điền giá trị (imputation), chọn cách tốt hơn rồi sinh dự đoán cho tập test."
+            },
+            {
+              "label": "Exercise Categorical Variables: 4 bước",
+              "task": "Bỏ cột phân loại, mã hoá thứ tự (xử lý cột có giá trị lạ trong tập validation), khảo sát cardinality, one-hot cho cột ít giá trị; so MAE ba cách."
+            },
+            {
+              "label": "Exercise Pipelines: 2 bước",
+              "task": "Cải thiện pipeline tiền xử lý và mô hình để MAE tốt hơn, rồi dùng pipeline sinh dự đoán cho tập test. Cần đăng nhập Kaggle để chạy notebook."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -269,7 +283,21 @@
         {
           "title": "Kaggle: Intermediate Machine Learning, Exercise của bài 5, 6, 7",
           "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
-          "part": "Cột Exercise ở hàng Cross-Validation, XGBoost, Data Leakage (cần đăng nhập)"
+          "part": "Cột Exercise ở hàng Cross-Validation, XGBoost, Data Leakage (cần đăng nhập)",
+          "picks": [
+            {
+              "label": "Exercise Cross-Validation: 3 bước",
+              "task": "Viết hàm trả MAE trung bình qua các fold theo số cây, thử nhiều giá trị và chọn giá trị tốt nhất."
+            },
+            {
+              "label": "Exercise XGBoost: 3 bước",
+              "task": "Dựng mô hình XGBoost, tính MAE, cải thiện bằng n_estimators, learning_rate, early stopping, rồi cố ý làm mô hình tệ đi để hiểu tham số."
+            },
+            {
+              "label": "Exercise Data Leakage: 5 tình huống",
+              "task": "Với mỗi tình huống (dây giày, tiền mã hoá, nhiễm trùng, giá nhà) chỉ ra có rò rỉ dữ liệu không và vì sao."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -360,7 +388,13 @@
         {
           "title": "6.036 Week 7: Making NN's Work",
           "url": "https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/jump_to/block-v1:MITx+6.036+1T2019+type@sequential+block@neural_networks_2",
-          "part": "Các câu hỏi xen giữa video; phần Homework cần tài khoản miễn phí"
+          "part": "Các câu hỏi xen giữa video; phần Homework cần tài khoản miễn phí",
+          "picks": [
+            {
+              "label": "Câu hỏi xen video",
+              "task": "Trả lời các câu hỏi xen giữa video về khởi tạo, chuẩn hoá, regularization và early stopping; phần Homework cần đăng nhập Open Learning Library (miễn phí)."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -451,7 +485,17 @@
         {
           "title": "6.5940 Lab 1: Pruning",
           "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
-          "part": "Link Colab ở cột Logistics, hàng Lecture 4 (cần tài khoản Google để chạy)"
+          "part": "Link Colab ở cột Logistics, hàng Lecture 4 (cần tài khoản Google để chạy)",
+          "picks": [
+            {
+              "label": "Phần 1",
+              "task": "Mở Colab Lab 1 (hàng Lecture 4, cột Logistics): cài đặt cắt tỉa mịn (fine-grained) theo độ lớn trọng số, đo độ chính xác theo tỉ lệ thưa từng lớp."
+            },
+            {
+              "label": "Phần 2",
+              "task": "Cài đặt cắt tỉa theo kênh, fine-tune lại và so kích thước mô hình, độ chính xác, độ trễ trước và sau."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -542,7 +586,17 @@
         {
           "title": "6.5940 Lab 2: Quantization",
           "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
-          "part": "Link Colab ở cột Logistics, hàng Lecture 7 (cần tài khoản Google để chạy)"
+          "part": "Link Colab ở cột Logistics, hàng Lecture 7 (cần tài khoản Google để chạy)",
+          "picks": [
+            {
+              "label": "Phần 1",
+              "task": "Mở Colab Lab 2 (hàng Lecture 7): lượng tử hoá k-means các trọng số, đo độ chính xác theo số bit."
+            },
+            {
+              "label": "Phần 2",
+              "task": "Lượng tử hoá tuyến tính trọng số và kích hoạt, so độ chính xác và kích thước với mô hình gốc."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -633,7 +687,17 @@
         {
           "title": "6.5940 Lab 4: LLM compression",
           "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
-          "part": "Link Colab ở cột Logistics, hàng Lecture 13 (cần tài khoản Google và GPU)"
+          "part": "Link Colab ở cột Logistics, hàng Lecture 13 (cần tài khoản Google và GPU)",
+          "picks": [
+            {
+              "label": "Phần 1",
+              "task": "Mở Colab Lab 4 (hàng Lecture 13): chạy lượng tử hoá trọng số LLM và đo perplexity trước, sau."
+            },
+            {
+              "label": "Phần 2",
+              "task": "Thử cắt tỉa hoặc lượng tử hoá nhận biết kích hoạt theo hướng dẫn của lab, ghi bảng perplexity theo cấu hình. Cần tài khoản Google và GPU Colab."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -723,7 +787,13 @@
         {
           "title": "6.5940 Lab 2: Quantization",
           "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
-          "part": "Dùng lab làm khung cho phần lượng tử hoá của báo cáo"
+          "part": "Dùng lab làm khung cho phần lượng tử hoá của báo cáo",
+          "picks": [
+            {
+              "label": "Khung báo cáo",
+              "task": "Dùng cấu trúc của Lab 2 (phương pháp, số bit, bảng độ chính xác và kích thước) làm khung cho phần lượng tử hoá trong báo cáo sản phẩm R7 với mô hình của bạn."
+            }
+          ]
         }
       ],
       "exercises": [

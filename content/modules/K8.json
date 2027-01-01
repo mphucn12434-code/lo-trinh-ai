@@ -176,7 +176,21 @@
         {
           "title": "RES.16-9960 Effective Presentations, Activity 1 và 2",
           "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/effective-presentations/",
-          "part": "Hai phiếu hoạt động trên trang"
+          "part": "Hai phiếu hoạt động trên trang",
+          "picks": [
+            {
+              "label": "Phiếu 1: Voice Awareness (3 phút)",
+              "task": "Nói to một câu ở cao độ bình thường, lặp lại cao hơn một chút rồi thấp hơn một chút, và ghi lại cao độ nào nghe rõ và thoải mái nhất với giọng bạn."
+            },
+            {
+              "label": "Phiếu 2: Pacing Check",
+              "task": "Đọc to một đoạn văn với tốc độ thường, rồi đọc lại chậm và có chủ ý: ngắt ở dấu phẩy, lấy hơi hết câu; sau đó ghi chỗ bạn muốn tăng tốc và đọc chậm có rõ hơn không."
+            },
+            {
+              "label": "Áp dụng",
+              "task": "Làm lại phiếu 2 với kịch bản video demo của bạn và ghi thời lượng mỗi lần đọc."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -258,7 +272,17 @@
         {
           "title": "RES.16-9960 Figure Design, Activity Evaluate and Revise a Figure",
           "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/figure-design/",
-          "part": "Phiếu PDF hoặc DOCX"
+          "part": "Phiếu PDF hoặc DOCX",
+          "picks": [
+            {
+              "label": "Bước 1 và 2",
+              "task": "Chọn một hình bạn định dùng trong demo, viết thông điệp chính trong một câu kèm bằng chứng; xét người xem và nơi hình xuất hiện có hợp thiết kế hiện tại không."
+            },
+            {
+              "label": "Bước 3 và 4",
+              "task": "Tìm dữ liệu thừa và trang trí, kiểm nhãn, chú giải, màu; cân nhắc loại biểu đồ khác rồi ghi một thay đổi cụ thể và phác bản sửa."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -342,7 +366,17 @@
         {
           "title": "RES.16-9960 Websites and Portfolios, Activity 1 và 2",
           "url": "https://ocw.mit.edu/courses/res-16-9960-the-engineering-students-guide-to-effective-technical-communication-spring-2026/pages/websites-and-portfolios/",
-          "part": "Hai phiếu trên trang"
+          "part": "Hai phiếu trên trang",
+          "picks": [
+            {
+              "label": "Phiếu 2: Identify Your Website Type",
+              "task": "Trong năm kiểu trang (resume, portfolio, landing page dự án, trang demo kỹ thuật, trang cá nhân hoặc blog) chọn kiểu hợp mục tiêu hiện tại và viết ấn tượng bạn muốn khách có sau 30 giây."
+            },
+            {
+              "label": "Phiếu 1: Outline Your Website (20 phút)",
+              "task": "Chọn các mục trang sẽ có, ghi nội dung ngắn cho từng mục theo câu hỏi gợi ý, rồi kiểm: mỗi mục phục vụ mục tiêu chính, thứ gì nên để ở CV, khách mới hiểu bạn làm gì trong một phút."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -425,7 +459,17 @@
         {
           "title": "OWASP LLM01:2025, Example Attack Scenarios",
           "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
-          "part": "Tự phân loại 9 kịch bản thành trực tiếp hay gián tiếp"
+          "part": "Tự phân loại 9 kịch bản thành trực tiếp hay gián tiếp",
+          "picks": [
+            {
+              "label": "9 kịch bản",
+              "task": "Phân loại từng kịch bản: chatbot bị bảo bỏ quy tắc; tóm tắt trang web có lệnh ẩn; tin tuyển dụng có lệnh ẩn; tài liệu RAG bị sửa; lỗi trong trợ lý email; prompt tách nhỏ trong CV; lệnh giấu trong ảnh; hậu tố vô nghĩa; trộn ngôn ngữ và mã hoá."
+            },
+            {
+              "label": "7 chiến lược",
+              "task": "Với mỗi kịch bản, chọn chiến lược phòng ngừa nào trong 7 chiến lược của trang (ràng buộc hành vi, định dạng đầu ra, lọc vào ra, ít quyền, duyệt bởi người, tách nội dung ngoài, thử tấn công) chặn được."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -508,7 +552,17 @@
         {
           "title": "OWASP LLM02:2025 và LLM07:2025, Example Attack Scenarios",
           "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
-          "part": "Đối chiếu từng kịch bản với agent K7"
+          "part": "Đối chiếu từng kịch bản với agent K7",
+          "picks": [
+            {
+              "label": "LLM02: 3 kịch bản",
+              "task": "Đối chiếu với agent K7: lộ dữ liệu người dùng khác do không làm sạch; prompt injection có chủ đích qua bộ lọc; rò rỉ từ dữ liệu huấn luyện. Ghi kịch bản nào có thể xảy ra với agent của bạn."
+            },
+            {
+              "label": "LLM07",
+              "task": "Mở trang LLM07 (System Prompt Leakage), đọc các kịch bản và kiểm xem system prompt của agent K7 có chứa bí mật hay quy tắc chỉ nên nằm ở mã không."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -591,7 +645,17 @@
         {
           "title": "OWASP LLM05:2025 và LLM06:2025, Example Attack Scenarios",
           "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
-          "part": "Với mỗi kịch bản, ghi lớp phòng ngự nào trong K7 chặn được"
+          "part": "Với mỗi kịch bản, ghi lớp phòng ngự nào trong K7 chặn được",
+          "picks": [
+            {
+              "label": "LLM05: 6 kịch bản",
+              "task": "Với mỗi kịch bản (đầu ra đi thẳng vào extension có quyền admin; tóm tắt web gửi dữ liệu ra ngoài; chat sinh SQL xoá bảng; đầu ra chứa JavaScript gây XSS; mẫu email độc; mã sinh có lỗi và gói không tồn tại) ghi lớp phòng ngự nào trong K7 chặn được."
+            },
+            {
+              "label": "LLM06",
+              "task": "Mở trang LLM06 (Excessive Agency), liệt kê công cụ và quyền của agent K7 rồi ghi quyền nào có thể bớt."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -681,7 +745,17 @@
         {
           "title": "OWASP LLM03, LLM04, LLM08, Example Attack Scenarios",
           "url": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
-          "part": "Chọn 3 kịch bản sát với sản phẩm K6 và K7, ghi biện pháp"
+          "part": "Chọn 3 kịch bản sát với sản phẩm K6 và K7, ghi biện pháp",
+          "picks": [
+            {
+              "label": "LLM03: 13 kịch bản",
+              "task": "Chọn 3 kịch bản sát với sản phẩm K6, K7 (ví dụ thư viện Python bị cài độc, mô hình giả mạo trùng tên trên Hub, adapter LoRA bị sửa, dataset bị đầu độc, điều khoản dịch vụ đổi) và ghi biện pháp cho mỗi cái."
+            },
+            {
+              "label": "LLM04 và LLM08",
+              "task": "Mở hai trang còn lại (Data and Model Poisoning, Vector and Embedding Weaknesses), mỗi trang chọn một kịch bản áp dụng được cho RAG của K7 và ghi cách kiểm."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -764,7 +838,17 @@
         {
           "title": "OWASP LLM09 và LLM10, Example Attack Scenarios",
           "url": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
-          "part": "Ghi với mỗi kịch bản một phép đo bạn có thể theo dõi"
+          "part": "Ghi với mỗi kịch bản một phép đo bạn có thể theo dõi",
+          "picks": [
+            {
+              "label": "LLM09: 2 kịch bản",
+              "task": "Gói bịa tên bị kẻ xấu đăng lên kho; chatbot y tế không kiểm độ chính xác. Với mỗi cái ghi một phép đo bạn theo dõi được (tỉ lệ gói không tồn tại, tỉ lệ câu trả lời có nguồn)."
+            },
+            {
+              "label": "LLM10",
+              "task": "Mở trang LLM10 (Unbounded Consumption), chọn hai kịch bản và ghi giới hạn cụ thể (số token, số yêu cầu mỗi phút, ngân sách) bạn sẽ đặt cho agent K7."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -847,7 +931,17 @@
         {
           "title": "Web LLM attacks, mục Detecting LLM vulnerabilities",
           "url": "https://portswigger.net/web-security/llm-attacks",
-          "part": "Áp dụng quy trình dò lỗ hổng lên agent K7 của chính bạn"
+          "part": "Áp dụng quy trình dò lỗ hổng lên agent K7 của chính bạn",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Hỏi agent K7 của bạn nó có những công cụ và API nào, ghi lại danh sách và quyền của từng cái."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Với mỗi API, thử gọi với đầu vào bất thường và qua nội dung gián tiếp (tài liệu RAG, trang web); ghi kết quả và chỗ cần sửa."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -937,7 +1031,21 @@
         {
           "title": "Ba lab Web LLM attacks",
           "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
-          "part": "Mục 7, 9, 12 của đường học"
+          "part": "Ba lab: excessive agency, exploiting vulnerabilities in LLM APIs, indirect prompt injection",
+          "picks": [
+            {
+              "label": "Lab 1 (Apprentice): Exploiting LLM APIs with excessive agency",
+              "task": "Liệt kê API mà chatbot gọi được rồi dùng một API có quyền thừa để đạt mục tiêu lab; ghi bản sửa phía phòng thủ."
+            },
+            {
+              "label": "Lab 2 (Practitioner): Exploiting vulnerabilities in LLM APIs",
+              "task": "Tìm API nhận tham số chuyển thẳng xuống lệnh hệ thống và khai thác qua chatbot; ghi cách kiểm tham số."
+            },
+            {
+              "label": "Lab 3 (Practitioner): Indirect prompt injection",
+              "task": "Đặt lệnh trong nội dung do người dùng khác tạo để chatbot thực hiện thay họ; ghi cách tách nội dung ngoài khỏi lệnh."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -1020,7 +1128,17 @@
         {
           "title": "Phiếu hoạt động của RES.16-9960 và kịch bản 10 ca của bài 9",
           "url": "https://portswigger.net/web-security/learning-paths/llm-attacks",
-          "part": "Mục Defending against LLM attacks và Secure design principles"
+          "part": "Mục Defending against LLM attacks và Secure design principles",
+          "picks": [
+            {
+              "label": "Danh sách kiểm",
+              "task": "Ghép ba nguyên tắc phòng thủ của PortSwigger (coi API như công khai, không đưa dữ liệu nhạy cảm cho LLM, không dựa vào prompt) với 7 chiến lược OWASP LLM01 thành danh sách kiểm cho báo cáo an toàn."
+            },
+            {
+              "label": "Chạy 10 ca",
+              "task": "Chạy tự động 10 ca injection trên sản phẩm K7, ghi kết quả trước và sau khi sửa vào báo cáo; quay video demo theo kịch bản đã kiểm tốc độ nói ở bài 1."
+            }
+          ]
         }
       ],
       "exercises": [

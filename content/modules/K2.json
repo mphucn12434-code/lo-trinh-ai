@@ -192,7 +192,25 @@
         {
           "title": "Exercises của bài Introduction to the Shell",
           "url": "https://missing.csail.mit.edu/2026/course-shell/",
-          "part": "Mục Exercises cuối trang, 18 bài; nguồn không công bố lời giải"
+          "part": "Mục Exercises cuối trang, 18 bài; nguồn không công bố lời giải",
+          "picks": [
+            {
+              "label": "Bài 2",
+              "task": "Chạy ls -l / rồi giải thích ý nghĩa 10 ký tự đầu của mỗi dòng (loại tệp và ba nhóm quyền)."
+            },
+            {
+              "label": "Bài 5 và 6",
+              "task": "Chuyển stdout và stderr của ls (một đường dẫn không tồn tại và /tmp) ra hai tệp riêng rồi gộp vào một tệp; viết một dòng lệnh chỉ tạo /tmp/mydir khi thư mục chưa có."
+            },
+            {
+              "label": "Bài 8 đến 10",
+              "task": "Viết script nhận tên tệp làm tham số và in thông báo khác nhau tuỳ tệp có tồn tại hay không; chạy trước và sau chmod +x để giải thích vì sao cần quyền thực thi; thêm -x vào set để xem thay đổi của đầu ra."
+            },
+            {
+              "label": "Bài 13 và 14",
+              "task": "Viết pipeline tìm 5 phần mở rộng tệp hay gặp nhất trong thư mục home; dùng find với xargs đếm số dòng của từng tệp .sh, xử lý được tên tệp có khoảng trắng."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -282,7 +300,25 @@
         {
           "title": "Exercises của bài Command-line Environment",
           "url": "https://missing.csail.mit.edu/2026/command-line-environment/",
-          "part": "Mục Exercises, 24 bài trong 8 nhóm; ưu tiên các nhóm Arguments and Globs, Return Codes, Signals and Job Control; nguồn không công bố lời giải"
+          "part": "Mục Exercises, 24 bài trong 8 nhóm; ưu tiên các nhóm Arguments and Globs, Return Codes, Signals and Job Control; nguồn không công bố lời giải",
+          "picks": [
+            {
+              "label": "Arguments and Globs, bài 1 và 2",
+              "task": "Tạo tệp tên -myfile bằng touch rồi thử xoá có và không có dấu -- để hiểu vì sao cần nó; ghép một lệnh ls hiện cả tệp ẩn, kích thước dễ đọc, sắp theo thời gian, có màu."
+            },
+            {
+              "label": "Environment Variables, bài 1",
+              "task": "Viết hai hàm bash marco và polo: marco ghi nhớ thư mục hiện tại, polo đưa bạn về đúng thư mục đó từ bất kỳ đâu."
+            },
+            {
+              "label": "Return Codes, bài 1",
+              "task": "Viết script chạy lại một lệnh hay lỗi ngẫu nhiên cho tới khi nó lỗi, lưu stdout và stderr ra tệp, tuỳ chọn đếm số lần đã chạy."
+            },
+            {
+              "label": "Signals and Job Control, bài 1 và 2",
+              "task": "Tạm dừng sleep 10000, cho chạy nền rồi kết thúc bằng pgrep và pkill không gõ PID; viết pidwait dùng kill -0 và sleep để đợi một tiến trình ở phiên khác kết thúc."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -373,7 +409,25 @@
         {
           "title": "Exercises của bài Development Environment and Tools",
           "url": "https://missing.csail.mit.edu/2026/development-environment/",
-          "part": "Mục Exercises, 4 bài; bài 3 về cấu hình language server là bài nên làm trước; nguồn không công bố lời giải"
+          "part": "Mục Exercises, 4 bài; bài 3 về cấu hình language server là bài nên làm trước; nguồn không công bố lời giải",
+          "picks": [
+            {
+              "label": "Bài 1",
+              "task": "Bật chế độ phím Vim ở mọi chương trình hỗ trợ (editor, shell) và dùng liên tục một tháng; chỗ nào thấy chậm thì tra cách làm nhanh hơn."
+            },
+            {
+              "label": "Bài 2",
+              "task": "Hoàn thành một thử thách trên VimGolf (sửa văn bản với ít phím nhất)."
+            },
+            {
+              "label": "Bài 3",
+              "task": "Cài extension và language server cho một dự án của bạn (hoặc một dự án mã nguồn mở), kiểm tra jump-to-definition vào thư viện hoạt động."
+            },
+            {
+              "label": "Bài 4",
+              "task": "Xem danh sách extension của IDE và cài một cái bạn thấy hữu ích, ghi lại nó giúp gì."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -464,7 +518,25 @@
         {
           "title": "Exercises của bài Debugging and Profiling",
           "url": "https://missing.csail.mit.edu/2026/debugging-profiling/",
-          "part": "Mục Exercises: 5 bài Debugging và 5 bài Profiling; nhiều bài dùng công cụ cho C, chọn các bài làm được với Python; nguồn không công bố lời giải"
+          "part": "Mục Exercises: 5 bài Debugging và 5 bài Profiling; nhiều bài dùng công cụ cho C, chọn các bài làm được với Python; nguồn không công bố lời giải",
+          "picks": [
+            {
+              "label": "Debugging bài 1",
+              "task": "Cài đặt bản merge sort có lỗi bằng ngôn ngữ tuỳ chọn rồi dùng debugger tìm và sửa lỗi chọn sai phần tử khi trộn."
+            },
+            {
+              "label": "Debugging bài 3 và 4",
+              "task": "Biên dịch chương trình use-after-free với AddressSanitizer, đọc báo cáo để chỉ ra lỗi và sửa; dùng strace (hoặc dtruss) xem các system call của ls -l rồi của một chương trình phức tạp hơn để biết nó mở tệp nào."
+            },
+            {
+              "label": "Profiling bài 2 và 3",
+              "task": "Ghi profile một phép tính chậm bằng perf record, đọc bằng perf report và thử vẽ flame graph; đo hai cách cài đặt cùng một việc bằng hyperfine."
+            },
+            {
+              "label": "Profiling bài 5",
+              "task": "Mở một web server nhỏ trên một cổng, dùng ss tìm tiến trình đang giữ cổng đó rồi kết thúc nó."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -548,7 +620,25 @@
         {
           "title": "Exercises của bài Version Control and Git",
           "url": "https://missing.csail.mit.edu/2026/version-control/",
-          "part": "Mục Exercises, 8 bài; nguồn không công bố lời giải"
+          "part": "Mục Exercises, 8 bài; nguồn không công bố lời giải",
+          "picks": [
+            {
+              "label": "Bài 2",
+              "task": "Clone repo của khoá, vẽ đồ thị lịch sử, tìm ai sửa README.md gần nhất và lần theo thông điệp commit của lần sửa cuối dòng collections: trong _config.yml."
+            },
+            {
+              "label": "Bài 3 và 4",
+              "task": "Thêm một tệp, commit, rồi xoá nó khỏi toàn bộ lịch sử chứ không chỉ commit mới nhất; thử git stash, xem log, git stash pop và nêu khi nào cần."
+            },
+            {
+              "label": "Bài 5 và 6",
+              "task": "Tạo alias git graph trong ~/.gitconfig hiện đồ thị nhánh một dòng có trang trí; tạo tệp ignore toàn cục bỏ qua tệp tạm của hệ điều hành và editor như .DS_Store."
+            },
+            {
+              "label": "Bài 8",
+              "task": "Tự tạo xung đột: sửa cùng chỗ trên hai nhánh, merge, gỡ các dấu xung đột rồi xem lại đồ thị lịch sử."
+            }
+          ]
         }
       ],
       "exercises": [

@@ -182,7 +182,13 @@
         {
           "title": "ML Crash Course: Test your knowledge",
           "url": "https://developers.google.com/machine-learning/crash-course/llm/test-your-knowledge",
-          "part": "Bài quiz cuối module, chấm trên trang"
+          "part": "Bài quiz cuối module, chấm trên trang",
+          "picks": [
+            {
+              "label": "Bài kiểm tra",
+              "task": "Các câu trắc nghiệm về LLM: token, transformer và self-attention, pretraining với fine-tuning, distillation, và hạn chế như bịa đáp án; chấm ngay trên trang."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -270,7 +276,17 @@
         {
           "title": "Gemini API quickstart",
           "url": "https://ai.google.dev/gemini-api/docs/quickstart",
-          "part": "Chạy ví dụ với khoá của bạn; thử đổi system instruction và nhiệt độ"
+          "part": "Chạy ví dụ với khoá của bạn; thử đổi system instruction và nhiệt độ",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Tạo khoá trong AI Studio, đặt trong biến môi trường, chạy ví dụ sinh văn bản đầu tiên; không dán khoá vào mã."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Cùng một prompt, đổi system instruction và nhiệt độ (0, 0.7, 1) ba lần mỗi cấu hình, ghi đầu ra khác nhau thế nào."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -353,7 +369,17 @@
         {
           "title": "Gemini API quickstart và Prompt design strategies",
           "url": "https://ai.google.dev/gemini-api/docs/quickstart",
-          "part": "Chạy bộ ca thử với khoá của bạn khi có mạng"
+          "part": "Chạy bộ ca thử với khoá của bạn khi có mạng",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Viết 5 ca thử (đầu vào và tiêu chí đầu ra mong đợi) cho tác vụ học tập bạn chọn, lưu thành JSON."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Viết script gọi API chạy cả bộ ca thử với hai phiên bản prompt (có và không có ví dụ few-shot) và in bảng đạt, không đạt."
+            }
+          ]
         }
       ],
       "exercises": [

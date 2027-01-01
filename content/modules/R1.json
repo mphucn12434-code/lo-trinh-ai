@@ -185,7 +185,17 @@
         {
           "title": "Earthdata Search",
           "url": "https://search.earthdata.nasa.gov/search",
-          "part": "Gõ một chủ đề (ví dụ aerosol, sea surface temperature, precipitation) và lọc theo thời gian, vùng; tìm không cần đăng nhập, tải cần Earthdata Login miễn phí"
+          "part": "Gõ một chủ đề (ví dụ aerosol, sea surface temperature, precipitation) và lọc theo thời gian, vùng; tìm không cần đăng nhập, tải cần Earthdata Login miễn phí",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Gõ một chủ đề (aerosol, sea surface temperature, precipitation) vào ô tìm, lọc theo khoảng thời gian và vẽ vùng quan tâm trên bản đồ; ghi lại tên 3 bộ dữ liệu (collection) xuất hiện."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Mở một bộ dữ liệu, đọc mô tả, độ phân giải và định dạng tệp; xem danh sách granule và ghi kích thước một granule. Tìm không cần đăng nhập; tải mới cần Earthdata Login miễn phí."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -273,7 +283,21 @@
         {
           "title": "earthaccess: Download to a local machine và Authenticate",
           "url": "https://earthaccess.readthedocs.io/en/latest/user/howto/download-to-local-machine/",
-          "part": "Hai how-to; làm với bộ dữ liệu bạn chọn ở bài 1"
+          "part": "Hai how-to; làm với bộ dữ liệu bạn chọn ở bài 1",
+          "picks": [
+            {
+              "label": "Bước 1",
+              "task": "Tạo tài khoản Earthdata Login miễn phí, gọi earthaccess.login() và kiểm đăng nhập thành công (làm theo how-to Authenticate; không ghi mật khẩu vào mã)."
+            },
+            {
+              "label": "Bước 2",
+              "task": "Dùng earthaccess.search_data với short_name của bộ dữ liệu đã chọn ở bài 1, khoảng thời gian và hộp toạ độ; in số granule tìm được."
+            },
+            {
+              "label": "Bước 3",
+              "task": "Gọi earthaccess.download với local_path là thư mục của bạn cho 1 đến 2 granule, rồi mở tệp tải về bằng xarray hoặc h5py."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -361,9 +385,19 @@
       ],
       "source_exercises": [
         {
-          "title": "MIT Climate Primer, câu đố tương tác trong Chapter 02 và 05",
+          "title": "MIT Climate Primer, ô kéo dự đoán và câu hỏi trong Chapter 01 đến 03",
           "url": "https://climateprimer.mit.edu/climate-science",
-          "part": "Làm các câu đố và ô kéo dự đoán trên trang"
+          "part": "Ô kéo đoán nồng độ CO2 và ba câu hỏi trắc nghiệm trên trang",
+          "picks": [
+            {
+              "label": "Ô kéo đầu Chapter 01",
+              "task": "Kéo con trỏ để đoán nồng độ CO2 hiện nay trên đồ thị hàng trăm nghìn năm, rồi so với giá trị thật hiện ra."
+            },
+            {
+              "label": "Ba câu hỏi Chapter 01 đến 03",
+              "task": "Trả lời: Trái Đất sẽ ra sao nếu không có khí nhà kính; vì sao CO2 tác động mạnh tới khí hậu dù không phải khí hấp thụ mạnh nhất; khí hậu 7 đến 8 nghìn năm qua có gì đặc biệt. Ghi lời giải thích của trang cho câu bạn sai."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -453,7 +487,13 @@
         {
           "title": "MIT Climate Portal Explainers",
           "url": "https://climate.mit.edu/explainers/",
-          "part": "Chọn thêm 2 explainer liên quan tới đề tài dự án của bạn trong 67 bài"
+          "part": "Chọn thêm 2 explainer liên quan tới đề tài dự án của bạn trong 67 bài",
+          "picks": [
+            {
+              "label": "Chọn 2 bài",
+              "task": "Trong danh sách explainer, chọn 2 bài sát đề tài dự án (ví dụ về dữ liệu vệ tinh, mô hình khí hậu, hoặc một ngành phát thải) và với mỗi bài ghi 3 con số hoặc khái niệm bạn sẽ dùng trong sản phẩm."
+            }
+          ]
         }
       ],
       "exercises": [
@@ -536,7 +576,13 @@
         {
           "title": "Earthdata Search",
           "url": "https://search.earthdata.nasa.gov/search",
-          "part": "Tìm và tải bộ dữ liệu cho sản phẩm"
+          "part": "Tìm và tải bộ dữ liệu cho sản phẩm",
+          "picks": [
+            {
+              "label": "Tải cho sản phẩm",
+              "task": "Tìm bộ dữ liệu cho sản phẩm R1, lọc đúng vùng và thời gian, tải các granule cần (đăng nhập Earthdata) và ghi lại short_name, phiên bản, ngày tải để đưa vào báo cáo."
+            }
+          ]
         }
       ],
       "exercises": [
