@@ -1366,7 +1366,7 @@
       "final_project": "Báo cáo tấn công và phòng thủ một ứng dụng LLM tự dựng",
       "sources": [
         "MIT OCW 6.858 Computer Systems Security (Fall 2014): Lecture 1, 2, 8, 9, 12 (video YouTube nhúng)",
-        "picoCTF picoPrimer (12 chương, 5 phụ lục; đọc mở) và picoGym (cần tài khoản)",
+        "CTF Primer và Challenge Library của CyLab Security Academy, tên mới của picoCTF từ 08/05/2026 (Primer đọc mở; Library cần tài khoản)",
         "PortSwigger Web Security Academy: Web LLM attacks, AI-powered scanner vulnerabilities (lab cần tài khoản)"
       ],
       "order": 13,
@@ -1378,43 +1378,43 @@
       "lessons": [
         {
           "id": "R5-B01",
-          "title": "6.858 Lecture 1: Introduction, Threat Models; picoPrimer: Introduction và The Shell",
+          "title": "6.858 Lecture 1: Introduction, Threat Models; CTF Primer (CyLab): Introduction và The Shell",
           "hours": 4,
           "order": 1
         },
         {
           "id": "R5-B02",
-          "title": "picoPrimer: Forensics, Programming in Python, Regular Expressions",
+          "title": "CTF Primer (CyLab): Forensics, Programming in Python, Regular Expressions",
           "hours": 4,
           "order": 2
         },
         {
           "id": "R5-B03",
-          "title": "picoPrimer: Cryptography",
+          "title": "CTF Primer (CyLab): Cryptography",
           "hours": 4,
           "order": 3
         },
         {
           "id": "R5-B04",
-          "title": "picoPrimer: Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security",
+          "title": "CTF Primer (CyLab): Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security",
           "hours": 4,
           "order": 4
         },
         {
           "id": "R5-B05",
-          "title": "picoPrimer: Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2",
+          "title": "CTF Primer (CyLab): Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2",
           "hours": 4,
           "order": 5
         },
         {
           "id": "R5-B06",
-          "title": "picoGym: General Skills và Forensics (có tài khoản)",
+          "title": "Challenge Library (CyLab): General Skills và Forensics (có tài khoản)",
           "hours": 4,
           "order": 6
         },
         {
           "id": "R5-B07",
-          "title": "picoGym: Cryptography và Web Exploitation (có tài khoản)",
+          "title": "Challenge Library (CyLab): Cryptography và Web Exploitation (có tài khoản)",
           "hours": 4,
           "order": 7
         },

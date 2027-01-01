@@ -544,15 +544,21 @@ async function renderModule(id) {
 
 // Video bài giảng nhúng thẳng từ YouTube bằng mã video mà trang nguồn dùng. Mọi phần khác của bài giữ nguyên.
 function videoBlock(src) {
-  return el("figure", { class: "video" },
-    el("div", { class: "video-frame" },
-      el("iframe", {
-        src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(src.youtube_id)}`,
-        title: `Video: ${src.title}`, loading: "lazy", allowfullscreen: true,
-        referrerpolicy: "strict-origin-when-cross-origin",
-        allow: "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
-      })),
-    el("figcaption", { class: "meta" },
+  const frame = el("div", { class: "video-frame" },
+    el("iframe", {
+      src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(src.youtube_id)}?rel=0`,
+      title: `Video: ${src.title}`, loading: "lazy", allowfullscreen: true,
+      referrerpolicy: "strict-origin-when-cross-origin",
+      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share",
+    }));
+  // Nút toàn màn hình của trang: phóng khung video (iframe bên trong tự lấp đầy), không rời trang, không mở YouTube.
+  const full = el("button", { type: "button", class: "btn btn-line", onclick: () => {
+    const req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (req) req.call(frame).catch(() => {});
+  } }, "Toàn màn hình");
+  if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) full.hidden = true;
+  return el("figure", { class: "video" }, frame,
+    el("figcaption", { class: "meta video-actions" }, full,
       extLink(`https://www.youtube.com/watch?v=${encodeURIComponent(src.youtube_id)}`, "Mở trên YouTube")));
 }
 

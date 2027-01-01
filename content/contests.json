@@ -2,198 +2,570 @@
   "updated": "2026-12-21",
   "note": "Danh sách cuộc thi, mức độ và bảng đối chiếu khối lõi, nhánh lấy từ bản khảo sát cuộc thi lập ngày 21/12/2026. Chưa cuộc thi nào công bố mùa 2027; mọi mùa ghi dưới đây là dự kiến theo lịch các mùa trước. Dữ kiện ghi \"trang đã mở\" là đọc trực tiếp trên trang của ban tổ chức ngày 21/12/2026; dữ kiện ghi \"bản khảo sát\" chưa được mở lại.",
   "groups": [
-    {"id": "dinh_ky", "title": "Tổ chức định kỳ", "note": "Đã có từ hai mùa trở lên; cuộc dễ xếp trước."},
-    {"id": "bat_thuong", "title": "Bất thường", "note": "Mới một mùa hoặc chưa rõ có lặp lại; chỉ theo dõi kênh thông báo."}
+    {
+      "id": "dinh_ky",
+      "title": "Tổ chức định kỳ",
+      "note": "Đã có từ hai mùa trở lên; cuộc dễ xếp trước."
+    },
+    {
+      "id": "bat_thuong",
+      "title": "Bất thường",
+      "note": "Mới một mùa hoặc chưa rõ có lặp lại; chỉ theo dõi kênh thông báo."
+    }
   ],
   "core_coverage": [
-    {"module": "K1", "gives": "Viết và gỡ lỗi chương trình Python: nền của mọi sản phẩm phải lập trình."},
-    {"module": "K2", "gives": "Làm việc nhóm trên một repo: dòng lệnh, commit, nhánh, pull request."},
-    {"module": "K3", "gives": "Đọc, làm sạch, phân tích và vẽ dữ liệu; lập luận bằng mô phỏng và thống kê."},
-    {"module": "K4", "gives": "Dựng API và giao diện, đưa lên một link công khai cho ban giám khảo mở."},
-    {"module": "K5", "gives": "Huấn luyện và đánh giá mô hình học máy có tập validation, gắn vào ứng dụng."},
-    {"module": "K6", "gives": "Mạng nơ-ron và fine-tune một mô hình nhỏ trên GPU."},
-    {"module": "K7", "gives": "Gọi LLM qua API, dựng agent dùng công cụ, có bộ câu hỏi kiểm thử."},
-    {"module": "K8", "gives": "Demo 3 phút, thuyết trình, kiểm thử prompt injection cho ứng dụng AI."}
+    {
+      "module": "K1",
+      "gives": "Viết và gỡ lỗi chương trình Python: nền của mọi sản phẩm phải lập trình."
+    },
+    {
+      "module": "K2",
+      "gives": "Làm việc nhóm trên một repo: dòng lệnh, commit, nhánh, pull request."
+    },
+    {
+      "module": "K3",
+      "gives": "Đọc, làm sạch, phân tích và vẽ dữ liệu; lập luận bằng mô phỏng và thống kê."
+    },
+    {
+      "module": "K4",
+      "gives": "Dựng API và giao diện, đưa lên một link công khai cho ban giám khảo mở."
+    },
+    {
+      "module": "K5",
+      "gives": "Huấn luyện và đánh giá mô hình học máy có tập validation, gắn vào ứng dụng."
+    },
+    {
+      "module": "K6",
+      "gives": "Mạng nơ-ron và fine-tune một mô hình nhỏ trên GPU."
+    },
+    {
+      "module": "K7",
+      "gives": "Gọi LLM qua API, dựng agent dùng công cụ, có bộ câu hỏi kiểm thử."
+    },
+    {
+      "module": "K8",
+      "gives": "Demo 3 phút, thuyết trình, kiểm thử prompt injection cho ứng dụng AI."
+    }
   ],
   "contests": [
     {
-      "id": "nasa-space-apps", "title": "NASA Space Apps Challenge", "group": "dinh_ky", "level": "Dễ",
-      "team": "1–6 người", "seasons": "Tháng 10 các năm 2023–2025; 14–15/11/2026",
-      "earliest": "Tháng 10–11/2027", "core": ["K1", "K2", "K3", "K4"], "core_note": "", "branches": ["R1"],
+      "id": "nasa-space-apps",
+      "title": "NASA Space Apps Challenge",
+      "group": "dinh_ky",
+      "level": "Dễ",
+      "team": "1–6 người",
+      "seasons": "Tháng 10 các năm 2023–2025; 14–15/11/2026",
+      "earliest": "Tháng 10–11/2027",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "core_note": "",
+      "branches": [
+        "R1"
+      ],
       "deeper": "Nhánh R1 dạy tìm, tải và đọc dữ liệu Trái đất của NASA, là loại dữ liệu đề thi yêu cầu dùng.",
       "facts": [
-        {"text": "Mùa 2026 diễn ra ngày 14–15/11/2026; trang có mục 2026 Local Events để tìm điểm thi.", "src": "trang"},
-        {"text": "Không vòng loại, mở cho mọi trình độ, đề cho sẵn; mùa 2026 có điểm thi trực tiếp tại Hà Nội.", "src": "khao_sat"}
+        {
+          "text": "Mùa 2026 diễn ra ngày 14–15/11/2026; trang có mục 2026 Local Events để tìm điểm thi.",
+          "src": "trang"
+        },
+        {
+          "text": "Không vòng loại, mở cho mọi trình độ, đề cho sẵn; mùa 2026 có điểm thi trực tiếp tại Hà Nội.",
+          "src": "khao_sat"
+        }
       ],
       "channels": [
-        {"title": "spaceappschallenge.org, mục Local Events", "url": "https://www.spaceappschallenge.org/", "verified": true, "note": ""}
+        {
+          "title": "spaceappschallenge.org, mục Local Events",
+          "url": "https://www.spaceappschallenge.org/",
+          "verified": true,
+          "note": ""
+        }
       ]
     },
     {
-      "id": "se-haui", "title": "SE-HaUI Hackathon", "group": "dinh_ky", "level": "Dễ",
-      "team": "3–5 người", "seasons": "Chung kết 8/5/2025 và 25/12/2026",
-      "earliest": "Mùa kế tiếp, khi có thông báo", "core": [], "core_note": "Không cần khối lõi: bài dự thi là bản mô tả ý tưởng, không phải sản phẩm lập trình.", "branches": ["R2"],
+      "id": "se-haui",
+      "title": "SE-HaUI Hackathon",
+      "group": "dinh_ky",
+      "level": "Dễ",
+      "team": "3–5 người",
+      "seasons": "Chung kết 8/5/2025 và 25/12/2026",
+      "earliest": "Mùa kế tiếp, khi có thông báo",
+      "core": [],
+      "core_note": "Không cần khối lõi: bài dự thi là bản mô tả ý tưởng, không phải sản phẩm lập trình.",
+      "branches": [
+        "R2"
+      ],
       "deeper": "Nhánh R2 dạy mô tả khách hàng, giá trị, mô hình kinh doanh và viết bản đề xuất, đúng dạng bài cuộc thi này chấm.",
       "facts": [
-        {"text": "Tên đầy đủ mùa 2026: Sáng tạo – Khởi nghiệp vì tương lai bền vững, do Trường Kinh tế, Đại học Công nghiệp Hà Nội tổ chức.", "src": "trang"},
-        {"text": "Bài dự thi là bản mô tả ý tưởng theo mẫu, dài 12–15 trang, có thể kèm video; mùa 2026 nhận bài đến hết 25/11/2026.", "src": "trang"},
-        {"text": "Một đội được đăng ký nhiều ý tưởng.", "src": "trang"}
+        {
+          "text": "Tên đầy đủ mùa 2026: Sáng tạo – Khởi nghiệp vì tương lai bền vững, do Trường Kinh tế, Đại học Công nghiệp Hà Nội tổ chức.",
+          "src": "trang"
+        },
+        {
+          "text": "Bài dự thi là bản mô tả ý tưởng theo mẫu, dài 12–15 trang, có thể kèm video; mùa 2026 nhận bài đến hết 25/11/2026.",
+          "src": "trang"
+        },
+        {
+          "text": "Một đội được đăng ký nhiều ý tưởng.",
+          "src": "trang"
+        }
       ],
       "channels": [
-        {"title": "Thông báo mùa 2026 trên trang Trường Kinh tế, ĐH Công nghiệp Hà Nội", "url": "https://se.haui.edu.vn/vn/thong-bao/thong-bao-to-chuc-cuoc-thi-sang-tao-khoi-nghiep-vi-tuong-lai-ben-vung-se-hackathon-challenge-2026/917", "verified": true, "note": ""}
+        {
+          "title": "Thông báo mùa 2026 trên trang Trường Kinh tế, ĐH Công nghiệp Hà Nội",
+          "url": "https://se.haui.edu.vn/vn/thong-bao/thong-bao-to-chuc-cuoc-thi-sang-tao-khoi-nghiep-vi-tuong-lai-ben-vung-se-hackathon-challenge-2026/917",
+          "verified": true,
+          "note": ""
+        }
       ]
     },
     {
-      "id": "gdgoc", "title": "GDGoC Hackathon Vietnam", "group": "dinh_ky", "level": "Vừa",
-      "team": "không tìm thấy", "seasons": "Demo Day 16/3/2024 và 9/5/2026",
-      "earliest": "Mùa 2028", "core": ["K1", "K2", "K3", "K4", "K7"], "core_note": "", "branches": ["R4"],
+      "id": "gdgoc",
+      "title": "GDGoC Hackathon Vietnam",
+      "group": "dinh_ky",
+      "level": "Vừa",
+      "team": "không tìm thấy",
+      "seasons": "Demo Day 16/3/2024 và 9/5/2026",
+      "earliest": "Mùa 2028",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K7"
+      ],
+      "core_note": "",
+      "branches": [
+        "R4"
+      ],
       "deeper": "Nhánh R4 luyện dùng trợ lý AI và Gemini API, bộ công cụ của Google mà cuộc thi này xoay quanh.",
       "facts": [
-        {"text": "Demo Day mùa 2026 diễn ra chiều 9/5/2026 tại Học viện Công nghệ Bưu chính Viễn thông, Hà Đông, Hà Nội.", "src": "trang"},
-        {"text": "Trang sự kiện nhắc chủ đề AI và các dự án AI agent, giám khảo đến từ doanh nghiệp; không nêu tiêu chí chấm.", "src": "trang"},
-        {"text": "Thi nhiều vòng; có workshop cho sinh viên không chuyên.", "src": "khao_sat"}
+        {
+          "text": "Demo Day mùa 2026 diễn ra chiều 9/5/2026 tại Học viện Công nghệ Bưu chính Viễn thông, Hà Đông, Hà Nội.",
+          "src": "trang"
+        },
+        {
+          "text": "Trang sự kiện nhắc chủ đề AI và các dự án AI agent, giám khảo đến từ doanh nghiệp; không nêu tiêu chí chấm.",
+          "src": "trang"
+        },
+        {
+          "text": "Thi nhiều vòng; có workshop cho sinh viên không chuyên.",
+          "src": "khao_sat"
+        }
       ],
       "channels": [
-        {"title": "Trang sự kiện Demo Day 2026 trên gdg.community.dev", "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-hanoi-university-of-science-technology-hanoi-vietnam-presents-demo-day-gdgoc-hackathon-vietnam-2026/", "verified": true, "note": ""},
-        {"title": "gdgochackathon.com", "url": "https://gdgochackathon.com", "verified": false, "note": "Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."},
-        {"title": "Fanpage GDGoC Hackathon Vietnam", "url": "https://www.facebook.com/gdgochackathonvietnam", "verified": false, "note": "Facebook chặn công cụ đọc web; hãy tự mở bằng trình duyệt."}
+        {
+          "title": "Trang sự kiện Demo Day 2026 trên gdg.community.dev",
+          "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-hanoi-university-of-science-technology-hanoi-vietnam-presents-demo-day-gdgoc-hackathon-vietnam-2026/",
+          "verified": true,
+          "note": ""
+        },
+        {
+          "title": "gdgochackathon.com",
+          "url": "https://gdgochackathon.com",
+          "verified": false,
+          "note": "Kiểm lại ngày 01/01/2027 bằng hai trình duyệt khác mạng: máy chủ không trả lời (trang chỉ mở trong mùa thi). Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."
+        },
+        {
+          "title": "Fanpage GDGoC Hackathon Vietnam",
+          "url": "https://www.facebook.com/gdgochackathonvietnam",
+          "verified": false,
+          "note": "Facebook chặn công cụ đọc web; hãy tự mở bằng trình duyệt."
+        }
       ]
     },
     {
-      "id": "swin", "title": "Swin Hackathon", "group": "dinh_ky", "level": "Vừa",
-      "team": "3–5 người", "seasons": "Thường niên từ 2021; chung kết 28/3/2026",
-      "earliest": "Mùa 2028, mở đơn dự kiến cuối năm 2027", "core": ["K1", "K2", "K3", "K4", "K5", "K7"], "core_note": "", "branches": ["R2", "R3"],
+      "id": "swin",
+      "title": "Swin Hackathon",
+      "group": "dinh_ky",
+      "level": "Vừa",
+      "team": "3–5 người",
+      "seasons": "Thường niên từ 2021; chung kết 28/3/2026",
+      "earliest": "Mùa 2028, mở đơn dự kiến cuối năm 2027",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K7"
+      ],
+      "core_note": "",
+      "branches": [
+        "R2",
+        "R3"
+      ],
       "deeper": "R2 cho phần hồ sơ ý tưởng nộp trước; R3 cho bối cảnh ngân hàng mà đề mùa 2026 lấy làm ví dụ.",
       "facts": [
-        {"text": "Mùa 2026: hạn nộp hồ sơ 15/1/2026, chung kết 28/3/2026; chủ đề chính là Hacking Business Value with Agentic AI.", "src": "trang"},
-        {"text": "Ví dụ lĩnh vực ngân hàng trên trang: tự động hoá khoản vay, marketing cá nhân hoá, phát hiện gian lận, quản lý tuân thủ; trang cũng nhắc an ninh mạng, DevOps và AWS.", "src": "trang"}
+        {
+          "text": "Mùa 2026: hạn nộp hồ sơ 15/1/2026, chung kết 28/3/2026; chủ đề chính là Hacking Business Value with Agentic AI.",
+          "src": "trang"
+        },
+        {
+          "text": "Ví dụ lĩnh vực ngân hàng trên trang: tự động hoá khoản vay, marketing cá nhân hoá, phát hiện gian lận, quản lý tuân thủ; trang cũng nhắc an ninh mạng, DevOps và AWS.",
+          "src": "trang"
+        }
       ],
       "channels": [
-        {"title": "hackathon.swin.edu.vn", "url": "https://hackathon.swin.edu.vn/", "verified": true, "note": "Bản công cụ đọc web trả về được lưu ngày 21/10/2026."},
-        {"title": "Mục Hackathon trên trang Swinburne Việt Nam", "url": "https://swinburne-vn.edu.vn/list-news/international-contests/hackathon/", "verified": false, "note": "Ngày 21/12/2026 trang trả lỗi khi mở bằng công cụ đọc web."}
+        {
+          "title": "hackathon.swin.edu.vn",
+          "url": "https://hackathon.swin.edu.vn/",
+          "verified": true,
+          "note": "Bản công cụ đọc web trả về được lưu ngày 21/10/2026."
+        },
+        {
+          "title": "Mục Hackathon trên trang Swinburne Việt Nam",
+          "url": "https://swinburne-vn.edu.vn/list-news/international-contests/hackathon/",
+          "verified": false,
+          "note": "Ngày 21/12/2026 trang trả lỗi khi mở bằng công cụ đọc web."
+        }
       ]
     },
     {
-      "id": "hack-cx", "title": "Hack CX in Banking Together", "group": "dinh_ky", "level": "Khó",
-      "team": "3–5 người", "seasons": "Chung kết 21/6/2025 và 5–7/6/2026",
-      "earliest": "Mùa 2028", "core": ["K1", "K2", "K3", "K4", "K5", "K7"], "core_note": "", "branches": ["R2", "R3"],
+      "id": "hack-cx",
+      "title": "Hack CX in Banking Together",
+      "group": "dinh_ky",
+      "level": "Khó",
+      "team": "3–5 người",
+      "seasons": "Chung kết 21/6/2025 và 5–7/6/2026",
+      "earliest": "Mùa 2028",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K7"
+      ],
+      "core_note": "",
+      "branches": [
+        "R2",
+        "R3"
+      ],
       "deeper": "R2 cho vòng nộp ý tưởng; R3 cho kiến thức thanh toán, tín dụng và trải nghiệm khách hàng ngân hàng.",
       "facts": [
-        {"text": "Mùa 2026: đăng ký và nộp ý tưởng vòng sơ loại 6–24/5/2026; chung kết trực tiếp 5–7/6/2026 tại Đại học Bách khoa Hà Nội.", "src": "trang"},
-        {"text": "Đội thiết kế và phát triển giải pháp công nghệ cải thiện trải nghiệm khách hàng ngân hàng; trang nhắc việc dựng MVP, chi tiết nằm ở cẩm nang thí sinh.", "src": "trang"}
+        {
+          "text": "Mùa 2026: đăng ký và nộp ý tưởng vòng sơ loại 6–24/5/2026; chung kết trực tiếp 5–7/6/2026 tại Đại học Bách khoa Hà Nội.",
+          "src": "trang"
+        },
+        {
+          "text": "Đội thiết kế và phát triển giải pháp công nghệ cải thiện trải nghiệm khách hàng ngân hàng; trang nhắc việc dựng MVP, chi tiết nằm ở cẩm nang thí sinh.",
+          "src": "trang"
+        }
       ],
       "channels": [
-        {"title": "Tin ra mắt mùa 2026 trên trang BK Fintech", "url": "https://fintech.hust.edu.vn/news/launch-of-hack-cx-in-banking-together-2026", "verified": true, "note": ""}
+        {
+          "title": "Tin ra mắt mùa 2026 trên trang BK Fintech",
+          "url": "https://fintech.hust.edu.vn/news/launch-of-hack-cx-in-banking-together-2026",
+          "verified": true,
+          "note": ""
+        }
       ]
     },
     {
-      "id": "rmit", "title": "RMIT Hackathon", "group": "dinh_ky", "level": "Khó",
-      "team": "4 người (trang tin mùa 2026)", "seasons": "Tháng 11/2024; 22–23/10/2026",
-      "earliest": "Mùa 2028", "core": ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8"], "core_note": "", "branches": ["R5", "R6"],
+      "id": "rmit",
+      "title": "RMIT Hackathon",
+      "group": "dinh_ky",
+      "level": "Khó",
+      "team": "4 người (trang tin mùa 2026)",
+      "seasons": "Tháng 11/2024; 22–23/10/2026",
+      "earliest": "Mùa 2028",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8"
+      ],
+      "core_note": "",
+      "branches": [
+        "R5",
+        "R6"
+      ],
       "deeper": "R5 luyện kỹ năng CTF và tấn công, phòng thủ ứng dụng AI; R6 đóng gói ứng dụng bằng container để nộp và chạy lại được.",
       "facts": [
-        {"text": "Mùa 2026 thi ngày 22–23/10, tổ chức đồng thời tại Melbourne, Hà Nội, TP. Hồ Chí Minh và Đại học Taylor's.", "src": "trang"},
-        {"text": "Chủ đề mùa 2026: giúp hệ thống AI an toàn, chính xác, đáng tin cậy với ngôn ngữ ít dữ liệu; thử thách về an ninh mạng và AI tạo sinh.", "src": "trang"},
-        {"text": "Mùa 2025 có đề triển khai trên đám mây.", "src": "khao_sat"}
+        {
+          "text": "Mùa 2026 thi ngày 22–23/10, tổ chức đồng thời tại Melbourne, Hà Nội, TP. Hồ Chí Minh và Đại học Taylor's.",
+          "src": "trang"
+        },
+        {
+          "text": "Chủ đề mùa 2026: giúp hệ thống AI an toàn, chính xác, đáng tin cậy với ngôn ngữ ít dữ liệu; thử thách về an ninh mạng và AI tạo sinh.",
+          "src": "trang"
+        },
+        {
+          "text": "Mùa 2025 có đề triển khai trên đám mây.",
+          "src": "khao_sat"
+        }
       ],
       "channels": [
-        {"title": "Tin mùa 2026 trên trang RMIT Việt Nam", "url": "https://www.rmit.edu.vn/vi/tin-tuc/tat-ca-tin-tuc/2026/oct/rmit-hackathon-2026-tim-giai-phap-ai-an-toan-hon-cho-ngon-ngu-it-du-lieu", "verified": true, "note": ""}
+        {
+          "title": "Tin mùa 2026 trên trang RMIT Việt Nam",
+          "url": "https://www.rmit.edu.vn/vi/tin-tuc/tat-ca-tin-tuc/2026/oct/rmit-hackathon-2026-tim-giai-phap-ai-an-toan-hon-cho-ngon-ngu-it-du-lieu",
+          "verified": true,
+          "note": ""
+        }
       ]
     },
     {
-      "id": "bk-fintech-hackday", "title": "BK Fintech Hackday", "group": "dinh_ky", "level": "",
-      "team": "không tìm thấy", "seasons": "Mùa 5 kết thúc 11/12/2025",
-      "earliest": "Chờ thể lệ mùa 6", "core": null, "core_note": "Chưa đủ dữ kiện: chưa đọc được thể lệ nên chưa nói được cần khối lõi nào.", "branches": ["R3"],
+      "id": "bk-fintech-hackday",
+      "title": "BK Fintech Hackday",
+      "group": "dinh_ky",
+      "level": "",
+      "team": "không tìm thấy",
+      "seasons": "Mùa 5 kết thúc 11/12/2025",
+      "earliest": "Chờ thể lệ mùa 6",
+      "core": null,
+      "core_note": "Chưa đủ dữ kiện: chưa đọc được thể lệ nên chưa nói được cần khối lõi nào.",
+      "branches": [
+        "R3"
+      ],
       "deeper": "R3 cho nền kiến thức fintech; học trước trong lúc chờ thể lệ.",
       "facts": [
-        {"text": "Pitching Day mùa 5 diễn ra ngày 11/12/2025: các đội trình bày ý tưởng trước ban giám khảo.", "src": "trang"}
+        {
+          "text": "Pitching Day mùa 5 diễn ra ngày 11/12/2025: các đội trình bày ý tưởng trước ban giám khảo.",
+          "src": "trang"
+        }
       ],
       "channels": [
-        {"title": "Tin Pitching Day mùa 5 trên trang BK Fintech", "url": "https://fintech.hust.edu.vn/news/bk-fintech-hackday-season-5-pitching-day-ends-with-high-energy-and-excitement", "verified": true, "note": ""}
+        {
+          "title": "Tin Pitching Day mùa 5 trên trang BK Fintech",
+          "url": "https://fintech.hust.edu.vn/news/bk-fintech-hackday-season-5-pitching-day-ends-with-high-energy-and-excitement",
+          "verified": true,
+          "note": ""
+        }
       ]
     },
     {
-      "id": "hackaithon-a", "title": "Vietnamese Student HackAIthon, bảng A", "group": "bat_thuong", "level": "Dễ",
-      "team": "không tìm thấy", "seasons": "28/5–23/7/2026",
-      "earliest": "Mùa 2027 nếu có", "core": [], "core_note": "Không cần khối lõi: bảng này không đòi sản phẩm lập trình.", "branches": ["R4"],
+      "id": "hackaithon-a",
+      "title": "Vietnamese Student HackAIthon, bảng A",
+      "group": "bat_thuong",
+      "level": "Dễ",
+      "team": "không tìm thấy",
+      "seasons": "28/5–23/7/2026",
+      "earliest": "Mùa 2027 nếu có",
+      "core": [],
+      "core_note": "Không cần khối lõi: bảng này không đòi sản phẩm lập trình.",
+      "branches": [
+        "R4"
+      ],
       "deeper": "R4 luyện dùng thành thạo công cụ AI và viết prompt, nội dung chính của bảng A.",
       "facts": [
-        {"text": "Cuộc thi chia ba bảng A, B, C; bảng A dễ nhất.", "src": "khao_sat"}
+        {
+          "text": "Cuộc thi chia ba bảng A, B, C; bảng A dễ nhất.",
+          "src": "khao_sat"
+        }
       ],
       "channels": [
-        {"title": "hackaithon.vsds.vn", "url": "https://hackaithon.vsds.vn/", "verified": false, "note": "Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."}
+        {
+          "title": "hackaithon.vsds.vn",
+          "url": "https://hackaithon.vsds.vn/",
+          "verified": false,
+          "note": "Kiểm lại ngày 01/01/2027 bằng hai trình duyệt khác mạng: máy chủ không trả lời (trang chỉ mở trong mùa thi). Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."
+        }
       ]
     },
     {
-      "id": "hackaithon-b", "title": "Vietnamese Student HackAIthon, bảng B", "group": "bat_thuong", "level": "Vừa",
-      "team": "không tìm thấy", "seasons": "28/5–23/7/2026",
-      "earliest": "Mùa 2028 nếu có", "core": ["K1", "K2", "K3", "K4", "K7"], "core_note": "", "branches": ["R2"],
+      "id": "hackaithon-b",
+      "title": "Vietnamese Student HackAIthon, bảng B",
+      "group": "bat_thuong",
+      "level": "Vừa",
+      "team": "không tìm thấy",
+      "seasons": "28/5–23/7/2026",
+      "earliest": "Mùa 2028 nếu có",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K7"
+      ],
+      "core_note": "",
+      "branches": [
+        "R2"
+      ],
       "deeper": "R2 cho vòng ý tưởng của bảng B.",
       "facts": [
-        {"text": "Bảng B có vòng ý tưởng trước khi làm sản phẩm.", "src": "khao_sat"}
+        {
+          "text": "Bảng B có vòng ý tưởng trước khi làm sản phẩm.",
+          "src": "khao_sat"
+        }
       ],
       "channels": [
-        {"title": "hackaithon.vsds.vn", "url": "https://hackaithon.vsds.vn/", "verified": false, "note": "Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."}
+        {
+          "title": "hackaithon.vsds.vn",
+          "url": "https://hackaithon.vsds.vn/",
+          "verified": false,
+          "note": "Kiểm lại ngày 01/01/2027 bằng hai trình duyệt khác mạng: máy chủ không trả lời (trang chỉ mở trong mùa thi). Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."
+        }
       ]
     },
     {
-      "id": "hackaithon-c", "title": "Vietnamese Student HackAIthon, bảng C", "group": "bat_thuong", "level": "Khó",
-      "team": "không tìm thấy", "seasons": "28/5–23/7/2026",
-      "earliest": "Mùa 2028 nếu có", "core": ["K5", "K6"], "core_note": "", "branches": ["R7"],
+      "id": "hackaithon-c",
+      "title": "Vietnamese Student HackAIthon, bảng C",
+      "group": "bat_thuong",
+      "level": "Khó",
+      "team": "không tìm thấy",
+      "seasons": "28/5–23/7/2026",
+      "earliest": "Mùa 2028 nếu có",
+      "core": [
+        "K5",
+        "K6"
+      ],
+      "core_note": "",
+      "branches": [
+        "R7"
+      ],
       "deeper": "R7 luyện so sánh mô hình theo độ đo và thời gian suy luận, cách bảng C chấm.",
       "facts": [
-        {"text": "Bảng C chấm theo chất lượng mô hình.", "src": "khao_sat"}
+        {
+          "text": "Bảng C chấm theo chất lượng mô hình.",
+          "src": "khao_sat"
+        }
       ],
       "channels": [
-        {"title": "hackaithon.vsds.vn", "url": "https://hackaithon.vsds.vn/", "verified": false, "note": "Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."}
+        {
+          "title": "hackaithon.vsds.vn",
+          "url": "https://hackaithon.vsds.vn/",
+          "verified": false,
+          "note": "Kiểm lại ngày 01/01/2027 bằng hai trình duyệt khác mạng: máy chủ không trả lời (trang chỉ mở trong mùa thi). Ngày 21/12/2026 công cụ đọc web không lấy được trang (không đọc được robots.txt)."
+        }
       ]
     },
     {
-      "id": "green-future", "title": "Asian Hackathon for Green Future", "group": "bat_thuong", "level": "Vừa",
-      "team": "tối đa 4 người", "seasons": "6/4–5/7/2026",
-      "earliest": "Mùa 2028 nếu có", "core": ["K1", "K2", "K3", "K4", "K5"], "core_note": "", "branches": ["R1", "R2"],
+      "id": "green-future",
+      "title": "Asian Hackathon for Green Future",
+      "group": "bat_thuong",
+      "level": "Vừa",
+      "team": "tối đa 4 người",
+      "seasons": "6/4–5/7/2026",
+      "earliest": "Mùa 2028 nếu có",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5"
+      ],
+      "core_note": "",
+      "branches": [
+        "R1",
+        "R2"
+      ],
       "deeper": "R1 cho dữ liệu khí hậu, không khí, nước; R2 cho bản đề xuất ý tưởng và video giới thiệu của vòng sơ loại.",
       "facts": [
-        {"text": "Mùa 2026: đăng ký và sơ loại 6/4–17/5, đào tạo trực tuyến 2–28/6, chung kết và hackathon 24 giờ tại VinUniversity dự kiến 2–5/7/2026.", "src": "trang"},
-        {"text": "Hồ sơ gồm bản đề xuất ý tưởng và video giới thiệu; thí sinh là sinh viên đại học hoặc thạc sĩ của một trường ở châu Á.", "src": "trang"},
-        {"text": "Ba lĩnh vực: năng lượng tái tạo và di chuyển carbon thấp; chất lượng không khí đô thị và thích ứng khí hậu; tài nguyên nước và nông nghiệp thích ứng khí hậu.", "src": "trang"}
+        {
+          "text": "Mùa 2026: đăng ký và sơ loại 6/4–17/5, đào tạo trực tuyến 2–28/6, chung kết và hackathon 24 giờ tại VinUniversity dự kiến 2–5/7/2026.",
+          "src": "trang"
+        },
+        {
+          "text": "Hồ sơ gồm bản đề xuất ý tưởng và video giới thiệu; thí sinh là sinh viên đại học hoặc thạc sĩ của một trường ở châu Á.",
+          "src": "trang"
+        },
+        {
+          "text": "Ba lĩnh vực: năng lượng tái tạo và di chuyển carbon thấp; chất lượng không khí đô thị và thích ứng khí hậu; tài nguyên nước và nông nghiệp thích ứng khí hậu.",
+          "src": "trang"
+        }
       ],
       "channels": [
-        {"title": "Trang chương trình mùa 2026 của Quỹ Vì tương lai xanh", "url": "https://foundationforgreenfuture.com/en/program/launch-of-the-asian-hackathon-for-green-future-2026-with-a-total-prize-pool-of-usd-24000/", "verified": true, "note": ""}
+        {
+          "title": "Trang chương trình mùa 2026 của Quỹ Vì tương lai xanh",
+          "url": "https://foundationforgreenfuture.com/en/program/launch-of-the-asian-hackathon-for-green-future-2026-with-a-total-prize-pool-of-usd-24000/",
+          "verified": true,
+          "note": ""
+        }
       ]
     },
     {
-      "id": "lotushacks", "title": "LotusHacks", "group": "bat_thuong", "level": "Vừa",
-      "team": "không tìm thấy", "seasons": "20–22/3/2026, tại TP. Hồ Chí Minh",
-      "earliest": "Mùa 2028 nếu có, tại TP. Hồ Chí Minh", "core": ["K1", "K2", "K3", "K4", "K7"], "core_note": "", "branches": [],
+      "id": "lotushacks",
+      "title": "LotusHacks",
+      "group": "bat_thuong",
+      "level": "Vừa",
+      "team": "không tìm thấy",
+      "seasons": "20–22/3/2026, tại TP. Hồ Chí Minh",
+      "earliest": "Mùa 2028 nếu có, tại TP. Hồ Chí Minh",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K7"
+      ],
+      "core_note": "",
+      "branches": [],
       "deeper": "Không có nhánh riêng: lộ trình chung đến hết K7 là phần cần học.",
       "facts": [
-        {"text": "Kênh chính thức: không tìm thấy; bản khảo sát chỉ dẫn được bài báo.", "src": "khao_sat"}
+        {
+          "text": "Kênh chính thức: không tìm thấy; bản khảo sát chỉ dẫn được bài báo.",
+          "src": "khao_sat"
+        }
       ],
       "channels": []
     },
     {
-      "id": "vaiic", "title": "Vietnam AI Innovation Challenge", "group": "bat_thuong", "level": "",
-      "team": "không tìm thấy", "seasons": "không tìm thấy trong phần bản khảo sát đã đọc lại",
-      "earliest": "Mùa 2028 nếu có", "core": ["K1", "K2", "K3", "K4", "K5", "K6", "K7"], "core_note": "", "branches": ["R2"],
+      "id": "vaiic",
+      "title": "Vietnam AI Innovation Challenge",
+      "group": "bat_thuong",
+      "level": "",
+      "team": "không tìm thấy",
+      "seasons": "không tìm thấy trong phần bản khảo sát đã đọc lại",
+      "earliest": "Mùa 2028 nếu có",
+      "core": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7"
+      ],
+      "core_note": "",
+      "branches": [
+        "R2"
+      ],
       "deeper": "R2 cho phần hồ sơ dự thi.",
       "facts": [
-        {"text": "Cuộc thi yêu cầu nộp hồ sơ.", "src": "khao_sat"}
+        {
+          "text": "Cuộc thi yêu cầu nộp hồ sơ.",
+          "src": "khao_sat"
+        }
       ],
       "channels": []
     },
     {
-      "id": "actinspace", "title": "ActInSpace Việt Nam", "group": "bat_thuong", "level": "",
-      "team": "không tìm thấy", "seasons": "không tìm thấy trong phần bản khảo sát đã đọc lại",
-      "earliest": "Chờ thể lệ", "core": null, "core_note": "Chưa đủ dữ kiện: chưa có thể lệ.", "branches": ["R1"],
+      "id": "actinspace",
+      "title": "ActInSpace Việt Nam",
+      "group": "bat_thuong",
+      "level": "",
+      "team": "không tìm thấy",
+      "seasons": "không tìm thấy trong phần bản khảo sát đã đọc lại",
+      "earliest": "Chờ thể lệ",
+      "core": null,
+      "core_note": "Chưa đủ dữ kiện: chưa có thể lệ.",
+      "branches": [
+        "R1"
+      ],
       "deeper": "R1 cho dữ liệu vệ tinh và Trái đất; học trước trong lúc chờ thể lệ.",
       "facts": [],
       "channels": []
     },
     {
-      "id": "fpt-automotive", "title": "FPT Automotive Hackathon", "group": "bat_thuong", "level": "",
-      "team": "không tìm thấy", "seasons": "không tìm thấy trong phần bản khảo sát đã đọc lại",
-      "earliest": "Chờ thể lệ", "core": null, "core_note": "Chưa đủ dữ kiện: chưa có thể lệ.", "branches": [],
+      "id": "fpt-automotive",
+      "title": "FPT Automotive Hackathon",
+      "group": "bat_thuong",
+      "level": "",
+      "team": "không tìm thấy",
+      "seasons": "không tìm thấy trong phần bản khảo sát đã đọc lại",
+      "earliest": "Chờ thể lệ",
+      "core": null,
+      "core_note": "Chưa đủ dữ kiện: chưa có thể lệ.",
+      "branches": [],
       "deeper": "Chưa rõ cần nhánh nào; kênh chính thức chưa tìm thấy.",
       "facts": [],
       "channels": []

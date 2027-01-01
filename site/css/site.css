@@ -221,6 +221,9 @@ input[type="search"], input[type="text"], select {
 .video-frame { aspect-ratio: 16 / 9; background: var(--color-ink); border: 1px solid var(--color-rule-strong); }
 .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .video figcaption { margin-top: var(--space-2); }
+.video-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.video-frame:fullscreen { border: 0; background: var(--color-ink); }
+.video-frame:fullscreen iframe { width: 100%; height: 100%; }
 .source .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
 .source-list { list-style: none; padding: 0; }
 .source-list > li { max-width: none; }

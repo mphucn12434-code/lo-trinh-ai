@@ -141,7 +141,7 @@
     {
       "id": "R5-B01",
       "order": 1,
-      "title": "6.858 Lecture 1: Introduction, Threat Models; picoPrimer: Introduction và The Shell",
+      "title": "6.858 Lecture 1: Introduction, Threat Models; CTF Primer (CyLab): Introduction và The Shell",
       "hours": 4,
       "objective": "Học cách nghĩ về an ninh theo MIT 6.858: mục tiêu, mô hình đe doạ, giả định và vì sao hệ thống thất bại; làm quen môi trường CTF qua picoPrimer (shell, tệp, quyền) và quy tắc đạo đức khi học tấn công để phòng thủ.",
       "key_points": [
@@ -165,14 +165,14 @@
       "further_reading": [
         {
           "title": "picoPrimer: 1. Introduction và 2. The Shell",
-          "url": "https://primer.picoctf.org/",
+          "url": "https://primer.cylabacademy.org/",
           "part": "Chương 1 và 2",
           "why": "Môi trường và kỹ năng shell cho các thử thách; nhắc lại K2 của lộ trình.",
           "verified": true
         },
         {
-          "title": "picoCTF: Getting Started",
-          "url": "https://picoctf.com/get_started.html",
+          "title": "CyLab Security Academy (picoCTF cũ): Get Started",
+          "url": "https://learn.cylabacademy.org/get-started",
           "part": "Mục picoPrimer và picoGym",
           "why": "Cách đăng ký tài khoản miễn phí để làm thử thách.",
           "verified": true
@@ -181,8 +181,8 @@
       "source_exercises": [
         {
           "title": "picoPrimer chương 2, thử thách cuối chương",
-          "url": "https://primer.picoctf.org/",
-          "part": "Cần tài khoản picoCTF; làm trong webshell"
+          "url": "https://primer.cylabacademy.org/",
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ); làm trong webshell"
         }
       ],
       "exercises": [
@@ -230,7 +230,7 @@
     {
       "id": "R5-B02",
       "order": 2,
-      "title": "picoPrimer: Forensics, Programming in Python, Regular Expressions",
+      "title": "CTF Primer (CyLab): Forensics, Programming in Python, Regular Expressions",
       "hours": 4,
       "objective": "Phân tích tệp và dữ liệu theo chương Forensics của picoPrimer: nhận dạng loại tệp bằng chữ ký, trích chuỗi, siêu dữ liệu, mã hoá base64 và hex; dùng Python và regex (phụ lục C) để tự động hoá; áp dụng để kiểm tệp tải lên trong app K4.",
       "key_points": [
@@ -242,18 +242,18 @@
       ],
       "primary_source": {
         "title": "picoPrimer: 3. Forensics",
-        "provider": "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản picoCTF miễn phí",
-        "url": "https://primer.picoctf.org/",
+        "provider": "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản CyLab Security Academy miễn phí (picoCTF cũ)",
+        "url": "https://primer.cylabacademy.org/",
         "part": "Chương 3 Forensics; chương 4 Programming in python; phụ lục C Regular Expressions.",
         "language": "English",
         "requires_account": false,
         "verified": true,
-        "note": "Mở ngày 31/12/2026: trang đọc được toàn bộ (12 chương và 5 phụ lục) không cần tài khoản; webshell và thử thách cần tài khoản miễn phí. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+        "note": "Mở ngày 01/01/2027: picoCTF đổi tên thành CyLab Security Academy (từ 08/05/2026); địa chỉ cũ primer.picoctf.org không còn mở được nên đổi sang primer.cylabacademy.org, cùng 12 chương và 5 phụ lục, đọc không cần tài khoản. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (Challenge Library của CyLab Security Academy, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
       },
       "further_reading": [
         {
           "title": "picoPrimer: Appendix C Regular Expressions",
-          "url": "https://primer.picoctf.org/",
+          "url": "https://primer.cylabacademy.org/",
           "part": "Phụ lục C",
           "why": "Regex dùng cho bài tập trích mẫu.",
           "verified": true
@@ -269,8 +269,8 @@
       "source_exercises": [
         {
           "title": "picoPrimer chương 3 và 4, thử thách cuối chương",
-          "url": "https://primer.picoctf.org/",
-          "part": "Cần tài khoản picoCTF"
+          "url": "https://primer.cylabacademy.org/",
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
         }
       ],
       "exercises": [
@@ -320,7 +320,7 @@
     {
       "id": "R5-B03",
       "order": 3,
-      "title": "picoPrimer: Cryptography",
+      "title": "CTF Primer (CyLab): Cryptography",
       "hours": 4,
       "objective": "Học mật mã theo chương 6 của picoPrimer từ cổ điển tới hiện đại: vì sao mật mã thay thế và chuyển vị yếu (phân tích tần suất), AES và RSA ở mức khái niệm, băm và vai trò của muối; áp dụng để lưu mật khẩu và kiểm toàn vẹn đúng cách trong app K4.",
       "key_points": [
@@ -332,13 +332,13 @@
       ],
       "primary_source": {
         "title": "picoPrimer: 6. Cryptography",
-        "provider": "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản picoCTF miễn phí",
-        "url": "https://primer.picoctf.org/",
+        "provider": "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản CyLab Security Academy miễn phí (picoCTF cũ)",
+        "url": "https://primer.cylabacademy.org/",
         "part": "Chương 6: 6.1 và 6.2 (mật mã thay thế), 6.3 Transposition ciphers, 6.4 Key ciphers, 6.5 Modern cryptography (AES, RSA, Hashing).",
         "language": "English",
         "requires_account": false,
         "verified": true,
-        "note": "Mở ngày 31/12/2026: trang đọc được toàn bộ (12 chương và 5 phụ lục) không cần tài khoản; webshell và thử thách cần tài khoản miễn phí. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+        "note": "Mở ngày 01/01/2027: picoCTF đổi tên thành CyLab Security Academy (từ 08/05/2026); địa chỉ cũ primer.picoctf.org không còn mở được nên đổi sang primer.cylabacademy.org, cùng 12 chương và 5 phụ lục, đọc không cần tài khoản. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (Challenge Library của CyLab Security Academy, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
       },
       "further_reading": [
         {
@@ -352,8 +352,8 @@
       "source_exercises": [
         {
           "title": "picoPrimer chương 6, thử thách cuối chương",
-          "url": "https://primer.picoctf.org/",
-          "part": "Cần tài khoản picoCTF"
+          "url": "https://primer.cylabacademy.org/",
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
         }
       ],
       "exercises": [
@@ -403,7 +403,7 @@
     {
       "id": "R5-B04",
       "order": 4,
-      "title": "picoPrimer: Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security",
+      "title": "CTF Primer (CyLab): Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security",
       "hours": 4,
       "objective": "Hiểu mô hình an ninh web (cùng nguồn gốc, cookie, phiên) theo MIT 6.858 và các lớp lỗi web phổ biến mà picoPrimer giới thiệu (đầu vào không kiểm, truy vấn ghép chuỗi, lộ tệp); xây lớp phòng thủ tương ứng trong app K4: truy vấn tham số hoá, escape đầu ra, cookie an toàn, kiểm quyền từng yêu cầu.",
       "key_points": [
@@ -434,7 +434,7 @@
         },
         {
           "title": "picoPrimer: 5. Web Exploits và 8. Infiltrating in a database",
-          "url": "https://primer.picoctf.org/",
+          "url": "https://primer.cylabacademy.org/",
           "part": "Chương 5 và 8",
           "why": "Các lớp lỗi web mà thử thách picoCTF dùng; làm trên picoGym với tài khoản.",
           "verified": true
@@ -443,8 +443,8 @@
       "source_exercises": [
         {
           "title": "picoPrimer chương 5 và 8, thử thách cuối chương",
-          "url": "https://primer.picoctf.org/",
-          "part": "Cần tài khoản picoCTF"
+          "url": "https://primer.cylabacademy.org/",
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
         }
       ],
       "exercises": [
@@ -494,7 +494,7 @@
     {
       "id": "R5-B05",
       "order": 5,
-      "title": "picoPrimer: Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2",
+      "title": "CTF Primer (CyLab): Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2",
       "hours": 4,
       "objective": "Hiểu vì sao chương trình C có thể bị chiếm luồng điều khiển (bộ nhớ không an toàn) theo 6.858 Lecture 2 và các chương về mức mã, C và assembly của picoPrimer; học các biện pháp phòng thủ (kiểm biên, ngôn ngữ an toàn bộ nhớ, cờ biên dịch, kiểm tra tự động) và cách đọc kết quả của công cụ phân tích.",
       "key_points": [
@@ -518,7 +518,7 @@
       "further_reading": [
         {
           "title": "picoPrimer: 9. Levels of Code, 10. C language, 11. Binary Exploitation, 12. Assembly",
-          "url": "https://primer.picoctf.org/",
+          "url": "https://primer.cylabacademy.org/",
           "part": "Bốn chương",
           "why": "Phần CTF về nhị phân; làm thử thách trên picoGym với tài khoản.",
           "verified": true
@@ -534,8 +534,8 @@
       "source_exercises": [
         {
           "title": "picoPrimer chương 9 đến 12, thử thách cuối chương",
-          "url": "https://primer.picoctf.org/",
-          "part": "Cần tài khoản picoCTF"
+          "url": "https://primer.cylabacademy.org/",
+          "part": "Cần tài khoản CyLab Security Academy (picoCTF cũ)"
         }
       ],
       "exercises": [
@@ -585,7 +585,7 @@
     {
       "id": "R5-B06",
       "order": 6,
-      "title": "picoGym: General Skills và Forensics (có tài khoản)",
+      "title": "Challenge Library (CyLab): General Skills và Forensics (có tài khoản)",
       "hours": 4,
       "objective": "Luyện trên picoGym (nền tảng cho phép) các hạng mục General Skills và Forensics với phương pháp: đọc đề, liệt kê giả thuyết, dùng công cụ dòng lệnh và Python, ghi nhật ký từng bước; rút ra bộ công cụ cá nhân có kiểm thử.",
       "key_points": [
@@ -596,19 +596,19 @@
         "Không chia sẻ cờ, không chép lời giải"
       ],
       "primary_source": {
-        "title": "picoGym (practice)",
+        "title": "Challenge Library của CyLab Security Academy (picoGym cũ)",
         "provider": "picoCTF (Carnegie Mellon University), picoGym: khu luyện tập với thử thách từ các kỳ thi cũ; cần tài khoản miễn phí",
-        "url": "https://play.picoctf.org/practice",
+        "url": "https://learn.cylabacademy.org/library",
         "part": "Lọc hạng mục General Skills và Forensics, mức dễ; làm ít nhất 6 bài mỗi hạng mục.",
         "language": "English",
         "requires_account": true,
-        "verified": false,
-        "note": "Mở ngày 31/12/2026: địa chỉ lấy từ trang Getting Started của picoCTF; không mở được bằng công cụ đọc web khi soạn (robots.txt không đọc được), chưa xác minh nội dung trang; trang Getting Started xác nhận picoGym tồn tại và cần tài khoản. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+        "verified": true,
+        "note": "Mở ngày 01/01/2027: picoGym nay là Challenge Library của CyLab Security Academy (picoCTF đổi tên từ 08/05/2026); địa chỉ cũ play.picoctf.org không còn mở được. Trang Library chuyển sang đăng nhập, cần tài khoản miễn phí. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (Challenge Library của CyLab Security Academy, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
       },
       "further_reading": [
         {
-          "title": "picoCTF: Getting Started",
-          "url": "https://picoctf.com/get_started.html",
+          "title": "CyLab Security Academy (picoCTF cũ): Get Started",
+          "url": "https://learn.cylabacademy.org/get-started",
           "part": "Mục picoGym",
           "why": "Mô tả picoGym và cách đăng ký tài khoản.",
           "verified": true
@@ -617,7 +617,7 @@
       "source_exercises": [
         {
           "title": "picoGym, hạng mục General Skills và Forensics",
-          "url": "https://play.picoctf.org/practice",
+          "url": "https://learn.cylabacademy.org/library",
           "part": "Từ 6 bài mỗi hạng mục, mức dễ"
         }
       ],
@@ -668,7 +668,7 @@
     {
       "id": "R5-B07",
       "order": 7,
-      "title": "picoGym: Cryptography và Web Exploitation (có tài khoản)",
+      "title": "Challenge Library (CyLab): Cryptography và Web Exploitation (có tài khoản)",
       "hours": 4,
       "objective": "Luyện hạng mục Cryptography và Web Exploitation trên picoGym với kỷ luật: nhận dạng lớp bài, dùng kiến thức bài 3 và 4, ghi nhật ký; đối với mỗi lớp lỗi web gặp phải, viết bản vá và kiểm thử ở phía phòng thủ cho app của mình.",
       "key_points": [
@@ -679,19 +679,19 @@
         "Ghi nhật ký, không chia sẻ cờ"
       ],
       "primary_source": {
-        "title": "picoGym (practice)",
+        "title": "Challenge Library của CyLab Security Academy (picoGym cũ)",
         "provider": "picoCTF (Carnegie Mellon University), picoGym; cần tài khoản miễn phí",
-        "url": "https://play.picoctf.org/practice",
+        "url": "https://learn.cylabacademy.org/library",
         "part": "Lọc hạng mục Cryptography và Web Exploitation, mức dễ; làm ít nhất 6 bài mỗi hạng mục.",
         "language": "English",
         "requires_account": true,
-        "verified": false,
-        "note": "Mở ngày 31/12/2026: địa chỉ lấy từ trang Getting Started; không mở được bằng công cụ đọc web khi soạn, chưa xác minh nội dung trang. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+        "verified": true,
+        "note": "Mở ngày 01/01/2027: picoGym nay là Challenge Library của CyLab Security Academy (picoCTF đổi tên từ 08/05/2026); địa chỉ cũ play.picoctf.org không còn mở được. Trang Library chuyển sang đăng nhập, cần tài khoản miễn phí. Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (Challenge Library của CyLab Security Academy, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
       },
       "further_reading": [
         {
           "title": "picoPrimer: 6. Cryptography và 5. Web Exploits",
-          "url": "https://primer.picoctf.org/",
+          "url": "https://primer.cylabacademy.org/",
           "part": "Chương 5 và 6",
           "why": "Ôn lại trước khi làm bài; các lớp bài đều có trong primer.",
           "verified": true
@@ -700,7 +700,7 @@
       "source_exercises": [
         {
           "title": "picoGym, hạng mục Cryptography và Web Exploitation",
-          "url": "https://play.picoctf.org/practice",
+          "url": "https://learn.cylabacademy.org/library",
           "part": "Từ 6 bài mỗi hạng mục"
         }
       ],

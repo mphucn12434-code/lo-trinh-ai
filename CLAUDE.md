@@ -60,6 +60,8 @@ Mỗi module là một file `content/modules/<id>.json`. Khoá tiếng Anh, giá
 
 - 09:07 ngày 01/01/2027: trang Cuộc thi làm lại: danh sách cuộc thi là các dòng bấm được, tên cuộc thi là link mực xanh gạch chân rõ; bỏ cột Khối lõi ở mọi cuộc thi và bỏ bảng "Khối nào cho cuộc thi nào" ở Lộ trình (mọi khối lõi đều bắt buộc); bỏ bảng "7 nhánh riêng" và các mục gập `<details>` trên trang Cuộc thi; bấm tên cuộc thi ra ngay trang có danh sách nhánh (ô "Học nhánh này") và bảng bài của từng nhánh hiện sẵn. Hạn chế giấu chữ trong `<details>` khi người dùng cần thấy ngay.
 
+- 09:17 ngày 01/01/2027: quét lại toàn bộ link từ trình duyệt trên máy người dùng (`fetch` no-cors qua javascript_tool của built-in browser) và kiểm video bằng cách bấm phát ngay trên trang; `tools/check_links.py` nay kiểm cả video (playabilityStatus) và contests/guide, ghi `research/link_check.json`, nhưng chỉ chạy được ở nơi có mạng mở. picoCTF đổi tên thành CyLab Security Academy (08/05/2026): dùng `primer.cylabacademy.org` và `learn.cylabacademy.org/library`, không dùng picoctf.org nữa. Khung video có thêm nút "Toàn màn hình" (requestFullscreen trên `.video-frame`) và `allow` có `fullscreen`; video phải phát thẳng trên trang, không bắt mở YouTube.
+
 ## Sau mỗi module
 
 Chạy theo thứ tự: `python3 tools/validate.py`, `python3 tools/run_solutions.py --update`, `python3 tools/build_index.py`, `python3 tools/test_site.py` (cần máy chủ tĩnh ở cổng 8765), rồi commit và cập nhật `PROGRESS.md`. Link: mở từng cái trước khi đưa vào; `tools/check_links.py` chỉ chạy được ở nơi có mạng mở.

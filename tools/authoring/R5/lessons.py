@@ -4,12 +4,12 @@ OPENED = "Mở ngày 31/12/2026"
 M = "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/"
 PM = "MIT OpenCourseWare, 6.858 Computer Systems Security (Fall 2014), Nickolai Zeldovich và James Mickens, CC BY-NC-SA 4.0"
 M_NOTE = OPENED + ": trang video mở được, có transcript; mã YouTube đọc từ trang nguồn. Khoá dạy năm 2014 nên ví dụ công nghệ cũ, nguyên tắc vẫn dùng được."
-PR = "https://primer.picoctf.org/"
-PPR = "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản picoCTF miễn phí"
+PR = "https://primer.cylabacademy.org/"  # picoCTF đổi tên thành CyLab Security Academy từ 08/05/2026
+PPR = "picoCTF (Carnegie Mellon University), picoPrimer: sách giáo trình mở cho các hạng mục CTF; đọc không cần tài khoản, thử thách cuối chương cần tài khoản CyLab Security Academy miễn phí (picoCTF cũ)"
 PR_NOTE = OPENED + ": trang đọc được toàn bộ (12 chương và 5 phụ lục) không cần tài khoản; webshell và thử thách cần tài khoản miễn phí."
 PS = "https://portswigger.net/web-security/"
 PPS = "PortSwigger Web Security Academy (đọc miễn phí; lab cần tài khoản miễn phí)"
-DAO_DUC = " Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (picoGym, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
+DAO_DUC = " Nguyên tắc của nhánh: chỉ thử trên hệ thống của mình hoặc nền tảng cho phép (Challenge Library của CyLab Security Academy, lab của PortSwigger); lời giải trong module là mã phòng thủ, phân tích và kiểm tra, không phải mã khai thác."
 
 
 def mit(slug, n, title, yid, part):
@@ -17,7 +17,7 @@ def mit(slug, n, title, yid, part):
 
 
 LESSONS = [
-lesson("R5", 1, "6.858 Lecture 1: Introduction, Threat Models; picoPrimer: Introduction và The Shell", 4,
+lesson("R5", 1, "6.858 Lecture 1: Introduction, Threat Models; CTF Primer (CyLab): Introduction và The Shell", 4,
     "Học cách nghĩ về an ninh theo MIT 6.858: mục tiêu, mô hình đe doạ, giả định và vì sao hệ thống thất bại; làm quen môi trường CTF qua picoPrimer (shell, tệp, quyền) và quy tắc đạo đức khi học tấn công để phòng thủ.",
     ["An ninh = mục tiêu + mô hình đe doạ + cơ chế",
      "Hệ thống thất bại vì giả định sai, không chỉ vì lỗi mã",
@@ -28,9 +28,9 @@ lesson("R5", 1, "6.858 Lecture 1: Introduction, Threat Models; picoPrimer: Intro
         "Toàn bộ video và transcript; sau đó đọc picoPrimer chương 1 Introduction và chương 2 The Shell (đọc mở rộng)."),
     [fr("picoPrimer: 1. Introduction và 2. The Shell", PR, "Chương 1 và 2",
         "Môi trường và kỹ năng shell cho các thử thách; nhắc lại K2 của lộ trình."),
-     fr("picoCTF: Getting Started", "https://picoctf.com/get_started.html", "Mục picoPrimer và picoGym",
+     fr("picoCTF: Getting Started", "https://learn.cylabacademy.org/get-started", "Mục picoPrimer và picoGym",
         "Cách đăng ký tài khoản miễn phí để làm thử thách.")],
-    [("picoPrimer chương 2, thử thách cuối chương", PR, "Cần tài khoản picoCTF; làm trong webshell")],
+    [("picoPrimer chương 2, thử thách cuối chương", PR, "Cần tài khoản CyLab Security Academy (picoCTF cũ); làm trong webshell")],
     [
     ex("nhan_biet", "ly_thuyet",
        "Sau khi xem Lecture 1: (a) theo Zeldovich, ba thành phần của một bài toán an ninh là gì và vì sao 'mục tiêu' thường được nêu dạng phủ định (không cho phép điều gì)? (b) Lấy hai ví dụ trong bài giảng về hệ thống thất bại vì giả định sai trong mô hình đe doạ; bằng lời của bạn. (c) Viết mô hình đe doạ cho agent K7 của bạn: tài sản, kẻ tấn công (ai, biết gì, làm được gì), giả định tin cậy, điều không bảo vệ.",
@@ -95,7 +95,7 @@ if __name__ == "__main__":
      "Vì sao hệ thống thất bại dù mã không có lỗi?",
      "Bạn được phép thử trên những hệ thống nào?"]),
 
-lesson("R5", 2, "picoPrimer: Forensics, Programming in Python, Regular Expressions", 4,
+lesson("R5", 2, "CTF Primer (CyLab): Forensics, Programming in Python, Regular Expressions", 4,
     "Phân tích tệp và dữ liệu theo chương Forensics của picoPrimer: nhận dạng loại tệp bằng chữ ký, trích chuỗi, siêu dữ liệu, mã hoá base64 và hex; dùng Python và regex (phụ lục C) để tự động hoá; áp dụng để kiểm tệp tải lên trong app K4.",
     ["Loại tệp xác định bằng chữ ký đầu tệp, không bằng đuôi",
      "strings, hexdump, siêu dữ liệu là bước đầu của forensics",
@@ -107,7 +107,7 @@ lesson("R5", 2, "picoPrimer: Forensics, Programming in Python, Regular Expressio
         "Regex dùng cho bài tập trích mẫu."),
      fr("K4 bài về tải tệp lên FastAPI", "https://fastapi.tiangolo.com/tutorial/request-files/", "Toàn bộ trang",
         "Nối với việc kiểm tệp tải lên trong app của bạn.")],
-    [("picoPrimer chương 3 và 4, thử thách cuối chương", PR, "Cần tài khoản picoCTF")],
+    [("picoPrimer chương 3 và 4, thử thách cuối chương", PR, "Cần tài khoản CyLab Security Academy (picoCTF cũ)")],
     [
     ex("nhan_biet", "ly_thuyet",
        "(a) Vì sao đuôi tệp không đáng tin và chữ ký đầu tệp (magic bytes) thì hơn; cho chữ ký của PNG, JPEG, PDF, ZIP (tra trong primer hoặc tài liệu định dạng, ghi nguồn). (b) Phân biệt mã hoá (encoding) như base64 với mã hoá bảo mật (encryption); vì sao thấy base64 trong dữ liệu không có nghĩa là dữ liệu được bảo vệ? (c) Liệt kê 5 loại siêu dữ liệu có thể lộ thông tin cá nhân trong ảnh và tài liệu, và việc app của bạn nên làm trước khi lưu tệp người dùng.",
@@ -231,7 +231,7 @@ if __name__ == "__main__":
      "Base64 có bảo vệ dữ liệu không?",
      "App nhận tệp tải lên cần kiểm gì?"]),
 
-lesson("R5", 3, "picoPrimer: Cryptography", 4,
+lesson("R5", 3, "CTF Primer (CyLab): Cryptography", 4,
     "Học mật mã theo chương 6 của picoPrimer từ cổ điển tới hiện đại: vì sao mật mã thay thế và chuyển vị yếu (phân tích tần suất), AES và RSA ở mức khái niệm, băm và vai trò của muối; áp dụng để lưu mật khẩu và kiểm toàn vẹn đúng cách trong app K4.",
     ["Mật mã cổ điển yếu vì giữ thống kê của văn bản",
      "Mã hoá đối xứng và bất đối xứng khác nhau ở khoá",
@@ -241,7 +241,7 @@ lesson("R5", 3, "picoPrimer: Cryptography", 4,
     src("picoPrimer: 6. Cryptography", PPR, PR, "Chương 6: 6.1 và 6.2 (mật mã thay thế), 6.3 Transposition ciphers, 6.4 Key ciphers, 6.5 Modern cryptography (AES, RSA, Hashing).", PR_NOTE + DAO_DUC),
     [fr("Python hashlib và secrets", "https://docs.python.org/3/library/hashlib.html", "Mục Key derivation (pbkdf2_hmac, scrypt)",
         "Hàm băm mật khẩu có muối và chi phí mà bài tập dùng.")],
-    [("picoPrimer chương 6, thử thách cuối chương", PR, "Cần tài khoản picoCTF")],
+    [("picoPrimer chương 6, thử thách cuối chương", PR, "Cần tài khoản CyLab Security Academy (picoCTF cũ)")],
     [
     ex("nhan_biet", "ly_thuyet",
        "(a) Vì sao mật mã thay thế đơn giản bị phá bằng phân tích tần suất; điều gì ở AES khiến phân tích tần suất không áp dụng được? (b) Trong RSA, khoá công khai và khoá riêng dùng cho việc gì; vì sao RSA chậm nên thường chỉ mã hoá khoá đối xứng? (c) Băm khác mã hoá thế nào; vì sao lưu mật khẩu bằng SHA-256 không muối là sai dù SHA-256 không bị phá? (d) Ba việc trong app K4 cần mật mã: lưu mật khẩu, token phiên, kiểm toàn vẹn tệp; mỗi việc dùng công cụ gì của thư viện chuẩn?",
@@ -336,7 +336,7 @@ if __name__ == "__main__":
      "Lưu mật khẩu cần những gì ngoài hàm băm?",
      "Khi nào dùng mã hoá bất đối xứng?"]),
 
-lesson("R5", 4, "picoPrimer: Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security", 4,
+lesson("R5", 4, "CTF Primer (CyLab): Web Exploits và Infiltrating a database; 6.858 Lecture 8 và 9: Web security", 4,
     "Hiểu mô hình an ninh web (cùng nguồn gốc, cookie, phiên) theo MIT 6.858 và các lớp lỗi web phổ biến mà picoPrimer giới thiệu (đầu vào không kiểm, truy vấn ghép chuỗi, lộ tệp); xây lớp phòng thủ tương ứng trong app K4: truy vấn tham số hoá, escape đầu ra, cookie an toàn, kiểm quyền từng yêu cầu.",
     ["Chính sách cùng nguồn gốc và cookie là nền an ninh trình duyệt",
      "Mọi đầu vào là không tin cậy: tham số hoá, kiểm kiểu, escape",
@@ -349,7 +349,7 @@ lesson("R5", 4, "picoPrimer: Web Exploits và Infiltrating a database; 6.858 Lec
         "Nguồn MIT thứ hai của bài: cách xây ứng dụng web an toàn."),
      fr("picoPrimer: 5. Web Exploits và 8. Infiltrating in a database", PR, "Chương 5 và 8",
         "Các lớp lỗi web mà thử thách picoCTF dùng; làm trên picoGym với tài khoản.")],
-    [("picoPrimer chương 5 và 8, thử thách cuối chương", PR, "Cần tài khoản picoCTF")],
+    [("picoPrimer chương 5 và 8, thử thách cuối chương", PR, "Cần tài khoản CyLab Security Academy (picoCTF cũ)")],
     [
     ex("nhan_biet", "ly_thuyet",
        "(a) Theo Lecture 8, chính sách cùng nguồn gốc bảo vệ điều gì và 'nguồn gốc' được định nghĩa bằng ba thành phần nào? (b) Cookie phiên bị lộ qua những đường nào và bốn thuộc tính cookie nào giảm rủi ro? (c) Theo Lecture 9 và picoPrimer chương 8, vì sao ghép chuỗi đầu vào vào truy vấn là lỗi, và biện pháp đúng là gì? (d) Rà soát app K4 của bạn: liệt kê mọi điểm nhận đầu vào (tham số, thân yêu cầu, tệp, header) và cách kiểm hiện có; đánh dấu điểm chưa kiểm.",
@@ -436,7 +436,7 @@ if __name__ == "__main__":
      "Vì sao ghép chuỗi vào truy vấn là lỗi?",
      "Bộ kiểm hộp đen phát hiện gì mà không cần khai thác?"]),
 
-lesson("R5", 5, "picoPrimer: Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2", 4,
+lesson("R5", 5, "CTF Primer (CyLab): Levels of Code, C language, Binary Exploitation, Assembly; 6.858 Lecture 2", 4,
     "Hiểu vì sao chương trình C có thể bị chiếm luồng điều khiển (bộ nhớ không an toàn) theo 6.858 Lecture 2 và các chương về mức mã, C và assembly của picoPrimer; học các biện pháp phòng thủ (kiểm biên, ngôn ngữ an toàn bộ nhớ, cờ biên dịch, kiểm tra tự động) và cách đọc kết quả của công cụ phân tích.",
     ["Bộ nhớ không an toàn: tràn bộ đệm phá dữ liệu lân cận",
      "Ngăn xếp, con trỏ trả về, và vì sao đầu vào dài nguy hiểm",
@@ -449,7 +449,7 @@ lesson("R5", 5, "picoPrimer: Levels of Code, C language, Binary Exploitation, As
         "Phần CTF về nhị phân; làm thử thách trên picoGym với tài khoản."),
      fr("GCC: Instrumentation Options (AddressSanitizer)", "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html", "Mục -fsanitize=address",
         "Công cụ phát hiện lỗi bộ nhớ dùng trong bài tập phòng thủ.")],
-    [("picoPrimer chương 9 đến 12, thử thách cuối chương", PR, "Cần tài khoản picoCTF")],
+    [("picoPrimer chương 9 đến 12, thử thách cuối chương", PR, "Cần tài khoản CyLab Security Academy (picoCTF cũ)")],
     [
     ex("nhan_biet", "ly_thuyet",
        "(a) Theo Lecture 2, vì sao một lỗi ghi quá biên bộ đệm trên ngăn xếp có thể làm chương trình chạy mã không mong muốn; vẽ bố cục khung ngăn xếp (bộ đệm, biến cục bộ, con trỏ khung, địa chỉ trả về) bằng chữ. (b) Liệt kê các biện pháp phòng thủ bài giảng nhắc tới (canary, không thực thi ngăn xếp, ngẫu nhiên hoá địa chỉ, kiểm biên) và giới hạn của từng biện pháp. (c) Vì sao Python và Rust ít gặp lớp lỗi này; khi nào bạn vẫn phải quan tâm (thư viện C bên dưới, mô hình học sâu đọc tệp)?",
@@ -513,20 +513,20 @@ if __name__ == "__main__":
      "Sanitizer giúp gì và không giúp gì?",
      "Khi nào mã Python vẫn chịu lỗi bộ nhớ?"]),
 
-lesson("R5", 6, "picoGym: General Skills và Forensics (có tài khoản)", 4,
+lesson("R5", 6, "Challenge Library (CyLab): General Skills và Forensics (có tài khoản)", 4,
     "Luyện trên picoGym (nền tảng cho phép) các hạng mục General Skills và Forensics với phương pháp: đọc đề, liệt kê giả thuyết, dùng công cụ dòng lệnh và Python, ghi nhật ký từng bước; rút ra bộ công cụ cá nhân có kiểm thử.",
     ["picoGym: luyện không thi đua, thử thách cũ và mới",
      "Phương pháp: giả thuyết, công cụ, bằng chứng, kết luận",
      "Nhật ký giải: lệnh đã chạy, điều học được, điều sai",
      "Tự viết công cụ nhỏ có kiểm thử thay vì tìm công cụ lạ",
      "Không chia sẻ cờ, không chép lời giải"],
-    src("picoGym (practice)", "picoCTF (Carnegie Mellon University), picoGym: khu luyện tập với thử thách từ các kỳ thi cũ; cần tài khoản miễn phí", "https://play.picoctf.org/practice",
+    src("picoGym (practice)", "picoCTF (Carnegie Mellon University), picoGym: khu luyện tập với thử thách từ các kỳ thi cũ; cần tài khoản miễn phí", "https://learn.cylabacademy.org/library",
         "Lọc hạng mục General Skills và Forensics, mức dễ; làm ít nhất 6 bài mỗi hạng mục.",
         OPENED + ": địa chỉ lấy từ trang Getting Started của picoCTF; không mở được bằng công cụ đọc web khi soạn (robots.txt không đọc được), chưa xác minh nội dung trang; trang Getting Started xác nhận picoGym tồn tại và cần tài khoản." + DAO_DUC,
         requires_account=True, verified=False),
-    [fr("picoCTF: Getting Started", "https://picoctf.com/get_started.html", "Mục picoGym",
+    [fr("picoCTF: Getting Started", "https://learn.cylabacademy.org/get-started", "Mục picoGym",
         "Mô tả picoGym và cách đăng ký tài khoản.")],
-    [("picoGym, hạng mục General Skills và Forensics", "https://play.picoctf.org/practice", "Từ 6 bài mỗi hạng mục, mức dễ")],
+    [("picoGym, hạng mục General Skills và Forensics", "https://learn.cylabacademy.org/library", "Từ 6 bài mỗi hạng mục, mức dễ")],
     [
     ex("nhan_biet", "ly_thuyet",
        "Lập mẫu nhật ký giải thử thách gồm: đề (tóm tắt), hạng mục, giả thuyết ban đầu, công cụ và lệnh đã dùng (không ghi cờ), bằng chứng từng bước, kết luận, điều học được, thời gian; điền cho 3 thử thách General Skills đã làm. Ghi riêng danh sách lệnh shell và hàm Python bạn dùng lặp lại từ 2 lần.",
@@ -604,20 +604,20 @@ if __name__ == "__main__":
      "Entropy cao của một vùng tệp gợi ý gì?",
      "Vì sao tự viết công cụ nhỏ có kiểm thử?"]),
 
-lesson("R5", 7, "picoGym: Cryptography và Web Exploitation (có tài khoản)", 4,
+lesson("R5", 7, "Challenge Library (CyLab): Cryptography và Web Exploitation (có tài khoản)", 4,
     "Luyện hạng mục Cryptography và Web Exploitation trên picoGym với kỷ luật: nhận dạng lớp bài, dùng kiến thức bài 3 và 4, ghi nhật ký; đối với mỗi lớp lỗi web gặp phải, viết bản vá và kiểm thử ở phía phòng thủ cho app của mình.",
     ["Nhận dạng lớp bài mật mã: thay thế, chuyển vị, khoá, hiện đại dùng sai",
      "Mật mã hiện đại thường vỡ do dùng sai, không do thuật toán",
      "Lớp lỗi web lặp lại: đầu vào, phiên, phân quyền, cấu hình",
      "Mỗi bài web làm xong, viết bản vá phía máy chủ",
      "Ghi nhật ký, không chia sẻ cờ"],
-    src("picoGym (practice)", "picoCTF (Carnegie Mellon University), picoGym; cần tài khoản miễn phí", "https://play.picoctf.org/practice",
+    src("picoGym (practice)", "picoCTF (Carnegie Mellon University), picoGym; cần tài khoản miễn phí", "https://learn.cylabacademy.org/library",
         "Lọc hạng mục Cryptography và Web Exploitation, mức dễ; làm ít nhất 6 bài mỗi hạng mục.",
         OPENED + ": địa chỉ lấy từ trang Getting Started; không mở được bằng công cụ đọc web khi soạn, chưa xác minh nội dung trang." + DAO_DUC,
         requires_account=True, verified=False),
     [fr("picoPrimer: 6. Cryptography và 5. Web Exploits", PR, "Chương 5 và 6",
         "Ôn lại trước khi làm bài; các lớp bài đều có trong primer.")],
-    [("picoGym, hạng mục Cryptography và Web Exploitation", "https://play.picoctf.org/practice", "Từ 6 bài mỗi hạng mục")],
+    [("picoGym, hạng mục Cryptography và Web Exploitation", "https://learn.cylabacademy.org/library", "Từ 6 bài mỗi hạng mục")],
     [
     ex("nhan_biet", "ly_thuyet",
        "Với 6 bài mật mã đã làm: xếp mỗi bài vào lớp (thay thế, chuyển vị, khoá lặp, mã hoá hiện đại dùng sai, băm, khác) và ghi dấu hiệu nhận dạng từ dữ liệu (độ dài, bảng ký tự, tần suất, lặp); với 3 bài thuộc 'dùng sai', nêu quy tắc an toàn bị vi phạm (tái dùng khoá hoặc nonce, khoá yếu, băm không muối, chế độ không xác thực).",

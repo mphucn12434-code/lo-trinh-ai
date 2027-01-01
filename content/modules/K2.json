@@ -777,7 +777,7 @@
       "further_reading": [
         {
           "title": "GitHub Docs: About pull requests",
-          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+          "url": "https://docs.github.com/en/pull-requests/reference/pull-requests",
           "part": "Các mục Working with pull requests và Collaborative development models",
           "why": "Nối khái niệm nhánh của chương 3 với pull request, cách đề nghị gộp nhánh trên GitHub dùng ở bài sản phẩm.",
           "verified": true
@@ -853,7 +853,7 @@
       "further_reading": [
         {
           "title": "GitHub Docs: Hello World",
-          "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world",
+          "url": "https://docs.github.com/en/get-started/using-github/hello-world",
           "part": "Step 1 đến Step 5: tạo repository, tạo branch, commit thay đổi, mở pull request, merge pull request (cần tài khoản GitHub miễn phí)",
           "why": "Quy trình pull request trên giao diện web của GitHub, phần sách Pro Git chương 1 đến 3 không có.",
           "verified": true
